@@ -112,10 +112,19 @@ impl EditorApp {
                         self.community_button_profile(ui);
                         ui.add_space(4.0);
                         self.updater_button(ui);
-                        let export = crate::icons::btn_tint("export", RichText::new(crate::i18n::t("Export to Unity")).strong().color(Color32::WHITE), Color32::WHITE).fill(ACCENT()).corner_radius(6.0);
-                        let tip = if self.settings.unity_project.is_empty() { "Choose your Unity project folder (Ctrl+E)".to_string() } else { format!("Exporta a {} (Ctrl+E)", self.settings.unity_project) };
+                        let label = match self.export_engine() {
+                            Some(e) => crate::i18n::tf("Export to {}", &[e.label()]),
+                            None => crate::i18n::t("Export to game project"),
+                        };
+                        let export = crate::icons::btn_tint("export", RichText::new(label).strong().color(Color32::WHITE), Color32::WHITE).fill(ACCENT()).corner_radius(6.0);
+                        let target = self.export_target();
+                        let tip = if target.is_empty() {
+                            crate::i18n::t("Choose your game project folder: Unity, Unreal Engine or Godot (Ctrl+E)")
+                        } else {
+                            crate::i18n::tf("Exports to {} (Ctrl+E)", &[&target])
+                        };
                         if ui.add(export).on_hover_text(tip).clicked() {
-                            self.export_to_unity(false);
+                            self.export_to_project(false);
                         }
                         if ui.add(crate::icons::btn("code", crate::i18n::t("Code…"))).on_hover_text(crate::i18n::t("View and copy JSON, UXML/USS, IMGUI and scripts (Ctrl+Shift+E)")).clicked() {
                             self.export_open = true;
@@ -139,7 +148,7 @@ impl EditorApp {
                     ui.with_layout(Layout::left_to_right(Align::Center), |ui| {
                     ui.add(egui::Image::new(egui::include_image!("../assets/brand/icon.svg")).fit_to_exact_size(Vec2::splat(22.0)));
                     ui.label(RichText::new(crate::i18n::t("Lienzo UI")).strong().size(14.5).color(TEXT()));
-                    ui.label(RichText::new(crate::i18n::t("for Unity")).size(11.5).color(MUTED()));
+                    ui.label(RichText::new(crate::i18n::t("for Unity, Unreal and Godot")).size(11.5).color(MUTED()));
                     ui.add_space(8.0);
                     ui.menu_button(crate::i18n::t("File"), |ui| {
                         ui.set_min_width(230.0);
@@ -199,9 +208,9 @@ impl EditorApp {
                             self.add_fonts(&ctx);
                         }
                         ui.separator();
-                        if ui.add(egui::Button::new(crate::i18n::t("Export to Unity project")).shortcut_text("Ctrl+E")).clicked() {
+                        if ui.add(egui::Button::new(crate::i18n::t("Export to game project")).shortcut_text("Ctrl+E")).clicked() {
                             ui.close();
-                            self.export_to_unity(false);
+                            self.export_to_project(false);
                         }
                         if ui.add(egui::Button::new(crate::i18n::t("Export… (code and options)")).shortcut_text("Ctrl+Shift+E")).clicked() {
                             self.export_open = true;
@@ -1633,15 +1642,19 @@ impl EditorApp {
         self.canvas_unity_settings(ui);
         self.unity_export_settings(ui);
         self.portrait_settings(ui);
-        component(ui, "unity_export", &crate::i18n::t("Unity project"), true, |ui| {
-            if self.settings.unity_project.is_empty() {
-                hint(ui, &crate::i18n::t("No project selected yet. “Export to Unity” will ask for the folder (the one containing Assets)."));
+        component(ui, "unity_export", &crate::i18n::t("Game project"), true, |ui| {
+            let target = self.export_target();
+            if target.is_empty() {
+                hint(ui, &crate::i18n::t("No project selected yet. “Export” will ask for the folder of your Unity, Unreal Engine or Godot project."));
             } else {
-                ui.label(RichText::new(&self.settings.unity_project).small().monospace());
+                if let Some(e) = self.export_engine() {
+                    ui.label(RichText::new(e.label()).strong().size(11.5));
+                }
+                ui.label(RichText::new(&target).small().monospace());
             }
             ui.horizontal(|ui| {
                 if ui.add(crate::icons::btn("export", crate::i18n::t("Choose project…"))).clicked() {
-                    self.export_to_unity(true);
+                    self.export_to_project(true);
                 }
                 if ui.add(crate::icons::btn("code", crate::i18n::t("View code…"))).clicked() {
                     self.export_open = true;
@@ -2515,31 +2528,45 @@ impl EditorApp {
         }
         let mut open = true;
         let cls = crate::export::class_name(&self.doc.title);
-        egui::Window::new(crate::i18n::t("Export to Unity")).open(&mut open).default_size([760.0, 600.0]).collapsible(false).show(ctx, |ui| {
+        let engine = self.export_engine();
+        egui::Window::new(crate::i18n::t("Export")).open(&mut open).default_size([760.0, 600.0]).collapsible(false).show(ctx, |ui| {
             egui::Frame::new().fill(PANEL_DARK()).corner_radius(6.0).inner_margin(Margin::same(8)).show(ui, |ui| {
                 ui.horizontal(|ui| {
                     ui.label(RichText::new(crate::i18n::t("Project:")).strong());
-                    let shown = if self.settings.unity_project.is_empty() { "(not chosen)".to_string() } else { self.settings.unity_project.clone() };
+                    let target = self.export_target();
+                    let shown = if target.is_empty() { crate::i18n::t("(not chosen)") } else { target };
                     ui.label(RichText::new(shown).monospace().size(11.5));
+                    if let Some(e) = engine {
+                        ui.label(RichText::new(e.label()).strong().color(ACCENT()));
+                    }
                 });
                 ui.horizontal(|ui| {
                     if ui.add(crate::icons::btn_tint("export", RichText::new(crate::i18n::t("Export everything to project")).strong().color(Color32::WHITE), Color32::WHITE).fill(ACCENT())).clicked() {
-                        self.export_to_unity(false);
+                        self.export_to_project(false);
                     }
                     if ui.button(crate::i18n::t("Change project…")).clicked() {
-                        self.export_to_unity(true);
+                        self.export_to_project(true);
                     }
                 });
-                hint(
-                    ui,
-                    &format!(
-                        "Writes to Assets/EditorGUI: Editor/EditorGuiImporter.cs, Designs/{c}.json, Sprites, Fonts, UI Toolkit/{c}.uxml+.uss and Scripts/{c}OnGUI.cs, {c}ViewBase.cs, {c}View.cs. When you return to Unity, Prefabs/{c}.prefab (uGUI + TextMeshPro) is generated automatically.",
-                        c = cls
+                let what = match engine {
+                    Some(crate::export::engine::Engine::Unreal) => crate::i18n::tf(
+                        "Writes to LienzoUI: Designs/{}.json, Sprites and Fonts, and installs or updates the UI Canvas plugin in Plugins/UICanvas. When the Unreal editor opens or notices the change, the plugin creates WBP_{} (UMG Widget Blueprint) and DA_{}.",
+                        &[&cls, &cls, &cls],
                     ),
-                );
+                    Some(crate::export::engine::Engine::Godot) => crate::i18n::tf(
+                        "Writes to lienzo_ui/{}: {}.tscn (a scene of Control nodes), its GDScript, pictures and fonts. Open the scene in the Godot editor or instance it in your game.",
+                        &[&cls, &cls],
+                    ),
+                    _ => crate::i18n::tf(
+                        "Writes to Assets/EditorGUI: Editor/EditorGuiImporter.cs, Designs/{}.json, Sprites, Fonts, UI Toolkit .uxml+.uss and the Scripts. When you return to Unity, Prefabs/{}.prefab (uGUI + TextMeshPro) is generated automatically.",
+                        &[&cls, &cls],
+                    ),
+                };
+                hint(ui, &what);
+                hint(ui, &crate::i18n::t("Choose any Unity, Unreal Engine or Godot project: the engine is detected from the folder."));
             });
             ui.add_space(6.0);
-            let tabs = ["uGUI (JSON)", "UI Toolkit UXML", "UI Toolkit USS", "IMGUI OnGUI", "Script View", "Importador C#"];
+            let tabs = ["uGUI / Unreal (JSON)", "UI Toolkit UXML", "UI Toolkit USS", "IMGUI OnGUI", "Script View", "Godot (.tscn)", "Godot (.gd)", "Importer C#"];
             ui.horizontal_wrapped(|ui| {
                 for (i, t) in tabs.iter().enumerate() {
                     ui.selectable_value(&mut self.export_tab, i as u8, *t);
@@ -2552,16 +2579,20 @@ impl EditorApp {
                 2 => (crate::export::uitk::uss(&self.doc), format!("{}.uss", cls), "uss"),
                 3 => (crate::export::imgui::script(&self.doc), format!("{}OnGUI.cs", cls), "cs"),
                 4 => (crate::export::view::base_script(&self.doc), format!("{}ViewBase.cs", cls), "cs"),
+                5 => (crate::export::godot::tscn(&self.doc), format!("{}.tscn", cls), "tscn"),
+                6 => (crate::export::godot::view_script(&self.doc), format!("{}.gd", cls), "gd"),
                 _ => (crate::export::IMPORTER_CS.to_string(), "EditorGuiImporter.cs".to_string(), "cs"),
             };
             let help = match self.export_tab {
-                0 => "Design for the importer. Unity turns it into a prefab (Tools › Lienzo UI).",
-                1 | 2 => "Uses a UIDocument with PanelSettings set to “Scale With Screen Size” and this reference resolution.",
-                3 => "Standalone component: draws the interface with UnityEngine.GUI inside OnGUI (no Canvas).",
-                4 => "Typed references and onClick/onValueChanged events. Inherit in <Class>View for your logic.",
-                _ => "Goes in Assets/EditorGUI/Editor/. Builds the prefab with uGUI + TextMeshPro.",
+                0 => crate::i18n::t("Design for the importers: Unity turns it into a prefab (Tools › Lienzo UI) and the Unreal UI Canvas plugin into a UMG Widget Blueprint."),
+                1 | 2 => crate::i18n::t("Uses a UIDocument with PanelSettings set to “Scale With Screen Size” and this reference resolution."),
+                3 => crate::i18n::t("Standalone component: draws the interface with UnityEngine.GUI inside OnGUI (no Canvas)."),
+                4 => crate::i18n::t("Typed references and onClick/onValueChanged events. Inherit in <Class>View for your logic."),
+                5 => crate::i18n::t("Godot 4 scene: Control nodes with anchors, styles and textures. No addon needed."),
+                6 => crate::i18n::t("GDScript attached to the scene root: references to the named elements and the on-click actions."),
+                _ => crate::i18n::t("Goes in Assets/EditorGUI/Editor/. Builds the prefab with uGUI + TextMeshPro."),
             };
-            hint(ui, help);
+            hint(ui, &help);
             ui.horizontal(|ui| {
                 if ui.add(crate::icons::btn("duplicate", crate::i18n::t("Copy"))).clicked() {
                     ui.ctx().copy_text(text.clone());

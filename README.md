@@ -2,7 +2,7 @@
 
 # Lienzo UI
 
-**A visual editor for game interfaces that exports to Unity.** Lay out menus, HUDs, dialogs, settings and inventories like in a design tool (canvas, handles, smart guides, layers), test them on any screen size, and export them to Unity as **uGUI + TextMeshPro prefabs**, **UI Toolkit (UXML + USS)** and **IMGUI** in one click. Free and open source (MIT).
+**A visual editor for game interfaces that exports to Unity, Unreal Engine and Godot.** Lay out menus, HUDs, dialogs, settings and inventories like in a design tool (canvas, handles, smart guides, layers), test them on any screen size, and export them in one click: to Unity as **uGUI + TextMeshPro prefabs**, **UI Toolkit (UXML + USS)** and **IMGUI**, to **Unreal Engine 5.8** as **UMG Widget Blueprints**, and to **Godot 4** as native **`.tscn` scenes with GDScript**. Free and open source (MIT).
 
 [Download for Windows](../../releases/latest) · [itch.io](https://deritu.itch.io/lienzo-ui)
 
@@ -24,6 +24,7 @@
 - **Test mode (F5):** click through your UI, run small click scripts (Rhai) and preview other screens (phones, 4:3, ultrawide).
 - **Import from Unity:** turn existing uGUI prefabs into editable designs (names, anchors, layouts, sprites and 9-slice kept), see [docs/UNITY_IMPORT.md](docs/UNITY_IMPORT.md).
 - **Portrait and landscape layouts** in the same design, with a runtime switch in Unity.
+- **Export to Unreal Engine and Godot:** the same Export button detects the engine from the folder you choose. Unreal Engine 5.8 gets a UMG Widget Blueprint through the free UI Canvas plugin (installed for you, re-imports on its own), see [docs/UNREAL.md](docs/UNREAL.md); Godot 4 gets a native scene of Control nodes and a GDScript view, no addon needed, see [docs/GODOT.md](docs/GODOT.md).
 - **One-click export to Unity:** a uGUI prefab rebuilt automatically when the design changes, plus UXML/USS, an IMGUI script and typed *View* scripts for your game logic (your code is never overwritten).
 - **Pixel art mode:** nearest-neighbor images and whole-pixel positions in the editor; Canvas *Pixel Perfect* and Point-filtered, uncompressed sprites in Unity.
 - **Plugins:** add commands, exporters and templates with sandboxed Rhai scripts, no recompiling ([guide](docs/PLUGINS.md)).
@@ -32,7 +33,7 @@
 - **Community:** browse, install and share plugins, images, fonts, templates, elements and themes, with creator profiles, follow and hearts, moderation and 18+ filter. Preview a font or a plugin (and read its code) before installing, and translate any description with one click ([how it works](#community)).
 - **Themes:** change the colours, corners and font of the whole app.
 - **Command line** for automation: `--templates`, `--template N`, `--open`, `--save`, `--export`, `--review`, `--screenshot`, `--test`, `--page WxH`. The old Spanish flags (`--abrir`, `--exportar`…) still work.
-- **MCP server for any AI** (`mcp/`): Claude, Cursor, VS Code or any MCP client can create and edit designs, export them to Unity and take screenshots.
+- **MCP server for any AI** (`mcp/`): Claude, Cursor, VS Code or any MCP client can create and edit designs, export them to Unity, Unreal Engine or Godot and take screenshots.
 
 ## What's new
 
@@ -91,10 +92,10 @@ Full list in the [changelog](CHANGELOG.md).
 
 1. Download `LienzoUI-windows.zip` from the [releases](../../releases/latest), unzip and run `lienzo-ui.exe`.
 2. Follow the tutorial, pick a template and edit it.
-3. Click **Export to Unity** (Ctrl+E) and choose your Unity project folder (the one that contains `Assets`).
-4. Back in Unity, the prefab appears in `Assets/EditorGUI/Prefabs`. Menu: **Tools › Lienzo UI**.
+3. Click **Export** (Ctrl+E) and choose your game project folder: Unity (the one that contains `Assets`), Unreal Engine (the one with the `.uproject`) or Godot (the one with `project.godot`).
+4. **Unity:** the prefab appears in `Assets/EditorGUI/Prefabs` (menu **Tools › Lienzo UI**). **Unreal Engine:** the UI Canvas plugin creates `WBP_<Class>` in `/Game/UICanvas/Widgets` ([guide](docs/UNREAL.md)). **Godot:** open `res://lienzo_ui/<Class>/<Class>.tscn` ([guide](docs/GODOT.md)).
 
-Unity requirements: the *Unity UI* package (uGUI with TextMeshPro). Tested on Unity 6 (6000.3) with URP.
+Unity requirements: the *Unity UI* package (uGUI with TextMeshPro). Tested on Unity 6 (6000.3) with URP. Unreal Engine: 5.8 with a C++ toolchain to compile the plugin the first time. Godot: 4.x, checked with 4.7.2.
 
 ## Build from source
 
@@ -154,6 +155,7 @@ Moderation lives in a web panel (also usable by AIs with revocable tokens): [doc
 | [Beginner tutorial](docs/TUTORIAL_BEGINNERS.md) ([es](docs/TUTORIAL_BEGINNERS.es.md) · [pt](docs/TUTORIAL_BEGINNERS.pt.md) · [fr](docs/TUTORIAL_BEGINNERS.fr.md) · [de](docs/TUTORIAL_BEGINNERS.de.md) · [it](docs/TUTORIAL_BEGINNERS.it.md) · [ru](docs/TUTORIAL_BEGINNERS.ru.md) · [zh](docs/TUTORIAL_BEGINNERS.zh.md) · [ja](docs/TUTORIAL_BEGINNERS.ja.md) · [ko](docs/TUTORIAL_BEGINNERS.ko.md)) | First design and first export |
 | [Pro tutorial](docs/TUTORIAL_PROS.md) ([es](docs/TUTORIAL_PROS.es.md) · [pt](docs/TUTORIAL_PROS.pt.md) · [fr](docs/TUTORIAL_PROS.fr.md) · [de](docs/TUTORIAL_PROS.de.md) · [it](docs/TUTORIAL_PROS.it.md) · [ru](docs/TUTORIAL_PROS.ru.md) · [zh](docs/TUTORIAL_PROS.zh.md) · [ja](docs/TUTORIAL_PROS.ja.md) · [ko](docs/TUTORIAL_PROS.ko.md)) | Export format, anchors, layouts, scripting, Review design, command line |
 | [File format](docs/FORMAT.md) · [Import from Unity](docs/UNITY_IMPORT.md) | The `.editorgui.json` schema, and converting uGUI prefabs |
+| [Export to Unreal Engine](docs/UNREAL.md) · [Export to Godot](docs/GODOT.md) | What each export writes, how the design maps to UMG and to Godot nodes |
 | [Extending Lienzo UI](docs/EXTENDING.md) | Adding elements, templates, exporters, tutorial pages |
 | [Plugins](docs/PLUGINS.md) | Writing commands, exporters and templates |
 | [MCP server](docs/MCP.md) | Connect any AI (your own key or a local model) to Lienzo UI, or script it with an AI API |
@@ -166,4 +168,4 @@ The desktop app is MIT-licensed and works offline. The online Community is cover
 
 ## License
 
-[MIT](LICENSE). Independent project, not affiliated with Unity Technologies or Canva. Built with the help of AI (Claude); cover art generated with ChatGPT.
+[MIT](LICENSE). Independent project, not affiliated with Unity Technologies, Epic Games, the Godot Foundation or Canva. Built with the help of AI (Claude); cover art generated with ChatGPT.

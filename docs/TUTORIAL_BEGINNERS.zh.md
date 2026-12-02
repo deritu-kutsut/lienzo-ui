@@ -64,6 +64,16 @@
 
 以后每次重新导出，Unity 都会自动更新这个 prefab。
 
+### 导出到 Unreal Engine 或 Godot
+
+同一个“导出”按钮 (Ctrl+E) 也适用于 Unreal Engine 和 Godot：选择项目文件夹，Lienzo UI 会自动检测引擎。
+
+• Unreal Engine 5.8：选择包含 .uproject 的文件夹。Lienzo UI 会将设计写入 LienzoUI/ 并安装免费的 UI Canvas 插件。打开 Unreal 编辑器时，它会在 /Game/UICanvas/Widgets 中创建 Widget Blueprint (WBP_…)。
+• Godot 4：选择包含 project.godot 的文件夹。Lienzo UI 会将由 Control 节点组成的场景及其 GDScript 写入 res://lienzo_ui/。打开 .tscn 或在游戏中实例化。
+• 代码… 在导出前显示 Godot 场景和脚本。
+
+指南：docs/UNREAL.md 和 docs/GODOT.md。
+
 ## 内置图片
 
 左侧栏的「图片」标签页自带现成素材，不需要自己准备文件：

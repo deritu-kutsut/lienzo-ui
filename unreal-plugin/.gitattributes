@@ -1,0 +1,3 @@
+# The UI Canvas plugin is embedded byte for byte (build.rs): no line-ending conversion, so every checkout embeds the
+# same bytes as the canonical plugin source.
+* -text

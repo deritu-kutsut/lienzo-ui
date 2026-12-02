@@ -1,0 +1,30 @@
+{
+	"FileVersion": 3,
+	"Version": 3,
+	"VersionName": "1.1.1",
+	"FriendlyName": "UI Canvas",
+	"Description": "Imports UI Canvas JSON designs (editor-gui/ugui/2) into native UMG Widget Blueprints and data-driven UUICanvasWidget screens, including rounded panels, gradients, outlines, drop shadows, pixel-art sprites, layout groups, interactive controls, and embedded onClick actions.",
+	"Category": "Deritu Tools",
+	"CreatedBy": "Deritu",
+	"CreatedByURL": "",
+	"DocsURL": "",
+	"MarketplaceURL": "",
+	"SupportURL": "",
+	"EngineVersion": "5.8.0",
+	"EnabledByDefault": true,
+	"CanContainContent": false,
+	"IsBetaVersion": false,
+	"Installed": false,
+	"Modules": [
+		{
+			"Name": "UICanvas",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		},
+		{
+			"Name": "UICanvasEditor",
+			"Type": "Editor",
+			"LoadingPhase": "PostEngineInit"
+		}
+	]
+}

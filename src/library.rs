@@ -621,8 +621,11 @@ pub fn library_fonts() -> Vec<(String, PathBuf, Vec<u8>)> {
 #[derive(Clone, Debug, Default, serde::Serialize, serde::Deserialize)]
 #[serde(default)]
 pub struct Settings {
-    /// Last Unity project the design was exported to.
+    /// Last Unity project the design was exported to (also where `unity:` / `Assets/...` pictures resolve from).
     pub unity_project: String,
+    /// Last game project (Unity, Unreal Engine or Godot) the design was exported to. Empty in settings written before
+    /// 1.9: `unity_project` is used then.
+    pub export_project: String,
     pub last_project_file: String,
     /// The tutorial has already been shown (it does not open by itself on startup).
     #[serde(alias = "tutorial_visto")]

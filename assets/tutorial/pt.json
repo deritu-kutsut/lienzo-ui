@@ -29,6 +29,10 @@
       "text": "• Testar (F5): o design fica interativo e você pode simular outras telas (celular, 4:3, ultrawide) para ver como ele se adapta.\n• Salvar (Ctrl+S): salva o projeto .editorgui.json para continuar outro dia.\n• Revisar: avisa sobre fonte pequena, pouco contraste, botões pequenos para tocar, elementos fora da página e imagens ausentes. Ao lado de cada problema com solução segura há um botão “Corrigir”, e “Corrigir todos os problemas seguros” aplica todos em um único passo de desfazer.\n• Exportar para Unity (Ctrl+E): na primeira vez, escolha a pasta do seu projeto (a que contém Assets).\n\nNo Unity, ao voltar para a janela, o design aparece como prefab em Assets/EditorGUI/Prefabs. Você também tem o menu Tools › Lienzo UI › Import design into scene…."
     },
     {
+      "title": "Exportar para Unreal Engine ou Godot",
+      "text": "O mesmo botão Exportar (Ctrl+E) funciona com Unreal Engine e Godot: escolha a pasta do projeto e o Lienzo UI detecta o motor.\n\n• Unreal Engine 5.8: escolha a pasta com o .uproject. O Lienzo UI grava o design em LienzoUI/ e instala o plugin gratuito UI Canvas. Quando o editor da Unreal abrir, ele cria um Widget Blueprint (WBP_…) em /Game/UICanvas/Widgets.\n• Godot 4: escolha a pasta com project.godot. O Lienzo UI grava uma cena de nós Control e seu GDScript em res://lienzo_ui/. Abra o .tscn ou instancie-o no seu jogo.\n• Código… mostra a cena e o script do Godot antes de exportar.\n\nGuias: docs/UNREAL.md e docs/GODOT.md."
+    },
+    {
       "title": "Importar do Unity",
       "text": "Já tem uma interface no Unity? Traga-a para o Lienzo UI:\n\n• Arquivo › Importar do Unity…\n• Escolha um prefab de uGUI (.prefab) ou um design que o Lienzo UI exportou antes (Assets/EditorGUI/Designs/….json).\n• Ele abre como um design novo, sem salvar: salve-o como projeto para mantê-lo.\n• Se algo não puder ser convertido com exatidão, uma janela lista os avisos, então nada se perde em silêncio.\n• Se ele encontrar a pasta do seu projeto Unity, as imagens do design são localizadas automaticamente."
     },

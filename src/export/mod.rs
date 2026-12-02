@@ -1,10 +1,13 @@
-//! Export to Unity: uGUI (JSON + editor importer that builds a prefab), UI Toolkit
+//! Export to game engines. Unity: uGUI (JSON + editor importer that builds a prefab), UI Toolkit
 //! (UXML + USS), IMGUI (an `OnGUI` MonoBehaviour) and a "View" script with
 //! references to the named elements.
 
+pub mod engine;
+pub mod godot;
 pub mod imgui;
 pub mod ugui;
 pub mod uitk;
+pub mod unreal;
 pub mod view;
 
 #[cfg(test)]
@@ -1056,6 +1059,8 @@ impl Change {
 }
 
 /// Write the selected outputs into the Unity project. Returns the written paths (relative to the project).
+/// (The editor and the command line go through [`engine::write_package_plan`]; kept for plugins and tests.)
+#[cfg_attr(not(test), allow(dead_code))]
 pub fn write_unity_package(doc: &Doc, project: &Path) -> Result<Vec<String>, String> {
     write_unity_package_plan(doc, project, false).map(|plan| plan.into_iter().filter(|(_, c)| *c != Change::Removed).map(|(rel, _)| rel).collect())
 }

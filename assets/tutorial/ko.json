@@ -29,6 +29,10 @@
       "text": "• 테스트 (F5): 디자인이 상호작용 가능해지고, 다른 화면(모바일, 4:3, 울트라와이드)을 시뮬레이션해서 어떻게 맞춰지는지 볼 수 있습니다.\n• 저장 (Ctrl+S): 나중에 계속 작업할 수 있도록 .editorgui.json 프로젝트를 저장합니다.\n• 검토: 작은 글자, 낮은 대비, 터치하기에 작은 버튼, 페이지 밖에 있는 요소, 빠진 이미지를 알려 줍니다. 안전한 해결 방법이 있는 문제 옆에는 「수정」 버튼이 있고, 「안전한 문제 모두 수정」은 한 번의 실행 취소 단계로 전부 적용합니다.\n• Unity로 내보내기 (Ctrl+E): 처음에는 프로젝트 폴더(Assets가 들어 있는 폴더)를 선택하세요.\n\nUnity 창으로 돌아오면 디자인이 Assets/EditorGUI/Prefabs에 프리팹으로 나타납니다. 또한 메뉴 Tools › Lienzo UI › Import design into scene…도 있습니다."
     },
     {
+      "title": "Unreal Engine 또는 Godot으로 내보내기",
+      "text": "같은 내보내기 버튼 (Ctrl+E)으로 Unreal Engine과 Godot을 모두 사용할 수 있습니다. 프로젝트 폴더를 선택하면 Lienzo UI가 엔진을 감지합니다.\n\n• Unreal Engine 5.8: .uproject 파일이 있는 폴더를 선택하세요. Lienzo UI가 디자인을 LienzoUI/에 저장하고 무료 UI Canvas 플러그인을 설치합니다. Unreal 에디터가 열리면 /Game/UICanvas/Widgets에 Widget Blueprint (WBP_…)가 생성됩니다.\n• Godot 4: project.godot 파일이 있는 폴더를 선택하세요. Lienzo UI가 Control 노드로 구성된 씬과 GDScript를 res://lienzo_ui/에 저장합니다. .tscn 파일을 열거나 게임에 인스턴스화하세요.\n• 코드…는 내보내기 전에 Godot 씬과 스크립트를 표시합니다.\n\n가이드: docs/UNREAL.md 및 docs/GODOT.md."
+    },
+    {
       "title": "Unity에서 가져오기",
       "text": "이미 Unity에 인터페이스가 있나요? Lienzo UI로 가져올 수 있습니다.\n\n• 파일 ›「Unity에서 가져오기…」\n• uGUI 프리팹(.prefab) 또는 예전에 Lienzo UI에서 내보낸 디자인(Assets/EditorGUI/Designs/….json)을 고르세요.\n• 저장되지 않은 새 디자인으로 열립니다. 보관하려면 프로젝트로 저장하세요.\n• 정확하게 변환하지 못한 부분이 있으면 경고 목록이 창으로 표시되므로 조용히 사라지는 것은 없습니다.\n• Unity 프로젝트 폴더를 찾으면 디자인의 이미지도 자동으로 찾습니다."
     },

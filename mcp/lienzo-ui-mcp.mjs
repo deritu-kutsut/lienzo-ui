@@ -216,7 +216,7 @@ function descendants(doc, id) {
 // ---------- tools ----------
 
 /** Said to every AI client (initialize instructions, lienzo_info and the export_unity description): the export has no confirmation in the editor. */
-const EXPORT_SAFETY = "export_unity writes straight into Assets/EditorGUI of the Unity project, with no prompt in the editor. Always call it with dry_run: true first, show the person the list of files and ask for their confirmation, and only then export for real.";
+const EXPORT_SAFETY = "Exporting (export_project or export_unity) writes straight into the game project (Assets/EditorGUI in Unity, LienzoUI + Plugins/UICanvas in Unreal Engine, lienzo_ui in Godot), with no prompt in the editor. Always call it with dry_run: true first, show the person the list of files and ask for their confirmation, and only then export for real.";
 
 const TOOLS = [
   {
@@ -224,9 +224,9 @@ const TOOLS = [
     description: "What Lienzo UI is, where the designs are and the recommended workflow. Call it first.",
     inputSchema: { type: "object", properties: {} },
     run: () => [
-      `Lienzo UI v${VERSION} (MCP server). Visual editor for game interfaces that exports to Unity.`,
+      `Lienzo UI v${VERSION} (MCP server). Visual editor for game interfaces that exports to Unity, Unreal Engine and Godot.`,
       `Designs folder: ${DESIGNS}`,
-      "Workflow: list_templates → create_design → read_design → modify/duplicate/delete elements → review_design → screenshot → export_unity with dry_run: true (show the list to the person) → export_unity.",
+      "Workflow: list_templates → create_design → read_design → modify/duplicate/delete elements → review_design → screenshot → export_project with dry_run: true (show the list to the person) → export_project (export_unity still works for Unity projects).",
       "Safety: " + EXPORT_SAFETY,
       "Coordinates are in pixels of the reference resolution (normally 1920×1080), origin at the top left.",
       "Element types: Panel, Ellipse, Image, Text, Button, Toggle, Slider, InputField, Dropdown, ScrollView, Empty.",
@@ -474,6 +474,37 @@ const TOOLS = [
       if (r.timedOut) throw new Error("The app did not answer in time: no screenshot was taken.");
       if (r.code !== 0 || !fs.existsSync(out)) throw new Error("Could not take the screenshot. " + r.err);
       return `Screenshot saved to ${out}`;
+    },
+  },
+  {
+    name: "export_project",
+    description: "Exports the design to a game project: Unity (the folder that contains Assets), Unreal Engine (the folder with the .uproject) or Godot 4 (the folder with project.godot). The engine is detected from the folder; 'engine' forces it. Unity: writes to Assets/EditorGUI and Unity creates the prefab. Unreal Engine: writes the design to LienzoUI/ and installs or updates the UI Canvas plugin in Plugins/UICanvas, which creates a UMG Widget Blueprint. Godot: writes a .tscn scene of Control nodes and its GDScript to lienzo_ui/. IMPORTANT: it writes directly, with no confirmation in the editor (your approval is the MCP client's tool approval). Call it with dry_run: true first: nothing is written and it lists each file that would be created, updated, left the same or removed; show that list to the person, ask for their confirmation, then call it again without dry_run.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        file: { type: "string" },
+        project: { type: "string", description: "Folder of the Unity, Unreal Engine or Godot project." },
+        engine: { type: "string", enum: ["unity", "unreal", "godot"], description: "Optional: force the engine instead of detecting it." },
+        dry_run: { type: "boolean", description: "List what would be written without writing anything." },
+      },
+      required: ["file", "project"],
+    },
+    run: async ({ file, project, engine, dry_run }) => {
+      if (dry_run !== undefined && typeof dry_run !== "boolean") throw new Error("'dry_run' must be true or false.");
+      if (engine !== undefined && !["unity", "unreal", "godot"].includes(engine)) throw new Error("'engine' must be unity, unreal or godot.");
+      const { abs } = load(file);
+      if (typeof project !== "string" || !project.trim() || project.includes("\0"))
+        throw new Error("'project' must be the folder of a Unity, Unreal Engine or Godot project.");
+      if (/^[\\/]{2}/.test(project.trim())) throw new Error("'project' cannot be a network (UNC) path.");
+      // resolved to an absolute path BEFORE checking it, and the same absolute path is what the app receives
+      const dir = path.resolve(project);
+      if (!fs.existsSync(dir) || !fs.statSync(dir).isDirectory()) throw new Error("'project' must be an existing folder.");
+      const args = ["--open", abs, "--export", dir, ...(engine ? ["--engine", engine] : []), ...(dry_run ? ["--dry-run"] : [])];
+      const r = await runApp(args);
+      if (r.timedOut) throw new Error(dry_run ? "The app did not answer in time." : "The app did not answer in time: the export may be incomplete.");
+      if (r.code !== 0) throw new Error(r.err || "Could not export.");
+      if (dry_run) return "Dry run: nothing was written. Each line is <new|update|same|remove> and the path, relative to the project:\n" + r.out + "\n\nShow this list to the person and ask for their confirmation. To export for real, call export_project again without dry_run.";
+      return "Files written:\n" + r.out + "\n\nTip: call export_project with dry_run: true first next time to preview what it writes.";
     },
   },
   {

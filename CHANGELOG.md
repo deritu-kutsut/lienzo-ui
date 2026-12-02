@@ -2,6 +2,20 @@
 
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [SemVer](https://semver.org/).
 
+## [1.9.0] - 2026-12-02
+
+Export to Unreal Engine and Godot.
+
+### Added
+- **Export to Unreal Engine 5.8:** the Export button (Ctrl+E), the command line (`--export`) and the MCP server now accept an Unreal project. Lienzo UI writes the design, pictures and fonts to `LienzoUI/` and installs or updates the free **UI Canvas** plugin (1.1.1, with its own interactive tutorial) in `Plugins/UICanvas` (never downgraded, never installed twice, the `.uproject` is not edited). The plugin imports every new or changed design on editor startup and when the folder changes, creating an editable UMG Widget Blueprint (`WBP_<Class>`) and a data asset (`DA_<Class>`). Guide: [docs/UNREAL.md](docs/UNREAL.md). New `tools/unreal-check/run.ps1` end-to-end check.
+- **Export to Godot 4:** a native `.tscn` scene of `Control` nodes (anchors, styles, exact ellipses, 9-slice, gradients, layouts, scroll views, masks, fonts, pixel art), a generated `<Class>ViewBase.gd` with references, signals and the on-click actions translated to GDScript, and your own `<Class>View.gd` that is never overwritten. Safe area and portrait layouts work through small runtime scripts. No addon needed. Guide: [docs/GODOT.md](docs/GODOT.md). New `tools/godot-check/check.ps1`: opens every exported template headless in Godot and renders it.
+- **The engine is detected from the folder** you choose (Unity `Assets`, Unreal `.uproject` or Godot `project.godot`; the nearest project wins). `--engine unity|unreal|godot` forces it on the command line.
+- **MCP tool `export_project`** (file, project, optional engine, dry_run) for any engine. `export_unity` keeps working.
+- The **Code…** window shows the Godot scene and script next to the Unity outputs.
+
+### Changed
+- The header button reads **Export to Unity / Unreal Engine / Godot** after the first export (**Export to game project** before), and the Properties panel shows the **Game project** and its engine. Settings written by older versions keep their Unity project.
+
 ## [1.8.3] - 2026-11-28
 
 Hierarchy rename box fix.

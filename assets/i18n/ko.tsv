@@ -1230,3 +1230,22 @@ Nature	자연
 Pastel	파스텔
 Classic templates	클래식 템플릿
 Illustrations	일러스트
+Game project folder (Unity, Unreal Engine or Godot)	게임 프로젝트 폴더 (Unity, Unreal Engine 또는 Godot)
+Exported to Unity ({} files) in {} · Unity creates the prefab in Assets/EditorGUI/Prefabs when you return to the window	Unity로 내보냈습니다({}개 파일), 경로: {} · 창으로 돌아가면 Unity가 Assets/EditorGUI/Prefabs에 prefab을 생성합니다
+Exported to Unreal Engine ({} files) in {} · the UI Canvas plugin creates the Widget Blueprint when the editor opens or notices the change	Unreal Engine으로 내보냈습니다({}개 파일), 경로: {} · 에디터가 열리거나 변경 사항을 감지하면 UI Canvas 플러그인이 Widget Blueprint를 생성합니다
+Exported to Godot ({} files) in {} · open the .tscn scene in the Godot editor	Godot으로 내보냈습니다({}개 파일), 경로: {} · Godot 에디터에서 .tscn 씬을 여세요
+Export to {}	{}(으)로 내보내기
+Export to game project	게임 프로젝트로 내보내기
+Choose your game project folder: Unity, Unreal Engine or Godot (Ctrl+E)	게임 프로젝트 폴더 선택: Unity, Unreal Engine 또는 Godot (Ctrl+E)
+Exports to {} (Ctrl+E)	{}(으)로 내보냅니다 (Ctrl+E)
+Game project	게임 프로젝트
+No project selected yet. “Export” will ask for the folder of your Unity, Unreal Engine or Godot project.	아직 선택한 프로젝트가 없습니다. “내보내기”를 누르면 Unity, Unreal Engine 또는 Godot 프로젝트 폴더를 묻습니다.
+Export	내보내기
+Writes to LienzoUI: Designs/{}.json, Sprites and Fonts, and installs or updates the UI Canvas plugin in Plugins/UICanvas. When the Unreal editor opens or notices the change, the plugin creates WBP_{} (UMG Widget Blueprint) and DA_{}.	LienzoUI에 Designs/{}.json, Sprites 및 Fonts를 저장하고 Plugins/UICanvas에 UI Canvas 플러그인을 설치하거나 업데이트합니다. Unreal 에디터가 열리거나 변경 사항을 감지하면 플러그인이 WBP_{}(UMG Widget Blueprint)와 DA_{}를 생성합니다.
+Writes to lienzo_ui/{}: {}.tscn (a scene of Control nodes), its GDScript, pictures and fonts. Open the scene in the Godot editor or instance it in your game.	lienzo_ui/{}에 {}.tscn(Control 노드로 구성된 씬), GDScript, 이미지 및 폰트를 저장합니다. Godot 에디터에서 씬을 열거나 게임에 인스턴스화하세요.
+Writes to Assets/EditorGUI: Editor/EditorGuiImporter.cs, Designs/{}.json, Sprites, Fonts, UI Toolkit .uxml+.uss and the Scripts. When you return to Unity, Prefabs/{}.prefab (uGUI + TextMeshPro) is generated automatically.	Assets/EditorGUI에 Editor/EditorGuiImporter.cs, Designs/{}.json, Sprites, Fonts, UI Toolkit .uxml+.uss 및 Scripts를 저장합니다. Unity로 돌아가면 Prefabs/{}.prefab(uGUI + TextMeshPro)이 자동으로 생성됩니다.
+Choose any Unity, Unreal Engine or Godot project: the engine is detected from the folder.	Unity, Unreal Engine 또는 Godot 프로젝트를 선택하세요. 폴더에서 엔진을 자동으로 감지합니다.
+Design for the importers: Unity turns it into a prefab (Tools › Lienzo UI) and the Unreal UI Canvas plugin into a UMG Widget Blueprint.	임포터용 디자인: Unity는 prefab(Tools › Lienzo UI)으로, Unreal UI Canvas 플러그인은 UMG Widget Blueprint로 변환합니다.
+Godot 4 scene: Control nodes with anchors, styles and textures. No addon needed.	Godot 4 씬: 앵커, 스타일, 텍스처가 포함된 Control 노드. 애드온이 필요 없습니다.
+GDScript attached to the scene root: references to the named elements and the on-click actions.	씬 루트에 연결된 GDScript: 이름이 지정된 요소 참조와 클릭 동작을 포함합니다.
+for Unity, Unreal and Godot	Unity, Unreal, Godot용

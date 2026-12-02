@@ -64,6 +64,16 @@ Lienzo UI で初めてのインターフェースを作り、Unity へ初めて�
 
 再エクスポートするたびに、Unity が自動で Prefab を更新します。
 
+### Unreal Engine または Godot にエクスポート
+
+同じ「エクスポート」ボタン (Ctrl+E) で Unreal Engine と Godot の両方に対応できます。プロジェクトフォルダーを選択すると、Lienzo UI がエンジンを検出します。
+
+• Unreal Engine 5.8: .uproject があるフォルダーを選択します。Lienzo UI がデザインを LienzoUI/ に書き出し、無料の UI Canvas プラグインをインストールします。Unreal エディターを開くと、/Game/UICanvas/Widgets に Widget Blueprint (WBP_…) が作成されます。
+• Godot 4: project.godot があるフォルダーを選択します。Lienzo UI が Control ノードのシーンとその GDScript を res://lienzo_ui/ に書き出します。.tscn を開くか、ゲーム内でインスタンス化してください。
+• コード… は、エクスポート前に Godot のシーンとスクリプトを表示します。
+
+ガイド: docs/UNREAL.md と docs/GODOT.md。
+
 ## 内蔵画像
 
 左側のバーの「画像」タブには、ファイルを用意しなくてもすぐ使える素材が入っています。

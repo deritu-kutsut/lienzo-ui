@@ -1230,3 +1230,22 @@ Nature	ナチュラル
 Pastel	パステル
 Classic templates	クラシックテンプレート
 Illustrations	イラスト
+Game project folder (Unity, Unreal Engine or Godot)	ゲームプロジェクトフォルダー（Unity、Unreal Engine、Godot）
+Exported to Unity ({} files) in {} · Unity creates the prefab in Assets/EditorGUI/Prefabs when you return to the window	Unity にエクスポートしました（{} ファイル）、出力先: {} · ウィンドウに戻ると Unity が Assets/EditorGUI/Prefabs に prefab を作成します
+Exported to Unreal Engine ({} files) in {} · the UI Canvas plugin creates the Widget Blueprint when the editor opens or notices the change	Unreal Engine にエクスポートしました（{} ファイル）、出力先: {} · エディターを開くか変更を検知すると UI Canvas プラグインが Widget Blueprint を作成します
+Exported to Godot ({} files) in {} · open the .tscn scene in the Godot editor	Godot にエクスポートしました（{} ファイル）、出力先: {} · Godot エディターで .tscn シーンを開いてください
+Export to {}	{} にエクスポート
+Export to game project	ゲームプロジェクトにエクスポート
+Choose your game project folder: Unity, Unreal Engine or Godot (Ctrl+E)	ゲームプロジェクトフォルダーを選択: Unity、Unreal Engine、または Godot (Ctrl+E)
+Exports to {} (Ctrl+E)	{} にエクスポートします (Ctrl+E)
+Game project	ゲームプロジェクト
+No project selected yet. “Export” will ask for the folder of your Unity, Unreal Engine or Godot project.	プロジェクトが未選択です。「エクスポート」を押すと Unity、Unreal Engine、または Godot プロジェクトのフォルダー選択が開きます。
+Export	エクスポート
+Writes to LienzoUI: Designs/{}.json, Sprites and Fonts, and installs or updates the UI Canvas plugin in Plugins/UICanvas. When the Unreal editor opens or notices the change, the plugin creates WBP_{} (UMG Widget Blueprint) and DA_{}.	LienzoUI に Designs/{}.json、Sprites、Fonts を書き出し、Plugins/UICanvas に UI Canvas プラグインをインストールまたは更新します。Unreal エディターを開くか変更を検知すると、プラグインが WBP_{}（UMG Widget Blueprint）と DA_{} を作成します。
+Writes to lienzo_ui/{}: {}.tscn (a scene of Control nodes), its GDScript, pictures and fonts. Open the scene in the Godot editor or instance it in your game.	lienzo_ui/{} に {}.tscn（Control ノードのシーン）、GDScript、画像、フォントを書き出します。Godot エディターで開くか、ゲーム内でインスタンス化して使用してください。
+Writes to Assets/EditorGUI: Editor/EditorGuiImporter.cs, Designs/{}.json, Sprites, Fonts, UI Toolkit .uxml+.uss and the Scripts. When you return to Unity, Prefabs/{}.prefab (uGUI + TextMeshPro) is generated automatically.	Assets/EditorGUI に Editor/EditorGuiImporter.cs、Designs/{}.json、Sprites、Fonts、UI Toolkit .uxml+.uss、Scripts を書き出します。Unity に戻ると、Prefabs/{}.prefab（uGUI + TextMeshPro）が自動生成されます。
+Choose any Unity, Unreal Engine or Godot project: the engine is detected from the folder.	Unity、Unreal Engine、または Godot のプロジェクトを選択してください。フォルダーからエンジンを自動判定します。
+Design for the importers: Unity turns it into a prefab (Tools › Lienzo UI) and the Unreal UI Canvas plugin into a UMG Widget Blueprint.	インポーター用デザイン: Unity は prefab に変換し（Tools › Lienzo UI）、Unreal の UI Canvas プラグインは UMG Widget Blueprint に変換します。
+Godot 4 scene: Control nodes with anchors, styles and textures. No addon needed.	Godot 4 シーン: アンカー、スタイル、テクスチャ付きの Control ノード。アドオン不要。
+GDScript attached to the scene root: references to the named elements and the on-click actions.	シーンのルートにアタッチされる GDScript: 名前付き要素への参照とクリック時のアクションを含みます。
+for Unity, Unreal and Godot	Unity・Unreal・Godot 向け

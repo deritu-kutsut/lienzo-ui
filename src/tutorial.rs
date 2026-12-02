@@ -72,6 +72,16 @@ Si prefieres empezar de cero, elige «En blanco» o Archivo › Nuevo diseño en
 En Unity, al volver a la ventana, el diseño aparece como prefab en Assets/EditorGUI/Prefabs. También tienes el menú Tools › Lienzo UI › Import design into scene….",
     },
     Page {
+        title: "Exportar a Unreal Engine o Godot",
+        text: "El mismo botón Exportar (Ctrl+E) sirve para Unreal Engine y Godot: elige la carpeta del proyecto y Lienzo UI detecta el motor.
+
+• Unreal Engine 5.8: elige la carpeta del .uproject. Lienzo UI escribe el diseño en LienzoUI/ e instala el plugin gratuito UI Canvas. Al abrir el editor de Unreal, se crea un Widget Blueprint (WBP_…) en /Game/UICanvas/Widgets.
+• Godot 4: elige la carpeta de project.godot. Lienzo UI escribe una escena de nodos Control y su GDScript en res://lienzo_ui/. Abre el .tscn o instáncialo en tu juego.
+• Código… muestra la escena y el script de Godot antes de exportar.
+
+Guías: docs/UNREAL.md y docs/GODOT.md.",
+    },
+    Page {
         title: "Importar desde Unity",
         text: "¿Ya tienes una interfaz en Unity? Tráela a Lienzo UI:\n\n• Archivo › Importar desde Unity…\n• Elige un prefab de uGUI (.prefab) o un diseño que Lienzo UI exportó antes (Assets/EditorGUI/Designs/….json).\n• Se abre como un diseño nuevo sin guardar: guárdalo como proyecto para conservarlo.\n• Si algo no se pudo convertir con exactitud, una ventana muestra los avisos, así que nada se pierde en silencio.\n• Si encuentra la carpeta de tu proyecto de Unity, las imágenes del diseño se localizan solas.",
     },
@@ -224,6 +234,16 @@ To start from scratch, choose “Blank” or File › New blank design.",
 • Review: warns about small text, low contrast, buttons too small to tap, elements outside the page, repeated names and missing images. Next to each problem with a safe solution there is a “Fix” button, and “Fix all safe issues” applies them all in one undo step.\n\
 • Export to Unity (Ctrl+E): the first time, choose your project folder (the one that contains Assets).\n\n\
 Back in Unity, when you return to the window, the design appears as a prefab in Assets/EditorGUI/Prefabs. There is also the menu Tools › Lienzo UI › Import design into scene….",
+    },
+    Page {
+        title: "Export to Unreal Engine or Godot",
+        text: "The same Export button (Ctrl+E) works with Unreal Engine and Godot: choose the project folder and Lienzo UI detects the engine.
+
+• Unreal Engine 5.8: choose the folder with the .uproject. Lienzo UI writes the design to LienzoUI/ and installs the free UI Canvas plugin. When the Unreal editor opens, it creates a Widget Blueprint (WBP_…) in /Game/UICanvas/Widgets.
+• Godot 4: choose the folder with project.godot. Lienzo UI writes a scene of Control nodes and its GDScript to res://lienzo_ui/. Open the .tscn or instance it in your game.
+• Code… shows the Godot scene and script before exporting.
+
+Guides: docs/UNREAL.md and docs/GODOT.md.",
     },
     Page {
         title: "Import from Unity",

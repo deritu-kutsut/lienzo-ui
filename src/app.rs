@@ -1447,12 +1447,27 @@ impl EditorApp {
 
     // ------------------------------------------------------------- export
 
-    /// Write the whole package into the Unity project chosen before (or ask for one).
-    pub fn export_to_unity(&mut self, ask: bool) {
+    /// The game project the next export goes to: the last one used, or the Unity project of older settings.
+    pub fn export_target(&self) -> String {
+        if self.settings.export_project.is_empty() { self.settings.unity_project.clone() } else { self.settings.export_project.clone() }
+    }
+
+    /// The engine of [`Self::export_target`], when that folder is still a Unity, Unreal Engine or Godot project.
+    pub fn export_engine(&self) -> Option<crate::export::engine::Engine> {
+        let dir = self.export_target();
+        if dir.is_empty() {
+            return None;
+        }
+        crate::export::engine::detect(std::path::Path::new(&dir)).map(|(e, _)| e)
+    }
+
+    /// Write the whole package into the game project chosen before (Unity, Unreal Engine or Godot), or ask for one.
+    pub fn export_to_project(&mut self, ask: bool) {
+        use crate::export::engine::{self, Engine};
         self.fold();
-        let mut dir = self.settings.unity_project.clone();
-        if ask || dir.is_empty() || crate::export::find_unity_root(std::path::Path::new(&dir)).is_none() {
-            let mut dlg = rfd::FileDialog::new().set_title("Unity project folder (the one that contains Assets)");
+        let mut dir = self.export_target();
+        if ask || dir.is_empty() || engine::detect(std::path::Path::new(&dir)).is_none() {
+            let mut dlg = rfd::FileDialog::new().set_title(crate::i18n::t("Game project folder (Unity, Unreal Engine or Godot)"));
             if !dir.is_empty() {
                 dlg = dlg.set_directory(&dir);
             }
@@ -1461,16 +1476,29 @@ impl EditorApp {
                 None => return,
             }
         }
-        match crate::export::write_unity_package(self.doc_real(), std::path::Path::new(&dir)) {
-            Ok(files) => {
-                let root = crate::export::find_unity_root(std::path::Path::new(&dir)).map(|p| p.to_string_lossy().to_string()).unwrap_or(dir.clone());
-                self.settings.unity_project = root.clone();
-                crate::library::set_unity_project(&root);
+        match engine::write_package_plan(self.doc_real(), std::path::Path::new(&dir), None, false) {
+            Ok((eng, root, plan)) => {
+                let files = plan.iter().filter(|(_, c)| *c != crate::export::Change::Removed).count();
+                let root_s = root.to_string_lossy().to_string();
+                self.settings.export_project = root_s.clone();
+                if eng == Engine::Unity {
+                    self.settings.unity_project = root_s.clone();
+                    crate::library::set_unity_project(&root_s);
+                }
                 self.settings.save();
-                self.status = crate::i18n::tf(
-                    "Exported to Unity ({} files) in {}\\{} · Unity creates the prefab in Assets/EditorGUI/Prefabs when you return to the window",
-                    &[&files.len().to_string(), &root, &crate::export::UNITY_ROOT.replace('/', "\\")],
-                );
+                let folder = format!("{}\\{}", root_s, eng.export_folder().replace('/', "\\"));
+                let n = files.to_string();
+                self.status = match eng {
+                    Engine::Unity => crate::i18n::tf(
+                        "Exported to Unity ({} files) in {} · Unity creates the prefab in Assets/EditorGUI/Prefabs when you return to the window",
+                        &[&n, &folder],
+                    ),
+                    Engine::Unreal => crate::i18n::tf(
+                        "Exported to Unreal Engine ({} files) in {} · the UI Canvas plugin creates the Widget Blueprint when the editor opens or notices the change",
+                        &[&n, &folder],
+                    ),
+                    Engine::Godot => crate::i18n::tf("Exported to Godot ({} files) in {} · open the .tscn scene in the Godot editor", &[&n, &folder]),
+                };
             }
             Err(e) => self.status = crate::i18n::tf("Could not export: {}", &[&e.to_string()]),
         }
@@ -1513,7 +1541,7 @@ impl EditorApp {
         if ctx.input_mut(|i| i.consume_key(cmd_shift, Key::E)) {
             self.export_open = true;
         } else if ctx.input_mut(|i| i.consume_key(cmd, Key::E)) {
-            self.export_to_unity(false);
+            self.export_to_project(false);
         }
         let typing = ctx.memory(|m| m.focused().is_some()) || self.editing.is_some();
         if typing {

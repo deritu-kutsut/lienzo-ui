@@ -29,6 +29,10 @@
       "text": "• 「テスト」 (F5)：デザインが操作可能になり、他の画面サイズ（スマホ、4:3、ウルトラワイド）をシミュレートしてレイアウトの適応を確認できます。\n• 「保存」 (Ctrl+S)：後から続きを作業できるように .editorgui.json プロジェクトを保存します。\n• 「チェック」：小さすぎる文字、低いコントラスト、タップしにくい小さなボタン、ページからはみ出た要素、欠落している画像を警告します。安全な解決方法がある問題には「修正」ボタンが付いていて、「安全な問題をすべて修正」を押すと、1回の元に戻す操作でまとめて適用されます。\n• 「Unity へエクスポート」 (Ctrl+E)：初回のみ、Unity プロジェクトのフォルダー（Assets を含むフォルダー）を選択します。\n\nUnity のウィンドウに戻ると、Assets/EditorGUI/Prefabs にデザインが Prefab として生成されます。また、Unity のメニュー「Tools › Lienzo UI › Import design into scene…」からもシーンへ直接インポートできます。"
     },
     {
+      "title": "Unreal Engine または Godot にエクスポート",
+      "text": "同じ「エクスポート」ボタン (Ctrl+E) で Unreal Engine と Godot の両方に対応できます。プロジェクトフォルダーを選択すると、Lienzo UI がエンジンを検出します。\n\n• Unreal Engine 5.8: .uproject があるフォルダーを選択します。Lienzo UI がデザインを LienzoUI/ に書き出し、無料の UI Canvas プラグインをインストールします。Unreal エディターを開くと、/Game/UICanvas/Widgets に Widget Blueprint (WBP_…) が作成されます。\n• Godot 4: project.godot があるフォルダーを選択します。Lienzo UI が Control ノードのシーンとその GDScript を res://lienzo_ui/ に書き出します。.tscn を開くか、ゲーム内でインスタンス化してください。\n• コード… は、エクスポート前に Godot のシーンとスクリプトを表示します。\n\nガイド: docs/UNREAL.md と docs/GODOT.md。"
+    },
+    {
       "title": "Unity からインポート",
       "text": "すでに Unity にインターフェースがありますか？ Lienzo UI に取り込めます。\n\n• ファイル ›「Unity からインポート…」\n• uGUI のプレハブ（.prefab）、または以前 Lienzo UI でエクスポートしたデザイン（Assets/EditorGUI/Designs/….json）を選びます。\n• 新しい未保存のデザインとして開きます。残すにはプロジェクトとして保存してください。\n• 正確に変換できなかった部分があれば、警告の一覧がウィンドウで表示されるので、黙って失われることはありません。\n• Unity プロジェクトのフォルダーが見つかれば、デザインの画像は自動的に見つかります。"
     },

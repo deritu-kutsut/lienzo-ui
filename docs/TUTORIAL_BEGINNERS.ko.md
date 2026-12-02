@@ -64,6 +64,16 @@ Lienzo UI로 첫 인터페이스를 만들고 Unity로 처음 내보내 봅시�
 
 내보낼 때마다 Unity가 프리팹을 자동으로 업데이트합니다.
 
+### Unreal Engine 또는 Godot으로 내보내기
+
+같은 내보내기 버튼 (Ctrl+E)으로 Unreal Engine과 Godot을 모두 사용할 수 있습니다. 프로젝트 폴더를 선택하면 Lienzo UI가 엔진을 감지합니다.
+
+• Unreal Engine 5.8: .uproject 파일이 있는 폴더를 선택하세요. Lienzo UI가 디자인을 LienzoUI/에 저장하고 무료 UI Canvas 플러그인을 설치합니다. Unreal 에디터가 열리면 /Game/UICanvas/Widgets에 Widget Blueprint (WBP_…)가 생성됩니다.
+• Godot 4: project.godot 파일이 있는 폴더를 선택하세요. Lienzo UI가 Control 노드로 구성된 씬과 GDScript를 res://lienzo_ui/에 저장합니다. .tscn 파일을 열거나 게임에 인스턴스화하세요.
+• 코드…는 내보내기 전에 Godot 씬과 스크립트를 표시합니다.
+
+가이드: docs/UNREAL.md 및 docs/GODOT.md.
+
 ## 기본 제공 이미지
 
 왼쪽 막대의 이미지 탭에는 파일 없이도 바로 쓸 수 있는 소재가 들어 있습니다.

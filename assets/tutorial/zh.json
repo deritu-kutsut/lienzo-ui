@@ -29,6 +29,10 @@
       "text": "• 测试（F5）：设计变为可交互，你还可以模拟其他屏幕（手机、4:3、超宽屏）看看它如何适配。\n• 保存（Ctrl+S）：保存 .editorgui.json 项目，方便以后继续编辑。\n• 检查：会提醒字体过小、对比度不足、按钮太小不好点击、元素超出页面以及缺少图片的问题。对于有安全解决办法的问题，旁边会有「修复」按钮；「修复所有可安全修复的问题」可一次性全部处理，只算一步撤销。\n• 导出到 Unity（Ctrl+E）：第一次导出时，选择你的项目文件夹（包含 Assets 的那个）。\n\n回到 Unity 窗口时，设计会以 prefab 的形式出现在 Assets/EditorGUI/Prefabs 中。也可以使用菜单 Tools › Lienzo UI › Import design into scene…。"
     },
     {
+      "title": "导出到 Unreal Engine 或 Godot",
+      "text": "同一个“导出”按钮 (Ctrl+E) 也适用于 Unreal Engine 和 Godot：选择项目文件夹，Lienzo UI 会自动检测引擎。\n\n• Unreal Engine 5.8：选择包含 .uproject 的文件夹。Lienzo UI 会将设计写入 LienzoUI/ 并安装免费的 UI Canvas 插件。打开 Unreal 编辑器时，它会在 /Game/UICanvas/Widgets 中创建 Widget Blueprint (WBP_…)。\n• Godot 4：选择包含 project.godot 的文件夹。Lienzo UI 会将由 Control 节点组成的场景及其 GDScript 写入 res://lienzo_ui/。打开 .tscn 或在游戏中实例化。\n• 代码… 在导出前显示 Godot 场景和脚本。\n\n指南：docs/UNREAL.md 和 docs/GODOT.md。"
+    },
+    {
       "title": "从 Unity 导入",
       "text": "Unity 里已经有界面了？把它带进 Lienzo UI：\n\n• 文件 ›「从 Unity 导入…」\n• 选择一个 uGUI prefab（.prefab），或之前由 Lienzo UI 导出的设计（Assets/EditorGUI/Designs/….json）。\n• 它会作为新的、未保存的设计打开：请保存为项目以便保留。\n• 如果有内容无法精确转换，会弹出窗口列出警告，不会悄悄丢失任何东西。\n• 如果找到了你的 Unity 项目文件夹，设计中的图片会被自动找到。"
     },

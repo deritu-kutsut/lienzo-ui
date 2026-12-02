@@ -200,7 +200,8 @@ fn doc_from_args(args: &[String]) -> Result<Option<model::Doc>, String> {
 ///   --validate <file>          checks a design file against docs/editorgui.schema.json (errors with JSON paths, exit 1)
 ///   --review                   reviews the design (--open or --template): legibility, contrast, touch size
 ///   --save <file>              saves the design (--open or --template) as a project and exits
-///   --export <Unity project>   exports the design to Unity and exits
+///   --export <game project>    exports the design to the Unity, Unreal Engine or Godot project (engine detected from the folder;
+///                              --engine unity|unreal|godot forces it) and exits
 ///   --import-unity <file>      imports a Unity uGUI .prefab or a Lienzo Designs/*.json as the design (combine with --save / --export / --review)
 ///   --import-unity-project <Unity project> --out <folder>   converts every UI prefab of the project to .editorgui.json files
 /// (The old Spanish flags, like --abrir or --exportar, are rewritten to these by `normalize_args`.)
@@ -215,14 +216,15 @@ fn headless(args: &[String]) -> Option<i32> {
         return Some(0);
     }
     if args.iter().any(|a| a == "--help" || a == "-h") {
-        println!("Lienzo UI {}: visual editor for game interfaces (exports to Unity).", updater::CURRENT_VERSION);
+        println!("Lienzo UI {}: visual editor for game interfaces (exports to Unity, Unreal Engine and Godot).", updater::CURRENT_VERSION);
         println!("Without arguments it opens the editor. Windowless commands:");
         println!("  --templates                        list the templates");
         println!("  --validate <file>                  check a design file against the schema");
         println!("  --open <file> | --template <n>     choose the design for the options below");
         println!("  --review                           review the design (legibility, contrast, touch size)");
         println!("  --save <file>                      save the design as a project");
-        println!("  --export <Unity project>           export the design to Unity (add --dry-run to list what it would write, without writing)");
+        println!("  --export <game project>            export the design to a Unity, Unreal Engine or Godot project (the engine is detected;");
+        println!("                                     --engine unity|unreal|godot forces it; --dry-run lists what it would write, without writing)");
         println!("  --import-unity <file>              import a Unity prefab or Designs/*.json");
         println!("  --import-unity-project <p> --out <folder>   convert every UI prefab of a project");
         println!("  --version, --help                  these messages");
@@ -319,10 +321,11 @@ fn headless(args: &[String]) -> Option<i32> {
     }
     if let Some(dest) = export {
         let dry_run = args.iter().any(|a| a == "--dry-run");
-        match export::write_unity_package_plan(&doc, std::path::Path::new(dest), dry_run) {
+        let engine = arg_after(args, "--engine").and_then(|v| export::engine::Engine::from_key(v));
+        match export::engine::write_package_plan(&doc, std::path::Path::new(dest), engine, dry_run) {
             // --dry-run: "<new|update|same|remove><TAB><path>" per file, and nothing is written
-            Ok(plan) if dry_run => plan.iter().for_each(|(f, c)| println!("{}\t{}", c.label(), f)),
-            Ok(plan) => plan.iter().filter(|(_, c)| *c != export::Change::Removed).for_each(|(f, _)| println!("{}", f)),
+            Ok((_, _, plan)) if dry_run => plan.iter().for_each(|(f, c)| println!("{}\t{}", c.label(), f)),
+            Ok((_, _, plan)) => plan.iter().filter(|(_, c)| *c != export::Change::Removed).for_each(|(f, _)| println!("{}", f)),
             Err(e) => {
                 eprintln!("Could not export: {}", e);
                 return Some(1);
@@ -336,15 +339,19 @@ fn headless(args: &[String]) -> Option<i32> {
 const VALUE_FLAGS: &[(&str, &str)] = &[
     ("--open", "--open <file.editorgui.json>"),
     ("--save", "--save <file.editorgui.json>"),
-    ("--export", "--export <Unity project folder>"),
+    ("--export", "--export <Unity, Unreal Engine or Godot project folder>"),
+    ("--engine", "--engine unity|unreal|godot (with --export)"),
     ("--template", "--template <number> (see --templates)"),
 ];
 
 /// The usage message when a flag that needs a value has none (or `--template` is not a number); None when the line is fine.
 fn cli_usage_error(args: &[String]) -> Option<String> {
+    if args.iter().any(|a| a == "--engine") && !args.iter().any(|a| a == "--export") {
+        return Some("Usage: --engine goes with --export <project folder>".into());
+    }
     if args.iter().any(|a| a == "--dry-run") {
         if !args.iter().any(|a| a == "--export") {
-            return Some("Usage: --dry-run goes with --export <Unity project folder>".into());
+            return Some("Usage: --dry-run goes with --export <Unity, Unreal Engine or Godot project folder>".into());
         }
         if args.iter().any(|a| a == "--save") {
             return Some("--dry-run writes nothing: do not combine it with --save".into());
@@ -356,6 +363,7 @@ fn cli_usage_error(args: &[String]) -> Option<String> {
             let bad = match (v, *flag) {
                 (None, _) => true,
                 (Some(v), "--template") => v.parse::<usize>().is_err(),
+                (Some(v), "--engine") => export::engine::Engine::from_key(v).is_none(),
                 _ => false,
             };
             if bad {
@@ -460,7 +468,7 @@ fn main() -> eframe::Result<()> {
     let shot_path = args.iter().position(|a| a == "--screenshot").and_then(|i| args.get(i + 1)).map(std::path::PathBuf::from);
 
     let mut viewport = egui::ViewportBuilder::default()
-        .with_title("Lienzo UI · design interfaces for Unity")
+        .with_title("Lienzo UI · design interfaces for Unity, Unreal Engine and Godot")
         .with_inner_size([1500.0, 900.0])
         .with_min_inner_size([960.0, 600.0]);
     // The window starts maximized (except in automatic screenshots, which need a fixed size).

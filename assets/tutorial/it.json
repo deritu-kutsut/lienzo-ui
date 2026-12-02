@@ -29,6 +29,10 @@
       "text": "• Prova (F5): il design diventa interattivo e puoi simulare altri schermi (telefono, 4:3, ultrawide) per vedere come si adatta.\n• Salva (Ctrl+S): salva il progetto .editorgui.json per continuare un altro giorno.\n• Controlla: segnala testo troppo piccolo, basso contrasto, pulsanti troppo piccoli da toccare, elementi fuori dalla pagina e immagini mancanti. Accanto a ogni problema con una soluzione sicura c'è un pulsante «Correggi», e «Correggi tutti i problemi sicuri» li applica tutti in un solo passaggio di annullamento.\n• Esporta in Unity (Ctrl+E): la prima volta scegli la cartella del tuo progetto (quella che contiene Assets).\n\nIn Unity, tornando alla finestra, il design appare come prefab in Assets/EditorGUI/Prefabs. Hai anche il menu Tools › Lienzo UI › Import design into scene…."
     },
     {
+      "title": "Esporta in Unreal Engine o Godot",
+      "text": "Lo stesso pulsante Esporta (Ctrl+E) funziona con Unreal Engine e Godot: scegli la cartella del progetto e Lienzo UI rileva il motore.\n\n• Unreal Engine 5.8: scegli la cartella con il file .uproject. Lienzo UI scrive il design in LienzoUI/ e installa il plugin gratuito UI Canvas. Quando l’editor Unreal si apre, crea un Widget Blueprint (WBP_…) in /Game/UICanvas/Widgets.\n• Godot 4: scegli la cartella con project.godot. Lienzo UI scrive una scena di nodi Control e il relativo GDScript in res://lienzo_ui/. Apri il file .tscn o istanzialo nel tuo gioco.\n• Codice… mostra la scena e lo script di Godot prima di esportare.\n\nGuide: docs/UNREAL.md e docs/GODOT.md."
+    },
+    {
       "title": "Importare da Unity",
       "text": "Hai già un'interfaccia in Unity? Portala in Lienzo UI:\n\n• File › Importa da Unity…\n• Scegli un prefab uGUI (.prefab) o un design esportato in precedenza da Lienzo UI (Assets/EditorGUI/Designs/….json).\n• Si apre come un nuovo design non salvato: salvalo come progetto per conservarlo.\n• Se qualcosa non si è potuto convertire con esattezza, una finestra elenca gli avvisi, così nulla va perso in silenzio.\n• Se trova la cartella del tuo progetto Unity, le immagini del design vengono trovate in automatico."
     },

@@ -1230,3 +1230,22 @@ Nature	Natur
 Pastel	Pastell
 Classic templates	Klassische Vorlagen
 Illustrations	Illustrationen
+Game project folder (Unity, Unreal Engine or Godot)	Spielprojekt-Ordner (Unity, Unreal Engine oder Godot)
+Exported to Unity ({} files) in {} · Unity creates the prefab in Assets/EditorGUI/Prefabs when you return to the window	Nach Unity exportiert ({} Dateien) in {} · Unity erstellt das prefab in Assets/EditorGUI/Prefabs, wenn Sie zum Fenster zurückkehren
+Exported to Unreal Engine ({} files) in {} · the UI Canvas plugin creates the Widget Blueprint when the editor opens or notices the change	Nach Unreal Engine exportiert ({} Dateien) in {} · das UI Canvas-Plugin erstellt das Widget Blueprint, wenn der Editor geöffnet wird oder die Änderung erkennt
+Exported to Godot ({} files) in {} · open the .tscn scene in the Godot editor	Nach Godot exportiert ({} Dateien) in {} · öffnen Sie die .tscn-Szene im Godot-Editor
+Export to {}	Nach {} exportieren
+Export to game project	In Spielprojekt exportieren
+Choose your game project folder: Unity, Unreal Engine or Godot (Ctrl+E)	Wählen Sie den Ordner Ihres Spielprojekts: Unity, Unreal Engine oder Godot (Ctrl+E)
+Exports to {} (Ctrl+E)	Exportiert nach {} (Ctrl+E)
+Game project	Spielprojekt
+No project selected yet. “Export” will ask for the folder of your Unity, Unreal Engine or Godot project.	Noch kein Projekt ausgewählt. „Exportieren“ fragt nach dem Ordner Ihres Unity-, Unreal Engine- oder Godot-Projekts.
+Export	Exportieren
+Writes to LienzoUI: Designs/{}.json, Sprites and Fonts, and installs or updates the UI Canvas plugin in Plugins/UICanvas. When the Unreal editor opens or notices the change, the plugin creates WBP_{} (UMG Widget Blueprint) and DA_{}.	Schreibt nach LienzoUI: Designs/{}.json, Sprites und Fonts, und installiert oder aktualisiert das UI Canvas-Plugin in Plugins/UICanvas. Wenn der Unreal-Editor geöffnet wird oder die Änderung erkennt, erstellt das Plugin WBP_{} (UMG Widget Blueprint) und DA_{}.
+Writes to lienzo_ui/{}: {}.tscn (a scene of Control nodes), its GDScript, pictures and fonts. Open the scene in the Godot editor or instance it in your game.	Schreibt nach lienzo_ui/{}: {}.tscn (eine Szene aus Control-Nodes), das zugehörige GDScript, Bilder und Schriftarten. Öffnen Sie die Szene im Godot-Editor oder instanziieren Sie sie in Ihrem Spiel.
+Writes to Assets/EditorGUI: Editor/EditorGuiImporter.cs, Designs/{}.json, Sprites, Fonts, UI Toolkit .uxml+.uss and the Scripts. When you return to Unity, Prefabs/{}.prefab (uGUI + TextMeshPro) is generated automatically.	Schreibt nach Assets/EditorGUI: Editor/EditorGuiImporter.cs, Designs/{}.json, Sprites, Fonts, UI Toolkit .uxml+.uss und die Scripts. Wenn Sie zu Unity zurückkehren, wird Prefabs/{}.prefab (uGUI + TextMeshPro) automatisch generiert.
+Choose any Unity, Unreal Engine or Godot project: the engine is detected from the folder.	Wählen Sie ein beliebiges Unity-, Unreal Engine- oder Godot-Projekt: Die Engine wird anhand des Ordners erkannt.
+Design for the importers: Unity turns it into a prefab (Tools › Lienzo UI) and the Unreal UI Canvas plugin into a UMG Widget Blueprint.	Design für die Importer: Unity wandelt es in ein prefab um (Tools › Lienzo UI) und das Unreal-Plugin UI Canvas in ein UMG Widget Blueprint.
+Godot 4 scene: Control nodes with anchors, styles and textures. No addon needed.	Godot 4-Szene: Control-Nodes mit Anchors, Styles und Texturen. Kein Add-on erforderlich.
+GDScript attached to the scene root: references to the named elements and the on-click actions.	An die Szenenwurzel angehängtes GDScript: Referenzen auf benannte Elemente und Klick-Aktionen.
+for Unity, Unreal and Godot	für Unity, Unreal und Godot

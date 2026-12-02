@@ -64,6 +64,16 @@ Appuyez sur **Vérifier** dans la barre supérieure. L'application signale les t
 
 Chaque fois que vous exportez à nouveau, Unity met à jour le prefab tout seul.
 
+### Exporter vers Unreal Engine ou Godot
+
+Le même bouton Exporter (Ctrl+E) fonctionne avec Unreal Engine et Godot : choisissez le dossier du projet et Lienzo UI détecte le moteur.
+
+• Unreal Engine 5.8 : choisissez le dossier contenant le fichier .uproject. Lienzo UI écrit le design dans LienzoUI/ et installe le plugin gratuit UI Canvas. Lorsque l’éditeur Unreal s’ouvre, il crée un Widget Blueprint (WBP_…) dans /Game/UICanvas/Widgets.
+• Godot 4 : choisissez le dossier contenant project.godot. Lienzo UI écrit une scène de nœuds Control et son GDScript dans res://lienzo_ui/. Ouvrez le .tscn ou instanciez-le dans votre jeu.
+• Code… affiche la scène et le script Godot avant l’exportation.
+
+Guides : docs/UNREAL.md et docs/GODOT.md.
+
 ## Images incluses
 
 L'onglet Images de la barre de gauche contient des visuels prêts à l'emploi, sans fichiers à fournir :
