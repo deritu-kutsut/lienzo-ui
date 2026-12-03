@@ -2,7 +2,9 @@
 
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [SemVer](https://semver.org/).
 
-## [Unreleased]
+## [1.11.0] - 2026-12-03
+
+Export to Roblox, plus an experimental export to Fortnite.
 
 ### Added
 - **Export to Roblox:** the Export button, the command line and the MCP `export_project` tool accept a Roblox project (a Rojo `default.project.json`, or a folder with a `.rbxl`/`.rbxlx` place file). Lienzo UI writes a `.rbxmx` ScreenGui with its generated view module, your own `<Class>View.client.luau` (never overwritten) and the pictures; uploaded asset ids go in `images.luau`. The portrait layout is applied when the screen is taller than wide. Guide: [docs/ROBLOX.md](docs/ROBLOX.md).

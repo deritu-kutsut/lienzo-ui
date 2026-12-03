@@ -143,7 +143,7 @@ fn reserved(s: &str) -> bool {
     const BAD: &[&str] = &[
         "and", "array", "block", "break", "case", "class", "constructor", "continue", "defer", "else", "enum", "external", "false", "for", "if", "interface", "loop", "map", "module", "not", "of",
         "option", "or", "race", "return", "rush", "set", "spawn", "struct", "sync", "then", "true", "type", "using", "var", "where", "self", "super", "branch", "until", "with", "build",
-        "show", "hide", "root", "player_ui", "maybe_root", "scale",
+        "show", "hide", "root", "player_ui", "maybe_root", "scale", "player", "owner", "for_player", "built", "connect", "message",
     ];
     BAD.contains(&s)
 }
@@ -452,10 +452,10 @@ fn sources(doc: &Doc) -> (String, String, Vec<String>) {
             let _ = writeln!(o, "{}", l);
         }
     }
-    o.push_str("\n    # Shows the design to Player (InputMode All lets them click it).\n");
-    o.push_str("    Show(Player:player):void =\n");
+    o.push_str("\n    # Shows the design to ForPlayer (InputMode All lets them click it).\n");
+    o.push_str("    Show(ForPlayer:player):void =\n");
     o.push_str("        Hide()\n");
-    o.push_str("        if (PlayerUI := GetPlayerUI[Player]):\n");
+    o.push_str("        if (PlayerUI := GetPlayerUI[ForPlayer]):\n");
     o.push_str("            # built once: a widget can only be in one place\n");
     o.push_str("            Root := if (Built := MaybeRoot?) then Built else Build()\n");
     o.push_str("            PlayerUI.AddWidget(Root, player_ui_slot{InputMode := ui_input_mode.All})\n");
@@ -477,7 +477,7 @@ fn sources(doc: &Doc) -> (String, String, Vec<String>) {
     u.push_str("using { /Verse.org/Simulation }\n");
     u.push_str("using { /UnrealEngine.com/Temporary/Diagnostics }\n\n");
     let _ = writeln!(u, "{}_view := class({}_view_base):", base, base);
-    u.push_str("    Player : player\n\n");
+    u.push_str("    Owner : player\n\n");
     u.push_str("    # Connects the widgets of this player's view to your code.\n");
     u.push_str("    Connect():void =\n");
     let mut any = false;
@@ -526,7 +526,7 @@ fn sources(doc: &Doc) -> (String, String, Vec<String>) {
     u.push_str("            ShowTo(Player)\n");
     u.push_str("        GetPlayspace().PlayerAddedEvent().Subscribe(ShowTo)\n\n");
     u.push_str("    ShowTo(Player:player):void =\n");
-    let _ = writeln!(u, "        View := {}_view{{Player := Player}}", base);
+    let _ = writeln!(u, "        View := {}_view{{Owner := Player}}", base);
     u.push_str("        View.Connect()\n");
     u.push_str("        View.Show(Player)\n");
 

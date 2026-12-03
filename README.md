@@ -26,7 +26,7 @@
 - **Portrait and landscape layouts** in the same design, with a runtime switch in Unity.
 - **Export as image or PDF:** PNG, JPEG, WebP, BMP or PDF at any scale up to 16×, with a transparent background for PNG and WebP (Ctrl+Alt+E).
 - **Export to Unreal Engine and Godot:** the same Export button detects the engine from the folder you choose. Unreal Engine 5.8 gets a UMG Widget Blueprint through the free UI Canvas plugin (installed for you, re-imports on its own), see [docs/UNREAL.md](docs/UNREAL.md); Godot 4 gets a native scene of Control nodes and a GDScript view, no addon needed, see [docs/GODOT.md](docs/GODOT.md).
-- **Export to Roblox and Fortnite:** Roblox gets a ScreenGui (`.rbxmx`) with its Luau view, see [docs/ROBLOX.md](docs/ROBLOX.md); Fortnite (UEFN) gets Verse UI code (experimental), see [docs/FORTNITE.md](docs/FORTNITE.md).
+- **Export to Roblox and Fortnite:** Roblox gets a ScreenGui (`.rbxmx`) with its Luau view, see [docs/ROBLOX.md](docs/ROBLOX.md); Fortnite (UEFN) gets Verse UI code (experimental, not yet compiled in UEFN), see [docs/FORTNITE.md](docs/FORTNITE.md).
 - **One-click export to Unity:** a uGUI prefab rebuilt automatically when the design changes, plus UXML/USS, an IMGUI script and typed *View* scripts for your game logic (your code is never overwritten).
 - **Pixel art mode:** nearest-neighbor images and whole-pixel positions in the editor; Canvas *Pixel Perfect* and Point-filtered, uncompressed sprites in Unity.
 - **Plugins:** add commands, exporters and templates with sandboxed Rhai scripts, no recompiling ([guide](docs/PLUGINS.md)).
@@ -35,9 +35,13 @@
 - **Community:** browse, install and share plugins, images, fonts, templates, elements and themes, with creator profiles, follow and hearts, moderation and 18+ filter. Preview a font or a plugin (and read its code) before installing, and translate any description with one click ([how it works](#community)).
 - **Themes:** change the colours, corners and font of the whole app.
 - **Command line** for automation: `--templates`, `--template N`, `--open`, `--save`, `--export`, `--export-image`, `--review`, `--screenshot`, `--test`, `--page WxH`. The old Spanish flags (`--abrir`, `--exportar`…) still work.
-- **MCP server for any AI** (`mcp/`): Claude, Cursor, VS Code or any MCP client can create and edit designs, export them to Unity, Unreal Engine or Godot and take screenshots.
+- **MCP server for any AI** (`mcp/`): Claude, Cursor, VS Code or any MCP client can create and edit designs, export them to Unity, Unreal Engine, Godot, Roblox or Fortnite (experimental) and take screenshots.
 
 ## What's new
+
+**1.11.0**
+- **Export to Roblox:** a ScreenGui (`.rbxmx`) with its Luau view, including the portrait layout, see [docs/ROBLOX.md](docs/ROBLOX.md).
+- **Export to Fortnite (UEFN), experimental:** Verse UI code that has **not yet been compiled in UEFN**, see [docs/FORTNITE.md](docs/FORTNITE.md).
 
 **1.10.1**
 - **Top bar fix:** on narrow windows the secondary buttons collapse into a **More** menu instead of overlapping.

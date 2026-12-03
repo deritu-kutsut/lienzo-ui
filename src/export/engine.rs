@@ -25,7 +25,7 @@ impl Engine {
             Engine::Unreal => "Unreal Engine",
             Engine::Godot => "Godot",
             Engine::Roblox => "Roblox",
-            Engine::Fortnite => "Fortnite (UEFN)",
+            Engine::Fortnite => "Fortnite (UEFN, experimental)",
         }
     }
 

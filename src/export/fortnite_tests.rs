@@ -104,3 +104,25 @@ fn export_writes_into_the_plugin_content() {
     assert_eq!(std::fs::read_to_string(root.join(&user)).unwrap(), "# mine");
     let _ = std::fs::remove_dir_all(root);
 }
+
+#[test]
+fn names_the_view_uses_are_not_taken_by_elements() {
+    let mut doc = crate::model::Doc::empty(800.0, 600.0);
+    for name in ["Player", "Owner", "Message", "Built", "Connect"] {
+        let mut e = Element::new(0, Kind::Button);
+        e.name = name.into();
+        doc.add(e);
+    }
+    let dir = std::env::temp_dir().join(format!("lienzo_fn_names_{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    std::fs::write(dir.join("Island.uefnproject"), "{}").unwrap();
+    let plan = write_fortnite_package_plan(&doc, &dir, false).unwrap();
+    let view = std::fs::read_to_string(dir.join(&plan.iter().find(|p| p.0.ends_with("_view_base.verse")).unwrap().0)).unwrap();
+    for name in ["Player", "Owner", "Message", "Built", "Connect"] {
+        assert!(!view.contains(&format!("    {} : button_quiet", name)), "{}", view);
+        assert!(view.contains(&format!("    Ui{} : button_quiet", name)), "{}", view);
+    }
+    assert!(view.contains("Show(ForPlayer:player)"));
+    let _ = std::fs::remove_dir_all(&dir);
+}
