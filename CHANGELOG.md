@@ -2,6 +2,15 @@
 
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [SemVer](https://semver.org/).
 
+## [1.10.0] - 2026-12-03
+
+Export the design as a picture or a PDF.
+
+### Added
+- **Export as image or PDF:** the new **Image…** button (also *File → Export as image or PDF…* and Ctrl+Alt+E) saves the design as **PNG, JPEG, WebP, BMP or PDF** at 0.5× to 16× (up to 16 384 px per side), with a quality slider for JPEG and PDF and a **transparent background** option for PNG and WebP. The picture is drawn by the same renderer as the canvas, so it looks exactly like the editor. The PDF is one page the size of the design that holds the picture.
+- Command line: `--export-image <file.png|jpg|webp|bmp|pdf> [--image-scale 2] [--image-transparent]` exports without opening any dialog and quits; `--open-image-export` opens the window (screenshots).
+- The new texts are translated into all ten interface languages.
+
 ## [1.9.0] - 2026-12-02
 
 Export to Unreal Engine and Godot.

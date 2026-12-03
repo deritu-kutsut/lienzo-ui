@@ -129,6 +129,9 @@ impl EditorApp {
                         if ui.add(crate::icons::btn("code", crate::i18n::t("Code…"))).on_hover_text(crate::i18n::t("View and copy JSON, UXML/USS, IMGUI and scripts (Ctrl+Shift+E)")).clicked() {
                             self.export_open = true;
                         }
+                        if ui.add(crate::icons::btn("export", crate::i18n::t("Image…"))).on_hover_text(crate::i18n::t("Export the design as PNG, JPEG, WebP, BMP or PDF (Ctrl+Alt+E)")).clicked() {
+                            self.img_open = true;
+                        }
                         if ui.add(crate::icons::btn("save", crate::i18n::t("Save"))).on_hover_text(crate::i18n::t("Save as project or as template")).clicked() {
                             self.save_open = true;
                         }
@@ -214,6 +217,10 @@ impl EditorApp {
                         }
                         if ui.add(egui::Button::new(crate::i18n::t("Export… (code and options)")).shortcut_text("Ctrl+Shift+E")).clicked() {
                             self.export_open = true;
+                            ui.close();
+                        }
+                        if ui.add(egui::Button::new(crate::i18n::t("Export as image or PDF…")).shortcut_text("Ctrl+Alt+E")).clicked() {
+                            self.img_open = true;
                             ui.close();
                         }
                     });
@@ -2518,6 +2525,112 @@ impl EditorApp {
         });
         if !open || close {
             self.save_open = false;
+        }
+    }
+
+    // ------------------------------------------------------------- image / PDF export
+    /// Dialog to export the design as a picture or a PDF page.
+    pub fn image_export_window(&mut self, ctx: &egui::Context) {
+        use crate::image_export::{Fmt, Job, output_size};
+        if !self.img_open || self.img_job.is_some() {
+            return;
+        }
+        let t = crate::i18n::t;
+        let mut open = true;
+        let (dw, dh) = (self.doc_real().width, self.doc_real().height);
+        let mut go = false;
+        egui::Window::new(t("Export as image or PDF")).open(&mut open).collapsible(false).resizable(false).show(ctx, |ui| {
+            ui.horizontal(|ui| {
+                ui.label(RichText::new(t("Format:")).strong());
+                for f in Fmt::ALL {
+                    ui.selectable_value(&mut self.img_fmt, f, f.label());
+                }
+            });
+            ui.horizontal(|ui| {
+                ui.label(RichText::new(t("Scale:")).strong());
+                for s in [0.5f32, 1.0, 2.0, 3.0, 4.0] {
+                    ui.selectable_value(&mut self.img_scale, s, format!("{}×", s));
+                }
+                ui.add(egui::DragValue::new(&mut self.img_scale).range(0.1..=16.0).speed(0.05).suffix("×").max_decimals(2));
+            });
+            match output_size(dw, dh, self.img_scale) {
+                Some((w, h)) => ui.label(RichText::new(crate::i18n::tf("Result: {} × {} px", &[&w.to_string(), &h.to_string()])).color(MUTED())),
+                None => ui.label(RichText::new(t("Too large: lower the scale.")).color(Color32::from_rgb(255, 120, 100))),
+            };
+            if matches!(self.img_fmt, Fmt::Jpeg | Fmt::Pdf) {
+                ui.horizontal(|ui| {
+                    ui.label(t("Quality:"));
+                    ui.add(egui::Slider::new(&mut self.img_quality, 50..=100));
+                });
+            }
+            if self.img_fmt.alpha() {
+                ui.checkbox(&mut self.img_transparent, t("Transparent background"));
+            } else {
+                hint(ui, &t("This format has no transparency: the page background is used (white where it is transparent)."));
+            }
+            hint(ui, &t("The editor takes over the window for a moment while it draws the design; do not touch it until it finishes."));
+            ui.add_space(4.0);
+            if ui.add_enabled(output_size(dw, dh, self.img_scale).is_some(), crate::icons::btn_tint("export", RichText::new(t("Export…")).strong().color(Color32::WHITE), Color32::WHITE).fill(ACCENT())).clicked() {
+                go = true;
+            }
+        });
+        if go {
+            let cls = crate::export::class_name(&self.doc.title);
+            let fmt = self.img_fmt;
+            if let Some(path) = rfd::FileDialog::new().set_title(t("Export as image or PDF")).set_file_name(format!("{}.{}", cls, fmt.ext())).add_filter(fmt.label(), &[fmt.ext()]).save_file() {
+                match Job::new(self.doc_real(), fmt, self.img_scale, self.img_quality, self.img_transparent, path) {
+                    Ok(job) => {
+                        self.img_job = Some(job);
+                        self.status = t("Exporting the picture…");
+                    }
+                    Err(e) => self.status = t(&e),
+                }
+            }
+            open = false;
+        }
+        if !open {
+            self.img_open = false;
+        }
+    }
+
+    /// Advances the running picture export one frame (it paints over the whole window).
+    pub fn image_export_tick(&mut self, ctx: &egui::Context) {
+        use crate::image_export::{Fmt, Job, Outcome};
+        if self.img_auto.is_some() {
+            ctx.request_repaint();
+        }
+        if self.img_job.is_none() && self.frame_no >= 90 {
+            if let Some((path, scale, transp)) = self.img_auto.take() {
+                let ext = path.extension().and_then(|e| e.to_str()).unwrap_or("png").to_lowercase();
+                let fmt = Fmt::ALL.into_iter().find(|f| f.ext() == ext || (ext == "jpeg" && *f == Fmt::Jpeg)).unwrap_or(Fmt::Png);
+                match Job::new(self.doc_real(), fmt, scale, self.img_quality, transp, path) {
+                    Ok(j) => self.img_job = Some(j),
+                    Err(e) => {
+                        eprintln!("{}", e);
+                        std::process::exit(1);
+                    }
+                }
+            }
+        }
+        let auto = self.frame_no >= 90 && self.img_auto.is_none() && std::env::args().any(|a| a == "--export-image");
+        let Some(job) = self.img_job.as_mut() else { return };
+        match job.step(ctx) {
+            Outcome::Running => {}
+            Outcome::Done(p) => {
+                self.img_job = None;
+                self.status = crate::i18n::tf("Saved: {}", &[&p.display().to_string()]);
+                if auto {
+                    std::process::exit(0); // automation: no "unsaved changes" prompt
+                }
+            }
+            Outcome::Failed(e) => {
+                self.img_job = None;
+                self.status = crate::i18n::t(&e);
+                if auto {
+                    eprintln!("{}", e);
+                    std::process::exit(1);
+                }
+            }
         }
     }
 

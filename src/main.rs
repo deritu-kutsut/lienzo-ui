@@ -6,6 +6,7 @@
 mod app;
 mod canvas;
 mod export;
+mod image_export;
 mod icons;
 mod library;
 mod history;
@@ -77,6 +78,7 @@ impl eframe::App for app::EditorApp {
             self.canvas_ui(ui);
         });
         self.export_window(&ctx);
+        self.image_export_window(&ctx);
         self.save_window(&ctx);
         self.import_window(&ctx);
         self.community_poll(&ctx);
@@ -89,6 +91,7 @@ impl eframe::App for app::EditorApp {
         self.recovery_window(&ctx);
         self.close_prompt_window(&ctx);
         self.commit(&ctx);
+        self.image_export_tick(&ctx);
 
         if let Some(shot) = &self.screenshot {
             ctx.request_repaint();
@@ -466,13 +469,15 @@ fn main() -> eframe::Result<()> {
         std::process::exit(code);
     }
     let shot_path = args.iter().position(|a| a == "--screenshot").and_then(|i| args.get(i + 1)).map(std::path::PathBuf::from);
+    // --export-image <file.png|jpg|webp|bmp|pdf> [--image-scale 2] [--image-transparent]: exports the design as a picture and quits.
+    let export_image = args.iter().position(|a| a == "--export-image").and_then(|i| args.get(i + 1)).map(std::path::PathBuf::from);
 
     let mut viewport = egui::ViewportBuilder::default()
         .with_title("Lienzo UI · design interfaces for Unity, Unreal Engine and Godot")
         .with_inner_size([1500.0, 900.0])
         .with_min_inner_size([960.0, 600.0]);
     // The window starts maximized (except in automatic screenshots, which need a fixed size).
-    if shot_path.is_none() {
+    if shot_path.is_none() && export_image.is_none() {
         viewport = viewport.with_maximized(true);
     }
     if let Ok(img) = image::load_from_memory(include_bytes!("../assets/brand/icon.png")) {
@@ -525,8 +530,15 @@ fn main() -> eframe::Result<()> {
                     _ => app::Tab::Layers,
                 };
             }
+            if let Some(p) = &export_image {
+                app.settings.read_only = true;
+                let scale = args.iter().position(|a| a == "--image-scale").and_then(|i| args.get(i + 1)).and_then(|s| s.parse().ok()).unwrap_or(1.0);
+                app.img_auto = Some((p.clone(), scale, args.iter().any(|a| a == "--image-transparent")));
+            }
             // --open-review: opens the "Review design" window (screenshots).
             app.review_open = args.iter().any(|a| a == "--open-review");
+            // --open-image-export: opens the "Export as image or PDF" window (screenshots).
+            app.img_open = args.iter().any(|a| a == "--open-image-export");
             // Automatic screenshots do not save settings.
             if app.screenshot.is_some() {
                 app.settings.read_only = true;

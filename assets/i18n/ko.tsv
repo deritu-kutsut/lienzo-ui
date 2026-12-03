@@ -1249,3 +1249,19 @@ Design for the importers: Unity turns it into a prefab (Tools › Lienzo UI) and
 Godot 4 scene: Control nodes with anchors, styles and textures. No addon needed.	Godot 4 씬: 앵커, 스타일, 텍스처가 포함된 Control 노드. 애드온이 필요 없습니다.
 GDScript attached to the scene root: references to the named elements and the on-click actions.	씬 루트에 연결된 GDScript: 이름이 지정된 요소 참조와 클릭 동작을 포함합니다.
 for Unity, Unreal and Godot	Unity, Unreal, Godot용
+Export as image or PDF…	이미지 또는 PDF로 내보내기…
+Image…	이미지…
+Export the design as PNG, JPEG, WebP, BMP or PDF (Ctrl+Alt+E)	디자인을 PNG, JPEG, WebP, BMP 또는 PDF로 내보냅니다 (Ctrl+Alt+E)
+Export as image or PDF	이미지 또는 PDF로 내보내기
+Format:	형식:
+Scale:	배율:
+Result: {} × {} px	결과: {} × {} px
+Too large: lower the scale.	너무 큽니다. 배율을 낮추세요.
+Quality:	품질:
+Transparent background	투명 배경
+This format has no transparency: the page background is used (white where it is transparent).	이 형식은 투명도를 지원하지 않습니다. 페이지 배경을 사용합니다(투명한 곳은 흰색).
+The editor takes over the window for a moment while it draws the design; do not touch it until it finishes.	편집기가 디자인을 그리는 동안 잠시 창을 차지합니다. 끝날 때까지 건드리지 마세요.
+Export…	내보내기…
+Exporting the picture…	이미지를 내보내는 중…
+The picture would be too large. Lower the scale.	이미지가 너무 큽니다. 배율을 낮추세요.
+The window is too small to export. Enlarge it and try again.	창이 너무 작아 내보낼 수 없습니다. 창을 키운 뒤 다시 시도하세요.

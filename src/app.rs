@@ -120,6 +120,14 @@ pub struct EditorApp {
     pub dnd_ov: Vec<ElementOverride>,
     pub export_open: bool,
     pub export_tab: u8,
+    pub img_open: bool,
+    /// `--export-image`: file, scale and transparency of an export that starts by itself (automation and tests).
+    pub img_auto: Option<(std::path::PathBuf, f32, bool)>,
+    pub img_fmt: crate::image_export::Fmt,
+    pub img_scale: f32,
+    pub img_quality: u8,
+    pub img_transparent: bool,
+    pub img_job: Option<crate::image_export::Job>,
     pub project_path: String,
     pub status: String,
     pub renaming: Option<u64>,
@@ -239,6 +247,13 @@ impl EditorApp {
             dnd_ov: Vec::new(),
             export_open: false,
             export_tab: 0,
+            img_open: false,
+            img_auto: None,
+            img_fmt: crate::image_export::Fmt::Png,
+            img_scale: 1.0,
+            img_quality: 92,
+            img_transparent: false,
+            img_job: None,
             // Only a suggested name: the Save destination is decided by `recovery.bound`, never by the last project.
             project_path: DEFAULT_PROJECT_NAME.into(),
             status: "Ready. Drag elements onto the canvas, organise them in the Hierarchy and export to Unity.".into(),
@@ -1538,7 +1553,9 @@ impl EditorApp {
         if ctx.input_mut(|i| i.consume_key(cmd, Key::S)) {
             self.save_current();
         }
-        if ctx.input_mut(|i| i.consume_key(cmd_shift, Key::E)) {
+        if ctx.input_mut(|i| i.consume_key(Modifiers::COMMAND | Modifiers::ALT, Key::E)) {
+            self.img_open = true;
+        } else if ctx.input_mut(|i| i.consume_key(cmd_shift, Key::E)) {
             self.export_open = true;
         } else if ctx.input_mut(|i| i.consume_key(cmd, Key::E)) {
             self.export_to_project(false);

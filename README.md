@@ -24,6 +24,7 @@
 - **Test mode (F5):** click through your UI, run small click scripts (Rhai) and preview other screens (phones, 4:3, ultrawide).
 - **Import from Unity:** turn existing uGUI prefabs into editable designs (names, anchors, layouts, sprites and 9-slice kept), see [docs/UNITY_IMPORT.md](docs/UNITY_IMPORT.md).
 - **Portrait and landscape layouts** in the same design, with a runtime switch in Unity.
+- **Export as image or PDF:** PNG, JPEG, WebP, BMP or PDF at any scale up to 16×, with a transparent background for PNG and WebP (Ctrl+Alt+E).
 - **Export to Unreal Engine and Godot:** the same Export button detects the engine from the folder you choose. Unreal Engine 5.8 gets a UMG Widget Blueprint through the free UI Canvas plugin (installed for you, re-imports on its own), see [docs/UNREAL.md](docs/UNREAL.md); Godot 4 gets a native scene of Control nodes and a GDScript view, no addon needed, see [docs/GODOT.md](docs/GODOT.md).
 - **One-click export to Unity:** a uGUI prefab rebuilt automatically when the design changes, plus UXML/USS, an IMGUI script and typed *View* scripts for your game logic (your code is never overwritten).
 - **Pixel art mode:** nearest-neighbor images and whole-pixel positions in the editor; Canvas *Pixel Perfect* and Point-filtered, uncompressed sprites in Unity.
@@ -32,10 +33,13 @@
 - **In-app tutorial** for beginners and professionals: it opens on first launch, then the editor opens; reopen it with the **Tutorial** button or F1.
 - **Community:** browse, install and share plugins, images, fonts, templates, elements and themes, with creator profiles, follow and hearts, moderation and 18+ filter. Preview a font or a plugin (and read its code) before installing, and translate any description with one click ([how it works](#community)).
 - **Themes:** change the colours, corners and font of the whole app.
-- **Command line** for automation: `--templates`, `--template N`, `--open`, `--save`, `--export`, `--review`, `--screenshot`, `--test`, `--page WxH`. The old Spanish flags (`--abrir`, `--exportar`…) still work.
+- **Command line** for automation: `--templates`, `--template N`, `--open`, `--save`, `--export`, `--export-image`, `--review`, `--screenshot`, `--test`, `--page WxH`. The old Spanish flags (`--abrir`, `--exportar`…) still work.
 - **MCP server for any AI** (`mcp/`): Claude, Cursor, VS Code or any MCP client can create and edit designs, export them to Unity, Unreal Engine or Godot and take screenshots.
 
 ## What's new
+
+**1.10.0**
+- **Export as image or PDF:** the new **Image…** button (Ctrl+Alt+E) saves your design as PNG, JPEG, WebP, BMP or PDF, from 0.5× to 16×, with optional transparent background. Command line: `--export-image <file> [--image-scale 2] [--image-transparent]`.
 
 **1.8.3**
 - **Hierarchy rename box:** Esc or a click elsewhere now leaves it.

@@ -1271,3 +1271,19 @@ Design for the importers: Unity turns it into a prefab (Tools › Lienzo UI) and
 Godot 4 scene: Control nodes with anchors, styles and textures. No addon needed.	Escena de Godot 4: nodos Control con anclas, estilos y texturas. No necesita addon.
 GDScript attached to the scene root: references to the named elements and the on-click actions.	GDScript en la raíz de la escena: referencias a los elementos con nombre y las acciones al hacer clic.
 for Unity, Unreal and Godot	para Unity, Unreal y Godot
+Export as image or PDF…	Exportar como imagen o PDF…
+Image…	Imagen…
+Export the design as PNG, JPEG, WebP, BMP or PDF (Ctrl+Alt+E)	Exporta el diseño como PNG, JPEG, WebP, BMP o PDF (Ctrl+Alt+E)
+Export as image or PDF	Exportar como imagen o PDF
+Format:	Formato:
+Scale:	Escala:
+Result: {} × {} px	Resultado: {} × {} px
+Too large: lower the scale.	Demasiado grande: baja la escala.
+Quality:	Calidad:
+Transparent background	Fondo transparente
+This format has no transparency: the page background is used (white where it is transparent).	Este formato no admite transparencia: se usa el fondo de la página (blanco donde es transparente).
+The editor takes over the window for a moment while it draws the design; do not touch it until it finishes.	El editor toma la ventana un momento mientras dibuja el diseño; no la toques hasta que termine.
+Export…	Exportar…
+Exporting the picture…	Exportando la imagen…
+The picture would be too large. Lower the scale.	La imagen sería demasiado grande. Baja la escala.
+The window is too small to export. Enlarge it and try again.	La ventana es demasiado pequeña para exportar. Agrándala e inténtalo de nuevo.

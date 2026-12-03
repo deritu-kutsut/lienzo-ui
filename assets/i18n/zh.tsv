@@ -1249,3 +1249,19 @@ Design for the importers: Unity turns it into a prefab (Tools › Lienzo UI) and
 Godot 4 scene: Control nodes with anchors, styles and textures. No addon needed.	Godot 4 场景：包含锚点、样式和纹理的 Control 节点，无需插件。
 GDScript attached to the scene root: references to the named elements and the on-click actions.	附加到场景根节点的 GDScript：包含命名元素的引用以及点击事件操作。
 for Unity, Unreal and Godot	适用于 Unity、Unreal 和 Godot
+Export as image or PDF…	导出为图片或 PDF…
+Image…	图片…
+Export the design as PNG, JPEG, WebP, BMP or PDF (Ctrl+Alt+E)	将设计导出为 PNG、JPEG、WebP、BMP 或 PDF（Ctrl+Alt+E）
+Export as image or PDF	导出为图片或 PDF
+Format:	格式：
+Scale:	缩放：
+Result: {} × {} px	结果：{} × {} px
+Too large: lower the scale.	太大：请降低缩放比例。
+Quality:	质量：
+Transparent background	透明背景
+This format has no transparency: the page background is used (white where it is transparent).	此格式不支持透明：将使用页面背景（透明处为白色）。
+The editor takes over the window for a moment while it draws the design; do not touch it until it finishes.	编辑器绘制设计时会暂时占用窗口；完成前请勿操作。
+Export…	导出…
+Exporting the picture…	正在导出图片…
+The picture would be too large. Lower the scale.	图片将过大。请降低缩放比例。
+The window is too small to export. Enlarge it and try again.	窗口太小，无法导出。请放大后重试。
