@@ -1230,7 +1230,6 @@ Nature	자연
 Pastel	파스텔
 Classic templates	클래식 템플릿
 Illustrations	일러스트
-Game project folder (Unity, Unreal Engine or Godot)	게임 프로젝트 폴더 (Unity, Unreal Engine 또는 Godot)
 Exported to Unity ({} files) in {} · Unity creates the prefab in Assets/EditorGUI/Prefabs when you return to the window	Unity로 내보냈습니다({}개 파일), 경로: {} · 창으로 돌아가면 Unity가 Assets/EditorGUI/Prefabs에 prefab을 생성합니다
 Exported to Unreal Engine ({} files) in {} · the UI Canvas plugin creates the Widget Blueprint when the editor opens or notices the change	Unreal Engine으로 내보냈습니다({}개 파일), 경로: {} · 에디터가 열리거나 변경 사항을 감지하면 UI Canvas 플러그인이 Widget Blueprint를 생성합니다
 Exported to Godot ({} files) in {} · open the .tscn scene in the Godot editor	Godot으로 내보냈습니다({}개 파일), 경로: {} · Godot 에디터에서 .tscn 씬을 여세요
@@ -1244,7 +1243,6 @@ Export	내보내기
 Writes to LienzoUI: Designs/{}.json, Sprites and Fonts, and installs or updates the UI Canvas plugin in Plugins/UICanvas. When the Unreal editor opens or notices the change, the plugin creates WBP_{} (UMG Widget Blueprint) and DA_{}.	LienzoUI에 Designs/{}.json, Sprites 및 Fonts를 저장하고 Plugins/UICanvas에 UI Canvas 플러그인을 설치하거나 업데이트합니다. Unreal 에디터가 열리거나 변경 사항을 감지하면 플러그인이 WBP_{}(UMG Widget Blueprint)와 DA_{}를 생성합니다.
 Writes to lienzo_ui/{}: {}.tscn (a scene of Control nodes), its GDScript, pictures and fonts. Open the scene in the Godot editor or instance it in your game.	lienzo_ui/{}에 {}.tscn(Control 노드로 구성된 씬), GDScript, 이미지 및 폰트를 저장합니다. Godot 에디터에서 씬을 열거나 게임에 인스턴스화하세요.
 Writes to Assets/EditorGUI: Editor/EditorGuiImporter.cs, Designs/{}.json, Sprites, Fonts, UI Toolkit .uxml+.uss and the Scripts. When you return to Unity, Prefabs/{}.prefab (uGUI + TextMeshPro) is generated automatically.	Assets/EditorGUI에 Editor/EditorGuiImporter.cs, Designs/{}.json, Sprites, Fonts, UI Toolkit .uxml+.uss 및 Scripts를 저장합니다. Unity로 돌아가면 Prefabs/{}.prefab(uGUI + TextMeshPro)이 자동으로 생성됩니다.
-Choose any Unity, Unreal Engine or Godot project: the engine is detected from the folder.	Unity, Unreal Engine 또는 Godot 프로젝트를 선택하세요. 폴더에서 엔진을 자동으로 감지합니다.
 Design for the importers: Unity turns it into a prefab (Tools › Lienzo UI) and the Unreal UI Canvas plugin into a UMG Widget Blueprint.	임포터용 디자인: Unity는 prefab(Tools › Lienzo UI)으로, Unreal UI Canvas 플러그인은 UMG Widget Blueprint로 변환합니다.
 Godot 4 scene: Control nodes with anchors, styles and textures. No addon needed.	Godot 4 씬: 앵커, 스타일, 텍스처가 포함된 Control 노드. 애드온이 필요 없습니다.
 GDScript attached to the scene root: references to the named elements and the on-click actions.	씬 루트에 연결된 GDScript: 이름이 지정된 요소 참조와 클릭 동작을 포함합니다.
@@ -1266,3 +1264,9 @@ Exporting the picture…	이미지를 내보내는 중…
 The picture would be too large. Lower the scale.	이미지가 너무 큽니다. 배율을 낮추세요.
 The window is too small to export. Enlarge it and try again.	창이 너무 작아 내보낼 수 없습니다. 창을 키운 뒤 다시 시도하세요.
 More	더보기
+Game project folder (Unity, Unreal Engine, Godot, Roblox or Fortnite)	게임 프로젝트 폴더 (Unity, Unreal Engine, Godot, Roblox 또는 Fortnite)
+Exported to Roblox ({} files) in {} · in Studio, right-click StarterGui > Insert from File and pick the .rbxmx (with Rojo, sync it into StarterGui)	Roblox로 내보냈습니다({}개 파일), 경로: {} · Studio에서 StarterGui를 오른쪽 클릭해 Insert from File을 선택하고 .rbxmx를 고르세요 (Rojo 사용 시 StarterGui로 동기화하세요)
+Exported to Fortnite ({} files) in {} · in UEFN, build Verse code and drag the new device from the Content Browser into your island	Fortnite로 내보냈습니다({}개 파일), 경로: {} · UEFN에서 Verse 코드를 빌드하고 Content Browser에서 새 장치를 섬으로 드래그하세요
+Writes to LienzoUI/{}: {}.rbxmx (a ScreenGui with its view module), {}View.client.luau for your code and the pictures. Insert the .rbxmx into StarterGui (or sync it with Rojo); upload the pictures and write their ids in images.luau.	LienzoUI/{}에 {}.rbxmx(뷰 모듈이 포함된 ScreenGui), 코드용 {}View.client.luau 및 이미지를 저장합니다. .rbxmx를 StarterGui에 삽입하고(또는 Rojo로 동기화하고) 이미지를 업로드한 뒤 images.luau에 ID를 입력하세요.
+Writes Verse UI code to Content/LienzoUI/{}: a view class that builds the design and a creative device for your code. Build Verse code in UEFN and drag the device into your island.	Content/LienzoUI/{}에 Verse UI 코드를 저장합니다: 디자인을 구성하는 뷰 클래스와 코드용 크리에이티브 장치가 포함됩니다. UEFN에서 Verse 코드를 빌드하고 장치를 섬으로 드래그하세요.
+Choose any Unity, Unreal Engine, Godot, Roblox or Fortnite (UEFN) project: the engine is detected from the folder.	Unity, Unreal Engine, Godot, Roblox 또는 Fortnite(UEFN) 프로젝트를 선택하세요. 폴더에서 엔진을 자동으로 감지합니다.

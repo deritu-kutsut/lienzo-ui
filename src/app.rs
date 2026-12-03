@@ -1488,7 +1488,7 @@ impl EditorApp {
         self.fold();
         let mut dir = self.export_target();
         if ask || dir.is_empty() || engine::detect(std::path::Path::new(&dir)).is_none() {
-            let mut dlg = rfd::FileDialog::new().set_title(crate::i18n::t("Game project folder (Unity, Unreal Engine or Godot)"));
+            let mut dlg = rfd::FileDialog::new().set_title(crate::i18n::t("Game project folder (Unity, Unreal Engine, Godot, Roblox or Fortnite)"));
             if !dir.is_empty() {
                 dlg = dlg.set_directory(&dir);
             }
@@ -1507,7 +1507,11 @@ impl EditorApp {
                     crate::library::set_unity_project(&root_s);
                 }
                 self.settings.save();
-                let folder = format!("{}\\{}", root_s, eng.export_folder().replace('/', "\\"));
+                let rel = match eng {
+                    Engine::Fortnite => format!("{}/{}", crate::export::fortnite::content_dir(&root), eng.export_folder()),
+                    _ => eng.export_folder().to_string(),
+                };
+                let folder = format!("{}\\{}", root_s, rel.replace('/', "\\"));
                 let n = files.to_string();
                 self.status = match eng {
                     Engine::Unity => crate::i18n::tf(
@@ -1519,6 +1523,14 @@ impl EditorApp {
                         &[&n, &folder],
                     ),
                     Engine::Godot => crate::i18n::tf("Exported to Godot ({} files) in {} · open the .tscn scene in the Godot editor", &[&n, &folder]),
+                    Engine::Roblox => crate::i18n::tf(
+                        "Exported to Roblox ({} files) in {} · in Studio, right-click StarterGui > Insert from File and pick the .rbxmx (with Rojo, sync it into StarterGui)",
+                        &[&n, &folder],
+                    ),
+                    Engine::Fortnite => crate::i18n::tf(
+                        "Exported to Fortnite ({} files) in {} · in UEFN, build Verse code and drag the new device from the Content Browser into your island",
+                        &[&n, &folder],
+                    ),
                 };
             }
             Err(e) => self.status = crate::i18n::tf("Could not export: {}", &[&e.to_string()]),

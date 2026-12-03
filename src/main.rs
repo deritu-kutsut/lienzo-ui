@@ -203,8 +203,8 @@ fn doc_from_args(args: &[String]) -> Result<Option<model::Doc>, String> {
 ///   --validate <file>          checks a design file against docs/editorgui.schema.json (errors with JSON paths, exit 1)
 ///   --review                   reviews the design (--open or --template): legibility, contrast, touch size
 ///   --save <file>              saves the design (--open or --template) as a project and exits
-///   --export <game project>    exports the design to the Unity, Unreal Engine or Godot project (engine detected from the folder;
-///                              --engine unity|unreal|godot forces it) and exits
+///   --export <game project>    exports the design to the Unity, Unreal Engine, Godot, Roblox or UEFN project (engine detected from the folder;
+///                              --engine unity|unreal|godot|roblox|fortnite forces it) and exits
 ///   --import-unity <file>      imports a Unity uGUI .prefab or a Lienzo Designs/*.json as the design (combine with --save / --export / --review)
 ///   --import-unity-project <Unity project> --out <folder>   converts every UI prefab of the project to .editorgui.json files
 /// (The old Spanish flags, like --abrir or --exportar, are rewritten to these by `normalize_args`.)
@@ -219,15 +219,15 @@ fn headless(args: &[String]) -> Option<i32> {
         return Some(0);
     }
     if args.iter().any(|a| a == "--help" || a == "-h") {
-        println!("Lienzo UI {}: visual editor for game interfaces (exports to Unity, Unreal Engine and Godot).", updater::CURRENT_VERSION);
+        println!("Lienzo UI {}: visual editor for game interfaces (exports to Unity, Unreal Engine, Godot, Roblox and Fortnite).", updater::CURRENT_VERSION);
         println!("Without arguments it opens the editor. Windowless commands:");
         println!("  --templates                        list the templates");
         println!("  --validate <file>                  check a design file against the schema");
         println!("  --open <file> | --template <n>     choose the design for the options below");
         println!("  --review                           review the design (legibility, contrast, touch size)");
         println!("  --save <file>                      save the design as a project");
-        println!("  --export <game project>            export the design to a Unity, Unreal Engine or Godot project (the engine is detected;");
-        println!("                                     --engine unity|unreal|godot forces it; --dry-run lists what it would write, without writing)");
+        println!("  --export <game project>            export to a Unity, Unreal, Godot, Roblox or UEFN project (the engine is detected;");
+        println!("                                     --engine unity|unreal|godot|roblox|fortnite forces it; --dry-run lists what it would write, without writing)");
         println!("  --import-unity <file>              import a Unity prefab or Designs/*.json");
         println!("  --import-unity-project <p> --out <folder>   convert every UI prefab of a project");
         println!("  --version, --help                  these messages");
@@ -342,8 +342,8 @@ fn headless(args: &[String]) -> Option<i32> {
 const VALUE_FLAGS: &[(&str, &str)] = &[
     ("--open", "--open <file.editorgui.json>"),
     ("--save", "--save <file.editorgui.json>"),
-    ("--export", "--export <Unity, Unreal Engine or Godot project folder>"),
-    ("--engine", "--engine unity|unreal|godot (with --export)"),
+    ("--export", "--export <Unity, Unreal Engine, Godot, Roblox or UEFN project folder>"),
+    ("--engine", "--engine unity|unreal|godot|roblox|fortnite (with --export)"),
     ("--template", "--template <number> (see --templates)"),
 ];
 
@@ -354,7 +354,7 @@ fn cli_usage_error(args: &[String]) -> Option<String> {
     }
     if args.iter().any(|a| a == "--dry-run") {
         if !args.iter().any(|a| a == "--export") {
-            return Some("Usage: --dry-run goes with --export <Unity, Unreal Engine or Godot project folder>".into());
+            return Some("Usage: --dry-run goes with --export <Unity, Unreal Engine, Godot, Roblox or UEFN project folder>".into());
         }
         if args.iter().any(|a| a == "--save") {
             return Some("--dry-run writes nothing: do not combine it with --save".into());

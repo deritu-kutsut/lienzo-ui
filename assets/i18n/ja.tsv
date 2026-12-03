@@ -1230,7 +1230,6 @@ Nature	ナチュラル
 Pastel	パステル
 Classic templates	クラシックテンプレート
 Illustrations	イラスト
-Game project folder (Unity, Unreal Engine or Godot)	ゲームプロジェクトフォルダー（Unity、Unreal Engine、Godot）
 Exported to Unity ({} files) in {} · Unity creates the prefab in Assets/EditorGUI/Prefabs when you return to the window	Unity にエクスポートしました（{} ファイル）、出力先: {} · ウィンドウに戻ると Unity が Assets/EditorGUI/Prefabs に prefab を作成します
 Exported to Unreal Engine ({} files) in {} · the UI Canvas plugin creates the Widget Blueprint when the editor opens or notices the change	Unreal Engine にエクスポートしました（{} ファイル）、出力先: {} · エディターを開くか変更を検知すると UI Canvas プラグインが Widget Blueprint を作成します
 Exported to Godot ({} files) in {} · open the .tscn scene in the Godot editor	Godot にエクスポートしました（{} ファイル）、出力先: {} · Godot エディターで .tscn シーンを開いてください
@@ -1244,7 +1243,6 @@ Export	エクスポート
 Writes to LienzoUI: Designs/{}.json, Sprites and Fonts, and installs or updates the UI Canvas plugin in Plugins/UICanvas. When the Unreal editor opens or notices the change, the plugin creates WBP_{} (UMG Widget Blueprint) and DA_{}.	LienzoUI に Designs/{}.json、Sprites、Fonts を書き出し、Plugins/UICanvas に UI Canvas プラグインをインストールまたは更新します。Unreal エディターを開くか変更を検知すると、プラグインが WBP_{}（UMG Widget Blueprint）と DA_{} を作成します。
 Writes to lienzo_ui/{}: {}.tscn (a scene of Control nodes), its GDScript, pictures and fonts. Open the scene in the Godot editor or instance it in your game.	lienzo_ui/{} に {}.tscn（Control ノードのシーン）、GDScript、画像、フォントを書き出します。Godot エディターで開くか、ゲーム内でインスタンス化して使用してください。
 Writes to Assets/EditorGUI: Editor/EditorGuiImporter.cs, Designs/{}.json, Sprites, Fonts, UI Toolkit .uxml+.uss and the Scripts. When you return to Unity, Prefabs/{}.prefab (uGUI + TextMeshPro) is generated automatically.	Assets/EditorGUI に Editor/EditorGuiImporter.cs、Designs/{}.json、Sprites、Fonts、UI Toolkit .uxml+.uss、Scripts を書き出します。Unity に戻ると、Prefabs/{}.prefab（uGUI + TextMeshPro）が自動生成されます。
-Choose any Unity, Unreal Engine or Godot project: the engine is detected from the folder.	Unity、Unreal Engine、または Godot のプロジェクトを選択してください。フォルダーからエンジンを自動判定します。
 Design for the importers: Unity turns it into a prefab (Tools › Lienzo UI) and the Unreal UI Canvas plugin into a UMG Widget Blueprint.	インポーター用デザイン: Unity は prefab に変換し（Tools › Lienzo UI）、Unreal の UI Canvas プラグインは UMG Widget Blueprint に変換します。
 Godot 4 scene: Control nodes with anchors, styles and textures. No addon needed.	Godot 4 シーン: アンカー、スタイル、テクスチャ付きの Control ノード。アドオン不要。
 GDScript attached to the scene root: references to the named elements and the on-click actions.	シーンのルートにアタッチされる GDScript: 名前付き要素への参照とクリック時のアクションを含みます。
@@ -1266,3 +1264,9 @@ Exporting the picture…	画像を書き出しています…
 The picture would be too large. Lower the scale.	画像が大きすぎます。倍率を下げてください。
 The window is too small to export. Enlarge it and try again.	ウィンドウが小さすぎて書き出せません。大きくしてもう一度お試しください。
 More	その他
+Game project folder (Unity, Unreal Engine, Godot, Roblox or Fortnite)	ゲームプロジェクトフォルダー（Unity、Unreal Engine、Godot、Roblox、Fortnite）
+Exported to Roblox ({} files) in {} · in Studio, right-click StarterGui > Insert from File and pick the .rbxmx (with Rojo, sync it into StarterGui)	Roblox にエクスポートしました（{} ファイル）、出力先: {} · Studio で StarterGui を右クリックして Insert from File を選び、.rbxmx を選択してください（Rojo を使用する場合は StarterGui に同期してください）
+Exported to Fortnite ({} files) in {} · in UEFN, build Verse code and drag the new device from the Content Browser into your island	Fortnite にエクスポートしました（{} ファイル）、出力先: {} · UEFN で Verse コードをビルドし、Content Browser から新しいデバイスを島にドラッグしてください
+Writes to LienzoUI/{}: {}.rbxmx (a ScreenGui with its view module), {}View.client.luau for your code and the pictures. Insert the .rbxmx into StarterGui (or sync it with Rojo); upload the pictures and write their ids in images.luau.	LienzoUI/{} に {}.rbxmx（ビューモジュール付きの ScreenGui）、コード用の {}View.client.luau、画像を書き出します。.rbxmx を StarterGui に挿入し（または Rojo で同期し）、画像をアップロードして images.luau に ID を記入してください。
+Writes Verse UI code to Content/LienzoUI/{}: a view class that builds the design and a creative device for your code. Build Verse code in UEFN and drag the device into your island.	Content/LienzoUI/{} に Verse UI コードを書き出します: デザインを構築するビュークラスと、コード用のクリエイティブデバイスが含まれます。UEFN で Verse コードをビルドし、デバイスを島にドラッグしてください。
+Choose any Unity, Unreal Engine, Godot, Roblox or Fortnite (UEFN) project: the engine is detected from the folder.	Unity、Unreal Engine、Godot、Roblox、または Fortnite (UEFN) のプロジェクトを選択してください。フォルダーからエンジンを自動判定します。

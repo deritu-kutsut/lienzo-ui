@@ -1230,7 +1230,6 @@ Nature	Natureza
 Pastel	Pastel
 Classic templates	Modelos clássicos
 Illustrations	Ilustrações
-Game project folder (Unity, Unreal Engine or Godot)	Pasta do projeto de jogo (Unity, Unreal Engine ou Godot)
 Exported to Unity ({} files) in {} · Unity creates the prefab in Assets/EditorGUI/Prefabs when you return to the window	Exportado para Unity ({} arquivos) em {} · o Unity cria o prefab em Assets/EditorGUI/Prefabs ao voltar para a janela
 Exported to Unreal Engine ({} files) in {} · the UI Canvas plugin creates the Widget Blueprint when the editor opens or notices the change	Exportado para Unreal Engine ({} arquivos) em {} · o plugin UI Canvas cria o Widget Blueprint quando o editor abrir ou detectar a alteração
 Exported to Godot ({} files) in {} · open the .tscn scene in the Godot editor	Exportado para Godot ({} arquivos) em {} · abra a cena .tscn no editor do Godot
@@ -1244,7 +1243,6 @@ Export	Exportar
 Writes to LienzoUI: Designs/{}.json, Sprites and Fonts, and installs or updates the UI Canvas plugin in Plugins/UICanvas. When the Unreal editor opens or notices the change, the plugin creates WBP_{} (UMG Widget Blueprint) and DA_{}.	Grava em LienzoUI: Designs/{}.json, Sprites e Fonts, e instala ou atualiza o plugin UI Canvas em Plugins/UICanvas. Quando o editor da Unreal abrir ou detectar a alteração, o plugin cria WBP_{} (UMG Widget Blueprint) e DA_{}.
 Writes to lienzo_ui/{}: {}.tscn (a scene of Control nodes), its GDScript, pictures and fonts. Open the scene in the Godot editor or instance it in your game.	Grava em lienzo_ui/{}: {}.tscn (uma cena de nós Control), seu GDScript, imagens e fontes. Abra a cena no editor do Godot ou instancie-a no seu jogo.
 Writes to Assets/EditorGUI: Editor/EditorGuiImporter.cs, Designs/{}.json, Sprites, Fonts, UI Toolkit .uxml+.uss and the Scripts. When you return to Unity, Prefabs/{}.prefab (uGUI + TextMeshPro) is generated automatically.	Grava em Assets/EditorGUI: Editor/EditorGuiImporter.cs, Designs/{}.json, Sprites, Fonts, UI Toolkit .uxml+.uss e Scripts. Ao voltar para o Unity, Prefabs/{}.prefab (uGUI + TextMeshPro) é gerado automaticamente.
-Choose any Unity, Unreal Engine or Godot project: the engine is detected from the folder.	Escolha qualquer projeto Unity, Unreal Engine ou Godot: o motor é detectado pela pasta.
 Design for the importers: Unity turns it into a prefab (Tools › Lienzo UI) and the Unreal UI Canvas plugin into a UMG Widget Blueprint.	Design para os importadores: o Unity transforma em prefab (Tools › Lienzo UI) e o plugin UI Canvas da Unreal em um UMG Widget Blueprint.
 Godot 4 scene: Control nodes with anchors, styles and textures. No addon needed.	Cena do Godot 4: nós Control com âncoras, estilos e texturas. Não requer addon.
 GDScript attached to the scene root: references to the named elements and the on-click actions.	GDScript anexado à raiz da cena: referências aos elementos nomeados e às ações de clique.
@@ -1266,3 +1264,9 @@ Exporting the picture…	Exportando a imagem…
 The picture would be too large. Lower the scale.	A imagem ficaria grande demais. Diminua a escala.
 The window is too small to export. Enlarge it and try again.	A janela é pequena demais para exportar. Aumente-a e tente de novo.
 More	Mais
+Game project folder (Unity, Unreal Engine, Godot, Roblox or Fortnite)	Pasta do projeto de jogo (Unity, Unreal Engine, Godot, Roblox ou Fortnite)
+Exported to Roblox ({} files) in {} · in Studio, right-click StarterGui > Insert from File and pick the .rbxmx (with Rojo, sync it into StarterGui)	Exportado para Roblox ({} arquivos) em {} · no Studio, clique com o botão direito em StarterGui > Insert from File e escolha o .rbxmx (com Rojo, sincronize-o em StarterGui)
+Exported to Fortnite ({} files) in {} · in UEFN, build Verse code and drag the new device from the Content Browser into your island	Exportado para Fortnite ({} arquivos) em {} · no UEFN, compile o código Verse e arraste o novo dispositivo do Content Browser para sua ilha
+Writes to LienzoUI/{}: {}.rbxmx (a ScreenGui with its view module), {}View.client.luau for your code and the pictures. Insert the .rbxmx into StarterGui (or sync it with Rojo); upload the pictures and write their ids in images.luau.	Grava em LienzoUI/{}: {}.rbxmx (um ScreenGui com seu módulo de vista), {}View.client.luau para o seu código e as imagens. Insira o .rbxmx em StarterGui (ou sincronize-o com Rojo); envie as imagens e escreva seus IDs em images.luau.
+Writes Verse UI code to Content/LienzoUI/{}: a view class that builds the design and a creative device for your code. Build Verse code in UEFN and drag the device into your island.	Grava código Verse de UI em Content/LienzoUI/{}: uma classe de vista que constrói o design e um dispositivo criativo para o seu código. Compile o código Verse no UEFN e arraste o dispositivo para sua ilha.
+Choose any Unity, Unreal Engine, Godot, Roblox or Fortnite (UEFN) project: the engine is detected from the folder.	Escolha qualquer projeto Unity, Unreal Engine, Godot, Roblox ou Fortnite (UEFN): o motor é detectado pela pasta.

@@ -2724,13 +2724,21 @@ impl EditorApp {
                         "Writes to lienzo_ui/{}: {}.tscn (a scene of Control nodes), its GDScript, pictures and fonts. Open the scene in the Godot editor or instance it in your game.",
                         &[&cls, &cls],
                     ),
+                    Some(crate::export::engine::Engine::Roblox) => crate::i18n::tf(
+                        "Writes to LienzoUI/{}: {}.rbxmx (a ScreenGui with its view module), {}View.client.luau for your code and the pictures. Insert the .rbxmx into StarterGui (or sync it with Rojo); upload the pictures and write their ids in images.luau.",
+                        &[&cls, &cls, &cls],
+                    ),
+                    Some(crate::export::engine::Engine::Fortnite) => crate::i18n::tf(
+                        "Writes Verse UI code to Content/LienzoUI/{}: a view class that builds the design and a creative device for your code. Build Verse code in UEFN and drag the device into your island.",
+                        &[&cls],
+                    ),
                     _ => crate::i18n::tf(
                         "Writes to Assets/EditorGUI: Editor/EditorGuiImporter.cs, Designs/{}.json, Sprites, Fonts, UI Toolkit .uxml+.uss and the Scripts. When you return to Unity, Prefabs/{}.prefab (uGUI + TextMeshPro) is generated automatically.",
                         &[&cls, &cls],
                     ),
                 };
                 hint(ui, &what);
-                hint(ui, &crate::i18n::t("Choose any Unity, Unreal Engine or Godot project: the engine is detected from the folder."));
+                hint(ui, &crate::i18n::t("Choose any Unity, Unreal Engine, Godot, Roblox or Fortnite (UEFN) project: the engine is detected from the folder."));
             });
             ui.add_space(6.0);
             let tabs = ["uGUI / Unreal (JSON)", "UI Toolkit UXML", "UI Toolkit USS", "IMGUI OnGUI", "Script View", "Godot (.tscn)", "Godot (.gd)", "Importer C#"];

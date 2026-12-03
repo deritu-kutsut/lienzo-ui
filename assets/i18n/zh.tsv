@@ -1230,7 +1230,6 @@ Nature	自然
 Pastel	粉彩
 Classic templates	经典模板
 Illustrations	插画
-Game project folder (Unity, Unreal Engine or Godot)	游戏项目文件夹（Unity、Unreal Engine 或 Godot）
 Exported to Unity ({} files) in {} · Unity creates the prefab in Assets/EditorGUI/Prefabs when you return to the window	已导出到 Unity（{} 个文件），位置：{} · 返回窗口时 Unity 会在 Assets/EditorGUI/Prefabs 中创建 prefab
 Exported to Unreal Engine ({} files) in {} · the UI Canvas plugin creates the Widget Blueprint when the editor opens or notices the change	已导出到 Unreal Engine（{} 个文件），位置：{} · 编辑器打开或检测到更改时，UI Canvas 插件会创建 Widget Blueprint
 Exported to Godot ({} files) in {} · open the .tscn scene in the Godot editor	已导出到 Godot（{} 个文件），位置：{} · 请在 Godot 编辑器中打开 .tscn 场景
@@ -1244,7 +1243,6 @@ Export	导出
 Writes to LienzoUI: Designs/{}.json, Sprites and Fonts, and installs or updates the UI Canvas plugin in Plugins/UICanvas. When the Unreal editor opens or notices the change, the plugin creates WBP_{} (UMG Widget Blueprint) and DA_{}.	写入 LienzoUI：Designs/{}.json、Sprites 和 Fonts，并在 Plugins/UICanvas 中安装或更新 UI Canvas 插件。当 Unreal 编辑器打开或检测到更改时，插件会创建 WBP_{}（UMG Widget Blueprint）和 DA_{}。
 Writes to lienzo_ui/{}: {}.tscn (a scene of Control nodes), its GDScript, pictures and fonts. Open the scene in the Godot editor or instance it in your game.	写入 lienzo_ui/{}：{}.tscn（由 Control 节点组成的场景）、其 GDScript、图片和字体。在 Godot 编辑器中打开该场景，或在游戏内实例化。
 Writes to Assets/EditorGUI: Editor/EditorGuiImporter.cs, Designs/{}.json, Sprites, Fonts, UI Toolkit .uxml+.uss and the Scripts. When you return to Unity, Prefabs/{}.prefab (uGUI + TextMeshPro) is generated automatically.	写入 Assets/EditorGUI：Editor/EditorGuiImporter.cs、Designs/{}.json、Sprites、Fonts、UI Toolkit .uxml+.uss 和 Scripts。返回 Unity 后，将自动生成 Prefabs/{}.prefab（uGUI + TextMeshPro）。
-Choose any Unity, Unreal Engine or Godot project: the engine is detected from the folder.	选择任意 Unity、Unreal Engine 或 Godot 项目：系统会根据文件夹自动识别引擎。
 Design for the importers: Unity turns it into a prefab (Tools › Lienzo UI) and the Unreal UI Canvas plugin into a UMG Widget Blueprint.	供导入器使用的设计文件：Unity 会将其转为 prefab（Tools › Lienzo UI），Unreal 的 UI Canvas 插件会将其转为 UMG Widget Blueprint。
 Godot 4 scene: Control nodes with anchors, styles and textures. No addon needed.	Godot 4 场景：包含锚点、样式和纹理的 Control 节点，无需插件。
 GDScript attached to the scene root: references to the named elements and the on-click actions.	附加到场景根节点的 GDScript：包含命名元素的引用以及点击事件操作。
@@ -1266,3 +1264,9 @@ Exporting the picture…	正在导出图片…
 The picture would be too large. Lower the scale.	图片将过大。请降低缩放比例。
 The window is too small to export. Enlarge it and try again.	窗口太小，无法导出。请放大后重试。
 More	更多
+Game project folder (Unity, Unreal Engine, Godot, Roblox or Fortnite)	游戏项目文件夹（Unity、Unreal Engine、Godot、Roblox 或 Fortnite）
+Exported to Roblox ({} files) in {} · in Studio, right-click StarterGui > Insert from File and pick the .rbxmx (with Rojo, sync it into StarterGui)	已导出到 Roblox（{} 个文件），位置：{} · 在 Studio 中右键点击 StarterGui > Insert from File 并选择 .rbxmx（若使用 Rojo，则同步到 StarterGui）
+Exported to Fortnite ({} files) in {} · in UEFN, build Verse code and drag the new device from the Content Browser into your island	已导出到 Fortnite（{} 个文件），位置：{} · 在 UEFN 中构建 Verse 代码，然后将新设备从 Content Browser 拖入你的岛屿
+Writes to LienzoUI/{}: {}.rbxmx (a ScreenGui with its view module), {}View.client.luau for your code and the pictures. Insert the .rbxmx into StarterGui (or sync it with Rojo); upload the pictures and write their ids in images.luau.	写入 LienzoUI/{}：{}.rbxmx（包含视图模块的 ScreenGui）、用于编写代码的 {}View.client.luau 以及图片。将 .rbxmx 插入 StarterGui（或用 Rojo 同步）；上传图片并在 images.luau 中填写它们的 ID。
+Writes Verse UI code to Content/LienzoUI/{}: a view class that builds the design and a creative device for your code. Build Verse code in UEFN and drag the device into your island.	将 Verse UI 代码写入 Content/LienzoUI/{}：包含用于构建设计的视图类以及用于编写代码的创意设备。在 UEFN 中构建 Verse 代码，并将该设备拖入你的岛屿。
+Choose any Unity, Unreal Engine, Godot, Roblox or Fortnite (UEFN) project: the engine is detected from the folder.	选择任意 Unity、Unreal Engine、Godot、Roblox 或 Fortnite (UEFN) 项目：系统会根据文件夹自动识别引擎。

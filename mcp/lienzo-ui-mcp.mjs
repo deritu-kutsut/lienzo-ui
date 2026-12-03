@@ -49,6 +49,7 @@ function designsFolder() {
   const fresh = path.join(ROOT, "designs"), legacy = path.join(ROOT, "disenos");
   return fs.existsSync(fresh) || !fs.existsSync(legacy) ? fresh : legacy;
 }
+const ENGINES = ["unity", "unreal", "godot", "roblox", "fortnite"];
 const DESIGNS = designsFolder();
 const EXT = ".editorgui.json";
 const TYPES = ["Panel", "Ellipse", "Image", "Text", "Button", "Toggle", "Slider", "InputField", "Dropdown", "ScrollView", "Empty"];
@@ -478,23 +479,23 @@ const TOOLS = [
   },
   {
     name: "export_project",
-    description: "Exports the design to a game project: Unity (the folder that contains Assets), Unreal Engine (the folder with the .uproject) or Godot 4 (the folder with project.godot). The engine is detected from the folder; 'engine' forces it. Unity: writes to Assets/EditorGUI and Unity creates the prefab. Unreal Engine: writes the design to LienzoUI/ and installs or updates the UI Canvas plugin in Plugins/UICanvas, which creates a UMG Widget Blueprint. Godot: writes a .tscn scene of Control nodes and its GDScript to lienzo_ui/. IMPORTANT: it writes directly, with no confirmation in the editor (your approval is the MCP client's tool approval). Call it with dry_run: true first: nothing is written and it lists each file that would be created, updated, left the same or removed; show that list to the person, ask for their confirmation, then call it again without dry_run.",
+    description: "Exports the design to a game project: Unity (the folder that contains Assets), Unreal Engine (the folder with the .uproject), Godot 4 (the folder with project.godot), Roblox (the folder with default.project.json or a .rbxl/.rbxlx place file) or Fortnite (the UEFN folder with the .uefnproject). The engine is detected from the folder; 'engine' forces it. Unity: writes to Assets/EditorGUI and Unity creates the prefab. Unreal Engine: writes the design to LienzoUI/ and installs or updates the UI Canvas plugin in Plugins/UICanvas, which creates a UMG Widget Blueprint. Godot: writes a .tscn scene of Control nodes and its GDScript to lienzo_ui/. Roblox: writes a .rbxmx ScreenGui and its Luau to LienzoUI/. Fortnite: writes Verse UI code to Content/LienzoUI/ (experimental: not yet compiled in UEFN). IMPORTANT: it writes directly, with no confirmation in the editor (your approval is the MCP client's tool approval). Call it with dry_run: true first: nothing is written and it lists each file that would be created, updated, left the same or removed; show that list to the person, ask for their confirmation, then call it again without dry_run.",
     inputSchema: {
       type: "object",
       properties: {
         file: { type: "string" },
-        project: { type: "string", description: "Folder of the Unity, Unreal Engine or Godot project." },
-        engine: { type: "string", enum: ["unity", "unreal", "godot"], description: "Optional: force the engine instead of detecting it." },
+        project: { type: "string", description: "Folder of the Unity, Unreal Engine, Godot, Roblox or UEFN project." },
+        engine: { type: "string", enum: ENGINES, description: "Optional: force the engine instead of detecting it." },
         dry_run: { type: "boolean", description: "List what would be written without writing anything." },
       },
       required: ["file", "project"],
     },
     run: async ({ file, project, engine, dry_run }) => {
       if (dry_run !== undefined && typeof dry_run !== "boolean") throw new Error("'dry_run' must be true or false.");
-      if (engine !== undefined && !["unity", "unreal", "godot"].includes(engine)) throw new Error("'engine' must be unity, unreal or godot.");
+      if (engine !== undefined && !ENGINES.includes(engine)) throw new Error("'engine' must be unity, unreal, godot, roblox or fortnite.");
       const { abs } = load(file);
       if (typeof project !== "string" || !project.trim() || project.includes("\0"))
-        throw new Error("'project' must be the folder of a Unity, Unreal Engine or Godot project.");
+        throw new Error("'project' must be the folder of a Unity, Unreal Engine, Godot, Roblox or UEFN project.");
       if (/^[\\/]{2}/.test(project.trim())) throw new Error("'project' cannot be a network (UNC) path.");
       // resolved to an absolute path BEFORE checking it, and the same absolute path is what the app receives
       const dir = path.resolve(project);

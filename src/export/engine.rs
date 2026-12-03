@@ -10,11 +10,13 @@ pub enum Engine {
     Unity,
     Unreal,
     Godot,
+    Roblox,
+    Fortnite,
 }
 
 impl Engine {
     #[cfg_attr(not(test), allow(dead_code))]
-    pub const ALL: [Engine; 3] = [Engine::Unity, Engine::Unreal, Engine::Godot];
+    pub const ALL: [Engine; 5] = [Engine::Unity, Engine::Unreal, Engine::Godot, Engine::Roblox, Engine::Fortnite];
 
     /// Name shown to the user.
     pub fn label(self) -> &'static str {
@@ -22,6 +24,8 @@ impl Engine {
             Engine::Unity => "Unity",
             Engine::Unreal => "Unreal Engine",
             Engine::Godot => "Godot",
+            Engine::Roblox => "Roblox",
+            Engine::Fortnite => "Fortnite (UEFN)",
         }
     }
 
@@ -32,6 +36,8 @@ impl Engine {
             Engine::Unity => "unity",
             Engine::Unreal => "unreal",
             Engine::Godot => "godot",
+            Engine::Roblox => "roblox",
+            Engine::Fortnite => "fortnite",
         }
     }
 
@@ -40,6 +46,8 @@ impl Engine {
             "unity" => Some(Engine::Unity),
             "unreal" | "unreal-engine" | "unreal_engine" | "ue" | "ue5" => Some(Engine::Unreal),
             "godot" | "godot4" => Some(Engine::Godot),
+            "roblox" | "rojo" => Some(Engine::Roblox),
+            "fortnite" | "uefn" | "verse" => Some(Engine::Fortnite),
             _ => None,
         }
     }
@@ -50,6 +58,8 @@ impl Engine {
             Engine::Unity => super::UNITY_ROOT,
             Engine::Unreal => super::unreal::UNREAL_ROOT,
             Engine::Godot => super::godot::GODOT_ROOT,
+            Engine::Roblox => super::roblox::ROBLOX_ROOT,
+            Engine::Fortnite => super::fortnite::FORTNITE_FOLDER,
         }
     }
 
@@ -59,6 +69,8 @@ impl Engine {
             Engine::Unity => super::find_unity_root(dir),
             Engine::Unreal => super::unreal::find_unreal_root(dir),
             Engine::Godot => super::godot::find_godot_root(dir),
+            Engine::Roblox => super::roblox::find_roblox_root(dir),
+            Engine::Fortnite => super::fortnite::find_uefn_root(dir),
         }
     }
 }
@@ -68,6 +80,8 @@ fn is_root(engine: Engine, d: &Path) -> bool {
     match engine {
         Engine::Unity => d.join("Assets").is_dir() && (d.join("ProjectSettings").is_dir() || d.join("Packages").is_dir()),
         Engine::Godot => d.join("project.godot").is_file(),
+        Engine::Roblox => super::roblox::is_roblox_root(d),
+        Engine::Fortnite => super::fortnite::is_uefn_root(d),
         Engine::Unreal => std::fs::read_dir(d)
             .map(|rd| rd.flatten().any(|f| f.path().is_file() && f.path().extension().map(|x| x.eq_ignore_ascii_case("uproject")).unwrap_or(false)))
             .unwrap_or(false),
@@ -79,7 +93,11 @@ fn is_root(engine: Engine, d: &Path) -> bool {
 /// Unity export always accepted.
 pub fn detect(dir: &Path) -> Option<(Engine, PathBuf)> {
     for d in dir.ancestors() {
-        for engine in [Engine::Godot, Engine::Unreal, Engine::Unity] {
+        if d == dir && !is_root(Engine::Godot, d) && !is_root(Engine::Unity, d) && super::roblox::has_place_file(d) {
+            return Some((Engine::Roblox, d.to_path_buf()));
+        }
+        // a UEFN project also has Unreal-like folders: it is checked before Unreal
+        for engine in [Engine::Godot, Engine::Fortnite, Engine::Unreal, Engine::Roblox, Engine::Unity] {
             if is_root(engine, d) {
                 return Some((engine, d.to_path_buf()));
             }
@@ -103,6 +121,8 @@ pub fn write_package_plan(doc: &Doc, dir: &Path, engine: Option<Engine>, dry_run
         Engine::Unity => super::write_unity_package_plan(doc, &root, dry_run)?,
         Engine::Unreal => super::unreal::write_unreal_package_plan(doc, &root, dry_run)?,
         Engine::Godot => super::godot::write_godot_package_plan(doc, &root, dry_run)?,
+        Engine::Roblox => super::roblox::write_roblox_package_plan(doc, &root, dry_run)?,
+        Engine::Fortnite => super::fortnite::write_fortnite_package_plan(doc, &root, dry_run)?,
     };
     Ok((engine, root, plan))
 }
@@ -112,7 +132,9 @@ fn not_a_project(engine: Option<Engine>) -> String {
         Some(Engine::Unity) => "that folder does not look like a Unity project (it has no Assets folder)".into(),
         Some(Engine::Unreal) => "that folder does not look like an Unreal project (it has no .uproject file)".into(),
         Some(Engine::Godot) => "that folder does not look like a Godot project (it has no project.godot)".into(),
-        None => "that folder is not a Unity, Unreal Engine or Godot project (no Assets folder, .uproject file or project.godot)".into(),
+        Some(Engine::Roblox) => "that folder does not look like a Roblox project (no default.project.json or .rbxl / .rbxlx place file)".into(),
+        Some(Engine::Fortnite) => "that folder does not look like a UEFN (Fortnite) project (it has no .uefnproject file)".into(),
+        None => "that folder is not a Unity, Unreal Engine, Godot, Roblox or UEFN project (no Assets folder, .uproject, project.godot, default.project.json / place file or .uefnproject)".into(),
     }
 }
 
@@ -144,9 +166,24 @@ mod tests {
         std::fs::create_dir_all(ue.join("Content/UI")).unwrap();
         assert_eq!(detect(&ue.join("Content/UI")), Some((Engine::Unreal, ue.clone())));
 
+        let rb = tmp("roblox");
+        std::fs::write(rb.join("default.project.json"), "{}").unwrap();
+        std::fs::create_dir_all(rb.join("src/client")).unwrap();
+        assert_eq!(detect(&rb.join("src/client")), Some((Engine::Roblox, rb.clone())));
+
+        let place = tmp("place");
+        std::fs::write(place.join("Game.rbxlx"), "<roblox/>").unwrap();
+        assert_eq!(detect(&place), Some((Engine::Roblox, place.clone())));
+
+        let fn_ = tmp("uefn");
+        std::fs::write(fn_.join("Island.uefnproject"), "{}").unwrap();
+        std::fs::write(fn_.join("Island.uproject"), "{}").unwrap();
+        std::fs::create_dir_all(fn_.join("Plugins/Island/Content")).unwrap();
+        assert_eq!(detect(&fn_.join("Plugins/Island/Content")), Some((Engine::Fortnite, fn_.clone())));
+
         let none = tmp("none");
         assert_eq!(detect(&none), None);
-        for d in [u, g, ue, none] {
+        for d in [u, g, ue, rb, place, fn_, none] {
             let _ = std::fs::remove_dir_all(d);
         }
     }
@@ -169,6 +206,8 @@ mod tests {
             assert_eq!(Engine::from_key(e.key()), Some(e));
         }
         assert_eq!(Engine::from_key("UE5"), Some(Engine::Unreal));
+        assert_eq!(Engine::from_key("UEFN"), Some(Engine::Fortnite));
+        assert_eq!(Engine::from_key("Rojo"), Some(Engine::Roblox));
         assert_eq!(Engine::from_key("cocos"), None);
     }
 

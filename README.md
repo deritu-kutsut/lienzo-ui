@@ -26,6 +26,7 @@
 - **Portrait and landscape layouts** in the same design, with a runtime switch in Unity.
 - **Export as image or PDF:** PNG, JPEG, WebP, BMP or PDF at any scale up to 16×, with a transparent background for PNG and WebP (Ctrl+Alt+E).
 - **Export to Unreal Engine and Godot:** the same Export button detects the engine from the folder you choose. Unreal Engine 5.8 gets a UMG Widget Blueprint through the free UI Canvas plugin (installed for you, re-imports on its own), see [docs/UNREAL.md](docs/UNREAL.md); Godot 4 gets a native scene of Control nodes and a GDScript view, no addon needed, see [docs/GODOT.md](docs/GODOT.md).
+- **Export to Roblox and Fortnite:** Roblox gets a ScreenGui (`.rbxmx`) with its Luau view, see [docs/ROBLOX.md](docs/ROBLOX.md); Fortnite (UEFN) gets Verse UI code (experimental), see [docs/FORTNITE.md](docs/FORTNITE.md).
 - **One-click export to Unity:** a uGUI prefab rebuilt automatically when the design changes, plus UXML/USS, an IMGUI script and typed *View* scripts for your game logic (your code is never overwritten).
 - **Pixel art mode:** nearest-neighbor images and whole-pixel positions in the editor; Canvas *Pixel Perfect* and Point-filtered, uncompressed sprites in Unity.
 - **Plugins:** add commands, exporters and templates with sandboxed Rhai scripts, no recompiling ([guide](docs/PLUGINS.md)).
@@ -99,7 +100,7 @@ Full list in the [changelog](CHANGELOG.md).
 
 1. Download `LienzoUI-windows.zip` from the [releases](../../releases/latest), unzip and run `lienzo-ui.exe`.
 2. Follow the tutorial, pick a template and edit it.
-3. Click **Export** (Ctrl+E) and choose your game project folder: Unity (the one that contains `Assets`), Unreal Engine (the one with the `.uproject`) or Godot (the one with `project.godot`).
+3. Click **Export** (Ctrl+E) and choose your game project folder: Unity (the one that contains `Assets`), Unreal Engine (the one with the `.uproject`), Godot (the one with `project.godot`), Roblox (`default.project.json` or a place file) or Fortnite (`.uefnproject`).
 4. **Unity:** the prefab appears in `Assets/EditorGUI/Prefabs` (menu **Tools › Lienzo UI**). **Unreal Engine:** the UI Canvas plugin creates `WBP_<Class>` in `/Game/UICanvas/Widgets` ([guide](docs/UNREAL.md)). **Godot:** open `res://lienzo_ui/<Class>/<Class>.tscn` ([guide](docs/GODOT.md)).
 
 Unity requirements: the *Unity UI* package (uGUI with TextMeshPro). Tested on Unity 6 (6000.3) with URP. Unreal Engine: 5.8 with a C++ toolchain to compile the plugin the first time. Godot: 4.x, checked with 4.7.2.
