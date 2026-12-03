@@ -1246,7 +1246,7 @@ Writes to Assets/EditorGUI: Editor/EditorGuiImporter.cs, Designs/{}.json, Sprite
 Design for the importers: Unity turns it into a prefab (Tools › Lienzo UI) and the Unreal UI Canvas plugin into a UMG Widget Blueprint.	インポーター用デザイン: Unity は prefab に変換し（Tools › Lienzo UI）、Unreal の UI Canvas プラグインは UMG Widget Blueprint に変換します。
 Godot 4 scene: Control nodes with anchors, styles and textures. No addon needed.	Godot 4 シーン: アンカー、スタイル、テクスチャ付きの Control ノード。アドオン不要。
 GDScript attached to the scene root: references to the named elements and the on-click actions.	シーンのルートにアタッチされる GDScript: 名前付き要素への参照とクリック時のアクションを含みます。
-for Unity, Unreal and Godot	Unity・Unreal・Godot 向け
+for Unity, Unreal, Godot and Roblox	Unity・Unreal・Godot・Roblox 向け
 Export as image or PDF…	画像または PDF として書き出す…
 Image…	画像…
 Export the design as PNG, JPEG, WebP, BMP or PDF (Ctrl+Alt+E)	デザインを PNG、JPEG、WebP、BMP、PDF で書き出します（Ctrl+Alt+E）
@@ -1264,9 +1264,25 @@ Exporting the picture…	画像を書き出しています…
 The picture would be too large. Lower the scale.	画像が大きすぎます。倍率を下げてください。
 The window is too small to export. Enlarge it and try again.	ウィンドウが小さすぎて書き出せません。大きくしてもう一度お試しください。
 More	その他
-Game project folder (Unity, Unreal Engine, Godot, Roblox or Fortnite)	ゲームプロジェクトフォルダー（Unity、Unreal Engine、Godot、Roblox、Fortnite）
 Exported to Roblox ({} files) in {} · in Studio, right-click StarterGui > Insert from File and pick the .rbxmx (with Rojo, sync it into StarterGui)	Roblox にエクスポートしました（{} ファイル）、出力先: {} · Studio で StarterGui を右クリックして Insert from File を選び、.rbxmx を選択してください（Rojo を使用する場合は StarterGui に同期してください）
 Exported to Fortnite ({} files) in {} · in UEFN, build Verse code and drag the new device from the Content Browser into your island	Fortnite にエクスポートしました（{} ファイル）、出力先: {} · UEFN で Verse コードをビルドし、Content Browser から新しいデバイスを島にドラッグしてください
 Writes to LienzoUI/{}: {}.rbxmx (a ScreenGui with its view module), {}View.client.luau for your code and the pictures. Insert the .rbxmx into StarterGui (or sync it with Rojo); upload the pictures and write their ids in images.luau.	LienzoUI/{} に {}.rbxmx（ビューモジュール付きの ScreenGui）、コード用の {}View.client.luau、画像を書き出します。.rbxmx を StarterGui に挿入し（または Rojo で同期し）、画像をアップロードして images.luau に ID を記入してください。
 Writes Verse UI code to Content/LienzoUI/{}: a view class that builds the design and a creative device for your code. Build Verse code in UEFN and drag the device into your island.	Content/LienzoUI/{} に Verse UI コードを書き出します: デザインを構築するビュークラスと、コード用のクリエイティブデバイスが含まれます。UEFN で Verse コードをビルドし、デバイスを島にドラッグしてください。
-Choose any Unity, Unreal Engine, Godot, Roblox or Fortnite (UEFN) project: the engine is detected from the folder.	Unity、Unreal Engine、Godot、Roblox、または Fortnite (UEFN) のプロジェクトを選択してください。フォルダーからエンジンを自動判定します。
+Import an image pack (ForgeGUI or any ZIP / folder of pictures)	画像パックをインポート（ForgeGUI または任意の ZIP / 画像フォルダー）
+{} pictures imported into your library	{} 件の画像をライブラリにインポートしました
+{} pictures imported, {} skipped ({})	{} 件の画像をインポート、{} 件をスキップ（{}）
+Could not import the pack: {}	パックをインポートできませんでした: {}
+Every picture of a ForgeGUI export (or any icon pack) goes into your library	ForgeGUI のエクスポート（または任意のアイコンパック）に含まれるすべての画像がライブラリに追加されます
+Import pack (ZIP)…	パックをインポート（ZIP）…
+Import folder…	フォルダーをインポート…
+Exported to RPG Maker MV ({} files) in {} · turn on the LienzoUI plugin in the Plugin Manager and open a design with the plugin command LienzoUI open <Name>	RPG Maker MV にエクスポートしました（{} ファイル）、出力先: {} · Plugin Manager で LienzoUI プラグインを有効にし、プラグインコマンド LienzoUI open <Name> でデザインを開いてください
+Writes data/lienzoui/{}.json, its events file, the pictures and the LienzoUI plugin. Turn the plugin on in the Plugin Manager and use the plugin command LienzoUI open {}.	data/lienzoui/{}.json、イベントファイル、画像、LienzoUI プラグインを書き出します。Plugin Manager でプラグインを有効にし、プラグインコマンド LienzoUI open {} を使用してください。
+Exported to Visual Novel Maker ({} files) in {} · open the project in the editor and call LienzoUI.open("Name") from a Script command	Visual Novel Maker にエクスポートしました（{} ファイル）、出力先: {} · エディターでプロジェクトを開き、Script コマンドから LienzoUI.open("Name") を呼び出してください
+Adds game scripts to the project (close it in the editor first): the design {}, its events script and the LienzoUI runtime. Call LienzoUI.open("{}") from a Script command.	プロジェクトにゲームスクリプトを追加します（先にエディターでプロジェクトを閉じてください）: デザイン {}、イベントスクリプト、LienzoUI ランタイム。Script コマンドから LienzoUI.open("{}") を呼び出してください。
+Texts	テキスト
+Fit text to its box (Roblox)	テキストをボックスに合わせる (Roblox)
+Roblox export: a text that gets longer, for example after translating it, shrinks to fit instead of being cut off.	Roblox エクスポート: 翻訳後などでテキストが長くなったとき、途中で切れずに収まるよう縮小されます。
+Game project folder (Unity, Unreal Engine, Godot, Roblox, Fortnite, RPG Maker MV, Visual Novel Maker or RPG in a Box)	ゲームプロジェクトフォルダー（Unity、Unreal Engine、Godot、Roblox、Fortnite、RPG Maker MV、Visual Novel Maker、RPG in a Box）
+Exported to RPG in a Box ({} files) in {} · reopen the project and show the widget with the Show Widget function	RPG in a Box にエクスポートしました（{} ファイル）、出力先: {} · プロジェクトを開き直し、Show Widget 関数でウィジェットを表示してください
+Writes the widget widgets/{}.scn (close the project first). Show it in a script with show_widget("{}").	ウィジェット widgets/{}.scn を書き出します（先にプロジェクトを閉じてください）。スクリプト内で show_widget("{}") を使って表示してください。
+Choose any Unity, Unreal Engine, Godot, Roblox, Fortnite, RPG Maker MV, Visual Novel Maker or RPG in a Box project: the engine is detected from the folder.	Unity、Unreal Engine、Godot、Roblox、Fortnite、RPG Maker MV、Visual Novel Maker、または RPG in a Box のプロジェクトを選択してください。フォルダーからエンジンを自動判定します。

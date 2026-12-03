@@ -98,6 +98,12 @@ A container cannot gain or lose a layout group (`None` ↔ `Horizontal` / `Verti
 time because its children would have to move into or out of `__layout`; in that case the exporter keeps the landscape
 arrangement and prints a warning.
 
+## Longer texts (translations)
+
+Texts wrap inside their box and keep the design font size. Turn on **Fit text to its box (Roblox)** in the canvas
+settings (or `fit_text` with the MCP tool `adjust_design`) and export again: each text gets `TextScaled` with a
+`UITextSizeConstraint` whose largest size is the design size, scaled with the canvas, so a longer text shrinks to fit.
+
 ## Known limitations
 
 - **Pictures require manual upload:** Roblox only displays uploaded assets. Pictures are copied to `images/` and listed

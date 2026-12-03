@@ -487,6 +487,13 @@ impl<'a> Builder<'a> {
         if size > MAX_TEXT_SIZE {
             self.clamped_text = true;
         }
+        if self.ctx.doc.canvas.fit_text {
+            // the design size is the largest: a longer text shrinks until it fits its box
+            let max = size.min(MAX_TEXT_SIZE) as i64;
+            let mut limit = Item::new("UITextSizeConstraint", "__fit");
+            limit.i("MaxTextSize", max).i("MinTextSize", max.min(8));
+            it.b("TextScaled", true).kid(limit);
+        }
         it.font(font_family(&e.font), e.bold, e.italic)
             .f("TextSize", size.min(MAX_TEXT_SIZE))
             .color("TextColor3", e.text_color)
@@ -834,7 +841,7 @@ fn sibling_names(ctx: &ExportCtx, doc: &Doc) -> HashMap<u64, String> {
         if !seen.insert(parent) {
             continue;
         }
-        let mut used: HashSet<String> = ["__layout", "__text", "__corner", "__stroke", "__padding", "__gradient", "__box", "__track", "__knob", "__arrow"].iter().map(|s| s.to_string()).collect();
+        let mut used: HashSet<String> = ["__layout", "__text", "__corner", "__stroke", "__padding", "__gradient", "__box", "__track", "__knob", "__arrow", "__fit"].iter().map(|s| s.to_string()).collect();
         for &id in ctx.children(parent) {
             let Some(e) = ctx.get(id) else { continue };
             let raw = unames.get(&id).cloned().unwrap_or_else(|| e.name.clone());
@@ -1148,6 +1155,7 @@ function ViewBase:_fit()
 		local s = math.exp((1 - match) * math.log(screen.X / size.X) + match * math.log(screen.Y / size.Y))
 		scale.Scale = s
 		canvas.Size = UDim2.fromOffset(screen.X / s, screen.Y / s)
+		self:_textLimits(s)
 	end
 	self.Gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(fit)
 	fit()
@@ -1171,6 +1179,11 @@ function ViewBase:_orient(portrait)
 				layout[name] = value
 			end
 			layout.Parent = node
+		elseif node:IsA("UITextSizeConstraint") then
+			-- the design size; _textLimits scales it
+			if state.props.MaxTextSize then
+				node:SetAttribute("Design", state.props.MaxTextSize)
+			end
 		else
 			for name, value in state.props do
 				node[name] = value
@@ -1179,6 +1192,23 @@ function ViewBase:_orient(portrait)
 	end
 	for i, slider in self._sliders do
 		slider.setHeight(if portrait then PORTRAIT.sliderHeights[i] else SLIDERS[i].height)
+	end
+end
+
+-- Roblox measures the limits of scaled texts in screen pixels, not in the pixels of the scaled canvas.
+function ViewBase:_textLimits(scale)
+	for _, limit in self.Canvas:GetDescendants() do
+		if limit:IsA("UITextSizeConstraint") and limit.Name == "__fit" then
+			local design = limit:GetAttribute("Design")
+			if design == nil then
+				design = limit.MaxTextSize
+				limit:SetAttribute("Design", design)
+			end
+			local largest = math.clamp(math.floor(design * scale + 0.5), 1, 100)
+			limit.MinTextSize = 1
+			limit.MaxTextSize = largest
+			limit.MinTextSize = math.clamp(math.floor(math.min(design, 8) * scale), 1, largest)
+		end
 	end
 end
 

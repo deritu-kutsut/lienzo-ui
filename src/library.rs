@@ -436,6 +436,119 @@ fn import_file(src: &Path, dir: &Path) -> Result<String, String> {
     Ok(name)
 }
 
+/// Limits of an image pack (a ZIP or a folder), so a damaged or hostile one cannot fill the disk.
+const PACK_MAX_FILES: usize = 500;
+const PACK_MAX_FILE: u64 = 20 * 1024 * 1024;
+const PACK_MAX_TOTAL: u64 = 300 * 1024 * 1024;
+
+/// The pictures an import brought in, and the ones it left out.
+#[derive(Debug, Default)]
+pub struct PackReport {
+    /// File names in the library.
+    pub added: Vec<String>,
+    /// "<name>: <reason>"
+    pub skipped: Vec<String>,
+}
+
+/// The pictures (name, bytes) of a ZIP file or of a folder, within the pack limits.
+fn pack_pictures(src: &Path, skipped: &mut Vec<String>) -> Result<Vec<(String, Vec<u8>)>, String> {
+    use std::io::Read;
+    let is_picture = |name: &str| IMAGE_EXTS.contains(&ext_of(Path::new(name)).as_str());
+    let mut out: Vec<(String, Vec<u8>)> = Vec::new();
+    let mut total = 0u64;
+    let mut take = |name: String, size: u64, read: &mut dyn Read, skipped: &mut Vec<String>| {
+        if out.len() >= PACK_MAX_FILES {
+            skipped.push(format!("{}: more than {} pictures", name, PACK_MAX_FILES));
+            return;
+        }
+        let mut bytes = Vec::new();
+        if size > PACK_MAX_FILE || read.take(PACK_MAX_FILE + 1).read_to_end(&mut bytes).is_err() || bytes.len() as u64 > PACK_MAX_FILE {
+            skipped.push(format!("{}: unreadable or too large", name));
+            return;
+        }
+        if total + bytes.len() as u64 > PACK_MAX_TOTAL {
+            skipped.push(format!("{}: the pack is too large", name));
+            return;
+        }
+        total += bytes.len() as u64;
+        out.push((name, bytes));
+    };
+    if src.is_dir() {
+        let mut stack = vec![(src.to_path_buf(), 0)];
+        let mut files = Vec::new();
+        while let Some((dir, depth)) = stack.pop() {
+            for entry in std::fs::read_dir(&dir).map_err(|e| e.to_string())?.flatten() {
+                // links are not followed: a pack only brings what is inside its folder
+                let Ok(kind) = entry.file_type() else { continue };
+                if kind.is_dir() && depth < 6 {
+                    stack.push((entry.path(), depth + 1));
+                } else if kind.is_file() && is_picture(&entry.file_name().to_string_lossy()) {
+                    files.push(entry.path());
+                }
+            }
+        }
+        files.sort();
+        for p in files {
+            let name = p.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
+            match std::fs::File::open(&p) {
+                Ok(mut f) => {
+                    let size = f.metadata().map(|m| m.len()).unwrap_or(0);
+                    take(name, size, &mut f, skipped);
+                }
+                Err(e) => skipped.push(format!("{}: {}", name, e)),
+            }
+        }
+    } else {
+        let file = std::fs::File::open(src).map_err(|e| e.to_string())?;
+        let mut zip = zip::ZipArchive::new(file).map_err(|_| "not a valid ZIP file".to_string())?;
+        for i in 0..zip.len() {
+            let Ok(mut entry) = zip.by_index(i) else {
+                skipped.push(format!("entry {}: cannot be read", i));
+                continue;
+            };
+            // only the last part of the name is used: an entry can never write outside the library
+            let Ok(full) = entry.name().map(|n| n.to_string()) else { continue };
+            let name = full.rsplit(['/', '\\']).next().unwrap_or("").to_string();
+            if entry.is_dir() || name.starts_with('.') || full.starts_with("__MACOSX") || !is_picture(&name) {
+                continue;
+            }
+            let size = entry.size();
+            take(name, size, &mut entry, skipped);
+        }
+    }
+    Ok(out)
+}
+
+/// Copies the pictures of a pack into `dir`. A picture that is already there (same name and bytes) is not duplicated.
+fn import_pack_into(src: &Path, dir: &Path) -> Result<PackReport, String> {
+    let mut report = PackReport::default();
+    let pictures = pack_pictures(src, &mut report.skipped)?;
+    if pictures.is_empty() {
+        return Err("there are no pictures in that pack".into());
+    }
+    std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
+    for (name, bytes) in pictures {
+        let readable = image::ImageReader::new(std::io::Cursor::new(bytes.as_slice())).with_guessed_format().ok().and_then(|r| r.into_dimensions().ok());
+        if readable.is_none() {
+            report.skipped.push(format!("{}: not a readable picture", name));
+            continue;
+        }
+        let p = Path::new(&name);
+        let stem = p.file_stem().and_then(|s| s.to_str()).unwrap_or("image");
+        let ext = ext_of(p);
+        // the name the library would give it, without the "(2)" of a clash
+        let plain = unique_name(&dir.join("__no_such_folder__"), stem, &ext);
+        if std::fs::read(dir.join(&plain)).map(|old| old == bytes).unwrap_or(false) {
+            report.added.push(plain);
+            continue;
+        }
+        let file = unique_name(dir, stem, &ext);
+        std::fs::write(dir.join(&file), &bytes).map_err(|e| e.to_string())?;
+        report.added.push(file);
+    }
+    Ok(report)
+}
+
 pub fn image_size(path: &Path) -> Option<(u32, u32)> {
     image::image_dimensions(path).ok()
 }
@@ -488,6 +601,13 @@ impl Library {
         let name = import_file(src, &images_dir())?;
         self.refresh();
         Ok(name)
+    }
+
+    /// Import every picture of a ZIP file or folder (a ForgeGUI export, an icon pack...) into the library.
+    pub fn add_pack(&mut self, src: &Path) -> Result<PackReport, String> {
+        let r = import_pack_into(src, &images_dir())?;
+        self.refresh();
+        Ok(r)
     }
 
     /// Upload an element: an image file becomes an image element, a .json file is a saved element.
@@ -1046,5 +1166,39 @@ mod tests {
         *DESIGN_FOLDER.lock().unwrap() = None;
         crate::render::clear_texture_cache();
         let _ = std::fs::remove_dir_all(&dir);
+    }
+}
+
+#[cfg(test)]
+mod pack_import_tests {
+    use super::*;
+    use std::io::Write;
+
+    #[test]
+    fn a_pack_brings_only_pictures_and_stays_in_the_library() {
+        let root = std::env::temp_dir().join(format!("lienzo_imgpack_{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let lib = root.join("lib");
+        std::fs::create_dir_all(&root).unwrap();
+        let mut png = Vec::new();
+        image::RgbaImage::new(4, 4).write_to(&mut std::io::Cursor::new(&mut png), image::ImageFormat::Png).unwrap();
+        let path = root.join("pack.zip");
+        let mut z = zip::ZipWriter::new(std::fs::File::create(&path).unwrap());
+        for (name, bytes) in [("icons/coin.png", png.as_slice()), ("../../evil.png", png.as_slice()), ("notes.txt", b"hi".as_slice()), ("broken.png", b"no".as_slice()), ("a?.png", png.as_slice())] {
+            z.start_file(name, zip::write::SimpleFileOptions::default()).unwrap();
+            z.write_all(bytes).unwrap();
+        }
+        z.finish().unwrap();
+        let r = import_pack_into(&path, &lib).unwrap();
+        assert_eq!(r.added, ["coin.png", "evil.png", "a_.png"]);
+        assert_eq!(r.skipped.len(), 1, "{:?}", r.skipped);
+        assert!(lib.join("evil.png").is_file() && !root.join("evil.png").exists());
+        // importing again does not duplicate, and a folder works like a ZIP
+        assert_eq!(import_pack_into(&path, &lib).unwrap().added, ["coin.png", "evil.png", "a_.png"]);
+        assert_eq!(std::fs::read_dir(&lib).unwrap().count(), 3);
+        let again = import_pack_into(&lib, &root.join("lib2")).unwrap();
+        assert_eq!(again.added.len(), 3);
+        assert!(import_pack_into(&root.join("missing.zip"), &lib).is_err());
+        let _ = std::fs::remove_dir_all(root);
     }
 }

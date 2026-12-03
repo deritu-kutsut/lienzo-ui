@@ -25,6 +25,8 @@
 | `add_element` | Adds an element (Image, Text, Button…), optionally inside another one; images by absolute path to a PNG/JPG. |
 | `duplicate_element` | Copies an element with its children (to add buttons or checkboxes with the same style). |
 | `delete_element` | Deletes an element and its children. |
+| `import_images` | Copies every picture of a ZIP file or folder into the image library (see [FORGEGUI.md](FORGEGUI.md)). Parameter: `source`. |
+| `set_roblox_image_ids` | Writes uploaded Roblox asset ids into `LienzoUI/<design>/images.luau`. Parameters: `project`, `design`, `ids`. |
 | `screenshot` | PNG of the design open in the editor. |
 | `export_project` | Exports to a Unity, Unreal Engine, Godot, Roblox or UEFN project; the engine is detected from the folder (`engine` forces it). With `dry_run: true` it only lists what it would write. |
 | `export_unity` | Exports to a Unity project (writes to `Assets/EditorGUI`). Kept for older clients; same as `export_project` with `engine: "unity"`. |
@@ -34,12 +36,12 @@ Parameters (all tools take `file`, the design name without folders; `.editorgui.
 | Tool | Parameters |
 |---|---|
 | `create_design` | `file`, `template` (number), `title` (optional) |
-| `adjust_design` | `file`, `title`, `pixel_art`, `background` (`"#RRGGBB"`), `match` (0-1) |
+| `adjust_design` | `file`, `title`, `pixel_art`, `background` (`"#RRGGBB"`), `match` (0-1), `fit_text` (Roblox) |
 | `modify_element` | `file`, `element` (name or id), `changes` (object: `text`, `x`, `y`, `w`, `h`, `fill`, `text_color`, `font_size`, `visible`, `image`…) |
 | `add_element` | `file`, `type`, `name`, `x`, `y`, `w`, `h`, optional `parent` (name or id), `text`, `image`, `color` |
 | `duplicate_element` | `file`, `element`, `new_name`, optional `dx`, `dy`, `text` |
 | `delete_element` | `file`, `element` |
-| `export_project` | `file`, `project` (folder of the Unity, Unreal Engine, Godot, Roblox or UEFN project), optional `engine` (`unity`, `unreal`, `godot`, `roblox`, `fortnite`), `dry_run` |
+| `export_project` | `file`, `project` (folder of the Unity, Unreal Engine, Godot, Roblox or UEFN project), optional `engine` (`unity`, `unreal`, `godot`, `roblox`, `fortnite`, `rpgmaker`, `vnmaker`, `rpginabox`), `dry_run` |
 | `export_unity` | `file`, `unity_project` (the folder that contains `Assets`; a relative path is resolved first and the app receives the absolute one; network (UNC) paths are refused), optional `dry_run` (boolean: write nothing and list each file as `new`, `update`, `same` or `remove`, so a person can review the export before it happens; from the command line: `--export <project> --dry-run`) |
 
 Values are checked with the same types and ranges everywhere (`x`, `y` within ±1,000,000; `w`, `h` greater than 0; `opacity` 0-1…): texts must be text (never converted from numbers), `parent` and `element` are a name or an id, `dx` and `dy` finite numbers. An `image` must be an absolute path to an existing PNG/JPG; UNC paths (`\\server\share`) are refused. If the app does not answer in time, `review_design`, `screenshot`, `create_design` and `export_unity` return an error instead of an empty result. `create_design` validates its arguments (including the title) before starting the app or creating the file.

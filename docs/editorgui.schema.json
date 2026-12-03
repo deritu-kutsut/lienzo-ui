@@ -65,6 +65,9 @@
         "embed": {
           "type": "boolean"
         },
+        "fit_text": {
+          "type": "boolean"
+        },
         "plane_distance": {
           "type": "number",
           "minimum": 0.01,

@@ -12,11 +12,14 @@ pub enum Engine {
     Godot,
     Roblox,
     Fortnite,
+    RpgMakerMv,
+    VisualNovelMaker,
+    RpgInABox,
 }
 
 impl Engine {
     #[cfg_attr(not(test), allow(dead_code))]
-    pub const ALL: [Engine; 5] = [Engine::Unity, Engine::Unreal, Engine::Godot, Engine::Roblox, Engine::Fortnite];
+    pub const ALL: [Engine; 8] = [Engine::Unity, Engine::Unreal, Engine::Godot, Engine::Roblox, Engine::Fortnite, Engine::RpgMakerMv, Engine::VisualNovelMaker, Engine::RpgInABox];
 
     /// Name shown to the user.
     pub fn label(self) -> &'static str {
@@ -26,6 +29,9 @@ impl Engine {
             Engine::Godot => "Godot",
             Engine::Roblox => "Roblox",
             Engine::Fortnite => "Fortnite (UEFN, experimental)",
+            Engine::RpgMakerMv => "RPG Maker MV",
+            Engine::VisualNovelMaker => "Visual Novel Maker",
+            Engine::RpgInABox => "RPG in a Box",
         }
     }
 
@@ -38,6 +44,9 @@ impl Engine {
             Engine::Godot => "godot",
             Engine::Roblox => "roblox",
             Engine::Fortnite => "fortnite",
+            Engine::RpgMakerMv => "rpgmaker",
+            Engine::VisualNovelMaker => "vnmaker",
+            Engine::RpgInABox => "rpginabox",
         }
     }
 
@@ -48,6 +57,9 @@ impl Engine {
             "godot" | "godot4" => Some(Engine::Godot),
             "roblox" | "rojo" => Some(Engine::Roblox),
             "fortnite" | "uefn" | "verse" => Some(Engine::Fortnite),
+            "rpgmaker" | "rpgmakermv" | "rpgmaker-mv" | "mv" => Some(Engine::RpgMakerMv),
+            "vnmaker" | "vnm" | "visualnovelmaker" | "visual-novel-maker" => Some(Engine::VisualNovelMaker),
+            "rpginabox" | "rpg-in-a-box" | "riab" => Some(Engine::RpgInABox),
             _ => None,
         }
     }
@@ -60,6 +72,9 @@ impl Engine {
             Engine::Godot => super::godot::GODOT_ROOT,
             Engine::Roblox => super::roblox::ROBLOX_ROOT,
             Engine::Fortnite => super::fortnite::FORTNITE_FOLDER,
+            Engine::RpgMakerMv => super::rpgmaker::MV_DATA,
+            Engine::VisualNovelMaker => super::vnmaker::VNM_DATA,
+            Engine::RpgInABox => super::riab::RIAB_WIDGETS,
         }
     }
 
@@ -71,6 +86,9 @@ impl Engine {
             Engine::Godot => super::godot::find_godot_root(dir),
             Engine::Roblox => super::roblox::find_roblox_root(dir),
             Engine::Fortnite => super::fortnite::find_uefn_root(dir),
+            Engine::RpgMakerMv => super::rpgmaker::find_mv_root(dir),
+            Engine::VisualNovelMaker => super::vnmaker::find_vnm_root(dir),
+            Engine::RpgInABox => super::riab::find_riab_root(dir),
         }
     }
 }
@@ -82,6 +100,9 @@ fn is_root(engine: Engine, d: &Path) -> bool {
         Engine::Godot => d.join("project.godot").is_file(),
         Engine::Roblox => super::roblox::is_roblox_root(d),
         Engine::Fortnite => super::fortnite::is_uefn_root(d),
+        Engine::RpgMakerMv => super::rpgmaker::is_mv_root(d),
+        Engine::VisualNovelMaker => super::vnmaker::is_vnm_root(d),
+        Engine::RpgInABox => super::riab::is_riab_root(d),
         Engine::Unreal => std::fs::read_dir(d)
             .map(|rd| rd.flatten().any(|f| f.path().is_file() && f.path().extension().map(|x| x.eq_ignore_ascii_case("uproject")).unwrap_or(false)))
             .unwrap_or(false),
@@ -97,7 +118,7 @@ pub fn detect(dir: &Path) -> Option<(Engine, PathBuf)> {
             return Some((Engine::Roblox, d.to_path_buf()));
         }
         // a UEFN project also has Unreal-like folders: it is checked before Unreal
-        for engine in [Engine::Godot, Engine::Fortnite, Engine::Unreal, Engine::Roblox, Engine::Unity] {
+        for engine in [Engine::Godot, Engine::RpgMakerMv, Engine::VisualNovelMaker, Engine::RpgInABox, Engine::Fortnite, Engine::Unreal, Engine::Roblox, Engine::Unity] {
             if is_root(engine, d) {
                 return Some((engine, d.to_path_buf()));
             }
@@ -123,6 +144,9 @@ pub fn write_package_plan(doc: &Doc, dir: &Path, engine: Option<Engine>, dry_run
         Engine::Godot => super::godot::write_godot_package_plan(doc, &root, dry_run)?,
         Engine::Roblox => super::roblox::write_roblox_package_plan(doc, &root, dry_run)?,
         Engine::Fortnite => super::fortnite::write_fortnite_package_plan(doc, &root, dry_run)?,
+        Engine::RpgMakerMv => super::rpgmaker::write_mv_package_plan(doc, &root, dry_run)?,
+        Engine::VisualNovelMaker => super::vnmaker::write_vnm_package_plan(doc, &root, dry_run)?,
+        Engine::RpgInABox => super::riab::write_riab_package_plan(doc, &root, dry_run)?,
     };
     Ok((engine, root, plan))
 }
@@ -134,7 +158,10 @@ fn not_a_project(engine: Option<Engine>) -> String {
         Some(Engine::Godot) => "that folder does not look like a Godot project (it has no project.godot)".into(),
         Some(Engine::Roblox) => "that folder does not look like a Roblox project (no default.project.json or .rbxl / .rbxlx place file)".into(),
         Some(Engine::Fortnite) => "that folder does not look like a UEFN (Fortnite) project (it has no .uefnproject file)".into(),
-        None => "that folder is not a Unity, Unreal Engine, Godot, Roblox or UEFN project (no Assets folder, .uproject, project.godot, default.project.json / place file or .uefnproject)".into(),
+        Some(Engine::RpgMakerMv) => "that folder does not look like an RPG Maker MV project (it has no Game.rpgproject)".into(),
+        Some(Engine::VisualNovelMaker) => "that folder does not look like a Visual Novel Maker project (no .vnproject file and data/SUMMARIES.json)".into(),
+        Some(Engine::RpgInABox) => "that folder does not look like an RPG in a Box project (no game.config with a maps or widgets folder)".into(),
+        None => "that folder is not a Unity, Unreal Engine, Godot, Roblox, UEFN, RPG Maker MV, Visual Novel Maker or RPG in a Box project (no Assets folder, .uproject, project.godot, default.project.json / place file, .uefnproject, Game.rpgproject, .vnproject or game.config)".into(),
     }
 }
 

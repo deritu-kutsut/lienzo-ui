@@ -53,6 +53,7 @@ No `next_id` (becomes 3), no `canvas_match` (0.5); `fill`, `font_size`... take t
 | `sort_order` | integer | 0 | `Canvas.sortingOrder`, clamped to -32768..32767. |
 | `safe_area` | bool | false | Apply the device safe area to the root. |
 | `embed` | bool | false | Export without its own Canvas / CanvasScaler: the root is a plain RectTransform meant to live under the game's canvas. |
+| `fit_text` | bool | false | Roblox export: texts shrink to fit their box (`TextScaled` limited to the design size). |
 | `plane_distance` | number | 100 | `Canvas.planeDistance` (ScreenSpaceCamera), clamped 0.01..100000. |
 
 ### UnitySettings (`unity`)

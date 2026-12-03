@@ -2,6 +2,18 @@
 
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [SemVer](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- **Export to RPG in a Box:** the design becomes a widget (`widgets/<id>.scn`) with the program's own text, button, text field and bar elements; panels and pictures are drawn into images. Show it with `show_widget("<id>")`. Verified with the RPG in a Box engine, not yet inside its Widget Editor. Guide: [docs/RPGINABOX.md](docs/RPGINABOX.md).
+- **Fit text to its box (Roblox):** a new canvas option (and `fit_text` in the MCP `adjust_design` tool) makes texts that get longer, for example after translating them, shrink to fit.
+- **Export to Visual Novel Maker:** adds game scripts to the project (closed in its editor): the runtime, the design and your events script. Show it with `LienzoUI.open("Name")` from a Script command; controls bind to global variables, switches and common events. After exporting, edit any script and save in the VNM editor so it rebuilds the game. Guide: [docs/VNMAKER.md](docs/VNMAKER.md).
+- **Export to RPG Maker MV:** the Export button, the command line (`--engine rpgmaker`) and the MCP server accept an MV project. Lienzo UI writes the design to `data/lienzoui/`, the pictures and fonts, and the `LienzoUI` plugin, which shows it as a menu screen or a map HUD with mouse, touch and keyboard. Your `<Name>.events.json` binds controls to common events, switches, variables or scripts and is never overwritten. Guide: [docs/RPGMAKER.md](docs/RPGMAKER.md).
+- **ForgeGUI and image packs:** **Import pack (ZIP)…** / **Import folder…** in the Images panel (and `--import-images`) copy every picture of a ForgeGUI export or any icon pack into your library. New MCP tools `import_images` and `set_roblox_image_ids`. Guide: [docs/FORGEGUI.md](docs/FORGEGUI.md).
+
+### Fixed
+- The subtitle under the app name now mentions Roblox.
+
 ## [1.11.0] - 2026-12-03
 
 Export to Roblox, plus an experimental export to Fortnite.

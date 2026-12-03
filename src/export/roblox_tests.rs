@@ -197,3 +197,15 @@ fn the_portrait_layout_becomes_a_switch_table() {
         assert!(m.contains("portrait = { props = {"), "template {}", i);
     }
 }
+
+#[test]
+fn texts_can_shrink_to_fit_their_box() {
+    let mut doc = template(3, 1920.0, 1080.0);
+    assert!(!rbxmx(&doc).contains("class=\"UITextSizeConstraint\""));
+    doc.canvas.fit_text = true;
+    let m = rbxmx(&doc);
+    assert!(count(&m, "class=\"UITextSizeConstraint\"") > 3);
+    assert!(m.contains("<bool name=\"TextScaled\">true</bool>"));
+    let back = crate::model::Doc::from_json_str(&serde_json::to_string(&doc).unwrap()).unwrap();
+    assert!(back.canvas.fit_text);
+}

@@ -1246,7 +1246,7 @@ Writes to Assets/EditorGUI: Editor/EditorGuiImporter.cs, Designs/{}.json, Sprite
 Design for the importers: Unity turns it into a prefab (Tools › Lienzo UI) and the Unreal UI Canvas plugin into a UMG Widget Blueprint.	Design für die Importer: Unity wandelt es in ein prefab um (Tools › Lienzo UI) und das Unreal-Plugin UI Canvas in ein UMG Widget Blueprint.
 Godot 4 scene: Control nodes with anchors, styles and textures. No addon needed.	Godot 4-Szene: Control-Nodes mit Anchors, Styles und Texturen. Kein Add-on erforderlich.
 GDScript attached to the scene root: references to the named elements and the on-click actions.	An die Szenenwurzel angehängtes GDScript: Referenzen auf benannte Elemente und Klick-Aktionen.
-for Unity, Unreal and Godot	für Unity, Unreal und Godot
+for Unity, Unreal, Godot and Roblox	für Unity, Unreal, Godot und Roblox
 Export as image or PDF…	Als Bild oder PDF exportieren…
 Image…	Bild…
 Export the design as PNG, JPEG, WebP, BMP or PDF (Ctrl+Alt+E)	Exportiert das Design als PNG, JPEG, WebP, BMP oder PDF (Strg+Alt+E)
@@ -1264,9 +1264,25 @@ Exporting the picture…	Bild wird exportiert…
 The picture would be too large. Lower the scale.	Das Bild wäre zu groß. Maßstab verringern.
 The window is too small to export. Enlarge it and try again.	Das Fenster ist zu klein zum Exportieren. Vergrößern Sie es und versuchen Sie es erneut.
 More	Mehr
-Game project folder (Unity, Unreal Engine, Godot, Roblox or Fortnite)	Spielprojekt-Ordner (Unity, Unreal Engine, Godot, Roblox oder Fortnite)
 Exported to Roblox ({} files) in {} · in Studio, right-click StarterGui > Insert from File and pick the .rbxmx (with Rojo, sync it into StarterGui)	Nach Roblox exportiert ({} Dateien) in {} · klicken Sie in Studio mit der rechten Maustaste auf StarterGui > Insert from File und wählen Sie die .rbxmx aus (synchronisieren Sie sie mit Rojo in StarterGui)
 Exported to Fortnite ({} files) in {} · in UEFN, build Verse code and drag the new device from the Content Browser into your island	Nach Fortnite exportiert ({} Dateien) in {} · erstellen Sie in UEFN den Verse-Code und ziehen Sie das neue Gerät aus dem Content Browser auf Ihre Insel
 Writes to LienzoUI/{}: {}.rbxmx (a ScreenGui with its view module), {}View.client.luau for your code and the pictures. Insert the .rbxmx into StarterGui (or sync it with Rojo); upload the pictures and write their ids in images.luau.	Schreibt nach LienzoUI/{}: {}.rbxmx (ein ScreenGui mit seinem View-Modul), {}View.client.luau für Ihren Code und die Bilder. Fügen Sie die .rbxmx in StarterGui ein (oder synchronisieren Sie sie mit Rojo); laden Sie die Bilder hoch und tragen Sie deren IDs in images.luau ein.
 Writes Verse UI code to Content/LienzoUI/{}: a view class that builds the design and a creative device for your code. Build Verse code in UEFN and drag the device into your island.	Schreibt Verse-UI-Code nach Content/LienzoUI/{}: eine View-Klasse, die das Design aufbaut, und ein Creative-Gerät für Ihren Code. Erstellen Sie den Verse-Code in UEFN und ziehen Sie das Gerät auf Ihre Insel.
-Choose any Unity, Unreal Engine, Godot, Roblox or Fortnite (UEFN) project: the engine is detected from the folder.	Wählen Sie ein beliebiges Unity-, Unreal Engine-, Godot-, Roblox- oder Fortnite-Projekt (UEFN): Die Engine wird anhand des Ordners erkannt.
+Import an image pack (ForgeGUI or any ZIP / folder of pictures)	Bildpaket importieren (ForgeGUI oder beliebiges ZIP / Ordner mit Bildern)
+{} pictures imported into your library	{} Bilder in deine Bibliothek importiert
+{} pictures imported, {} skipped ({})	{} Bilder importiert, {} übersprungen ({})
+Could not import the pack: {}	Paket konnte nicht importiert werden: {}
+Every picture of a ForgeGUI export (or any icon pack) goes into your library	Jedes Bild aus einem ForgeGUI-Export (oder einem beliebigen Symbolpaket) kommt in deine Bibliothek
+Import pack (ZIP)…	Paket importieren (ZIP)…
+Import folder…	Ordner importieren…
+Exported to RPG Maker MV ({} files) in {} · turn on the LienzoUI plugin in the Plugin Manager and open a design with the plugin command LienzoUI open <Name>	Nach RPG Maker MV exportiert ({} Dateien) in {} · aktivieren Sie das Plugin LienzoUI im Plugin Manager und öffnen Sie ein Design mit dem Plugin-Befehl LienzoUI open <Name>
+Writes data/lienzoui/{}.json, its events file, the pictures and the LienzoUI plugin. Turn the plugin on in the Plugin Manager and use the plugin command LienzoUI open {}.	Schreibt data/lienzoui/{}.json, die zugehörige Ereignisdatei, die Bilder und das Plugin LienzoUI. Aktivieren Sie das Plugin im Plugin Manager und verwenden Sie den Plugin-Befehl LienzoUI open {}.
+Exported to Visual Novel Maker ({} files) in {} · open the project in the editor and call LienzoUI.open("Name") from a Script command	Nach Visual Novel Maker exportiert ({} Dateien) in {} · öffnen Sie das Projekt im Editor und rufen Sie LienzoUI.open("Name") über einen Script-Befehl auf
+Adds game scripts to the project (close it in the editor first): the design {}, its events script and the LienzoUI runtime. Call LienzoUI.open("{}") from a Script command.	Fügt dem Projekt Spielskripte hinzu (schließen Sie es zuerst im Editor): das Design {}, das zugehörige Ereignisskript und die Runtime von LienzoUI. Rufen Sie LienzoUI.open("{}") über einen Script-Befehl auf.
+Texts	Texte
+Fit text to its box (Roblox)	Text an sein Feld anpassen (Roblox)
+Roblox export: a text that gets longer, for example after translating it, shrinks to fit instead of being cut off.	Roblox-Export: Ein Text, der länger wird, zum Beispiel nach dem Übersetzen, wird verkleinert, damit er hineinpasst, statt abgeschnitten zu werden.
+Game project folder (Unity, Unreal Engine, Godot, Roblox, Fortnite, RPG Maker MV, Visual Novel Maker or RPG in a Box)	Spielprojekt-Ordner (Unity, Unreal Engine, Godot, Roblox, Fortnite, RPG Maker MV, Visual Novel Maker oder RPG in a Box)
+Exported to RPG in a Box ({} files) in {} · reopen the project and show the widget with the Show Widget function	Nach RPG in a Box exportiert ({} Dateien) in {} · öffnen Sie das Projekt erneut und zeigen Sie das Widget mit der Funktion Show Widget an
+Writes the widget widgets/{}.scn (close the project first). Show it in a script with show_widget("{}").	Schreibt das Widget widgets/{}.scn (schließen Sie das Projekt zuerst). Zeigen Sie es in einem Skript mit show_widget("{}") an.
+Choose any Unity, Unreal Engine, Godot, Roblox, Fortnite, RPG Maker MV, Visual Novel Maker or RPG in a Box project: the engine is detected from the folder.	Wählen Sie ein beliebiges Projekt für Unity, Unreal Engine, Godot, Roblox, Fortnite, RPG Maker MV, Visual Novel Maker oder RPG in a Box: Die Engine wird anhand des Ordners erkannt.

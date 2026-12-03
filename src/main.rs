@@ -226,9 +226,10 @@ fn headless(args: &[String]) -> Option<i32> {
         println!("  --open <file> | --template <n>     choose the design for the options below");
         println!("  --review                           review the design (legibility, contrast, touch size)");
         println!("  --save <file>                      save the design as a project");
-        println!("  --export <game project>            export to a Unity, Unreal, Godot, Roblox or UEFN project (the engine is detected;");
-        println!("                                     --engine unity|unreal|godot|roblox|fortnite forces it; --dry-run lists what it would write, without writing)");
+        println!("  --export <game project>            export to a Unity, Unreal, Godot, Roblox, UEFN, MV, VNM or RPG in a Box project;");
+        println!("                                     --engine unity|unreal|godot|roblox|fortnite|rpgmaker|vnmaker|rpginabox; --dry-run lists what it would write, without writing)");
         println!("  --import-unity <file>              import a Unity prefab or Designs/*.json");
+        println!("  --import-images <zip|folder>       copy the pictures of a pack (e.g. a ForgeGUI export) into the library");
         println!("  --import-unity-project <p> --out <folder>   convert every UI prefab of a project");
         println!("  --version, --help                  these messages");
         println!("Full reference: docs/MCP.md and README.md");
@@ -297,6 +298,20 @@ fn headless(args: &[String]) -> Option<i32> {
     }
     let export = arg_after(args, "--export");
     let save = arg_after(args, "--save");
+    if let Some(src) = arg_after(args, "--import-images") {
+        let mut lib = library::Library::default();
+        return Some(match lib.add_pack(std::path::Path::new(src)) {
+            Ok(r) => {
+                r.added.iter().for_each(|f| println!("{}\t{}", f, library::images_dir().join(f).display()));
+                r.skipped.iter().for_each(|s| eprintln!("skipped {}", s));
+                0
+            }
+            Err(e) => {
+                eprintln!("Could not import the pack: {}", e);
+                1
+            }
+        });
+    }
     let importing = args.iter().any(|a| a == "--import-unity");
     if export.is_none() && save.is_none() && !importing {
         return None;
@@ -343,7 +358,8 @@ const VALUE_FLAGS: &[(&str, &str)] = &[
     ("--open", "--open <file.editorgui.json>"),
     ("--save", "--save <file.editorgui.json>"),
     ("--export", "--export <Unity, Unreal Engine, Godot, Roblox or UEFN project folder>"),
-    ("--engine", "--engine unity|unreal|godot|roblox|fortnite (with --export)"),
+    ("--engine", "--engine unity|unreal|godot|roblox|fortnite|rpgmaker|vnmaker|rpginabox (with --export)"),
+    ("--import-images", "--import-images <ZIP file or folder of pictures>"),
     ("--template", "--template <number> (see --templates)"),
 ];
 
@@ -380,7 +396,7 @@ fn cli_usage_error(args: &[String]) -> Option<String> {
 /// True when the command line asks for a windowless mode that prints to the console.
 fn wants_console(args: &[String]) -> bool {
     const FLAGS: &[&str] = &[
-        "--help", "-h", "--version", "-V", "--templates", "--validate", "--review", "--export", "--save", "--import-unity", "--import-unity-project", "--community-upload",
+        "--help", "-h", "--version", "-V", "--templates", "--validate", "--review", "--export", "--save", "--import-unity", "--import-unity-project", "--import-images", "--community-upload",
         "--community-heart", "--community-follow", "--community-me", "--community-review", "--community-retry",
     ];
     args.iter().any(|a| FLAGS.contains(&a.as_str()))

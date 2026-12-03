@@ -92,6 +92,9 @@ pub struct CanvasSettings {
     pub safe_area: bool,
     /// Export without its own Canvas / CanvasScaler: the root is a plain RectTransform that lives under the game's canvas.
     pub embed: bool,
+    /// Roblox export: texts shrink to fit their box (longer translations) instead of keeping their size.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub fit_text: bool,
     /// Canvas.planeDistance (ScreenSpaceCamera).
     #[serde(default = "plane_default")]
     pub plane_distance: f32,
@@ -99,7 +102,7 @@ pub struct CanvasSettings {
 
 impl Default for CanvasSettings {
     fn default() -> Self {
-        CanvasSettings { render_mode: CanvasRenderMode::ScreenSpaceOverlay, sort_order: 0, safe_area: false, embed: false, plane_distance: 100.0 }
+        CanvasSettings { render_mode: CanvasRenderMode::ScreenSpaceOverlay, sort_order: 0, safe_area: false, embed: false, fit_text: false, plane_distance: 100.0 }
     }
 }
 

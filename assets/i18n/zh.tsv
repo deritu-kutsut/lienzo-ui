@@ -1246,7 +1246,7 @@ Writes to Assets/EditorGUI: Editor/EditorGuiImporter.cs, Designs/{}.json, Sprite
 Design for the importers: Unity turns it into a prefab (Tools › Lienzo UI) and the Unreal UI Canvas plugin into a UMG Widget Blueprint.	供导入器使用的设计文件：Unity 会将其转为 prefab（Tools › Lienzo UI），Unreal 的 UI Canvas 插件会将其转为 UMG Widget Blueprint。
 Godot 4 scene: Control nodes with anchors, styles and textures. No addon needed.	Godot 4 场景：包含锚点、样式和纹理的 Control 节点，无需插件。
 GDScript attached to the scene root: references to the named elements and the on-click actions.	附加到场景根节点的 GDScript：包含命名元素的引用以及点击事件操作。
-for Unity, Unreal and Godot	适用于 Unity、Unreal 和 Godot
+for Unity, Unreal, Godot and Roblox	适用于 Unity、Unreal、Godot 和 Roblox
 Export as image or PDF…	导出为图片或 PDF…
 Image…	图片…
 Export the design as PNG, JPEG, WebP, BMP or PDF (Ctrl+Alt+E)	将设计导出为 PNG、JPEG、WebP、BMP 或 PDF（Ctrl+Alt+E）
@@ -1264,9 +1264,25 @@ Exporting the picture…	正在导出图片…
 The picture would be too large. Lower the scale.	图片将过大。请降低缩放比例。
 The window is too small to export. Enlarge it and try again.	窗口太小，无法导出。请放大后重试。
 More	更多
-Game project folder (Unity, Unreal Engine, Godot, Roblox or Fortnite)	游戏项目文件夹（Unity、Unreal Engine、Godot、Roblox 或 Fortnite）
 Exported to Roblox ({} files) in {} · in Studio, right-click StarterGui > Insert from File and pick the .rbxmx (with Rojo, sync it into StarterGui)	已导出到 Roblox（{} 个文件），位置：{} · 在 Studio 中右键点击 StarterGui > Insert from File 并选择 .rbxmx（若使用 Rojo，则同步到 StarterGui）
 Exported to Fortnite ({} files) in {} · in UEFN, build Verse code and drag the new device from the Content Browser into your island	已导出到 Fortnite（{} 个文件），位置：{} · 在 UEFN 中构建 Verse 代码，然后将新设备从 Content Browser 拖入你的岛屿
 Writes to LienzoUI/{}: {}.rbxmx (a ScreenGui with its view module), {}View.client.luau for your code and the pictures. Insert the .rbxmx into StarterGui (or sync it with Rojo); upload the pictures and write their ids in images.luau.	写入 LienzoUI/{}：{}.rbxmx（包含视图模块的 ScreenGui）、用于编写代码的 {}View.client.luau 以及图片。将 .rbxmx 插入 StarterGui（或用 Rojo 同步）；上传图片并在 images.luau 中填写它们的 ID。
 Writes Verse UI code to Content/LienzoUI/{}: a view class that builds the design and a creative device for your code. Build Verse code in UEFN and drag the device into your island.	将 Verse UI 代码写入 Content/LienzoUI/{}：包含用于构建设计的视图类以及用于编写代码的创意设备。在 UEFN 中构建 Verse 代码，并将该设备拖入你的岛屿。
-Choose any Unity, Unreal Engine, Godot, Roblox or Fortnite (UEFN) project: the engine is detected from the folder.	选择任意 Unity、Unreal Engine、Godot、Roblox 或 Fortnite (UEFN) 项目：系统会根据文件夹自动识别引擎。
+Import an image pack (ForgeGUI or any ZIP / folder of pictures)	导入图片包（ForgeGUI 或任意 ZIP / 图片文件夹）
+{} pictures imported into your library	已将 {} 张图片导入到你的库
+{} pictures imported, {} skipped ({})	已导入 {} 张图片，跳过 {} 张（{}）
+Could not import the pack: {}	无法导入图片包：{}
+Every picture of a ForgeGUI export (or any icon pack) goes into your library	ForgeGUI 导出的每张图片（或任意图标包）都会加入你的库
+Import pack (ZIP)…	导入图片包（ZIP）…
+Import folder…	导入文件夹…
+Exported to RPG Maker MV ({} files) in {} · turn on the LienzoUI plugin in the Plugin Manager and open a design with the plugin command LienzoUI open <Name>	已导出到 RPG Maker MV（{} 个文件），位置：{} · 在 Plugin Manager 中启用 LienzoUI 插件，并使用插件命令 LienzoUI open <Name> 打开设计
+Writes data/lienzoui/{}.json, its events file, the pictures and the LienzoUI plugin. Turn the plugin on in the Plugin Manager and use the plugin command LienzoUI open {}.	写入 data/lienzoui/{}.json、其事件文件、图片和 LienzoUI 插件。在 Plugin Manager 中启用该插件，并使用插件命令 LienzoUI open {}。
+Exported to Visual Novel Maker ({} files) in {} · open the project in the editor and call LienzoUI.open("Name") from a Script command	已导出到 Visual Novel Maker（{} 个文件），位置：{} · 在编辑器中打开项目，并在 Script 命令中调用 LienzoUI.open("Name")
+Adds game scripts to the project (close it in the editor first): the design {}, its events script and the LienzoUI runtime. Call LienzoUI.open("{}") from a Script command.	向项目添加游戏脚本（请先在编辑器中关闭项目）：设计 {}、其事件脚本和 LienzoUI 运行时。在 Script 命令中调用 LienzoUI.open("{}")。
+Texts	文字
+Fit text to its box (Roblox)	使文字适应文本框 (Roblox)
+Roblox export: a text that gets longer, for example after translating it, shrinks to fit instead of being cut off.	Roblox 导出：当文字变长时（例如翻译后），会缩小以适应区域，而不会被截断。
+Game project folder (Unity, Unreal Engine, Godot, Roblox, Fortnite, RPG Maker MV, Visual Novel Maker or RPG in a Box)	游戏项目文件夹（Unity、Unreal Engine、Godot、Roblox、Fortnite、RPG Maker MV、Visual Novel Maker 或 RPG in a Box）
+Exported to RPG in a Box ({} files) in {} · reopen the project and show the widget with the Show Widget function	已导出到 RPG in a Box（{} 个文件），位置：{} · 重新打开项目，并使用 Show Widget 函数显示该小部件
+Writes the widget widgets/{}.scn (close the project first). Show it in a script with show_widget("{}").	写入小部件 widgets/{}.scn（请先关闭项目）。在脚本中使用 show_widget("{}") 显示它。
+Choose any Unity, Unreal Engine, Godot, Roblox, Fortnite, RPG Maker MV, Visual Novel Maker or RPG in a Box project: the engine is detected from the folder.	选择任意 Unity、Unreal Engine、Godot、Roblox、Fortnite、RPG Maker MV、Visual Novel Maker 或 RPG in a Box 项目：系统会根据文件夹自动识别引擎。

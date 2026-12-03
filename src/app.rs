@@ -1222,6 +1222,18 @@ impl EditorApp {
         self.report("Images", r);
     }
 
+    /// Imports every picture of a ZIP file or folder (for example a ForgeGUI export).
+    pub fn import_pack(&mut self, folder: bool) {
+        let dialog = rfd::FileDialog::new().set_title(crate::i18n::t("Import an image pack (ForgeGUI or any ZIP / folder of pictures)"));
+        let picked = if folder { dialog.pick_folder() } else { dialog.add_filter("ZIP", &["zip"]).pick_file() };
+        let Some(src) = picked else { return };
+        self.status = match self.library.add_pack(&src) {
+            Ok(r) if r.skipped.is_empty() => crate::i18n::tf("{} pictures imported into your library", &[&r.added.len().to_string()]),
+            Ok(r) => crate::i18n::tf("{} pictures imported, {} skipped ({})", &[&r.added.len().to_string(), &r.skipped.len().to_string(), &r.skipped[0]]),
+            Err(e) => crate::i18n::tf("Could not import the pack: {}", &[&e]),
+        };
+    }
+
     pub fn upload_elements(&mut self) {
         let mut exts: Vec<&str> = crate::library::IMAGE_EXTS.to_vec();
         exts.push("json");
@@ -1488,7 +1500,7 @@ impl EditorApp {
         self.fold();
         let mut dir = self.export_target();
         if ask || dir.is_empty() || engine::detect(std::path::Path::new(&dir)).is_none() {
-            let mut dlg = rfd::FileDialog::new().set_title(crate::i18n::t("Game project folder (Unity, Unreal Engine, Godot, Roblox or Fortnite)"));
+            let mut dlg = rfd::FileDialog::new().set_title(crate::i18n::t("Game project folder (Unity, Unreal Engine, Godot, Roblox, Fortnite, RPG Maker MV, Visual Novel Maker or RPG in a Box)"));
             if !dir.is_empty() {
                 dlg = dlg.set_directory(&dir);
             }
@@ -1525,6 +1537,18 @@ impl EditorApp {
                     Engine::Godot => crate::i18n::tf("Exported to Godot ({} files) in {} · open the .tscn scene in the Godot editor", &[&n, &folder]),
                     Engine::Roblox => crate::i18n::tf(
                         "Exported to Roblox ({} files) in {} · in Studio, right-click StarterGui > Insert from File and pick the .rbxmx (with Rojo, sync it into StarterGui)",
+                        &[&n, &folder],
+                    ),
+                    Engine::RpgMakerMv => crate::i18n::tf(
+                        "Exported to RPG Maker MV ({} files) in {} · turn on the LienzoUI plugin in the Plugin Manager and open a design with the plugin command LienzoUI open <Name>",
+                        &[&n, &folder],
+                    ),
+                    Engine::VisualNovelMaker => crate::i18n::tf(
+                        "Exported to Visual Novel Maker ({} files) in {} · open the project in the editor and call LienzoUI.open(\"Name\") from a Script command",
+                        &[&n, &folder],
+                    ),
+                    Engine::RpgInABox => crate::i18n::tf(
+                        "Exported to RPG in a Box ({} files) in {} · reopen the project and show the widget with the Show Widget function",
                         &[&n, &folder],
                     ),
                     Engine::Fortnite => crate::i18n::tf(

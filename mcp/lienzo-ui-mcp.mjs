@@ -49,7 +49,7 @@ function designsFolder() {
   const fresh = path.join(ROOT, "designs"), legacy = path.join(ROOT, "disenos");
   return fs.existsSync(fresh) || !fs.existsSync(legacy) ? fresh : legacy;
 }
-const ENGINES = ["unity", "unreal", "godot", "roblox", "fortnite"];
+const ENGINES = ["unity", "unreal", "godot", "roblox", "fortnite", "rpgmaker", "vnmaker", "rpginabox"];
 const DESIGNS = designsFolder();
 const EXT = ".editorgui.json";
 const TYPES = ["Panel", "Ellipse", "Image", "Text", "Button", "Toggle", "Slider", "InputField", "Dropdown", "ScrollView", "Empty"];
@@ -225,9 +225,10 @@ const TOOLS = [
     description: "What Lienzo UI is, where the designs are and the recommended workflow. Call it first.",
     inputSchema: { type: "object", properties: {} },
     run: () => [
-      `Lienzo UI v${VERSION} (MCP server). Visual editor for game interfaces that exports to Unity, Unreal Engine and Godot.`,
+      `Lienzo UI v${VERSION} (MCP server). Visual editor for game interfaces that exports to Unity, Unreal Engine, Godot, Roblox and Fortnite (experimental).`,
       `Designs folder: ${DESIGNS}`,
       "Workflow: list_templates → create_design → read_design → modify/duplicate/delete elements → review_design → screenshot → export_project with dry_run: true (show the list to the person) → export_project (export_unity still works for Unity projects).",
+      "ForgeGUI (or any AI art tool): generate the icons and interface art there, save the ZIP or folder, call import_images, place them with add_element, export to Roblox, publish the pictures, then set_roblox_image_ids and export again.",
       "Safety: " + EXPORT_SAFETY,
       "Coordinates are in pixels of the reference resolution (normally 1920×1080), origin at the top left.",
       "Element types: Panel, Ellipse, Image, Text, Button, Toggle, Slider, InputField, Dropdown, ScrollView, Empty.",
@@ -269,19 +270,20 @@ const TOOLS = [
   },
   {
     name: "adjust_design",
-    description: "Canvas settings: title, pixel_art (images without smoothing, whole pixels; in Unity Canvas Pixel Perfect and Point sprites), background (\"#RRGGBB\") and match (0 = width, 1 = height).",
+    description: "Canvas settings: title, pixel_art (images without smoothing, whole pixels; in Unity Canvas Pixel Perfect and Point sprites), background (\"#RRGGBB\") match (0 = width, 1 = height) and fit_text (Roblox export: longer texts shrink to fit their box).",
     inputSchema: {
       type: "object",
-      properties: { file: { type: "string" }, title: { type: "string" }, pixel_art: { type: "boolean" }, background: { type: "string" }, match: { type: "number" } },
+      properties: { file: { type: "string" }, title: { type: "string" }, pixel_art: { type: "boolean" }, background: { type: "string" }, match: { type: "number" }, fit_text: { type: "boolean" } },
       required: ["file"],
     },
-    run: ({ file, title, pixel_art, background, match }) => {
+    run: ({ file, title, pixel_art, background, match, fit_text }) => {
       const { abs, doc } = load(file);
       const done = [];
       if (title !== undefined) { if (typeof title !== "string" || !title.trim() || title.length > 80) throw new Error("title: text of 1 to 80 characters"); doc.title = title; done.push("title"); }
       if (pixel_art !== undefined) { if (typeof pixel_art !== "boolean") throw new Error("pixel_art must be true or false"); doc.pixel_art = pixel_art; done.push("pixel_art"); }
       if (background !== undefined) { doc.background = color(background); done.push("background"); }
       if (match !== undefined) { if (typeof match !== "number" || match < 0 || match > 1) throw new Error("match between 0 and 1"); doc.canvas_match = match; done.push("match"); }
+      if (fit_text !== undefined) { if (typeof fit_text !== "boolean") throw new Error("fit_text must be true or false"); doc.canvas = { ...doc.canvas, fit_text }; done.push("fit_text"); }
       if (pixel_art) for (const e of doc.elements) { e.x = Math.round(e.x); e.y = Math.round(e.y); e.w = Math.max(1, Math.round(e.w)); e.h = Math.max(1, Math.round(e.h)); }
       save(abs, doc);
       return done.length ? `Adjusted: ${done.join(", ")}.` : "No changes.";
@@ -464,6 +466,57 @@ const TOOLS = [
     },
   },
   {
+    name: "import_images",
+    description: "Copies every picture of a ZIP file or folder (for example a ForgeGUI export or an icon pack) into the Lienzo UI image library and returns each file name and absolute path. Use a path with add_element (type Image) or modify_element (changes.image).",
+    inputSchema: { type: "object", properties: { source: { type: "string", description: "Absolute path of the ZIP file or folder." } }, required: ["source"] },
+    run: async ({ source }) => {
+      if (typeof source !== "string" || !path.isAbsolute(source) || /^[\\/]{2}/.test(source) || source.includes("\0")) throw new Error("'source' must be the absolute path of a local ZIP file or folder.");
+      if (!fs.existsSync(source)) throw new Error(`'source' does not exist: ${source}`);
+      const r = await runApp(["--import-images", path.resolve(source)]);
+      if (r.timedOut) throw new Error("The app did not answer in time.");
+      if (r.code !== 0) throw new Error(r.err || "Could not import the pictures.");
+      return "Imported into the library (file name, then path):\n" + r.out + (r.err ? "\n" + r.err : "");
+    },
+  },
+  {
+    name: "set_roblox_image_ids",
+    description: "Writes the Roblox asset ids of uploaded pictures (for example after publishing them with ForgeGUI or the Asset Manager) into LienzoUI/<Class>/images.luau of a Roblox project that was already exported. Call export_project again afterwards so the ids go into the ScreenGui.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        project: { type: "string", description: "Folder of the Roblox project." },
+        design: { type: "string", description: "Name of the folder inside LienzoUI (the design's class name)." },
+        ids: { type: "object", description: "Picture file name (as written in images.luau) -> asset id (number or rbxassetid://number).", additionalProperties: { type: ["string", "integer"] } },
+      },
+      required: ["project", "design", "ids"],
+    },
+    run: ({ project, design, ids }) => {
+      if (typeof project !== "string" || !project.trim() || project.includes("\0") || /^[\\/]{2}/.test(project.trim())) throw new Error("'project' must be a local Roblox project folder.");
+      if (typeof design !== "string" || !/^[A-Za-z0-9_]{1,128}$/.test(design)) throw new Error("'design' must be the folder name inside LienzoUI (letters, digits and _).");
+      if (!ids || typeof ids !== "object" || Array.isArray(ids) || !Object.keys(ids).length) throw new Error("'ids' must map picture file names to asset ids.");
+      const file = path.join(path.resolve(project), "LienzoUI", design, "images.luau");
+      if (!fs.existsSync(file)) throw new Error(`There is no ${file}: export the design to that project first.`);
+      // a link inside the project must not make this write somewhere else
+      if (fs.realpathSync(file) !== path.join(fs.realpathSync(path.resolve(project)), "LienzoUI", design, "images.luau")) throw new Error("images.luau is reached through a link: it was left as it is.");
+      let text = fs.readFileSync(file, "utf8");
+      if (!text.includes("Generated by Lienzo UI")) throw new Error("images.luau was not made by Lienzo UI: it was left as it is.");
+      const done = [], unknown = [];
+      for (const [name, value] of Object.entries(ids)) {
+        const m = /^(?:rbxassetid:\/\/)?([1-9]\d{0,19})$/.exec(String(value));
+        if (!m) throw new Error(`invalid asset id for «${name}»: use a number or rbxassetid://number.`);
+        // the same escaping the exporter uses for the file name
+        const key = `["${name.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"] = "`;
+        const at = text.indexOf(key);
+        if (at < 0) { unknown.push(name); continue; }
+        const from = at + key.length;
+        text = text.slice(0, from) + `rbxassetid://${m[1]}` + text.slice(text.indexOf('"', from));
+        done.push(name);
+      }
+      if (done.length) fs.writeFileSync(file, text);
+      return `Asset ids written: ${done.length}${done.length ? " (" + done.join(", ") + ")" : ""}.` + (unknown.length ? ` Not in images.luau: ${unknown.join(", ")}.` : "") + (done.length ? " Now call export_project again (dry_run first) so they go into the ScreenGui." : "");
+    },
+  },
+  {
     name: "screenshot",
     description: "Opens the design in Lienzo UI and saves a PNG screenshot of the editor in the designs folder (screenshots/<file>.png).",
     inputSchema: { type: "object", properties: { file: { type: "string" } }, required: ["file"] },
@@ -479,7 +532,7 @@ const TOOLS = [
   },
   {
     name: "export_project",
-    description: "Exports the design to a game project: Unity (the folder that contains Assets), Unreal Engine (the folder with the .uproject), Godot 4 (the folder with project.godot), Roblox (the folder with default.project.json or a .rbxl/.rbxlx place file) or Fortnite (the UEFN folder with the .uefnproject). The engine is detected from the folder; 'engine' forces it. Unity: writes to Assets/EditorGUI and Unity creates the prefab. Unreal Engine: writes the design to LienzoUI/ and installs or updates the UI Canvas plugin in Plugins/UICanvas, which creates a UMG Widget Blueprint. Godot: writes a .tscn scene of Control nodes and its GDScript to lienzo_ui/. Roblox: writes a .rbxmx ScreenGui and its Luau to LienzoUI/. Fortnite: writes Verse UI code to Content/LienzoUI/ (experimental: not yet compiled in UEFN). IMPORTANT: it writes directly, with no confirmation in the editor (your approval is the MCP client's tool approval). Call it with dry_run: true first: nothing is written and it lists each file that would be created, updated, left the same or removed; show that list to the person, ask for their confirmation, then call it again without dry_run.",
+    description: "Exports the design to a game project: Unity (the folder that contains Assets), Unreal Engine (the folder with the .uproject), Godot 4 (the folder with project.godot), Roblox (the folder with default.project.json or a .rbxl/.rbxlx place file) or Fortnite (the UEFN folder with the .uefnproject). The engine is detected from the folder; 'engine' forces it. Unity: writes to Assets/EditorGUI and Unity creates the prefab. Unreal Engine: writes the design to LienzoUI/ and installs or updates the UI Canvas plugin in Plugins/UICanvas, which creates a UMG Widget Blueprint. Godot: writes a .tscn scene of Control nodes and its GDScript to lienzo_ui/. Roblox: writes a .rbxmx ScreenGui and its Luau to LienzoUI/. Fortnite: writes Verse UI code to Content/LienzoUI/ (experimental: not yet compiled in UEFN). RPG Maker MV (the folder with Game.rpgproject): writes data/lienzoui/, img/lienzoui/ and the js/plugins/LienzoUI.js plugin, which the person turns on in the Plugin Manager. Visual Novel Maker (the folder with the .vnproject; closed in its editor): adds game scripts to data/ and data/SUMMARIES.json. RPG in a Box (the folder with game.config): writes a widget to widgets/. IMPORTANT: it writes directly, with no confirmation in the editor (your approval is the MCP client's tool approval). Call it with dry_run: true first: nothing is written and it lists each file that would be created, updated, left the same or removed; show that list to the person, ask for their confirmation, then call it again without dry_run.",
     inputSchema: {
       type: "object",
       properties: {
@@ -492,7 +545,7 @@ const TOOLS = [
     },
     run: async ({ file, project, engine, dry_run }) => {
       if (dry_run !== undefined && typeof dry_run !== "boolean") throw new Error("'dry_run' must be true or false.");
-      if (engine !== undefined && !ENGINES.includes(engine)) throw new Error("'engine' must be unity, unreal, godot, roblox or fortnite.");
+      if (engine !== undefined && !ENGINES.includes(engine)) throw new Error("'engine' must be unity, unreal, godot, roblox, fortnite, rpgmaker, vnmaker or rpginabox.");
       const { abs } = load(file);
       if (typeof project !== "string" || !project.trim() || project.includes("\0"))
         throw new Error("'project' must be the folder of a Unity, Unreal Engine, Godot, Roblox or UEFN project.");

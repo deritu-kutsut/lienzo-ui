@@ -191,7 +191,7 @@ impl EditorApp {
                     ui.add(egui::Image::new(egui::include_image!("../assets/brand/icon.svg")).fit_to_exact_size(Vec2::splat(22.0)));
                     ui.label(RichText::new(crate::i18n::t("Lienzo UI")).strong().size(14.5).color(TEXT()));
                     if self.hdr_level == 0 {
-                        ui.label(RichText::new(crate::i18n::t("for Unity, Unreal and Godot")).size(11.5).color(MUTED()));
+                        ui.label(RichText::new(crate::i18n::t("for Unity, Unreal, Godot and Roblox")).size(11.5).color(MUTED()));
                     }
                     ui.add_space(8.0);
                     ui.menu_button(crate::i18n::t("File"), |ui| {
@@ -231,6 +231,12 @@ impl EditorApp {
                         if ui.button(crate::i18n::t("Upload images…")).clicked() {
                             ui.close();
                             self.upload_images();
+                            self.tab = Tab::Images;
+                            self.drawer_open = true;
+                        }
+                        if ui.button(crate::i18n::t("Import pack (ZIP)…")).clicked() {
+                            ui.close();
+                            self.import_pack(false);
                             self.tab = Tab::Images;
                             self.drawer_open = true;
                         }
@@ -1100,6 +1106,15 @@ impl EditorApp {
         if ui.add(up).on_hover_text(crate::i18n::t("PNG, JPG, BMP, GIF or WEBP — exported as Sprites")).clicked() {
             self.upload_images();
         }
+        ui.horizontal(|ui| {
+            let tip = crate::i18n::t("Every picture of a ForgeGUI export (or any icon pack) goes into your library");
+            if ui.button(crate::i18n::t("Import pack (ZIP)…")).on_hover_text(&tip).clicked() {
+                self.import_pack(false);
+            }
+            if ui.button(crate::i18n::t("Import folder…")).on_hover_text(&tip).clicked() {
+                self.import_pack(true);
+            }
+        });
         // category chips: «Your images» first, then the built-in pack, then the generated gradients
         let chip_id = egui::Id::NULL.with("images_tab_category");
         let mut cat: String = ui.ctx().data_mut(|d| d.get_temp::<String>(chip_id)).unwrap_or_else(|| "all".to_string());
@@ -1781,6 +1796,8 @@ impl EditorApp {
             ui.add_space(2.0);
             ui.label(RichText::new(t("Safe area")).size(11.5).color(MUTED()));
             ui.checkbox(&mut c.safe_area, t("Respect notch and rounded corners")).on_hover_text(t("Applies the device safe area to the root, so nothing hides under a notch."));
+            ui.label(RichText::new(t("Texts")).size(11.5).color(MUTED()));
+            ui.checkbox(&mut c.fit_text, t("Fit text to its box (Roblox)")).on_hover_text(t("Roblox export: a text that gets longer, for example after translating it, shrinks to fit instead of being cut off."));
             ui.label(RichText::new(t("Embed")).size(11.5).color(MUTED()));
             ui.checkbox(&mut c.embed, t("Embed (no own Canvas)")).on_hover_text(t("Exports a plain RectTransform meant to live under the Canvas of your game: no Canvas or CanvasScaler is created."));
         });
@@ -2732,13 +2749,25 @@ impl EditorApp {
                         "Writes Verse UI code to Content/LienzoUI/{}: a view class that builds the design and a creative device for your code. Build Verse code in UEFN and drag the device into your island.",
                         &[&cls],
                     ),
+                    Some(crate::export::engine::Engine::RpgMakerMv) => crate::i18n::tf(
+                        "Writes data/lienzoui/{}.json, its events file, the pictures and the LienzoUI plugin. Turn the plugin on in the Plugin Manager and use the plugin command LienzoUI open {}.",
+                        &[&cls, &cls],
+                    ),
+                    Some(crate::export::engine::Engine::VisualNovelMaker) => crate::i18n::tf(
+                        "Adds game scripts to the project (close it in the editor first): the design {}, its events script and the LienzoUI runtime. Call LienzoUI.open(\"{}\") from a Script command.",
+                        &[&cls, &cls],
+                    ),
+                    Some(crate::export::engine::Engine::RpgInABox) => crate::i18n::tf(
+                        "Writes the widget widgets/{}.scn (close the project first). Show it in a script with show_widget(\"{}\").",
+                        &[&crate::export::riab::widget_id(&self.doc), &crate::export::riab::widget_id(&self.doc)],
+                    ),
                     _ => crate::i18n::tf(
                         "Writes to Assets/EditorGUI: Editor/EditorGuiImporter.cs, Designs/{}.json, Sprites, Fonts, UI Toolkit .uxml+.uss and the Scripts. When you return to Unity, Prefabs/{}.prefab (uGUI + TextMeshPro) is generated automatically.",
                         &[&cls, &cls],
                     ),
                 };
                 hint(ui, &what);
-                hint(ui, &crate::i18n::t("Choose any Unity, Unreal Engine, Godot, Roblox or Fortnite (UEFN) project: the engine is detected from the folder."));
+                hint(ui, &crate::i18n::t("Choose any Unity, Unreal Engine, Godot, Roblox, Fortnite, RPG Maker MV, Visual Novel Maker or RPG in a Box project: the engine is detected from the folder."));
             });
             ui.add_space(6.0);
             let tabs = ["uGUI / Unreal (JSON)", "UI Toolkit UXML", "UI Toolkit USS", "IMGUI OnGUI", "Script View", "Godot (.tscn)", "Godot (.gd)", "Importer C#"];
