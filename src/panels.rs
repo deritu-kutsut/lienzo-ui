@@ -111,7 +111,9 @@ impl EditorApp {
                 ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                         self.community_button_profile(ui);
                         ui.add_space(4.0);
-                        self.updater_button(ui);
+                        if self.hdr_level < 2 {
+                            self.updater_button(ui);
+                        }
                         let label = match self.export_engine() {
                             Some(e) => crate::i18n::tf("Export to {}", &[e.label()]),
                             None => crate::i18n::t("Export to game project"),
@@ -126,6 +128,7 @@ impl EditorApp {
                         if ui.add(export).on_hover_text(tip).clicked() {
                             self.export_to_project(false);
                         }
+                        if self.hdr_level == 0 {
                         if ui.add(crate::icons::btn("code", crate::i18n::t("Code…"))).on_hover_text(crate::i18n::t("View and copy JSON, UXML/USS, IMGUI and scripts (Ctrl+Shift+E)")).clicked() {
                             self.export_open = true;
                         }
@@ -147,11 +150,49 @@ impl EditorApp {
                         if ui.button(crate::i18n::t("Accessibility")).on_hover_text(crate::i18n::t("Language, interface size, high contrast and reduced motion")).clicked() {
                             self.accessibility_open = true;
                         }
+                        } else {
+                        let t = crate::i18n::t;
+                        ui.menu_button(t("More"), |ui| {
+                            ui.set_min_width(200.0);
+                            if ui.button(t("Code…")).clicked() {
+                                self.export_open = true;
+                                ui.close();
+                            }
+                            if ui.button(t("Image…")).clicked() {
+                                self.img_open = true;
+                                ui.close();
+                            }
+                            if ui.button(t("Save")).clicked() {
+                                self.save_open = true;
+                                ui.close();
+                            }
+                            if ui.button(t("Tutorial")).clicked() {
+                                self.open_tutorial(crate::tutorial::Track::Beginner);
+                                ui.close();
+                            }
+                            if ui.button(t("Themes")).clicked() {
+                                self.themes_open = true;
+                                ui.close();
+                            }
+                            if ui.button(t("Review")).clicked() {
+                                self.review_open = true;
+                                ui.close();
+                            }
+                            if ui.button(t("Accessibility")).clicked() {
+                                self.accessibility_open = true;
+                                ui.close();
+                            }
+                        });
+                        }
                     // everything else gets the space left of the right-hand buttons
                     ui.with_layout(Layout::left_to_right(Align::Center), |ui| {
+                    // (egui grows max_rect when content overflows, so the limit is taken before adding anything)
+                    let left_limit = ui.max_rect().right();
                     ui.add(egui::Image::new(egui::include_image!("../assets/brand/icon.svg")).fit_to_exact_size(Vec2::splat(22.0)));
                     ui.label(RichText::new(crate::i18n::t("Lienzo UI")).strong().size(14.5).color(TEXT()));
-                    ui.label(RichText::new(crate::i18n::t("for Unity, Unreal and Godot")).size(11.5).color(MUTED()));
+                    if self.hdr_level == 0 {
+                        ui.label(RichText::new(crate::i18n::t("for Unity, Unreal and Godot")).size(11.5).color(MUTED()));
+                    }
                     ui.add_space(8.0);
                     ui.menu_button(crate::i18n::t("File"), |ui| {
                         ui.set_min_width(230.0);
@@ -382,6 +423,19 @@ impl EditorApp {
                         }
                         let w = (ui.available_width() - 8.0).clamp(40.0, 180.0);
                         ui.add(egui::TextEdit::singleline(&mut self.doc.title).desired_width(w));
+                    }
+                    // The bar overflowed (the left items run under the right-hand buttons): use a more compact bar.
+                    // Going back needs 120 px more than the width at which it shrank, so it never flickers.
+                    let over = ui.min_rect().right() > left_limit + 1.0;
+                    let win = ui.ctx().content_rect().width();
+                    let lvl = self.hdr_level as usize;
+                    if over && lvl < 2 {
+                        self.hdr_up_w[lvl] = win;
+                        self.hdr_level += 1;
+                        ui.ctx().request_repaint();
+                    } else if !over && lvl > 0 && win >= self.hdr_up_w[lvl - 1] + 120.0 {
+                        self.hdr_level -= 1;
+                        ui.ctx().request_repaint();
                     }
                     });
                 });

@@ -460,6 +460,17 @@ fn import_project_cli(args: &[String], i: usize) -> i32 {
     }
 }
 
+/// `--window 1100x700`: the starting window size (screenshots and tests of the responsive layout).
+fn window_size(args: &[String]) -> [f32; 2] {
+    args.iter()
+        .position(|a| a == "--window")
+        .and_then(|i| args.get(i + 1))
+        .and_then(|v| v.split_once('x'))
+        .and_then(|(w, h)| Some([w.parse::<f32>().ok()?, h.parse::<f32>().ok()?]))
+        .filter(|[w, h]| *w >= 960.0 && *h >= 600.0 && *w <= 8000.0 && *h <= 8000.0)
+        .unwrap_or([1500.0, 900.0])
+}
+
 fn main() -> eframe::Result<()> {
     let args = normalize_args(std::env::args().collect());
     if wants_console(&args) || cli_usage_error(&args).is_some() {
@@ -474,7 +485,7 @@ fn main() -> eframe::Result<()> {
 
     let mut viewport = egui::ViewportBuilder::default()
         .with_title("Lienzo UI · design interfaces for Unity, Unreal Engine and Godot")
-        .with_inner_size([1500.0, 900.0])
+        .with_inner_size(window_size(&args))
         .with_min_inner_size([960.0, 600.0]);
     // The window starts maximized (except in automatic screenshots, which need a fixed size).
     if shot_path.is_none() && export_image.is_none() {

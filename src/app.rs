@@ -121,6 +121,10 @@ pub struct EditorApp {
     pub export_open: bool,
     pub export_tab: u8,
     pub img_open: bool,
+    /// Header bar density: 0 = every button, 1 = secondary buttons in a "More" menu, 2 = also without the update button.
+    pub hdr_level: u8,
+    /// Window width at which the header last had to shrink from level 0 / 1.
+    pub hdr_up_w: [f32; 2],
     /// `--export-image`: file, scale and transparency of an export that starts by itself (automation and tests).
     pub img_auto: Option<(std::path::PathBuf, f32, bool)>,
     pub img_fmt: crate::image_export::Fmt,
@@ -248,6 +252,8 @@ impl EditorApp {
             export_open: false,
             export_tab: 0,
             img_open: false,
+            hdr_level: 0,
+            hdr_up_w: [0.0; 2],
             img_auto: None,
             img_fmt: crate::image_export::Fmt::Png,
             img_scale: 1.0,
