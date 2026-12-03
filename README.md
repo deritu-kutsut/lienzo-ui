@@ -38,6 +38,9 @@
 
 ## What's new
 
+**1.10.1**
+- **Top bar fix:** on narrow windows the secondary buttons collapse into a **More** menu instead of overlapping.
+
 **1.10.0**
 - **Export as image or PDF:** the new **Image…** button (Ctrl+Alt+E) saves your design as PNG, JPEG, WebP, BMP or PDF, from 0.5× to 16×, with optional transparent background. Command line: `--export-image <file> [--image-scale 2] [--image-transparent]`.
 

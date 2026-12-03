@@ -2,7 +2,7 @@
 
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [SemVer](https://semver.org/).
 
-## [Unreleased]
+## [1.10.1] - 2026-12-03
 
 ### Fixed
 - **Top bar overlapped when the window was narrow:** the secondary buttons now collapse into a **More** menu, and the subtitle and update button hide if space is still short. New `--window WxH` flag for screenshots.
