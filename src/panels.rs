@@ -139,7 +139,7 @@ impl EditorApp {
                             self.save_open = true;
                         }
                         if ui.button(crate::i18n::t("Tutorial")).on_hover_text(crate::i18n::t("Open the beginner and pro tutorial (F1)")).clicked() {
-                            self.open_tutorial(crate::tutorial::Track::Beginner);
+                            self.reopen_tutorial(crate::tutorial::Track::Beginner);
                         }
                         if ui.button(crate::i18n::t("Themes")).on_hover_text(crate::i18n::t("App colours, corners and font; community themes")).clicked() {
                             self.themes_open = true;
@@ -167,7 +167,7 @@ impl EditorApp {
                                 ui.close();
                             }
                             if ui.button(t("Tutorial")).clicked() {
-                                self.open_tutorial(crate::tutorial::Track::Beginner);
+                                self.reopen_tutorial(crate::tutorial::Track::Beginner);
                                 ui.close();
                             }
                             if ui.button(t("Themes")).clicked() {
@@ -203,6 +203,10 @@ impl EditorApp {
                         if ui.button(crate::i18n::t("Open project…")).clicked() {
                             ui.close();
                             self.open_project_dialog();
+                        }
+                        if ui.button(crate::i18n::t("Import PSD…")).on_hover_text(crate::i18n::t("Turn the layers of a PSD (Photopea, PhotoCraft...) into an editable design")).clicked() {
+                            ui.close();
+                            self.import_psd_dialog();
                         }
                         if ui.button(crate::i18n::t("Import from Unity…")).on_hover_text(crate::i18n::t("Turn a uGUI prefab (.prefab) or a Lienzo UI exported design into an editable design")).clicked() {
                             ui.close();
@@ -266,7 +270,7 @@ impl EditorApp {
                             self.export_open = true;
                             ui.close();
                         }
-                        if ui.add(egui::Button::new(crate::i18n::t("Export as image or PDF…")).shortcut_text("Ctrl+Alt+E")).clicked() {
+                        if ui.add(egui::Button::new(crate::i18n::t("Export as image, PDF or PSD…")).shortcut_text("Ctrl+Alt+E")).clicked() {
                             self.img_open = true;
                             ui.close();
                         }
@@ -292,6 +296,28 @@ impl EditorApp {
                             self.paste();
                             ui.close();
                         }
+                        if ui.add_enabled(has_sel, egui::Button::new(crate::i18n::t("Copy style")).shortcut_text("Ctrl+Alt+C")).clicked() {
+                            self.copy_style();
+                            ui.close();
+                        }
+                        if ui.add_enabled(has_sel && self.tools.style.is_some(), egui::Button::new(crate::i18n::t("Paste style")).shortcut_text("Ctrl+Alt+V")).clicked() {
+                            self.paste_style();
+                            ui.close();
+                        }
+                        if ui.add_enabled(has_sel, egui::Button::new(crate::i18n::t("Eyedropper")).shortcut_text("I")).clicked() {
+                            self.tools.dropper = true;
+                            self.status = crate::i18n::t("Eyedropper: click a colour (Shift: for the border, Esc: cancel)");
+                            ui.close();
+                        }
+                        if ui.add_enabled(has_sel, egui::Button::new(crate::i18n::t("Adjust picture…"))).clicked() {
+                            self.open_adjust();
+                            ui.close();
+                        }
+                        if ui.add(egui::Button::new(crate::i18n::t("History…")).shortcut_text("Ctrl+H")).clicked() {
+                            self.tools.history_open = true;
+                            ui.close();
+                        }
+                        ui.separator();
                         if ui.add_enabled(has_sel, egui::Button::new(crate::i18n::t("Duplicate")).shortcut_text("Ctrl+D")).clicked() {
                             self.duplicate_selection(30.0);
                             ui.close();
@@ -2187,6 +2213,7 @@ impl EditorApp {
 
         // Image
         let mut pick_image = false;
+        let mut adjust_image = false;
         if e.kind.has_fill() && !matches!(e.kind, Kind::Toggle | Kind::Slider) {
             component(ui, "img", &crate::i18n::t("Image"), true, |ui| {
                 egui::Grid::new("imggrid").num_columns(2).spacing([8.0, 5.0]).show(ui, |ui| {
@@ -2203,6 +2230,9 @@ impl EditorApp {
                         ui.horizontal(|ui| {
                             if ui.button(crate::i18n::t(if e.image.is_empty() { "Choose image…" } else { "Change…" })).clicked() {
                                 pick_image = true;
+                            }
+                            if !e.image.is_empty() && ui.small_button(crate::i18n::t("Adjust picture…")).clicked() {
+                                adjust_image = true;
                             }
                             if !e.image.is_empty() && ui.small_button(crate::i18n::t("Remove")).clicked() {
                                 e.image.clear();
@@ -2486,6 +2516,9 @@ impl EditorApp {
                 self.doc.set_rt(id, &r);
             }
         }
+        if adjust_image {
+            self.open_adjust();
+        }
         if pick_image {
             let file = rfd::FileDialog::new().set_title("Choose image").add_filter("Images", crate::library::IMAGE_EXTS).pick_file();
             if let Some(f) = file {
@@ -2610,7 +2643,7 @@ impl EditorApp {
         let mut open = true;
         let (dw, dh) = (self.doc_real().width, self.doc_real().height);
         let mut go = false;
-        egui::Window::new(t("Export as image or PDF")).open(&mut open).collapsible(false).resizable(false).show(ctx, |ui| {
+        egui::Window::new(t("Export as image, PDF or PSD")).open(&mut open).collapsible(false).resizable(false).pivot(egui::Align2::CENTER_CENTER).default_pos(ctx.content_rect().center()).show(ctx, |ui| {
             ui.horizontal(|ui| {
                 ui.label(RichText::new(t("Format:")).strong());
                 for f in Fmt::ALL {
@@ -2648,7 +2681,7 @@ impl EditorApp {
         if go {
             let cls = crate::export::class_name(&self.doc.title);
             let fmt = self.img_fmt;
-            if let Some(path) = rfd::FileDialog::new().set_title(t("Export as image or PDF")).set_file_name(format!("{}.{}", cls, fmt.ext())).add_filter(fmt.label(), &[fmt.ext()]).save_file() {
+            if let Some(path) = rfd::FileDialog::new().set_title(t("Export as image, PDF or PSD")).set_file_name(format!("{}.{}", cls, fmt.ext())).add_filter(fmt.label(), &[fmt.ext()]).save_file() {
                 match Job::new(self.doc_real(), fmt, self.img_scale, self.img_quality, self.img_transparent, path) {
                     Ok(job) => {
                         self.img_job = Some(job);
@@ -2713,7 +2746,7 @@ impl EditorApp {
         let mut open = true;
         let cls = crate::export::class_name(&self.doc.title);
         let engine = self.export_engine();
-        egui::Window::new(crate::i18n::t("Export")).open(&mut open).default_size([760.0, 600.0]).collapsible(false).show(ctx, |ui| {
+        egui::Window::new(crate::i18n::t("Export")).open(&mut open).default_size([760.0, 600.0]).collapsible(false).pivot(egui::Align2::CENTER_CENTER).default_pos(ctx.content_rect().center()).show(ctx, |ui| {
             egui::Frame::new().fill(PANEL_DARK()).corner_radius(6.0).inner_margin(Margin::same(8)).show(ui, |ui| {
                 ui.horizontal(|ui| {
                     ui.label(RichText::new(crate::i18n::t("Project:")).strong());

@@ -162,3 +162,40 @@ Vista previa muestra una fuente con texto de ejemplo, o los comandos, exportador
 - Se puede desactivar en Accesibilidad › Autoguardado.
 - El historial de deshacer está limitado a 200 pasos y unos 64 MB. Cuando se descartan los pasos más antiguos, la barra de estado muestra «Historial recortado».
 - Cada comando de plugin y cada Corregir de la ventana Revisar es un solo paso de deshacer.
+
+<!-- lienzo-ui:whats-new -->
+
+## Qué recibe cada motor
+
+- Unity: Assets/EditorGUI (diseño, importador, prefab, UI Toolkit, IMGUI y scripts de vista).
+- Unreal Engine 5.8: LienzoUI/ y el plugin UI Canvas, que crea un Widget Blueprint.
+- Godot 4: res://lienzo_ui/ con una escena .tscn y GDScript.
+- Roblox: LienzoUI/&lt;Nombre>/ con .rbxmx, Luau e imágenes.
+- Fortnite: código Verse en Content/LienzoUI/ (experimental).
+- RPG Maker MV: data/lienzoui/, img/lienzoui/ y js/plugins/LienzoUI.js.
+- Visual Novel Maker: scripts del juego añadidos en data/.
+- RPG in a Box: widgets/&lt;nombre>.scn.
+
+Los archivos que son tuyos se escriben una vez y nunca se sobrescriben.
+
+## Línea de comandos y automatización
+
+```text
+lienzo-ui --templates                      lista las plantillas
+lienzo-ui --template 0 --save menu.editorgui.json
+lienzo-ui --open menu.editorgui.json --review
+lienzo-ui --open menu.editorgui.json --export <proyecto> [--engine unity|unreal|godot|roblox|fortnite|rpgmaker|vnmaker|rpginabox]
+lienzo-ui --open menu.editorgui.json --export-image menu.psd
+lienzo-ui --import-psd arte.psd --save arte.editorgui.json
+lienzo-ui --import-images paquete.zip
+```
+
+Agrega --dry-run a --export para ver qué cambiaría sin escribir. La exportación de imagen abre una ventana un momento; --export, --save y --review no.
+
+## Servidor MCP y contribuir
+
+La carpeta mcp/ trae un servidor MCP sin dependencias (Node 18+) con 20 herramientas: plantillas, crear y editar diseños, revisión, capturas, export_project para todos los motores, import_images, set_roblox_image_ids, import_psd y export_psd.
+
+export_project escribe directo en el proyecto que indique la IA, sin preguntar en el editor: la aprobación es la de herramientas de tu cliente MCP. Pide que lo llame primero con dry_run: true.
+
+Lienzo UI es de código abierto (MIT), hecho en Rust con egui. Lee docs/EXTENDING.md y CONTRIBUTING.md para añadir cosas o enviar cambios.

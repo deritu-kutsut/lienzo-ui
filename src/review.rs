@@ -34,6 +34,8 @@ pub enum Fix {
     UniqueName,
     /// Move a partly off-page element inside the page.
     MoveInside,
+    /// Bring an element that is completely off the page back inside (one at a time: it may be off on purpose).
+    BringInside,
     /// Remove a reference to an image file that does not exist.
     RemoveImage,
     /// Darken / lighten the text colour until the contrast is enough.
@@ -48,7 +50,7 @@ pub fn removable_missing_image(name: &str) -> bool {
 
 /// Fixes that "Fix all safe issues" never applies on its own (deleting a reference loses information).
 fn is_bulk_fix(f: Fix) -> bool {
-    f != Fix::RemoveImage
+    f != Fix::RemoveImage && f != Fix::BringInside
 }
 
 /// Minimum legible font size at 1080 p height (scaled with the reference resolution).
@@ -230,7 +232,8 @@ fn review_layout(doc: &Doc, portrait: bool) -> Vec<Problem> {
         }
         let outside = e.x + e.w < 0.0 || e.y + e.h < 0.0 || e.x > doc.width || e.y > doc.height;
         if outside && e.rot.abs() < 0.01 {
-            p(Level::Error, "Completely outside the page: it will not be visible in the game", vec![], None);
+            let fits = e.parent.is_none() && e.w <= doc.width + 1.0 && e.h <= doc.height + 1.0;
+            p(Level::Error, "Completely outside the page: it will not be visible in the game", vec![], fits.then_some(Fix::BringInside));
         } else if e.parent.is_none() && (e.x < -1.0 || e.y < -1.0 || e.x + e.w > doc.width + 1.0 || e.y + e.h > doc.height + 1.0) && e.rot.abs() < 0.01 {
             let fits = e.w <= doc.width + 1.0 && e.h <= doc.height + 1.0;
             p(Level::Warning, "Partly outside the page", vec![], fits.then_some(Fix::MoveInside));
@@ -617,7 +620,7 @@ fn apply_fix_at(doc: &mut Doc, idx: usize, fix: Fix, batch: &mut Batch) -> bool 
             let dups = batch.dups.get_or_insert_with(|| Dups::new(doc));
             dups.fix(doc, idx)
         }
-        Fix::MoveInside => {
+        Fix::MoveInside | Fix::BringInside => {
             let e = &doc.elements[idx];
             if e.parent.is_some() || e.w > doc.width + 1.0 || e.h > doc.height + 1.0 {
                 return false;
@@ -785,6 +788,18 @@ mod tests {
     }
 
     #[test]
+    fn an_element_off_the_page_can_be_brought_back_but_not_in_bulk() {
+        let mut d = Doc::empty(800.0, 600.0);
+        let mut e = Element::new(0, Kind::Panel);
+        (e.x, e.y, e.w, e.h) = (-900.0, 50.0, 100.0, 100.0);
+        let id = d.add(e);
+        assert!(review(&d).iter().any(|p| p.id == id && p.fix == Some(Fix::BringInside)));
+        assert_eq!(fix_all(&mut d), 0);
+        assert!(apply_fix(&mut d, id, Fix::BringInside));
+        assert!(d.get(id).unwrap().x >= 0.0);
+    }
+
+    #[test]
     fn known_contrast() {
         assert!((contrast([0, 0, 0, 255], [255, 255, 255, 255]) - 21.0).abs() < 0.01);
         assert!((contrast([10, 20, 30, 255], [10, 20, 30, 255]) - 1.0).abs() < 0.001);
@@ -929,7 +944,7 @@ impl crate::app::EditorApp {
         let mut fix_one: Option<Problem> = None;
         let mut fix_every = false;
         let can_fix = !self.preview;
-        egui::Window::new(t("Review design")).open(&mut open).collapsible(false).default_width(460.0).show(ctx, |ui| {
+        egui::Window::new(t("Review design")).open(&mut open).collapsible(false).default_width(460.0).pivot(egui::Align2::CENTER_CENTER).default_pos(ctx.content_rect().center()).show(ctx, |ui| {
             let errors = problems.iter().filter(|p| p.level == Level::Error).count();
             let warnings = problems.len() - errors;
             if problems.is_empty() {

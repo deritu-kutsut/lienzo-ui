@@ -97,6 +97,9 @@ fn alternate_name(it: &PackItem, data: &[u8]) -> String {
 pub fn extract_to(dir: &Path, it: &PackItem) -> Result<String, String> {
     let data = bytes_of_file(&it.file).ok_or_else(|| format!("pack file {} is not embedded", it.file))?;
     let mut name = library_name(it);
+    if crate::library::linked_library_dir(dir) {
+        crate::library::library_dir(dir)?;
+    }
     let mut target = dir.join(&name);
     if same_bytes(&target, data) {
         return Ok(name);
@@ -111,7 +114,7 @@ pub fn extract_to(dir: &Path, it: &PackItem) -> Result<String, String> {
             return Err(format!("{} already exists in the library with different content; rename or remove it", name));
         }
     }
-    std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
+    crate::library::library_dir(dir)?;
     if let Err(e) = crate::library::write_atomic(&target, data) {
         // Another thread (or the app itself) may have just written the same file: that is fine.
         if !same_bytes(&target, data) {
@@ -172,7 +175,7 @@ pub fn ensure_named(dir: &Path, file_name: &str) -> bool {
     if same_bytes(&target, data) {
         return true;
     }
-    if target.exists() || std::fs::create_dir_all(dir).is_err() {
+    if target.exists() || crate::library::library_dir(dir).is_err() {
         return false; // never overwrite a different file
     }
     crate::library::write_atomic(&target, data).is_ok() || same_bytes(&target, data)

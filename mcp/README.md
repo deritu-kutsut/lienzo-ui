@@ -1,6 +1,6 @@
 # lienzo-ui-mcp
 
-MCP server for [Lienzo UI](https://github.com/deritu-kutsut/lienzo-ui) (interface editor that exports to Unity, Unreal Engine and Godot). No dependencies, Node 18+.
+MCP server for [Lienzo UI](https://github.com/deritu-kutsut/lienzo-ui) (interface editor that exports to Unity, Unreal Engine, Godot, Roblox, RPG Maker MV, Visual Novel Maker, RPG in a Box and Fortnite). No dependencies, Node 18+.
 
 It needs the Lienzo UI app: download it from https://deritu.itch.io/lienzo-ui and point `LIENZO_UI` to the executable.
 

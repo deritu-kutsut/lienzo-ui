@@ -1247,10 +1247,10 @@ Design for the importers: Unity turns it into a prefab (Tools › Lienzo UI) and
 Godot 4 scene: Control nodes with anchors, styles and textures. No addon needed.	Cena do Godot 4: nós Control com âncoras, estilos e texturas. Não requer addon.
 GDScript attached to the scene root: references to the named elements and the on-click actions.	GDScript anexado à raiz da cena: referências aos elementos nomeados e às ações de clique.
 for Unity, Unreal, Godot and Roblox	para Unity, Unreal, Godot e Roblox
-Export as image or PDF…	Exportar como imagem ou PDF…
+Export as image, PDF or PSD…	Exportar como imagem ou PDF / PSD…
 Image…	Imagem…
 Export the design as PNG, JPEG, WebP, BMP or PDF (Ctrl+Alt+E)	Exporta o design como PNG, JPEG, WebP, BMP ou PDF (Ctrl+Alt+E)
-Export as image or PDF	Exportar como imagem ou PDF
+Export as image, PDF or PSD	Exportar como imagem ou PDF / PSD
 Format:	Formato:
 Scale:	Escala:
 Result: {} × {} px	Resultado: {} × {} px
@@ -1286,3 +1286,39 @@ Game project folder (Unity, Unreal Engine, Godot, Roblox, Fortnite, RPG Maker MV
 Exported to RPG in a Box ({} files) in {} · reopen the project and show the widget with the Show Widget function	Exportado para RPG in a Box ({} arquivos) em {} · reabra o projeto e mostre o widget com a função Show Widget
 Writes the widget widgets/{}.scn (close the project first). Show it in a script with show_widget("{}").	Grava o widget widgets/{}.scn (feche o projeto primeiro). Mostre-o em um script com show_widget("{}").
 Choose any Unity, Unreal Engine, Godot, Roblox, Fortnite, RPG Maker MV, Visual Novel Maker or RPG in a Box project: the engine is detected from the folder.	Escolha qualquer projeto Unity, Unreal Engine, Godot, Roblox, Fortnite, RPG Maker MV, Visual Novel Maker ou RPG in a Box: o motor é detectado pela pasta.
+Import PSD…	Importar PSD…
+Turn the layers of a PSD (Photopea, PhotoCraft...) into an editable design	Transforma as camadas de um PSD (Photopea, PhotoCraft...) em um design editável
+Copy style	Copiar estilo
+Paste style	Colar estilo
+Eyedropper	Conta-gotas
+Adjust picture…	Ajustar imagem…
+History…	Histórico…
+History	Histórico
+Style copied	Estilo copiado
+Style pasted on {} elements	Estilo colado em {} elementos
+Select an element with a picture first	Selecione primeiro um elemento com imagem
+That picture is too large to adjust	Essa imagem é grande demais para ajustar
+Picture adjusted (the original stays in your library)	Imagem ajustada (a original continua na sua biblioteca)
+Adjust picture	Ajustar imagem
+Contrast	Contraste
+Saturation	Saturação
+Hue	Matiz
+Flip horizontally	Inverter horizontalmente
+Flip vertically	Inverter verticalmente
+Rotate 90°	Girar 90°
+Trim transparent edges	Aparar bordas transparentes
+Apply	Aplicar
+Reset	Redefinir
+Start	Início
+Added	Adicionado
+Removed	Removido
+Changed	Alterado
+Changed the canvas	Tela alterada
+Eyedropper: click a colour (Shift: for the border, Esc: cancel)	Conta-gotas: clique em uma cor (Shift: para a borda, Esc: cancelar)
+Color {} picked	Cor {} capturada
+Try it	Experimentar
+Unity project detected: {}	Projeto Unity detectado: {}
+AI (MCP) tutorial	Tutorial de IA (MCP)
+AI ASSISTANTS	ASSISTENTES DE IA
+Copy to clipboard	Copiar para a área de transferência
+Copied	Copiado

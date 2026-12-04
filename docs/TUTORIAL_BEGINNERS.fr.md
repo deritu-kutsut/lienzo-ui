@@ -127,3 +127,114 @@ Sur les polices et les plugins, appuie sur Aperçu pour voir un texte d’exempl
 
 - [Tutoriel pro](TUTORIAL_PROS.fr.md) : ce que l'export génère et où mettre votre logique.
 - [Serveur MCP](MCP.md) : demandez des changements à une IA en langage naturel.
+
+<!-- lienzo-ui:whats-new -->
+
+## Exporter vers Roblox et Fortnite
+
+Appuie sur Exporter (Ctrl+E) et choisis le dossier du projet : le moteur est détecté.
+
+- Roblox (un projet Rojo ou un dossier contenant un fichier place) : tu obtiens un ScreenGui .rbxmx à insérer dans StarterGui, ton propre script View et les images. Importe les images et écris leurs ID dans images.luau. La mise en page portrait s'applique sur les écrans verticaux.
+- Pour les traductions, coche « Ajuster le texte à sa zone (Roblox) » dans les réglages de la toile : les textes plus longs rétrécissent pour tenir.
+- Fortnite (UEFN), expérimental : code Verse UI qui n'a pas encore été compilé dans UEFN.
+
+Guides : docs/ROBLOX.md et docs/FORTNITE.md.
+
+## RPG Maker MV, Visual Novel Maker, RPG in a Box
+
+- RPG Maker MV : active le plugin LienzoUI dans le Plugin Manager et utilise la commande de plugin « LienzoUI open Name » (menu) ou « LienzoUI hud Name ». Le fichier d'événements relie les contrôles aux interrupteurs, variables et événements communs.
+- Visual Novel Maker : ferme le projet avant d'exporter ; puis modifie n'importe quel script et enregistre pour que l'éditeur reconstruise le jeu. Affiche-le depuis une commande Script avec LienzoUI.open("Name").
+- RPG in a Box : le design devient un widget ; affiche-le avec show_widget("name"). Les boutons utilisent le thème de ton jeu.
+
+Garde une copie de ton projet. Guides : docs/RPGMAKER.md, docs/VNMAKER.md et docs/RPGINABOX.md.
+
+## Photopea, PhotoCraft et ForgeGUI
+
+- Export PSD : « Image… » puis choisis PSD. Chaque élément devient un calque et la hiérarchie devient des groupes ; les textes sont enregistrés sous forme de pixels.
+- Import PSD : Fichier › Importer un PSD…. Chaque calque devient un élément image, les groupes sont conservés.
+- Packs d'images : dans Images, « Importer un pack (ZIP)… » ou « Importer un dossier… » importent tout ce que contient un export ForgeGUI (ou n'importe quel pack d'icônes).
+
+Guides : docs/PSD_AND_TOOLS.md et docs/FORGEGUI.md.
+
+## Outils d'édition
+
+- Copier le style / coller le style : Ctrl+Alt+C et Ctrl+Alt+V.
+- Pipette : appuie sur I et clique sur une couleur ; avec Shift, elle s'applique à la bordure.
+- Historique : Ctrl+H liste tes étapes ; clique sur l'une d'elles pour y revenir.
+- Ajuster l'image… : luminosité, contraste, saturation, teinte, retourner, pivoter et rogner. Ton image originale reste dans la bibliothèque.
+- Image… (Ctrl+Alt+E) : enregistre le design en PNG, JPEG, WebP, BMP, PDF ou PSD.
+
+## Travailler avec des assistants IA
+
+Lienzo UI inclut un serveur MCP (le dossier mcp) pour Claude, Cursor, VS Code et d'autres assistants. Ils peuvent créer des designs à partir de modèles, modifier des éléments, les vérifier, prendre des captures d'écran et exporter vers n'importe quel moteur.
+
+- Des outils supplémentaires importent des packs d'images et des fichiers PSD, enregistrent des fichiers PSD et écrivent les ID d'images Roblox.
+- Les exports écrivent directement dans le projet : demande d'abord une simulation (dry run) et lis la liste.
+
+Guide : docs/MCP.md.
+
+## Ton assistant IA, dans Lienzo UI
+
+Lienzo UI inclut un serveur MCP : un petit programme qui permet à un assistant comme Claude, Cursor, VS Code ou Windsurf de travailler sur tes designs avec toi.
+
+Il peut créer des designs à partir de modèles, modifier des éléments, les vérifier, prendre des captures d'écran et exporter vers n'importe quel moteur.
+
+Il te suffit d'avoir Node.js 18 ou plus récent. Les pages suivantes le connectent étape par étape ; chacune a un bouton pour copier ce dont tu as besoin.
+
+## Étape 1 : connecter Claude Code
+
+Ouvre un terminal, colle la commande ci-dessous et appuie sur Entrée. Elle enregistre le serveur sous le nom « lienzo-ui ».
+
+Lance ensuite Claude Code et tape /mcp pour vérifier qu'il est connecté.
+
+```powershell
+claude mcp add lienzo-ui -- node "PATH/TO/lienzo-ui/mcp/lienzo-ui-mcp.mjs"
+```
+
+## Étape 2 : ou connecter une autre application
+
+Claude Desktop, Cursor et Windsurf utilisent un fichier de paramètres JSON (claude_desktop_config.json, .cursor/mcp.json…). Ajoute le bloc ci-dessous, enregistre et redémarre l'application.
+
+VS Code utilise .vscode/mcp.json avec « servers » au lieu de « mcpServers » et "type": "stdio".
+
+```json
+{ "mcpServers": { "lienzo-ui": { "command": "node", "args": ["PATH/TO/lienzo-ui/mcp/lienzo-ui-mcp.mjs"] } } }
+```
+
+## Étape 3 : ton premier design
+
+Copie cette demande et colle-la dans le chat de ton assistant :
+
+> Appelle lienzo_info, puis crée un design appelé Boutique à partir d'un modèle, avec un titre, trois cartes d'objet et un bouton Acheter. Montre-moi une capture d'écran.
+
+Les designs sont enregistrés dans le dossier designs du serveur ; ouvre-les dans Lienzo UI avec Fichier › Ouvrir.
+
+## Étape 4 : affiner et vérifier
+
+Demande des modifications avec tes propres mots. Par exemple :
+
+> Rends le bouton Acheter plus grand et vert, puis lance review_design sur Boutique et corrige chaque problème signalé.
+
+La vérification contrôle le texte trop petit, le contraste faible, les zones tactiles trop petites, les éléments hors de la page et les images manquantes.
+
+## Étape 5 : exporter en toute sécurité
+
+L'export écrit directement dans le projet de ton jeu : la seule confirmation est celle que te demande ton assistant. Commence toujours par une simulation (dry run) :
+
+> Exporte Boutique vers mon projet dans C:\Jeux\MonJeu avec dry_run true, montre-moi la liste des fichiers et attends mon OK avant d'exporter.
+
+Utilise un gestionnaire de versions sur ton projet pour pouvoir annuler n'importe quel export.
+
+## Étape 6 : visuels, PSD et Roblox
+
+Le serveur importe aussi des visuels et des fichiers :
+
+> Importe les images de C:\Téléchargements\icons.zip et utilise l'icône de pièce dans Boutique.
+
+> Crée un design à partir de C:\Art\menu.psd.
+
+> Enregistre Boutique en PSD.
+
+> Écris ces identifiants d'assets Roblox dans le design Boutique exporté et exporte à nouveau.
+
+Tous les outils et leurs paramètres se trouvent dans docs/MCP.md.

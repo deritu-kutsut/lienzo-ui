@@ -108,6 +108,12 @@ pub struct EditorApp {
     pub clipboard: Vec<Element>,
     /// Portrait overrides of the copied elements (landscape view: pasting carries them along).
     pub clipboard_ov: Vec<ElementOverride>,
+    /// the tutorial page «Try it» left, to come back to
+    pub tutorial_resume: Option<crate::tutorial::Tutorial>,
+    /// style clipboard, history panel, picture adjustments and eyedropper
+    pub tools: crate::tools::Tools,
+    /// text to put on the system clipboard at the end of the frame
+    pub pending_copy: Option<String>,
     /// Portrait view: element created / duplicated / pasted since the last fold -> the element it was copied from.
     pub portrait_src: std::collections::HashMap<u64, u64>,
     /// Portrait view: elements created from scratch (or grouped) since the last fold.
@@ -227,6 +233,9 @@ impl EditorApp {
             sel: first_button.into_iter().collect(),
             undo: Default::default(),
             redo: Default::default(),
+            tools: Default::default(),
+            tutorial_resume: None,
+            pending_copy: None,
             history_trim_notified: false,
             recovery: Default::default(),
             pending_action: None,
@@ -1390,6 +1399,10 @@ impl EditorApp {
 
     /// Imports the file as a new, unsaved design (see [`EditorApp::import_unity_dialog`]).
     pub fn import_unity_path(&mut self, path: &std::path::Path) {
+        if path.extension().is_some_and(|e| e.eq_ignore_ascii_case("psd")) {
+            self.import_psd_path(path);
+            return;
+        }
         let path = path.to_path_buf();
         match crate::unity_import::import_file(&path) {
             Ok(imp) => {
@@ -1423,6 +1436,32 @@ impl EditorApp {
                 if let Some(root) = &self.detected_unity_project {
                     self.status = format!("{} {}", self.status, crate::i18n::tf("Unity project detected: {}", &[&crate::unity_import::clean_msg(root)]));
                 }
+            }
+            Err(e) => self.status = crate::i18n::tf("Could not import: {}", &[&e]),
+        }
+    }
+
+    /// «Import PSD…»: the layers of a PSD (Photopea, PhotoCraft...) become a new, unsaved design.
+    pub fn import_psd_dialog(&mut self) {
+        let Some(path) = rfd::FileDialog::new().set_title("Import PSD").add_filter("PSD", &["psd"]).pick_file() else { return };
+        self.guard(Pending::Import(path));
+    }
+
+    fn import_psd_path(&mut self, path: &std::path::Path) {
+        match crate::psd_design::import(path) {
+            Ok((doc, warnings)) => {
+                self.library.refresh();
+                self.set_preview(false);
+                self.leave_portrait();
+                self.doc = doc;
+                self.unbind_design();
+                self.sel.clear();
+                self.editing = None;
+                self.fit_pending = true;
+                let n = warnings.len();
+                self.import_warnings = warnings;
+                let name = path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
+                self.status = crate::i18n::tf("Imported {} ({} warnings). Save it as a project to keep it.", &[&name, &n.to_string()]);
             }
             Err(e) => self.status = crate::i18n::tf("Could not import: {}", &[&e]),
         }
@@ -1577,7 +1616,7 @@ impl EditorApp {
             return; // the tutorial handles its own keys
         }
         if ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::F1)) {
-            self.open_tutorial(crate::tutorial::Track::Beginner);
+            self.reopen_tutorial(crate::tutorial::Track::Beginner);
             return;
         }
         if ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::F5)) {
@@ -1612,6 +1651,8 @@ impl EditorApp {
         let events = ctx.input(|i| i.events.clone());
         for ev in &events {
             match ev {
+                Event::Copy if ctx.input(|i| i.modifiers.alt) => self.copy_style(),
+                Event::Paste(_) if ctx.input(|i| i.modifiers.alt) => self.paste_style(),
                 Event::Copy => self.copy(),
                 Event::Cut => {
                     self.copy();

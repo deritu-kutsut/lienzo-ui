@@ -73,6 +73,11 @@ impl History {
         }
     }
 
+    /// The stored steps, oldest first.
+    pub fn iter(&self) -> impl Iterator<Item = &Doc> {
+        self.items.iter().map(|(d, _)| d)
+    }
+
     pub fn pop(&mut self) -> Option<Doc> {
         let (d, s) = self.items.pop_back()?;
         self.bytes = self.bytes.saturating_sub(s);

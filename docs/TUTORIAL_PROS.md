@@ -162,3 +162,40 @@ Preview shows a font with sample text, or a plugin’s commands, exporters, file
 - It can be turned off in Accessibility › Autosave.
 - The undo history is bounded to 200 steps and about 64 MB. When the oldest steps are dropped the status bar says “History trimmed”.
 - Each plugin command and each Fix from the Review window is one undo step.
+
+<!-- lienzo-ui:whats-new -->
+
+## What each engine receives
+
+- Unity: Assets/EditorGUI (design, importer, prefab, UI Toolkit, IMGUI and view scripts).
+- Unreal Engine 5.8: LienzoUI/ plus the UI Canvas plugin, which builds a Widget Blueprint.
+- Godot 4: res://lienzo_ui/ with a .tscn scene and GDScript.
+- Roblox: LienzoUI/&lt;Name>/ with .rbxmx, Luau and images.
+- Fortnite: Verse code in Content/LienzoUI/ (experimental).
+- RPG Maker MV: data/lienzoui/, img/lienzoui/ and js/plugins/LienzoUI.js.
+- Visual Novel Maker: game scripts added to data/.
+- RPG in a Box: widgets/&lt;name>.scn.
+
+Files that are yours are written once and never overwritten.
+
+## Command line and automation
+
+```text
+lienzo-ui --templates                      lists the templates
+lienzo-ui --template 0 --save menu.editorgui.json
+lienzo-ui --open menu.editorgui.json --review
+lienzo-ui --open menu.editorgui.json --export <project> [--engine unity|unreal|godot|roblox|fortnite|rpgmaker|vnmaker|rpginabox]
+lienzo-ui --open menu.editorgui.json --export-image menu.psd
+lienzo-ui --import-psd art.psd --save art.editorgui.json
+lienzo-ui --import-images pack.zip
+```
+
+Add --dry-run to --export to list what would change without writing. Image export opens a window for a moment; --export, --save and --review do not.
+
+## MCP server and contributing
+
+The mcp/ folder ships a dependency-free MCP server (Node 18+) with 20 tools: templates, creating and editing designs, review, screenshots, export_project for every engine, import_images, set_roblox_image_ids, import_psd and export_psd.
+
+export_project writes straight into the project the AI names, with no prompt in the editor: the approval is your MCP client's tool approval. Ask the AI to call it with dry_run: true first.
+
+Lienzo UI is open source (MIT), written in Rust with egui. Read docs/EXTENDING.md and CONTRIBUTING.md to add things or send changes.

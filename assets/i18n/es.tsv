@@ -1269,10 +1269,10 @@ Design for the importers: Unity turns it into a prefab (Tools › Lienzo UI) and
 Godot 4 scene: Control nodes with anchors, styles and textures. No addon needed.	Escena de Godot 4: nodos Control con anclas, estilos y texturas. No necesita addon.
 GDScript attached to the scene root: references to the named elements and the on-click actions.	GDScript en la raíz de la escena: referencias a los elementos con nombre y las acciones al hacer clic.
 for Unity, Unreal, Godot and Roblox	para Unity, Unreal, Godot y Roblox
-Export as image or PDF…	Exportar como imagen o PDF…
+Export as image, PDF or PSD…	Exportar como imagen o PDF / PSD…
 Image…	Imagen…
 Export the design as PNG, JPEG, WebP, BMP or PDF (Ctrl+Alt+E)	Exporta el diseño como PNG, JPEG, WebP, BMP o PDF (Ctrl+Alt+E)
-Export as image or PDF	Exportar como imagen o PDF
+Export as image, PDF or PSD	Exportar como imagen o PDF / PSD
 Format:	Formato:
 Scale:	Escala:
 Result: {} × {} px	Resultado: {} × {} px
@@ -1308,3 +1308,39 @@ Game project folder (Unity, Unreal Engine, Godot, Roblox, Fortnite, RPG Maker MV
 Exported to RPG in a Box ({} files) in {} · reopen the project and show the widget with the Show Widget function	Exportado a RPG in a Box ({} archivos) en {} · vuelve a abrir el proyecto y muestra el widget con la función Show Widget
 Writes the widget widgets/{}.scn (close the project first). Show it in a script with show_widget("{}").	Escribe el widget widgets/{}.scn (cierra primero el proyecto). Muéstralo en un script con show_widget("{}").
 Choose any Unity, Unreal Engine, Godot, Roblox, Fortnite, RPG Maker MV, Visual Novel Maker or RPG in a Box project: the engine is detected from the folder.	Elige cualquier proyecto de Unity, Unreal Engine, Godot, Roblox, Fortnite, RPG Maker MV, Visual Novel Maker o RPG in a Box: el motor se detecta por la carpeta.
+Import PSD…	Importar PSD…
+Turn the layers of a PSD (Photopea, PhotoCraft...) into an editable design	Convierte las capas de un PSD (Photopea, PhotoCraft...) en un diseño editable
+Copy style	Copiar estilo
+Paste style	Pegar estilo
+Eyedropper	Cuentagotas
+Adjust picture…	Ajustar imagen…
+History…	Historial…
+History	Historial
+Style copied	Estilo copiado
+Style pasted on {} elements	Estilo pegado en {} elementos
+Select an element with a picture first	Selecciona primero un elemento con imagen
+That picture is too large to adjust	Esa imagen es demasiado grande para ajustarla
+Picture adjusted (the original stays in your library)	Imagen ajustada (la original se conserva en tu biblioteca)
+Adjust picture	Ajustar imagen
+Contrast	Contraste
+Saturation	Saturación
+Hue	Tono
+Flip horizontally	Voltear horizontalmente
+Flip vertically	Voltear verticalmente
+Rotate 90°	Girar 90°
+Trim transparent edges	Recortar bordes transparentes
+Apply	Aplicar
+Reset	Restablecer
+Start	Inicio
+Added	Agregado
+Removed	Quitado
+Changed	Modificado
+Changed the canvas	Lienzo modificado
+Eyedropper: click a colour (Shift: for the border, Esc: cancel)	Cuentagotas: haz clic en un color (Shift: para el borde, Esc: cancelar)
+Color {} picked	Color {} elegido
+Try it	Probar esto
+Unity project detected: {}	Proyecto de Unity detectado: {}
+AI (MCP) tutorial	Tutorial de IA (MCP)
+AI ASSISTANTS	ASISTENTES DE IA
+Copy to clipboard	Copiar al portapapeles
+Copied	Copiado

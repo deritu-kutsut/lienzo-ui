@@ -2,16 +2,30 @@
 
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [SemVer](https://semver.org/).
 
-## [Unreleased]
+## [1.12.0] - 2026-12-04
+
+Export to RPG Maker MV, Visual Novel Maker and RPG in a Box, PSD in and out, ForgeGUI packs, new editing tools, a longer tutorial and security fixes.
 
 ### Added
+- **PSD for Photopea and PhotoCraft:** export the design as a layered PSD (format PSD in the Image window or `--export-image file.psd`) and import a PSD (**Import PSD…**, `--import-psd`, MCP `import_psd` / `export_psd`).
+- **Editing tools:** copy and paste style (Ctrl+Alt+C / Ctrl+Alt+V), eyedropper (I), history panel (Ctrl+H) and **Adjust picture…** (brightness, contrast, saturation, hue, flip, rotate, trim). Guide: [docs/PSD_AND_TOOLS.md](docs/PSD_AND_TOOLS.md).
 - **Export to RPG in a Box:** the design becomes a widget (`widgets/<id>.scn`) with the program's own text, button, text field and bar elements; panels and pictures are drawn into images. Show it with `show_widget("<id>")`. Verified with the RPG in a Box engine, not yet inside its Widget Editor. Guide: [docs/RPGINABOX.md](docs/RPGINABOX.md).
 - **Fit text to its box (Roblox):** a new canvas option (and `fit_text` in the MCP `adjust_design` tool) makes texts that get longer, for example after translating them, shrink to fit.
 - **Export to Visual Novel Maker:** adds game scripts to the project (closed in its editor): the runtime, the design and your events script. Show it with `LienzoUI.open("Name")` from a Script command; controls bind to global variables, switches and common events. After exporting, edit any script and save in the VNM editor so it rebuilds the game. Guide: [docs/VNMAKER.md](docs/VNMAKER.md).
 - **Export to RPG Maker MV:** the Export button, the command line (`--engine rpgmaker`) and the MCP server accept an MV project. Lienzo UI writes the design to `data/lienzoui/`, the pictures and fonts, and the `LienzoUI` plugin, which shows it as a menu screen or a map HUD with mouse, touch and keyboard. Your `<Name>.events.json` binds controls to common events, switches, variables or scripts and is never overwritten. Guide: [docs/RPGMAKER.md](docs/RPGMAKER.md).
 - **ForgeGUI and image packs:** **Import pack (ZIP)…** / **Import folder…** in the Images panel (and `--import-images`) copy every picture of a ForgeGUI export or any icon pack into your library. New MCP tools `import_images` and `set_roblox_image_ids`. Guide: [docs/FORGEGUI.md](docs/FORGEGUI.md).
 
+### Improved
+- **MCP server:** new `fix_design` (applies the safe review fixes) and `export_image` (PNG, JPEG, WebP, BMP, PDF or PSD); every tool has a title and MCP annotations (read-only, destructive, writes outside); the descriptions and instructions name all the engines.
+- Command line: `--fix` applies the safe fixes of the review (with `--open` and `--save`).
+- Review: an element completely outside the page can be brought back with **Fix** (one at a time, never by “Fix all”).
+- The interactive tutorial now covers every engine, the art and editing tools, the community and a new **MCP / AI** track; translations and tutorial guides updated in the ten languages.
+
 ### Fixed
+- Security: a library folder (images, fonts, elements, templates, or the library itself) that is a symlink or junction is no longer read or written, and new library files never write through an existing file or link.
+- The Review, Export, Image, Accessibility, Themes and Updates windows open in the middle of the window instead of over the top bar.
+- The image window says it also saves PSD.
+- Security: the MCP server no longer follows a design file or an output folder that is a link (it could read or write outside the designs folder); a hostile PSD is limited to less memory.
 - The subtitle under the app name now mentions Roblox.
 
 ## [1.11.0] - 2026-12-03

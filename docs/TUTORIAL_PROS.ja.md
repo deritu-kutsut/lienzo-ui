@@ -162,3 +162,40 @@ Rust + [egui](https://github.com/emilk/egui)：
 - 「アクセシビリティ › 自動保存」でオフにできます。
 - 元に戻す履歴は200ステップ、約64 MB までに制限されています。古いステップが破棄されると、ステータスバーに「履歴を整理しました」と表示されます。
 - プラグインのコマンド1回、そして「チェック」ウィンドウの「修正」1回は、それぞれ元に戻す1ステップです。
+
+<!-- lienzo-ui:whats-new -->
+
+## 各エンジンに出力されるファイル
+
+- Unity：Assets/EditorGUI（デザイン、インポーター、プレハブ、UI Toolkit、IMGUI、ビュースクリプト）。
+- Unreal Engine 5.8：LienzoUI/ と、Widget Blueprint を構築する UI Canvas プラグイン。
+- Godot 4：res://lienzo_ui/（.tscn シーンと GDScript）。
+- Roblox：LienzoUI/&lt;Name>/（.rbxmx、Luau、画像）。
+- Fortnite：Content/LienzoUI/ 内の Verse コード（実験的）。
+- RPG Maker MV：data/lienzoui/、img/lienzoui/、js/plugins/LienzoUI.js。
+- Visual Novel Maker：data/ に追加されるゲームスクリプト。
+- RPG in a Box：widgets/&lt;name>.scn。
+
+あなた自身のファイルは一度だけ書き出され、上書きされることはありません。
+
+## コマンドラインと自動化
+
+```text
+lienzo-ui --templates                      テンプレートの一覧を表示
+lienzo-ui --template 0 --save menu.editorgui.json
+lienzo-ui --open menu.editorgui.json --review
+lienzo-ui --open menu.editorgui.json --export <project> [--engine unity|unreal|godot|roblox|fortnite|rpgmaker|vnmaker|rpginabox]
+lienzo-ui --open menu.editorgui.json --export-image menu.psd
+lienzo-ui --import-psd art.psd --save art.editorgui.json
+lienzo-ui --import-images pack.zip
+```
+
+--export に --dry-run を付けると、何も書き込まずに変更内容を一覧表示します。画像の書き出し時は一瞬ウィンドウが開きますが、--export、--save、--review では開きません。
+
+## MCP サーバーとプロジェクトへの貢献
+
+mcp/ フォルダーには、依存関係のない MCP サーバー (Node 18+) と 20 個のツールが含まれています。テンプレート、デザインの作成・編集、チェック、スクリーンショット、各エンジン向けの export_project、import_images、set_roblox_image_ids、import_psd、export_psd を利用できます。
+
+export_project は、AI が指定したプロジェクトに直接書き込みます。エディターには確認ダイアログが表示されず、承認は MCP クライアントのツール承認に依存します。まず AI に dry_run: true で呼び出してもらってください。
+
+Lienzo UI は Rust と egui で書かれたオープンソース (MIT) プロジェクトです。機能の追加や変更の送信については、docs/EXTENDING.md と CONTRIBUTING.md をご覧ください。

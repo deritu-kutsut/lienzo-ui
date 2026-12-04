@@ -2,11 +2,11 @@
   "beginner": [
     {
       "title": "Bienvenue dans Lienzo UI",
-      "text": "Lienzo UI est un éditeur visuel pour concevoir les interfaces de ton jeu (menus, HUD, fenêtres, inventaires) comme dans un outil de design, puis les amener dans Unity en un clic.\n\nÀ l'exportation, tu obtiens la même interface en uGUI avec TextMeshPro, en UI Toolkit (UXML + USS) et en IMGUI.\n\nÀ la fin de ce tutoriel, l'éditeur s'ouvre. Tu peux revenir ici quand tu veux avec le bouton « Tutoriel » de la barre supérieure ou avec F1."
+      "text": "Lienzo UI est un éditeur visuel pour concevoir les interfaces de ton jeu (menus, HUD, fenêtres, inventaires) comme dans un outil de design, puis les amener dans ton moteur en un clic.\n\nIl exporte vers Unity, Unreal Engine, Godot, Roblox, RPG Maker MV, Visual Novel Maker, RPG in a Box et (expérimental) Fortnite, et fonctionne avec Photopea, PhotoCraft, ForgeGUI et des assistants IA.\n\nÀ la fin de ce tutoriel, l'éditeur s'ouvre. Reviens quand tu veux avec le bouton « Tutoriel » de la barre supérieure ou F1. Sur de nombreuses pages, « Essayer » t'emmène directement vers cette fonctionnalité."
     },
     {
       "title": "L'écran de l'éditeur",
-      "text": "• En haut : les menus Fichier, Modifier, Affichage et Toile, le bouton Tester, le nom du design, Accessibilité, Vérifier, Thèmes, Tutoriel, Enregistrer, Code… et Exporter vers Unity.\n• À gauche, la barre avec Hiérarchie (les calques), Éléments, Modèles, Texte, Images, Plugins et Communauté.\n• Au centre, la toile : l'écran de ton jeu à la résolution de référence (1920 × 1080 par défaut).\n• À droite, l'Inspector : les propriétés de l'élément sélectionné (position, ancrages, couleurs, texte…)."
+      "text": "• En haut : les menus Fichier, Modifier, Affichage et Toile, le bouton Tester, le nom du design, Accessibilité, Vérifier, Thèmes, Tutoriel, Enregistrer, Image…, Code… et Exporter.\n• À gauche : la barre avec Hiérarchie (les calques), Éléments, Modèles, Texte, Images, Plugins et Communauté.\n• Au centre : la toile, l'écran de ton jeu à la résolution de référence (1920 × 1080 par défaut).\n• À droite : l'Inspector, avec les propriétés de l'élément sélectionné (position, ancrages, couleurs, texte…).\n• Le menu Modifier regroupe annuler, copier, grouper et les outils d'édition (style, pipette, réglages d'image, historique)."
     },
     {
       "title": "Commence avec un modèle",
@@ -33,6 +33,26 @@
       "text": "Le même bouton Exporter (Ctrl+E) fonctionne avec Unreal Engine et Godot : choisissez le dossier du projet et Lienzo UI détecte le moteur.\n\n• Unreal Engine 5.8 : choisissez le dossier contenant le fichier .uproject. Lienzo UI écrit le design dans LienzoUI/ et installe le plugin gratuit UI Canvas. Lorsque l’éditeur Unreal s’ouvre, il crée un Widget Blueprint (WBP_…) dans /Game/UICanvas/Widgets.\n• Godot 4 : choisissez le dossier contenant project.godot. Lienzo UI écrit une scène de nœuds Control et son GDScript dans res://lienzo_ui/. Ouvrez le .tscn ou instanciez-le dans votre jeu.\n• Code… affiche la scène et le script Godot avant l’exportation.\n\nGuides : docs/UNREAL.md et docs/GODOT.md."
     },
     {
+      "title": "Exporter vers Roblox et Fortnite",
+      "text": "Appuie sur Exporter (Ctrl+E) et choisis le dossier du projet : le moteur est détecté.\n\n• Roblox (un projet Rojo ou un dossier contenant un fichier place) : tu obtiens un ScreenGui .rbxmx à insérer dans StarterGui, ton propre script View et les images. Importe les images et écris leurs ID dans images.luau. La mise en page portrait s'applique sur les écrans verticaux.\n• Pour les traductions, coche « Ajuster le texte à sa zone (Roblox) » dans les réglages de la toile : les textes plus longs rétrécissent pour tenir.\n• Fortnite (UEFN), expérimental : code Verse UI qui n'a pas encore été compilé dans UEFN.\n\nGuides : docs/ROBLOX.md et docs/FORTNITE.md."
+    },
+    {
+      "title": "RPG Maker MV, Visual Novel Maker, RPG in a Box",
+      "text": "• RPG Maker MV : active le plugin LienzoUI dans le Plugin Manager et utilise la commande de plugin « LienzoUI open Name » (menu) ou « LienzoUI hud Name ». Le fichier d'événements relie les contrôles aux interrupteurs, variables et événements communs.\n• Visual Novel Maker : ferme le projet avant d'exporter ; puis modifie n'importe quel script et enregistre pour que l'éditeur reconstruise le jeu. Affiche-le depuis une commande Script avec LienzoUI.open(\"Name\").\n• RPG in a Box : le design devient un widget ; affiche-le avec show_widget(\"name\"). Les boutons utilisent le thème de ton jeu.\n\nGarde une copie de ton projet. Guides : docs/RPGMAKER.md, docs/VNMAKER.md et docs/RPGINABOX.md."
+    },
+    {
+      "title": "Photopea, PhotoCraft et ForgeGUI",
+      "text": "• Export PSD : « Image… » puis choisis PSD. Chaque élément devient un calque et la hiérarchie devient des groupes ; les textes sont enregistrés sous forme de pixels.\n• Import PSD : Fichier › Importer un PSD…. Chaque calque devient un élément image, les groupes sont conservés.\n• Packs d'images : dans Images, « Importer un pack (ZIP)… » ou « Importer un dossier… » importent tout ce que contient un export ForgeGUI (ou n'importe quel pack d'icônes).\n\nGuides : docs/PSD_AND_TOOLS.md et docs/FORGEGUI.md."
+    },
+    {
+      "title": "Outils d'édition",
+      "text": "• Copier le style / coller le style : Ctrl+Alt+C et Ctrl+Alt+V.\n• Pipette : appuie sur I et clique sur une couleur ; avec Shift, elle s'applique à la bordure.\n• Historique : Ctrl+H liste tes étapes ; clique sur l'une d'elles pour y revenir.\n• Ajuster l'image… : luminosité, contraste, saturation, teinte, retourner, pivoter et rogner. Ton image originale reste dans la bibliothèque.\n• Image… (Ctrl+Alt+E) : enregistre le design en PNG, JPEG, WebP, BMP, PDF ou PSD."
+    },
+    {
+      "title": "Travailler avec des assistants IA",
+      "text": "Lienzo UI inclut un serveur MCP (le dossier mcp) pour Claude, Cursor, VS Code et d'autres assistants. Ils peuvent créer des designs à partir de modèles, modifier des éléments, les vérifier, prendre des captures d'écran et exporter vers n'importe quel moteur.\n\n• Des outils supplémentaires importent des packs d'images et des fichiers PSD, enregistrent des fichiers PSD et écrivent les ID d'images Roblox.\n• Les exports écrivent directement dans le projet : demande d'abord une simulation (dry run) et lis la liste.\n\nGuide : docs/MCP.md."
+    },
+    {
       "title": "Importer depuis Unity",
       "text": "Tu as déjà une interface dans Unity ? Amène-la dans Lienzo UI :\n\n• Fichier › Importer depuis Unity…\n• Choisis un prefab uGUI (.prefab) ou un design que Lienzo UI a déjà exporté (Assets/EditorGUI/Designs/….json).\n• Il s'ouvre comme un nouveau design non enregistré : enregistre-le comme projet pour le conserver.\n• Si quelque chose n'a pas pu être converti exactement, une fenêtre liste les avertissements : rien ne se perd en silence.\n• Si le dossier de ton projet Unity est trouvé, les images du design sont retrouvées automatiquement."
     },
@@ -49,6 +69,10 @@
     {
       "title": "Ce que génère l'exportation",
       "text": "Tout va dans Assets/EditorGUI de ton projet :\n\n• Designs/<Design>.json : le design ; l'importateur refait le prefab chaque fois qu'il change.\n• Editor/EditorGuiImporter.cs : construit le prefab avec uGUI + TextMeshPro.\n• Prefabs/<Design>.prefab : prêt à glisser dans la scène.\n• UI Toolkit/<Design>.uxml et .uss : la version pour UIDocument.\n• Scripts/<Design>OnGUI.cs : la version IMGUI.\n• Scripts/<Design>ViewBase.cs (régénéré) et <Design>View.cs (le tien : créé une fois et jamais écrasé)."
+    },
+    {
+      "title": "Ce que reçoit chaque moteur",
+      "text": "• Unity : Assets/EditorGUI (design, importeur, prefab, UI Toolkit, IMGUI et scripts de vue).\n• Unreal Engine 5.8 : LienzoUI/ plus le plugin UI Canvas, qui construit un Widget Blueprint.\n• Godot 4 : res://lienzo_ui/ avec une scène .tscn et du GDScript.\n• Roblox : LienzoUI/<Name>/ avec .rbxmx, Luau et images.\n• Fortnite : code Verse dans Content/LienzoUI/ (expérimental).\n• RPG Maker MV : data/lienzoui/, img/lienzoui/ et js/plugins/LienzoUI.js.\n• Visual Novel Maker : scripts de jeu ajoutés dans data/.\n• RPG in a Box : widgets/<name>.scn.\n\nLes fichiers qui t'appartiennent sont écrits une seule fois et ne sont jamais écrasés."
     },
     {
       "title": "Ancrages et mise à l'échelle",
@@ -80,11 +104,11 @@
     },
     {
       "title": "Ligne de commande et automatisation",
-      "text": "lienzo-ui --templates                         liste les modèles\nlienzo-ui --template 0 --save menu.editorgui.json\nlienzo-ui --open menu.editorgui.json --review        vérifie le design (code 1 s'il y a des erreurs)\nlienzo-ui --open menu.editorgui.json --export <proyecto Unity>\nlienzo-ui --open menu.editorgui.json --screenshot capture.png\nlienzo-ui --test 1080x2400                    ouvre dans Tester avec cet écran\n\nAvec --export, --save et --review, aucune fenêtre ne s'ouvre : c'est fait pour les scripts, la CI et le serveur MCP.\n\nAjoute --dry-run à --export pour lister chaque fichier comme new, update, same ou remove sans rien écrire."
+      "text": "lienzo-ui --templates                      liste les modèles\nlienzo-ui --template 0 --save menu.editorgui.json\nlienzo-ui --open menu.editorgui.json --review\nlienzo-ui --open menu.editorgui.json --export <project> [--engine unity|unreal|godot|roblox|fortnite|rpgmaker|vnmaker|rpginabox]\nlienzo-ui --open menu.editorgui.json --export-image menu.psd\nlienzo-ui --import-psd art.psd --save art.editorgui.json\nlienzo-ui --import-images pack.zip\n\nAjoute --dry-run à --export pour lister ce qui changerait sans rien écrire. L'export d'image ouvre une fenêtre un instant ; --export, --save et --review non."
     },
     {
       "title": "Serveur MCP et contribution",
-      "text": "Le dossier mcp/ contient un serveur MCP sans dépendances (Node 18+) : toute IA compatible (Claude, Cursor, VS Code…) peut lister les modèles, créer et modifier des designs, les exporter vers Unity et faire des captures.\n\nexport_unity écrit directement dans Assets/EditorGUI du projet que l’IA indique, sans aucune confirmation dans l’éditeur : l’approbation est celle des outils de ton client MCP. Demande à l’IA de l’appeler d’abord avec dry_run: true, lis la liste, puis exporte pour de bon.\n\nLienzo UI est open source (MIT). Le code est en Rust avec egui : src/model.rs (données), src/canvas.rs (toile), src/panels.rs (panneaux), src/export/ (Unity).\n\nLis docs/EXTENDING.md pour ajouter des éléments, des modèles ou des exportateurs, et CONTRIBUTING.md pour envoyer des changements."
+      "text": "Le dossier mcp/ fournit un serveur MCP sans dépendances (Node 18+) avec 20 outils : modèles, création et modification de designs, vérification, captures d'écran, export_project pour chaque moteur, import_images, set_roblox_image_ids, import_psd et export_psd.\n\nexport_project écrit directement dans le projet indiqué par l'IA, sans aucune confirmation dans l'éditeur : l'approbation est celle des outils de ton client MCP. Demande à l'IA de l'appeler d'abord avec dry_run: true.\n\nLienzo UI est open source (MIT), écrit en Rust avec egui. Lis docs/EXTENDING.md et CONTRIBUTING.md pour ajouter des fonctions ou envoyer des changements."
     },
     {
       "title": "Pixel art",
@@ -105,6 +129,36 @@
     {
       "title": "Accessibilité et langues",
       "text": "Le bouton « Accessibilité » de la barre supérieure permet de :\n\n• Changer la langue de l'interface (espagnol, anglais, portugais, français, allemand, italien, russe, chinois, japonais ou coréen).\n• Agrandir l'interface jusqu'à 250 % (aussi avec Ctrl+Alt+= et Ctrl+Alt+-).\n• Activer le contraste élevé : texte blanc et bordures marquées.\n• Réduire les animations : sans animations.\n\nLes langues sont des fichiers assets/i18n/<code>.tsv : pour en ajouter une, il suffit de copier es.tsv et de traduire la copie."
+    }
+  ],
+  "mcp": [
+    {
+      "title": "Ton assistant IA, dans Lienzo UI",
+      "text": "Lienzo UI inclut un serveur MCP : un petit programme qui permet à un assistant comme Claude, Cursor, VS Code ou Windsurf de travailler sur tes designs avec toi.\n\nIl peut créer des designs à partir de modèles, modifier des éléments, les vérifier, prendre des captures d'écran et exporter vers n'importe quel moteur.\n\nIl te suffit d'avoir Node.js 18 ou plus récent. Les pages suivantes le connectent étape par étape ; chacune a un bouton pour copier ce dont tu as besoin."
+    },
+    {
+      "title": "Étape 1 : connecter Claude Code",
+      "text": "Ouvre un terminal, colle la commande ci-dessous et appuie sur Entrée. Elle enregistre le serveur sous le nom « lienzo-ui ».\n\nLance ensuite Claude Code et tape /mcp pour vérifier qu'il est connecté."
+    },
+    {
+      "title": "Étape 2 : ou connecter une autre application",
+      "text": "Claude Desktop, Cursor et Windsurf utilisent un fichier de paramètres JSON (claude_desktop_config.json, .cursor/mcp.json…). Ajoute le bloc ci-dessous, enregistre et redémarre l'application.\n\nVS Code utilise .vscode/mcp.json avec « servers » au lieu de « mcpServers » et \"type\": \"stdio\"."
+    },
+    {
+      "title": "Étape 3 : ton premier design",
+      "text": "Copie cette demande et colle-la dans le chat de ton assistant :\n\n» Appelle lienzo_info, puis crée un design appelé Boutique à partir d'un modèle, avec un titre, trois cartes d'objet et un bouton Acheter. Montre-moi une capture d'écran.\n\nLes designs sont enregistrés dans le dossier designs du serveur ; ouvre-les dans Lienzo UI avec Fichier › Ouvrir."
+    },
+    {
+      "title": "Étape 4 : affiner et vérifier",
+      "text": "Demande des modifications avec tes propres mots. Par exemple :\n\n» Rends le bouton Acheter plus grand et vert, puis lance review_design sur Boutique et corrige chaque problème signalé.\n\nLa vérification contrôle le texte trop petit, le contraste faible, les zones tactiles trop petites, les éléments hors de la page et les images manquantes."
+    },
+    {
+      "title": "Étape 5 : exporter en toute sécurité",
+      "text": "L'export écrit directement dans le projet de ton jeu : la seule confirmation est celle que te demande ton assistant. Commence toujours par une simulation (dry run) :\n\n» Exporte Boutique vers mon projet dans C:\\Jeux\\MonJeu avec dry_run true, montre-moi la liste des fichiers et attends mon OK avant d'exporter.\n\nUtilise un gestionnaire de versions sur ton projet pour pouvoir annuler n'importe quel export."
+    },
+    {
+      "title": "Étape 6 : visuels, PSD et Roblox",
+      "text": "Le serveur importe aussi des visuels et des fichiers :\n\n» Importe les images de C:\\Téléchargements\\icons.zip et utilise l'icône de pièce dans Boutique.\n» Crée un design à partir de C:\\Art\\menu.psd.\n» Enregistre Boutique en PSD.\n» Écris ces identifiants d'assets Roblox dans le design Boutique exporté et exporte à nouveau.\n\nTous les outils et leurs paramètres se trouvent dans docs/MCP.md."
     }
   ]
 }

@@ -1247,10 +1247,10 @@ Design for the importers: Unity turns it into a prefab (Tools › Lienzo UI) and
 Godot 4 scene: Control nodes with anchors, styles and textures. No addon needed.	Scena Godot 4: nodi Control con ancore, stili e texture. Nessun addon necessario.
 GDScript attached to the scene root: references to the named elements and the on-click actions.	GDScript collegato alla radice della scena: riferimenti agli elementi con nome e alle azioni al clic.
 for Unity, Unreal, Godot and Roblox	per Unity, Unreal, Godot e Roblox
-Export as image or PDF…	Esporta come immagine o PDF…
+Export as image, PDF or PSD…	Esporta come immagine o PDF / PSD…
 Image…	Immagine…
 Export the design as PNG, JPEG, WebP, BMP or PDF (Ctrl+Alt+E)	Esporta il design come PNG, JPEG, WebP, BMP o PDF (Ctrl+Alt+E)
-Export as image or PDF	Esporta come immagine o PDF
+Export as image, PDF or PSD	Esporta come immagine o PDF / PSD
 Format:	Formato:
 Scale:	Scala:
 Result: {} × {} px	Risultato: {} × {} px
@@ -1286,3 +1286,39 @@ Game project folder (Unity, Unreal Engine, Godot, Roblox, Fortnite, RPG Maker MV
 Exported to RPG in a Box ({} files) in {} · reopen the project and show the widget with the Show Widget function	Esportato in RPG in a Box ({} file) in {} · riapri il progetto e mostra il widget con la funzione Show Widget
 Writes the widget widgets/{}.scn (close the project first). Show it in a script with show_widget("{}").	Scrive il widget widgets/{}.scn (chiudi prima il progetto). Mostralo in uno script con show_widget("{}").
 Choose any Unity, Unreal Engine, Godot, Roblox, Fortnite, RPG Maker MV, Visual Novel Maker or RPG in a Box project: the engine is detected from the folder.	Scegli qualsiasi progetto Unity, Unreal Engine, Godot, Roblox, Fortnite, RPG Maker MV, Visual Novel Maker o RPG in a Box: il motore viene rilevato dalla cartella.
+Import PSD…	Importa PSD…
+Turn the layers of a PSD (Photopea, PhotoCraft...) into an editable design	Trasforma i livelli di un PSD (Photopea, PhotoCraft...) in un design modificabile
+Copy style	Copia stile
+Paste style	Incolla stile
+Eyedropper	Contagocce
+Adjust picture…	Regola immagine…
+History…	Cronologia…
+History	Cronologia
+Style copied	Stile copiato
+Style pasted on {} elements	Stile incollato su {} elementi
+Select an element with a picture first	Seleziona prima un elemento con un'immagine
+That picture is too large to adjust	Quell'immagine è troppo grande per essere regolata
+Picture adjusted (the original stays in your library)	Immagine regolata (l'originale resta nella tua libreria)
+Adjust picture	Regola immagine
+Contrast	Contrasto
+Saturation	Saturazione
+Hue	Tonalità
+Flip horizontally	Capovolgi orizzontalmente
+Flip vertically	Capovolgi verticalmente
+Rotate 90°	Ruota di 90°
+Trim transparent edges	Ritaglia i bordi trasparenti
+Apply	Applica
+Reset	Reimposta
+Start	Inizio
+Added	Aggiunto
+Removed	Rimosso
+Changed	Modificato
+Changed the canvas	Area di disegno modificata
+Eyedropper: click a colour (Shift: for the border, Esc: cancel)	Contagocce: clicca su un colore (Shift: per il bordo, Esc: annulla)
+Color {} picked	Colore {} prelevato
+Try it	Provalo
+Unity project detected: {}	Progetto Unity rilevato: {}
+AI (MCP) tutorial	Tutorial IA (MCP)
+AI ASSISTANTS	ASSISTENTI IA
+Copy to clipboard	Copia negli appunti
+Copied	Copiato

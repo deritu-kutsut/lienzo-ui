@@ -162,3 +162,40 @@ Prévia mostra uma fonte com texto de exemplo, ou os comandos, exportadores, arq
 - Pode ser desativado em Acessibilidade › Salvamento automático.
 - O histórico de desfazer é limitado a 200 passos e cerca de 64 MB. Quando os passos mais antigos são descartados, a barra de status mostra “Histórico reduzido”.
 - Cada comando de plugin e cada Corrigir da janela Revisar é um único passo de desfazer.
+
+<!-- lienzo-ui:whats-new -->
+
+## O que cada motor recebe
+
+- Unity: Assets/EditorGUI (design, importador, prefab, UI Toolkit, IMGUI e scripts de vista).
+- Unreal Engine 5.8: LienzoUI/ mais o plugin UI Canvas, que constrói um Widget Blueprint.
+- Godot 4: res://lienzo_ui/ com uma cena .tscn e GDScript.
+- Roblox: LienzoUI/&lt;Name>/ com .rbxmx, Luau e imagens.
+- Fortnite: código Verse em Content/LienzoUI/ (experimental).
+- RPG Maker MV: data/lienzoui/, img/lienzoui/ e js/plugins/LienzoUI.js.
+- Visual Novel Maker: scripts de jogo adicionados a data/.
+- RPG in a Box: widgets/&lt;name>.scn.
+
+Os arquivos que são seus são gravados uma vez e nunca são sobrescritos.
+
+## Linha de comando e automação
+
+```text
+lienzo-ui --templates                      lista os modelos
+lienzo-ui --template 0 --save menu.editorgui.json
+lienzo-ui --open menu.editorgui.json --review
+lienzo-ui --open menu.editorgui.json --export <project> [--engine unity|unreal|godot|roblox|fortnite|rpgmaker|vnmaker|rpginabox]
+lienzo-ui --open menu.editorgui.json --export-image menu.psd
+lienzo-ui --import-psd art.psd --save art.editorgui.json
+lienzo-ui --import-images pack.zip
+```
+
+Adicione --dry-run a --export para listar o que mudaria sem gravar nada. A exportação de imagem abre uma janela por um momento; --export, --save e --review não.
+
+## Servidor MCP e como contribuir
+
+A pasta mcp/ traz um servidor MCP sem dependências (Node 18+) com 20 ferramentas: modelos, criação e edição de designs, revisão, capturas de tela, export_project para cada motor, import_images, set_roblox_image_ids, import_psd e export_psd.
+
+export_project grava direto no projeto indicado pela IA, sem nenhum aviso no editor: a aprovação é a das ferramentas do seu cliente MCP. Peça à IA para chamá-lo antes com dry_run: true.
+
+O Lienzo UI é de código aberto (MIT), escrito em Rust com egui. Leia docs/EXTENDING.md e CONTRIBUTING.md para adicionar recursos ou enviar alterações.

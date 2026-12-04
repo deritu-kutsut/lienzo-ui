@@ -1247,10 +1247,10 @@ Design for the importers: Unity turns it into a prefab (Tools › Lienzo UI) and
 Godot 4 scene: Control nodes with anchors, styles and textures. No addon needed.	Godot 4-Szene: Control-Nodes mit Anchors, Styles und Texturen. Kein Add-on erforderlich.
 GDScript attached to the scene root: references to the named elements and the on-click actions.	An die Szenenwurzel angehängtes GDScript: Referenzen auf benannte Elemente und Klick-Aktionen.
 for Unity, Unreal, Godot and Roblox	für Unity, Unreal, Godot und Roblox
-Export as image or PDF…	Als Bild oder PDF exportieren…
+Export as image, PDF or PSD…	Als Bild oder PDF / PSD exportieren…
 Image…	Bild…
 Export the design as PNG, JPEG, WebP, BMP or PDF (Ctrl+Alt+E)	Exportiert das Design als PNG, JPEG, WebP, BMP oder PDF (Strg+Alt+E)
-Export as image or PDF	Als Bild oder PDF exportieren
+Export as image, PDF or PSD	Als Bild oder PDF / PSD exportieren
 Format:	Format:
 Scale:	Maßstab:
 Result: {} × {} px	Ergebnis: {} × {} px
@@ -1286,3 +1286,39 @@ Game project folder (Unity, Unreal Engine, Godot, Roblox, Fortnite, RPG Maker MV
 Exported to RPG in a Box ({} files) in {} · reopen the project and show the widget with the Show Widget function	Nach RPG in a Box exportiert ({} Dateien) in {} · öffnen Sie das Projekt erneut und zeigen Sie das Widget mit der Funktion Show Widget an
 Writes the widget widgets/{}.scn (close the project first). Show it in a script with show_widget("{}").	Schreibt das Widget widgets/{}.scn (schließen Sie das Projekt zuerst). Zeigen Sie es in einem Skript mit show_widget("{}") an.
 Choose any Unity, Unreal Engine, Godot, Roblox, Fortnite, RPG Maker MV, Visual Novel Maker or RPG in a Box project: the engine is detected from the folder.	Wählen Sie ein beliebiges Projekt für Unity, Unreal Engine, Godot, Roblox, Fortnite, RPG Maker MV, Visual Novel Maker oder RPG in a Box: Die Engine wird anhand des Ordners erkannt.
+Import PSD…	PSD importieren…
+Turn the layers of a PSD (Photopea, PhotoCraft...) into an editable design	Wandelt die Ebenen einer PSD (Photopea, PhotoCraft...) in ein bearbeitbares Design um
+Copy style	Stil kopieren
+Paste style	Stil einfügen
+Eyedropper	Pipette
+Adjust picture…	Bild anpassen…
+History…	Verlauf…
+History	Verlauf
+Style copied	Stil kopiert
+Style pasted on {} elements	Stil auf {} Elemente eingefügt
+Select an element with a picture first	Wähle zuerst ein Element mit einem Bild aus
+That picture is too large to adjust	Dieses Bild ist zu groß zum Anpassen
+Picture adjusted (the original stays in your library)	Bild angepasst (das Original bleibt in deiner Bibliothek)
+Adjust picture	Bild anpassen
+Contrast	Kontrast
+Saturation	Sättigung
+Hue	Farbton
+Flip horizontally	Horizontal spiegeln
+Flip vertically	Vertikal spiegeln
+Rotate 90°	Um 90° drehen
+Trim transparent edges	Transparente Ränder zuschneiden
+Apply	Anwenden
+Reset	Zurücksetzen
+Start	Start
+Added	Hinzugefügt
+Removed	Entfernt
+Changed	Geändert
+Changed the canvas	Arbeitsfläche geändert
+Eyedropper: click a colour (Shift: for the border, Esc: cancel)	Pipette: Klicke auf eine Farbe (Shift: für den Rahmen, Esc: abbrechen)
+Color {} picked	Farbe {} aufgenommen
+Try it	Ausprobieren
+Unity project detected: {}	Unity-Projekt erkannt: {}
+AI (MCP) tutorial	KI-Tutorial (MCP)
+AI ASSISTANTS	KI-ASSISTENTEN
+Copy to clipboard	In die Zwischenablage kopieren
+Copied	Kopiert

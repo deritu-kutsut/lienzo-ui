@@ -162,3 +162,40 @@ Rust + [egui](https://github.com/emilk/egui):
 - 「접근성 › 자동 저장」에서 끌 수 있습니다.
 - 실행 취소 기록은 200단계와 약 64 MB로 제한됩니다. 가장 오래된 단계가 삭제되면 상태 표시줄에 「기록 정리됨」이라고 표시됩니다.
 - 플러그인 명령 하나, 그리고 검토 창의 「수정」 한 번은 각각 실행 취소 한 단계입니다.
+
+<!-- lienzo-ui:whats-new -->
+
+## 각 엔진이 받는 파일
+
+- Unity: Assets/EditorGUI(디자인, 임포터, 프리팹, UI Toolkit, IMGUI 및 뷰 스크립트).
+- Unreal Engine 5.8: LienzoUI/ 및 Widget Blueprint를 생성하는 UI Canvas 플러그인.
+- Godot 4: res://lienzo_ui/(.tscn 씬 및 GDScript).
+- Roblox: LienzoUI/&lt;Name>/(.rbxmx, Luau 및 이미지).
+- Fortnite: Content/LienzoUI/의 Verse 코드(실험적).
+- RPG Maker MV: data/lienzoui/, img/lienzoui/ 및 js/plugins/LienzoUI.js.
+- Visual Novel Maker: data/에 추가되는 게임 스크립트.
+- RPG in a Box: widgets/&lt;name>.scn.
+
+사용자 소유 파일은 한 번만 작성되며 절대 덮어쓰지 않습니다.
+
+## 명령줄과 자동화
+
+```text
+lienzo-ui --templates                      템플릿 목록을 봅니다
+lienzo-ui --template 0 --save menu.editorgui.json
+lienzo-ui --open menu.editorgui.json --review
+lienzo-ui --open menu.editorgui.json --export <project> [--engine unity|unreal|godot|roblox|fortnite|rpgmaker|vnmaker|rpginabox]
+lienzo-ui --open menu.editorgui.json --export-image menu.psd
+lienzo-ui --import-psd art.psd --save art.editorgui.json
+lienzo-ui --import-images pack.zip
+```
+
+--export에 --dry-run을 추가하면 파일을 쓰지 않고 변경될 내용을 나열합니다. 이미지 내보내기는 잠시 창을 열지만 --export, --save, --review는 열지 않습니다.
+
+## MCP 서버와 기여하기
+
+mcp/ 폴더에는 20개 도구가 포함된 의존성 없는 MCP 서버(Node 18+)가 들어 있습니다: 템플릿, 디자인 생성 및 편집, 검토, 스크린샷, 모든 엔진용 export_project, import_images, set_roblox_image_ids, import_psd 및 export_psd.
+
+export_project는 AI가 지정한 프로젝트에 직접 기록하며 편집기에는 확인 창이 뜨지 않습니다. 승인은 MCP 클라이언트의 도구 승인으로 이루어집니다. 먼저 AI에게 dry_run: true로 호출하도록 요청하세요.
+
+Lienzo UI는 egui를 사용하는 Rust로 작성된 오픈 소스(MIT)입니다. 기능을 추가하거나 변경 사항을 보내려면 docs/EXTENDING.md와 CONTRIBUTING.md를 읽으세요.

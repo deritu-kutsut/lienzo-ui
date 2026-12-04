@@ -162,3 +162,40 @@ Rust + [egui](https://github.com/emilk/egui):
 - Отключить можно в «Доступность › Автосохранение».
 - История отмены ограничена 200 шагами и примерно 64 МБ. Когда самые старые шаги удаляются, в строке состояния появляется «История сокращена».
 - Каждая команда плагина и каждое «Исправить» в окне «Проверить» — один шаг отмены.
+
+<!-- lienzo-ui:whats-new -->
+
+## Что получает каждый движок
+
+- Unity: Assets/EditorGUI (макет, импортёр, prefab, UI Toolkit, IMGUI и скрипты представления).
+- Unreal Engine 5.8: LienzoUI/ и плагин UI Canvas, который создаёт Widget Blueprint.
+- Godot 4: res://lienzo_ui/ со сценой .tscn и GDScript.
+- Roblox: LienzoUI/&lt;Name>/ с .rbxmx, Luau и изображениями.
+- Fortnite: код Verse в Content/LienzoUI/ (экспериментально).
+- RPG Maker MV: data/lienzoui/, img/lienzoui/ и js/plugins/LienzoUI.js.
+- Visual Novel Maker: игровые скрипты, добавленные в data/.
+- RPG in a Box: widgets/&lt;name>.scn.
+
+Файлы, принадлежащие вам, записываются один раз и никогда не перезаписываются.
+
+## Командная строка и автоматизация
+
+```text
+lienzo-ui --templates                      выводит список шаблонов
+lienzo-ui --template 0 --save menu.editorgui.json
+lienzo-ui --open menu.editorgui.json --review
+lienzo-ui --open menu.editorgui.json --export <project> [--engine unity|unreal|godot|roblox|fortnite|rpgmaker|vnmaker|rpginabox]
+lienzo-ui --open menu.editorgui.json --export-image menu.psd
+lienzo-ui --import-psd art.psd --save art.editorgui.json
+lienzo-ui --import-images pack.zip
+```
+
+Добавьте --dry-run к --export, чтобы увидеть список изменений без записи. Экспорт изображения ненадолго открывает окно; --export, --save и --review — нет.
+
+## Сервер MCP и участие в проекте
+
+В папке mcp/ поставляется сервер MCP без зависимостей (Node 18+) с 20 инструментами: шаблоны, создание и редактирование макетов, проверка, снимки экрана, export_project для каждого движка, import_images, set_roblox_image_ids, import_psd и export_psd.
+
+export_project записывает файлы прямо в проект, который укажет ИИ, без запросов в редакторе: подтверждением служит одобрение инструмента в вашем MCP-клиенте. Попросите ИИ сначала вызвать его с dry_run: true.
+
+Lienzo UI — проект с открытым исходным кодом (MIT), написанный на Rust с egui. Читайте docs/EXTENDING.md и CONTRIBUTING.md, чтобы добавлять функции или отправлять изменения.

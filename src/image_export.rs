@@ -23,10 +23,12 @@ pub enum Fmt {
     WebP,
     Bmp,
     Pdf,
+    /// Layered: one layer per element, groups as in the hierarchy.
+    Psd,
 }
 
 impl Fmt {
-    pub const ALL: [Fmt; 5] = [Fmt::Png, Fmt::Jpeg, Fmt::WebP, Fmt::Bmp, Fmt::Pdf];
+    pub const ALL: [Fmt; 6] = [Fmt::Png, Fmt::Jpeg, Fmt::WebP, Fmt::Bmp, Fmt::Pdf, Fmt::Psd];
     pub fn label(self) -> &'static str {
         match self {
             Fmt::Png => "PNG",
@@ -34,6 +36,7 @@ impl Fmt {
             Fmt::WebP => "WebP",
             Fmt::Bmp => "BMP",
             Fmt::Pdf => "PDF",
+            Fmt::Psd => "PSD",
         }
     }
     pub fn ext(self) -> &'static str {
@@ -43,6 +46,7 @@ impl Fmt {
             Fmt::WebP => "webp",
             Fmt::Bmp => "bmp",
             Fmt::Pdf => "pdf",
+            Fmt::Psd => "psd",
         }
     }
     /// Whether the format can store transparency.
@@ -84,6 +88,20 @@ pub struct Job {
     slot: Slot,
     white: Vec<u8>,
     black: Vec<u8>,
+    /// a layered export in progress (`Fmt::Psd`)
+    layered: Option<Box<Layered>>,
+    /// keep the picture in `result` instead of writing a file
+    capture: bool,
+    result: Option<(u32, u32, Vec<u8>)>,
+}
+
+/// The pictures of a PSD, drawn one after another: the flattened page first, then each layer.
+struct Layered {
+    plan: Vec<crate::psd_design::Plan>,
+    tasks: Vec<crate::psd_design::Task>,
+    done: Vec<(u32, u32, Vec<u8>)>,
+    composite: Option<Vec<u8>>,
+    current: Box<Job>,
 }
 
 pub enum Outcome {
@@ -114,6 +132,67 @@ impl Job {
             slot: Arc::new(Mutex::new(None)),
             white: vec![255; n],
             black: if transparent { vec![0; n] } else { Vec::new() },
+            layered: None,
+            capture: false,
+            result: None,
+        })
+    }
+
+    /// A job that draws `doc` with transparency and keeps the pixels.
+    fn capture(doc: &Doc, scale: f32) -> Result<Job, String> {
+        let mut job = Job::new(doc, Fmt::Png, scale, 90, true, PathBuf::new())?;
+        job.capture = true;
+        Ok(job)
+    }
+
+    fn layered_step(&mut self, ctx: &egui::Context) -> Option<Outcome> {
+        if self.fmt != Fmt::Psd || self.capture {
+            return None;
+        }
+        if self.layered.is_none() {
+            let (plan, tasks) = crate::psd_design::plan(&self.doc);
+            // every layer is held until the file is written
+            let pixels: f64 = tasks.iter().map(|t| (t.doc.width * self.scale) as f64 * (t.doc.height * self.scale) as f64).sum();
+            if pixels > 80_000_000.0 {
+                return Some(Outcome::Failed("The layers are too large for a PSD. Lower the scale or split the design.".into()));
+            }
+            let current = match Job::capture(&self.doc, self.scale) {
+                Ok(j) => Box::new(j),
+                Err(e) => return Some(Outcome::Failed(e)),
+            };
+            self.layered = Some(Box::new(Layered { plan, tasks, done: Vec::new(), composite: None, current }));
+        }
+        let state = self.layered.as_mut()?;
+        match state.current.step(ctx) {
+            Outcome::Running => return Some(Outcome::Running),
+            Outcome::Failed(e) => return Some(Outcome::Failed(e)),
+            Outcome::Done(_) => {}
+        }
+        let Some(picture) = state.current.result.take() else { return Some(Outcome::Failed("Could not build the picture".into())) };
+        if state.composite.is_none() {
+            state.composite = Some(picture.2);
+        } else {
+            state.done.push(picture);
+        }
+        if let Some(task) = state.tasks.get(state.done.len()) {
+            return Some(match Job::capture(&task.doc, self.scale) {
+                Ok(j) => {
+                    state.current = Box::new(j);
+                    Outcome::Running
+                }
+                Err(e) => Outcome::Failed(e),
+            });
+        }
+        // places follow the scale of the pictures
+        for t in &mut state.tasks {
+            t.left = (t.left as f32 * self.scale).round() as i32;
+            t.top = (t.top as f32 * self.scale).round() as i32;
+        }
+        let items = crate::psd_design::layers(&state.plan, &state.tasks, &mut state.done, (self.w, self.h));
+        let written = crate::psd::write(self.w, self.h, &items, state.composite.as_deref().unwrap_or_default()).and_then(|bytes| std::fs::write(&self.path, bytes).map_err(|e| format!("Could not save: {}", e)));
+        Some(match written {
+            Ok(()) => Outcome::Done(self.path.clone()),
+            Err(e) => Outcome::Failed(e),
         })
     }
 
@@ -124,6 +203,9 @@ impl Job {
 
     /// Paints the current tile over the whole window and, once it is on screen, takes the screenshot and advances.
     pub fn step(&mut self, ctx: &egui::Context) -> Outcome {
+        if let Some(outcome) = self.layered_step(ctx) {
+            return outcome;
+        }
         let screen = ctx.content_rect();
         let ppp = ctx.pixels_per_point();
         let (tw, th) = ((screen.width() * ppp).floor() as u32, (screen.height() * ppp).floor() as u32);
@@ -197,6 +279,10 @@ impl Job {
 
     fn finish(&mut self) -> Result<(), String> {
         let rgba = if self.transparent { matte(&self.white, &self.black) } else { std::mem::take(&mut self.white) };
+        if self.capture {
+            self.result = Some((self.w, self.h, rgba));
+            return Ok(());
+        }
         let img = RgbaImage::from_raw(self.w, self.h, rgba).ok_or("Could not build the picture")?;
         save(&img, self.fmt, self.quality, &self.path, self.doc.width, self.doc.height)
     }
@@ -227,6 +313,7 @@ fn rgb_of(img: &RgbaImage) -> image::RgbImage {
 pub fn save(img: &RgbaImage, fmt: Fmt, quality: u8, path: &std::path::Path, page_w: f32, page_h: f32) -> Result<(), String> {
     let err = |e: &dyn std::fmt::Display| format!("Could not save: {}", e);
     match fmt {
+        Fmt::Psd => Err("a PSD is exported with its layers, not from a flat picture".into()),
         Fmt::Png => img.save_with_format(path, ImageFormat::Png).map_err(|e| err(&e)),
         Fmt::WebP => img.save_with_format(path, ImageFormat::WebP).map_err(|e| err(&e)),
         Fmt::Bmp => rgb_of(img).save_with_format(path, ImageFormat::Bmp).map_err(|e| err(&e)),
@@ -317,7 +404,7 @@ mod tests {
         let img = RgbaImage::from_pixel(16, 16, image::Rgba([1, 2, 3, 255]));
         let dir = std::env::temp_dir().join("lienzo_img_export_test");
         std::fs::create_dir_all(&dir).unwrap();
-        for f in Fmt::ALL {
+        for f in Fmt::ALL.into_iter().filter(|f| *f != Fmt::Psd) {
             let p = dir.join(format!("t.{}", f.ext()));
             save(&img, f, 90, &p, 16.0, 16.0).unwrap();
             assert!(std::fs::metadata(&p).unwrap().len() > 50, "{:?}", f);

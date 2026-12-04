@@ -1247,10 +1247,10 @@ Design for the importers: Unity turns it into a prefab (Tools › Lienzo UI) and
 Godot 4 scene: Control nodes with anchors, styles and textures. No addon needed.	Godot 4 场景：包含锚点、样式和纹理的 Control 节点，无需插件。
 GDScript attached to the scene root: references to the named elements and the on-click actions.	附加到场景根节点的 GDScript：包含命名元素的引用以及点击事件操作。
 for Unity, Unreal, Godot and Roblox	适用于 Unity、Unreal、Godot 和 Roblox
-Export as image or PDF…	导出为图片或 PDF…
+Export as image, PDF or PSD…	导出为图片或 PDF / PSD…
 Image…	图片…
 Export the design as PNG, JPEG, WebP, BMP or PDF (Ctrl+Alt+E)	将设计导出为 PNG、JPEG、WebP、BMP 或 PDF（Ctrl+Alt+E）
-Export as image or PDF	导出为图片或 PDF
+Export as image, PDF or PSD	导出为图片或 PDF / PSD
 Format:	格式：
 Scale:	缩放：
 Result: {} × {} px	结果：{} × {} px
@@ -1286,3 +1286,39 @@ Game project folder (Unity, Unreal Engine, Godot, Roblox, Fortnite, RPG Maker MV
 Exported to RPG in a Box ({} files) in {} · reopen the project and show the widget with the Show Widget function	已导出到 RPG in a Box（{} 个文件），位置：{} · 重新打开项目，并使用 Show Widget 函数显示该小部件
 Writes the widget widgets/{}.scn (close the project first). Show it in a script with show_widget("{}").	写入小部件 widgets/{}.scn（请先关闭项目）。在脚本中使用 show_widget("{}") 显示它。
 Choose any Unity, Unreal Engine, Godot, Roblox, Fortnite, RPG Maker MV, Visual Novel Maker or RPG in a Box project: the engine is detected from the folder.	选择任意 Unity、Unreal Engine、Godot、Roblox、Fortnite、RPG Maker MV、Visual Novel Maker 或 RPG in a Box 项目：系统会根据文件夹自动识别引擎。
+Import PSD…	导入 PSD…
+Turn the layers of a PSD (Photopea, PhotoCraft...) into an editable design	将 PSD（Photopea、PhotoCraft...）的图层转换为可编辑的设计
+Copy style	复制样式
+Paste style	粘贴样式
+Eyedropper	吸管
+Adjust picture…	调整图片…
+History…	历史记录…
+History	历史记录
+Style copied	已复制样式
+Style pasted on {} elements	已将样式粘贴到 {} 个元素
+Select an element with a picture first	请先选择一个带图片的元素
+That picture is too large to adjust	该图片太大，无法调整
+Picture adjusted (the original stays in your library)	图片已调整（原图仍保留在你的库中）
+Adjust picture	调整图片
+Contrast	对比度
+Saturation	饱和度
+Hue	色相
+Flip horizontally	水平翻转
+Flip vertically	垂直翻转
+Rotate 90°	旋转 90°
+Trim transparent edges	裁剪透明边缘
+Apply	应用
+Reset	重置
+Start	开始
+Added	已添加
+Removed	已移除
+Changed	已更改
+Changed the canvas	已更改画布
+Eyedropper: click a colour (Shift: for the border, Esc: cancel)	吸管：点击颜色（Shift：用于边框，Esc：取消）
+Color {} picked	已拾取颜色 {}
+Try it	试一试
+Unity project detected: {}	检测到 Unity 项目：{}
+AI (MCP) tutorial	AI（MCP）教程
+AI ASSISTANTS	AI 助手
+Copy to clipboard	复制到剪贴板
+Copied	已复制

@@ -436,7 +436,7 @@ impl EditorApp {
         let mut skip: Option<String> = None;
         let mut restart_exe: Option<std::path::PathBuf> = None;
         let mut change = false;
-        egui::Window::new(t("Updates")).open(&mut open).collapsible(false).resizable(false).default_width(440.0).show(ctx, |ui| {
+        egui::Window::new(t("Updates")).open(&mut open).collapsible(false).resizable(false).default_width(440.0).pivot(egui::Align2::CENTER_CENTER).default_pos(ctx.content_rect().center()).show(ctx, |ui| {
             ui.label(format!("{} {}", t("Installed version:"), CURRENT_VERSION));
             ui.add_space(6.0);
             match &self.updater.state {

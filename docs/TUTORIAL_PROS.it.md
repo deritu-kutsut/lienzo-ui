@@ -162,3 +162,40 @@ Anteprima mostra un font con un testo di esempio, o i comandi, gli esportatori, 
 - Si può disattivare in Accessibilità › Salvataggio automatico.
 - La cronologia di annullamento è limitata a 200 passaggi e a circa 64 MB. Quando i passaggi più vecchi vengono scartati, la barra di stato mostra «Cronologia ridotta».
 - Ogni comando di plugin e ogni Correggi della finestra Controlla è un solo passaggio di annullamento.
+
+<!-- lienzo-ui:whats-new -->
+
+## Cosa riceve ogni motore
+
+- Unity: Assets/EditorGUI (design, importatore, prefab, UI Toolkit, IMGUI e script di vista).
+- Unreal Engine 5.8: LienzoUI/ più il plugin UI Canvas, che costruisce un Widget Blueprint.
+- Godot 4: res://lienzo_ui/ con una scena .tscn e GDScript.
+- Roblox: LienzoUI/&lt;Name>/ con .rbxmx, Luau e immagini.
+- Fortnite: codice Verse in Content/LienzoUI/ (sperimentale).
+- RPG Maker MV: data/lienzoui/, img/lienzoui/ e js/plugins/LienzoUI.js.
+- Visual Novel Maker: script di gioco aggiunti in data/.
+- RPG in a Box: widgets/&lt;name>.scn.
+
+I file che sono tuoi vengono scritti una volta sola e non vengono mai sovrascritti.
+
+## Riga di comando e automazione
+
+```text
+lienzo-ui --templates                      elenca i modelli
+lienzo-ui --template 0 --save menu.editorgui.json
+lienzo-ui --open menu.editorgui.json --review
+lienzo-ui --open menu.editorgui.json --export <project> [--engine unity|unreal|godot|roblox|fortnite|rpgmaker|vnmaker|rpginabox]
+lienzo-ui --open menu.editorgui.json --export-image menu.psd
+lienzo-ui --import-psd art.psd --save art.editorgui.json
+lienzo-ui --import-images pack.zip
+```
+
+Aggiungi --dry-run a --export per elencare cosa cambierebbe senza scrivere nulla. L'esportazione immagine apre una finestra per un momento; --export, --save e --review no.
+
+## Server MCP e come contribuire
+
+La cartella mcp/ include un server MCP senza dipendenze (Node 18+) con 20 strumenti: modelli, creazione e modifica di design, controllo, schermate, export_project per ogni motore, import_images, set_roblox_image_ids, import_psd ed export_psd.
+
+export_project scrive direttamente nel progetto indicato dall'IA, senza alcuna richiesta nell'editor: l'approvazione è quella degli strumenti del tuo client MCP. Chiedi all'IA di chiamarlo prima con dry_run: true.
+
+Lienzo UI è open source (MIT), scritto in Rust con egui. Leggi docs/EXTENDING.md e CONTRIBUTING.md per aggiungere funzionalità o inviare modifiche.

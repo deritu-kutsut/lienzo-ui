@@ -2,11 +2,11 @@
   "beginner": [
     {
       "title": "Lienzo UI へようこそ",
-      "text": "Lienzo UI は、デザインツールのような感覚でゲームのインターフェース（メニュー、HUD、ウィンドウ、インベントリなど）を作成し、ワンクリックで Unity へ取り込めるビジュアルエディターです。\n\nエクスポートすると、同じインターフェースを TextMeshPro 対応の uGUI、UI Toolkit (UXML + USS)、そして IMGUI の形式で出力できます。\n\nこのチュートリアルを終えるとエディターが開きます。上部バーの「チュートリアル」ボタンまたは F1 キーから、いつでもここに戻れます。"
+      "text": "Lienzo UI は、デザインツールのような感覚でゲームのインターフェース（メニュー、HUD、ウィンドウ、インベントリなど）を作成し、ワンクリックでエンジンへ取り込めるビジュアルエディターです。\n\nUnity、Unreal Engine、Godot、Roblox、RPG Maker MV、Visual Novel Maker、RPG in a Box、および（実験的）Fortnite へのエクスポートに対応し、Photopea、PhotoCraft、ForgeGUI、AI アシスタントとも連携します。\n\nこのチュートリアルを終えるとエディターが開きます。上部バーの「チュートリアル」ボタンまたは F1 キーから、いつでもここに戻れます。多くのページにある「試してみる」を押すと、その機能へ直接移動できます。"
     },
     {
       "title": "エディターの画面構成",
-      "text": "• 上部：「ファイル」「編集」「表示」「キャンバス」メニュー、「テスト」ボタン、デザイン名、「アクセシビリティ」「チェック」「テーマ」「チュートリアル」「保存」「コード…」、そして「Unity へエクスポート」があります。\n• 左側：「ヒエラルキー」（レイヤー）、「要素」「テンプレート」「テキスト」「画像」「プラグイン」「コミュニティ」が並ぶサイドバーです。\n• 中央：キャンバスです。基準解像度（デフォルトは 1920 × 1080）でゲームの画面が表示されます。\n• 右側：「インスペクター」です。選択した要素のプロパティ（位置、アンカー、カラー、テキストなど）を編集できます。"
+      "text": "• 上部：「ファイル」「編集」「表示」「キャンバス」メニュー、「テスト」ボタン、デザイン名、「アクセシビリティ」「チェック」「テーマ」「チュートリアル」「保存」「画像…」「コード…」、そして「エクスポート」があります。\n• 左側：「ヒエラルキー」（レイヤー）、「要素」「テンプレート」「テキスト」「画像」「プラグイン」「コミュニティ」が並ぶサイドバーです。\n• 中央：キャンバスです。基準解像度（デフォルトは 1920 × 1080）でゲームの画面が表示されます。\n• 右側：「インスペクター」です。選択した要素のプロパティ（位置、アンカー、カラー、テキストなど）を編集できます。\n• 「編集」メニューには、元に戻す、コピー、グループ化、および編集ツール（スタイル、スポイト、画像調整、履歴）があります。"
     },
     {
       "title": "テンプレートから始める",
@@ -33,6 +33,26 @@
       "text": "同じ「エクスポート」ボタン (Ctrl+E) で Unreal Engine と Godot の両方に対応できます。プロジェクトフォルダーを選択すると、Lienzo UI がエンジンを検出します。\n\n• Unreal Engine 5.8: .uproject があるフォルダーを選択します。Lienzo UI がデザインを LienzoUI/ に書き出し、無料の UI Canvas プラグインをインストールします。Unreal エディターを開くと、/Game/UICanvas/Widgets に Widget Blueprint (WBP_…) が作成されます。\n• Godot 4: project.godot があるフォルダーを選択します。Lienzo UI が Control ノードのシーンとその GDScript を res://lienzo_ui/ に書き出します。.tscn を開くか、ゲーム内でインスタンス化してください。\n• コード… は、エクスポート前に Godot のシーンとスクリプトを表示します。\n\nガイド: docs/UNREAL.md と docs/GODOT.md。"
     },
     {
+      "title": "Roblox と Fortnite へエクスポート",
+      "text": "「エクスポート」 (Ctrl+E) を押してプロジェクトフォルダーを選択すると、エンジンが自動検出されます。\n\n• Roblox（Rojo プロジェクト、またはプレイスファイルがあるフォルダー）：StarterGui に挿入できる .rbxmx の ScreenGui、独自の View スクリプト、および画像が生成されます。画像をアップロードし、images.luau に ID を記入してください。縦長の画面では縦向きレイアウトが適用されます。\n• 翻訳に対応する場合は、キャンバス設定で「テキストをボックスに合わせる (Roblox)」にチェックを入れてください。長いテキストが収まるように縮小されます。\n• Fortnite (UEFN)、実験的機能：UEFN でまだコンパイルされていない Verse UI コードです。\n\nガイド：docs/ROBLOX.md および docs/FORTNITE.md。"
+    },
+    {
+      "title": "RPG Maker MV、Visual Novel Maker、RPG in a Box",
+      "text": "• RPG Maker MV：Plugin Manager で LienzoUI プラグインを有効にし、プラグインコマンド「LienzoUI open Name」（メニュー）または「LienzoUI hud Name」を使用します。イベントファイルがコントロールをスイッチ、変数、コモンイベントに接続します。\n• Visual Novel Maker：エクスポート前にプロジェクトを閉じ、その後いずれかのスクリプトを編集して保存し、エディターにゲームを再ビルドさせてください。Script コマンドから LienzoUI.open(\"Name\") で表示します。\n• RPG in a Box：デザインはウィジェットになります。show_widget(\"name\") で表示します。ボタンにはゲームのテーマが使われます。\n\nプロジェクトのコピーを残しておいてください。ガイド：docs/RPGMAKER.md、docs/VNMAKER.md、docs/RPGINABOX.md。"
+    },
+    {
+      "title": "Photopea、PhotoCraft、ForgeGUI",
+      "text": "• PSD 出力：「画像…」から PSD を選びます。各要素がレイヤーになり、階層がグループになります。テキストはピクセルとして保存されます。\n• PSD 入力：「ファイル › PSD をインポート…」。各レイヤーが画像要素になり、グループも維持されます。\n• アートパック：「画像」の「パックをインポート（ZIP）…」または「フォルダーをインポート…」で、ForgeGUI のエクスポート（または任意のアイコンパック）の中身をすべて取り込めます。\n\nガイド：docs/PSD_AND_TOOLS.md および docs/FORGEGUI.md。"
+    },
+    {
+      "title": "編集ツール",
+      "text": "• スタイルをコピー / スタイルを貼り付け：Ctrl+Alt+C と Ctrl+Alt+V。\n• スポイト：I を押して色をクリックします。Shift を押しながらクリックすると枠線に適用されます。\n• 履歴：Ctrl+H で操作手順の一覧を開き、クリックしてその時点へ移動できます。\n• 画像を調整…：明るさ、コントラスト、彩度、色相、反転、回転、余白の切り抜きを行えます。元の画像はライブラリに残ります。\n• 画像… (Ctrl+Alt+E)：デザインを PNG、JPEG、WebP、BMP、PDF、または PSD として保存します。"
+    },
+    {
+      "title": "AI アシスタントとの連携",
+      "text": "Lienzo UI には、Claude、Cursor、VS Code などのアシスタント向けの MCP サーバー（mcp フォルダー）が含まれています。テンプレートからのデザイン作成、要素の編集、チェック、スクリーンショット撮影、あらゆるエンジンへのエクスポートが可能です。\n\n• 追加ツールで画像パックや PSD ファイルのインポート、PSD ファイルの保存、Roblox の画像 ID の書き込みも行えます。\n• エクスポートはプロジェクトへ直接書き込まれます。まずドライランを依頼し、一覧を確認してください。\n\nガイド：docs/MCP.md。"
+    },
+    {
       "title": "Unity からインポート",
       "text": "すでに Unity にインターフェースがありますか？ Lienzo UI に取り込めます。\n\n• ファイル ›「Unity からインポート…」\n• uGUI のプレハブ（.prefab）、または以前 Lienzo UI でエクスポートしたデザイン（Assets/EditorGUI/Designs/….json）を選びます。\n• 新しい未保存のデザインとして開きます。残すにはプロジェクトとして保存してください。\n• 正確に変換できなかった部分があれば、警告の一覧がウィンドウで表示されるので、黙って失われることはありません。\n• Unity プロジェクトのフォルダーが見つかれば、デザインの画像は自動的に見つかります。"
     },
@@ -49,6 +69,10 @@
     {
       "title": "エクスポートで生成されるファイル",
       "text": "すべてのファイルはプロジェクトの Assets/EditorGUI に出力されます：\n\n• Designs/<デザイン>.json：デザインデータです。変更されるたびにインポーターが Prefab を再構築します。\n• Editor/EditorGuiImporter.cs：uGUI + TextMeshPro で Prefab を構築します。\n• Prefabs/<デザイン>.prefab：シーンへそのままドラッグして使える Prefab です。\n• UI Toolkit/<デザイン>.uxml と .uss：UIDocument 用のバージョンです。\n• Scripts/<デザイン>OnGUI.cs：IMGUI 用のバージョンです。\n• Scripts/<デザイン>ViewBase.cs（再生成されます）と <デザイン>View.cs（あなた専用：初回のみ作成され、上書きされません）。"
+    },
+    {
+      "title": "各エンジンに出力されるファイル",
+      "text": "• Unity：Assets/EditorGUI（デザイン、インポーター、プレハブ、UI Toolkit、IMGUI、ビュースクリプト）。\n• Unreal Engine 5.8：LienzoUI/ と、Widget Blueprint を構築する UI Canvas プラグイン。\n• Godot 4：res://lienzo_ui/（.tscn シーンと GDScript）。\n• Roblox：LienzoUI/<Name>/（.rbxmx、Luau、画像）。\n• Fortnite：Content/LienzoUI/ 内の Verse コード（実験的）。\n• RPG Maker MV：data/lienzoui/、img/lienzoui/、js/plugins/LienzoUI.js。\n• Visual Novel Maker：data/ に追加されるゲームスクリプト。\n• RPG in a Box：widgets/<name>.scn。\n\nあなた自身のファイルは一度だけ書き出され、上書きされることはありません。"
     },
     {
       "title": "アンカーとスケーリング",
@@ -80,11 +104,11 @@
     },
     {
       "title": "コマンドラインと自動化",
-      "text": "lienzo-ui --templates                         テンプレートの一覧を表示\nlienzo-ui --template 0 --save menu.editorgui.json\nlienzo-ui --open menu.editorgui.json --review        デザインをチェック（エラー時は終了コード 1）\nlienzo-ui --open menu.editorgui.json --export <proyecto Unity>\nlienzo-ui --open menu.editorgui.json --screenshot capture.png\nlienzo-ui --test 1080x2400                    指定した画面サイズで「テスト」モードを開く\n\n--export、--save、--review を指定するとウィンドウは開かないため、スクリプト、CI、MCP サーバーでの自動化に最適です。\n\n--export に --dry-run を付けると、何も書き込まずに各ファイルを new、update、same、remove として一覧表示します。"
+      "text": "lienzo-ui --templates                      テンプレートの一覧を表示\nlienzo-ui --template 0 --save menu.editorgui.json\nlienzo-ui --open menu.editorgui.json --review\nlienzo-ui --open menu.editorgui.json --export <project> [--engine unity|unreal|godot|roblox|fortnite|rpgmaker|vnmaker|rpginabox]\nlienzo-ui --open menu.editorgui.json --export-image menu.psd\nlienzo-ui --import-psd art.psd --save art.editorgui.json\nlienzo-ui --import-images pack.zip\n\n--export に --dry-run を付けると、何も書き込まずに変更内容を一覧表示します。画像の書き出し時は一瞬ウィンドウが開きますが、--export、--save、--review では開きません。"
     },
     {
       "title": "MCP サーバーとプロジェクトへの貢献",
-      "text": "mcp/ フォルダーには依存関係のない MCP サーバー (Node 18+) が含まれています。対応する AI（Claude、Cursor、VS Code など）からテンプレートの一覧取得、デザインの作成・編集、Unity へのエクスポート、スクリーンショット撮影を行えます。\n\nexport_unity は、AI が指定したプロジェクトの Assets/EditorGUI に直接書き込みます。エディターには確認が表示されず、承認は MCP クライアントのツール承認に依存します。AI にまず dry_run: true で呼び出してもらい、一覧を確認してから本番のエクスポートを行ってください。\n\nLienzo UI はオープンソース (MIT) です。コードは Rust と egui で書かれています：src/model.rs（データ）、src/canvas.rs（キャンバス）、src/panels.rs（パネル）、src/export/（Unity 出力）。\n\n要素・テンプレート・エクスポーターの追加方法は docs/EXTENDING.md を、変更の送信については CONTRIBUTING.md をご覧ください。"
+      "text": "mcp/ フォルダーには、依存関係のない MCP サーバー (Node 18+) と 20 個のツールが含まれています。テンプレート、デザインの作成・編集、チェック、スクリーンショット、各エンジン向けの export_project、import_images、set_roblox_image_ids、import_psd、export_psd を利用できます。\n\nexport_project は、AI が指定したプロジェクトに直接書き込みます。エディターには確認ダイアログが表示されず、承認は MCP クライアントのツール承認に依存します。まず AI に dry_run: true で呼び出してもらってください。\n\nLienzo UI は Rust と egui で書かれたオープンソース (MIT) プロジェクトです。機能の追加や変更の送信については、docs/EXTENDING.md と CONTRIBUTING.md をご覧ください。"
     },
     {
       "title": "ピクセルアート",
@@ -105,6 +129,36 @@
     {
       "title": "アクセシビリティと言語",
       "text": "上部バーの「アクセシビリティ」ボタンでは、以下の設定が可能です：\n\n• インターフェースの言語を変更する（スペイン語、英語、ポルトガル語、フランス語、ドイツ語、イタリア語、ロシア語、中国語、日本語、韓国語）。\n• UIサイズを最大 250 % まで拡大する（Ctrl+Alt+= と Ctrl+Alt+- でも変更可能）。\n• ハイコントラストを有効にする：白文字とくっきりした枠線になります。\n• 視差効果を減らす：UIのアニメーションを無効化します。\n\n言語ファイルは assets/i18n/<コード>.tsv です。新しい言語を追加するには es.tsv をコピーして翻訳するだけで対応できます。"
+    }
+  ],
+  "mcp": [
+    {
+      "title": "Lienzo UI の中で動く AI アシスタント",
+      "text": "Lienzo UI には MCP サーバーが含まれています。これは Claude、Cursor、VS Code、Windsurf などのアシスタントが、あなたと一緒にデザイン作業を行えるようにする小さなプログラムです。\n\nテンプレートからのデザイン作成、要素の変更、チェック、スクリーンショットの撮影、あらゆるエンジンへのエクスポートが可能です。\n\n必要なのは Node.js 18 以降だけです。次のページから手順ごとに接続方法を説明します。各ページには必要な内容をコピーできるボタンがあります。"
+    },
+    {
+      "title": "ステップ 1：Claude Code を接続する",
+      "text": "ターミナルを開き、下のコマンドを貼り付けて Enter を押します。サーバーが「lienzo-ui」という名前で登録されます。\n\n次に Claude Code を起動し、/mcp と入力して接続されていることを確認してください。"
+    },
+    {
+      "title": "ステップ 2：または別のアプリを接続する",
+      "text": "Claude Desktop、Cursor、Windsurf は JSON 設定ファイル（claude_desktop_config.json、.cursor/mcp.json…）を使用します。下のブロックを追加して保存し、アプリを再起動してください。\n\nVS Code は .vscode/mcp.json を使用し、「mcpServers」の代わりに「servers」と \"type\": \"stdio\" を指定します。"
+    },
+    {
+      "title": "ステップ 3：最初のデザインを作る",
+      "text": "この依頼をコピーして、アシスタントのチャットに貼り付けてください：\n\n» lienzo_info を呼び出してから、テンプレートを使って「ショップ」というデザインを作成して。タイトル、アイテムカード3枚、購入ボタンを入れて、スクリーンショットを見せて。\n\nデザインはサーバーの designs フォルダーに保存されます。Lienzo UI では「ファイル › 開く」から開けます。"
+    },
+    {
+      "title": "ステップ 4：仕上げとチェック",
+      "text": "自分の言葉で変更を依頼できます。たとえば：\n\n» 購入ボタンをもっと大きく緑色にしてから、「ショップ」に review_design を実行し、報告された問題をすべて修正して。\n\nチェックでは、小さすぎる文字、低いコントラスト、小さなタッチ領域、ページからはみ出た要素、欠落している画像を確認します。"
+    },
+    {
+      "title": "ステップ 5：安全にエクスポートする",
+      "text": "エクスポートはゲームプロジェクトへ直接書き込まれます。確認されるのはアシスタントが尋ねる承認だけです。必ずドライランから始めましょう：\n\n» 「ショップ」を C:\\Games\\MyGame のプロジェクトへ dry_run true でエクスポートして、ファイル一覧を見せて。私の OK が出るまで実際のエクスポートは待って。\n\nいつでもエクスポートを元に戻せるよう、プロジェクトにはバージョン管理を使用してください。"
+    },
+    {
+      "title": "ステップ 6：アート、PSD、Roblox",
+      "text": "サーバーはアートやファイルの取り込みにも対応しています：\n\n» C:\\Downloads\\icons.zip の画像をインポートして、「ショップ」でコインのアイコンを使って。\n» C:\\Art\\menu.psd からデザインを作成して。\n» 「ショップ」を PSD として保存して。\n» これらの Roblox アセット ID をエクスポート済みの「ショップ」デザインに書き込んで、もう一度エクスポートして。\n\nすべてのツールとパラメーターは docs/MCP.md に記載されています。"
     }
   ]
 }

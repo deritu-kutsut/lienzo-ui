@@ -128,8 +128,25 @@ function designPath(name) {
   return abs;
 }
 
+/** A design file or an output folder must not be a link (symlink or junction): it could lead outside the designs folder. */
+function notLinked(p) {
+  let st;
+  try { st = fs.lstatSync(p); } catch { return p; }
+  if (st.isSymbolicLink()) throw new Error(`${path.basename(p)} is a link: it is not used, so nothing outside the designs folder is read or written.`);
+  return p;
+}
+
+/** A subfolder of the designs folder for files the tools save (images, psd, screenshots): never a link. */
+function outputDir(sub) {
+  const dir = path.join(DESIGNS, sub);
+  fs.mkdirSync(dir, { recursive: true });
+  notLinked(dir);
+  if (fs.realpathSync(dir) !== path.join(fs.realpathSync(DESIGNS), sub)) throw new Error(`The ${sub} folder is a link: nothing was saved.`);
+  return dir;
+}
+
 function load(name) {
-  const abs = designPath(name);
+  const abs = notLinked(designPath(name));
   if (!fs.existsSync(abs)) throw new Error(`Design ${path.basename(abs)} does not exist. Use list_designs.`);
   let doc;
   try { doc = JSON.parse(fs.readFileSync(abs, "utf8")); } catch (err) { throw new Error(`${path.basename(abs)} is not valid JSON (${err.message}).`); }
@@ -217,7 +234,7 @@ function descendants(doc, id) {
 // ---------- tools ----------
 
 /** Said to every AI client (initialize instructions, lienzo_info and the export_unity description): the export has no confirmation in the editor. */
-const EXPORT_SAFETY = "Exporting (export_project or export_unity) writes straight into the game project (Assets/EditorGUI in Unity, LienzoUI + Plugins/UICanvas in Unreal Engine, lienzo_ui in Godot), with no prompt in the editor. Always call it with dry_run: true first, show the person the list of files and ask for their confirmation, and only then export for real.";
+const EXPORT_SAFETY = "Exporting (export_project or export_unity) writes straight into the game project (Unity (Assets/EditorGUI), Unreal Engine (LienzoUI + Plugins/UICanvas), Godot (lienzo_ui), Roblox (LienzoUI), Fortnite (Content/LienzoUI, experimental), RPG Maker MV (data/lienzoui, img/lienzoui, js/plugins/LienzoUI.js), Visual Novel Maker (game scripts in data/ and data/SUMMARIES.json) and RPG in a Box (widgets/)), with no prompt in the editor. Always call it with dry_run: true first, show the person the list of files and ask for their confirmation, and only then export for real.";
 
 const TOOLS = [
   {
@@ -225,9 +242,9 @@ const TOOLS = [
     description: "What Lienzo UI is, where the designs are and the recommended workflow. Call it first.",
     inputSchema: { type: "object", properties: {} },
     run: () => [
-      `Lienzo UI v${VERSION} (MCP server). Visual editor for game interfaces that exports to Unity, Unreal Engine, Godot, Roblox and Fortnite (experimental).`,
+      `Lienzo UI v${VERSION} (MCP server). Visual editor for game interfaces that exports to Unity, Unreal Engine, Godot, Roblox, RPG Maker MV, Visual Novel Maker, RPG in a Box and Fortnite (experimental), and reads and writes layered PSD files (Photopea, PhotoCraft).`,
       `Designs folder: ${DESIGNS}`,
-      "Workflow: list_templates → create_design → read_design → modify/duplicate/delete elements → review_design → screenshot → export_project with dry_run: true (show the list to the person) → export_project (export_unity still works for Unity projects).",
+      "Workflow: list_templates → create_design → read_design → modify/duplicate/delete elements → review_design (fix_design applies the safe fixes) → screenshot → export_project with dry_run: true (show the list to the person) → export_project (export_unity still works for Unity projects). export_image saves a PNG, JPEG, WebP, PDF or layered PSD.",
       "ForgeGUI (or any AI art tool): generate the icons and interface art there, save the ZIP or folder, call import_images, place them with add_element, export to Roblox, publish the pictures, then set_roblox_image_ids and export again.",
       "Safety: " + EXPORT_SAFETY,
       "Coordinates are in pixels of the reference resolution (normally 1920×1080), origin at the top left.",
@@ -466,6 +483,47 @@ const TOOLS = [
     },
   },
   {
+    name: "fix_design",
+    description: "Applies the safe fixes of review_design to the design and saves it: bigger text, bigger touch targets, elements moved inside the page, unique names and better contrast. Returns how many problems were fixed and the review of what is left.",
+    inputSchema: { type: "object", properties: { file: { type: "string" } }, required: ["file"] },
+    run: async ({ file }) => {
+      const { abs } = load(file);
+      const r = await runApp(["--open", abs, "--fix", "--save", abs]);
+      if (r.timedOut) throw new Error("The app did not answer in time: the design was not changed.");
+      if (r.code !== 0) throw new Error(r.err || "Could not fix the design.");
+      const fixed = (r.out.split("\n").find((l) => l.startsWith("Fixed ")) || "").trim();
+      const left = await runApp(["--open", abs, "--review"]);
+      return [fixed || "Fixed.", "Review now:", (left.out || "").trim() || "(no review)"].join("\n");
+    },
+  },
+  {
+    name: "export_image",
+    description: "Saves the design as a picture or document: png, jpg, webp, bmp, pdf, or psd (layered, for Photopea and PhotoCraft). scale 0.5 to 4 (default 1); transparent for png and webp. Returns the path of the file, inside the designs folder.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        file: { type: "string" },
+        format: { type: "string", enum: ["png", "jpg", "webp", "bmp", "pdf", "psd"] },
+        scale: { type: "number", minimum: 0.5, maximum: 4 },
+        transparent: { type: "boolean" },
+      },
+      required: ["file", "format"],
+    },
+    run: async ({ file, format, scale, transparent }) => {
+      if (!["png", "jpg", "webp", "bmp", "pdf", "psd"].includes(format)) throw new Error("'format' must be png, jpg, webp, bmp, pdf or psd.");
+      if (scale !== undefined && (typeof scale !== "number" || !Number.isFinite(scale) || scale < 0.5 || scale > 4)) throw new Error("'scale' must be a number from 0.5 to 4.");
+      if (transparent !== undefined && typeof transparent !== "boolean") throw new Error("'transparent' must be true or false.");
+      const { abs } = load(file);
+      const out = path.join(outputDir("images"), path.basename(abs, EXT) + "." + format);
+      fs.rmSync(out, { force: true });
+      const args = ["--open", abs, "--no-tutorial", "--export-image", out, ...(scale ? ["--image-scale", String(scale)] : []), ...(transparent ? ["--image-transparent"] : [])];
+      const r = await runApp(args, 240_000);
+      if (r.timedOut) throw new Error("The app did not answer in time: no file was saved.");
+      if (r.code !== 0 || !fs.existsSync(out)) throw new Error("Could not save the file. " + r.err);
+      return `Saved ${out}`;
+    },
+  },
+  {
     name: "import_images",
     description: "Copies every picture of a ZIP file or folder (for example a ForgeGUI export or an icon pack) into the Lienzo UI image library and returns each file name and absolute path. Use a path with add_element (type Image) or modify_element (changes.image).",
     inputSchema: { type: "object", properties: { source: { type: "string", description: "Absolute path of the ZIP file or folder." } }, required: ["source"] },
@@ -517,13 +575,40 @@ const TOOLS = [
     },
   },
   {
+    name: "import_psd",
+    description: "Creates a design from the layers of a PSD file (made in Photopea, PhotoCraft or any editor): each layer becomes a picture element and groups are kept. Never overwrites an existing design.",
+    inputSchema: { type: "object", properties: { file: { type: "string" }, source: { type: "string", description: "Absolute path of the .psd file." } }, required: ["file", "source"] },
+    run: async ({ file, source }) => {
+      if (typeof source !== "string" || !path.isAbsolute(source) || !/\.psd$/i.test(source) || /^[\\/]{2}/.test(source) || !fs.existsSync(source)) throw new Error("'source' must be the absolute path of an existing local .psd file.");
+      const abs = designPath(file);
+      if (fs.existsSync(abs)) throw new Error("That design already exists: use another name.");
+      const r = await runApp(["--import-psd", path.resolve(source), "--save", abs]);
+      if (r.timedOut) throw new Error("The app did not answer in time.");
+      if (r.code !== 0) throw new Error(r.err || "Could not import the PSD.");
+      return r.out;
+    },
+  },
+  {
+    name: "export_psd",
+    description: "Saves the design as a layered PSD (one layer per element, groups as in the hierarchy) to open in Photopea or PhotoCraft. Texts are exported as pixels.",
+    inputSchema: { type: "object", properties: { file: { type: "string" } }, required: ["file"] },
+    run: async ({ file }) => {
+      const { abs } = load(file);
+      const out = path.join(outputDir("psd"), path.basename(abs, EXT) + ".psd");
+      fs.rmSync(out, { force: true });
+      const r = await runApp(["--open", abs, "--no-tutorial", "--export-image", out], 180_000);
+      if (r.timedOut) throw new Error("The app did not answer in time: no PSD was saved.");
+      if (r.code !== 0 || !fs.existsSync(out)) throw new Error("Could not save the PSD. " + r.err);
+      return `PSD saved to ${out}`;
+    },
+  },
+  {
     name: "screenshot",
     description: "Opens the design in Lienzo UI and saves a PNG screenshot of the editor in the designs folder (screenshots/<file>.png).",
     inputSchema: { type: "object", properties: { file: { type: "string" } }, required: ["file"] },
     run: async ({ file }) => {
       const { abs } = load(file);
-      const out = path.join(DESIGNS, "screenshots", path.basename(abs, EXT) + ".png");
-      fs.mkdirSync(path.dirname(out), { recursive: true });
+      const out = path.join(outputDir("screenshots"), path.basename(abs, EXT) + ".png");
       const r = await runApp(["--open", abs, "--no-tutorial", "--screenshot", out], 90_000);
       if (r.timedOut) throw new Error("The app did not answer in time: no screenshot was taken.");
       if (r.code !== 0 || !fs.existsSync(out)) throw new Error("Could not take the screenshot. " + r.err);
@@ -537,7 +622,7 @@ const TOOLS = [
       type: "object",
       properties: {
         file: { type: "string" },
-        project: { type: "string", description: "Folder of the Unity, Unreal Engine, Godot, Roblox or UEFN project." },
+        project: { type: "string", description: "Folder of the Unity, Unreal Engine, Godot, Roblox, Fortnite (UEFN), RPG Maker MV, Visual Novel Maker or RPG in a Box project." },
         engine: { type: "string", enum: ENGINES, description: "Optional: force the engine instead of detecting it." },
         dry_run: { type: "boolean", description: "List what would be written without writing anything." },
       },
@@ -548,7 +633,7 @@ const TOOLS = [
       if (engine !== undefined && !ENGINES.includes(engine)) throw new Error("'engine' must be unity, unreal, godot, roblox, fortnite, rpgmaker, vnmaker or rpginabox.");
       const { abs } = load(file);
       if (typeof project !== "string" || !project.trim() || project.includes("\0"))
-        throw new Error("'project' must be the folder of a Unity, Unreal Engine, Godot, Roblox or UEFN project.");
+        throw new Error("'project' must be the folder of a Unity, Unreal Engine, Godot, Roblox, Fortnite (UEFN), RPG Maker MV, Visual Novel Maker or RPG in a Box project.");
       if (/^[\\/]{2}/.test(project.trim())) throw new Error("'project' cannot be a network (UNC) path.");
       // resolved to an absolute path BEFORE checking it, and the same absolute path is what the app receives
       const dir = path.resolve(project);
@@ -584,6 +669,27 @@ const TOOLS = [
   },
 ];
 
+/** MCP tool annotations (hints for the client: what reads, what writes, what writes outside the designs folder). */
+const READ_ONLY = new Set(["lienzo_info", "list_templates", "review_design", "list_designs", "read_design", "screenshot"]);
+const OUTSIDE = new Set(["export_project", "export_unity", "set_roblox_image_ids", "import_images"]);
+const DESTRUCTIVE = new Set(["delete_element", "export_project", "export_unity", "set_roblox_image_ids"]);
+const TITLES = {
+  lienzo_info: "About Lienzo UI", list_templates: "List templates", create_design: "Create design", adjust_design: "Adjust canvas",
+  review_design: "Review design", fix_design: "Fix design", list_designs: "List designs", read_design: "Read design",
+  modify_element: "Modify element", add_element: "Add element", duplicate_element: "Duplicate element", delete_element: "Delete element",
+  export_image: "Export image or PSD", import_images: "Import image pack", set_roblox_image_ids: "Set Roblox image ids",
+  import_psd: "Import PSD", export_psd: "Export PSD", screenshot: "Screenshot", export_project: "Export to game project", export_unity: "Export to Unity",
+};
+function annotations(name) {
+  return {
+    title: TITLES[name] || name,
+    readOnlyHint: READ_ONLY.has(name),
+    destructiveHint: DESTRUCTIVE.has(name),
+    idempotentHint: READ_ONLY.has(name) || ["adjust_design", "modify_element", "export_project", "export_unity", "export_image", "export_psd", "set_roblox_image_ids", "fix_design"].includes(name),
+    openWorldHint: OUTSIDE.has(name),
+  };
+}
+
 // ---------- MCP protocol (JSON-RPC 2.0 over stdio) ----------
 
 let queue = Promise.resolve();
@@ -614,7 +720,7 @@ async function handle(m) {
           protocolVersion: PROTOCOL_VERSIONS.includes(params.protocolVersion) ? params.protocolVersion : PROTOCOL_VERSIONS[0],
           capabilities: { tools: { listChanged: false } },
           serverInfo: { name: "lienzo-ui", version: VERSION },
-          instructions: "Lienzo UI server (interface editor for Unity). Start with lienzo_info. Safety: " + EXPORT_SAFETY,
+          instructions: "Lienzo UI server (visual editor for game interfaces: Unity, Unreal Engine, Godot, Roblox, RPG Maker MV, Visual Novel Maker, RPG in a Box). Start with lienzo_info. Safety: " + EXPORT_SAFETY,
         });
       case "notifications/initialized":
       case "notifications/cancelled":
@@ -624,7 +730,7 @@ async function handle(m) {
         return respond(id, {});
       case "tools/list":
         if (isNotification) return;
-        return respond(id, { tools: TOOLS.map(({ name, description, inputSchema }) => ({ name, description, inputSchema })) });
+        return respond(id, { tools: TOOLS.map(({ name, description, inputSchema }) => ({ name, title: TITLES[name] || name, description, inputSchema, annotations: annotations(name) })) });
       case "tools/call": {
         // A call needs an id to be answered: without one it is refused (and never run).
         if (isNotification) return fail(null, -32600, "Invalid Request: tools/call needs an 'id'.");

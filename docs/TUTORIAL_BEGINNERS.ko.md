@@ -127,3 +127,114 @@ Lienzo UI로 첫 인터페이스를 만들고 Unity로 처음 내보내 봅시�
 
 - [전문가 튜토리얼](TUTORIAL_PROS.ko.md): 내보내기가 만드는 파일과 로직을 둘 위치.
 - [MCP 서버](MCP.md): 평범한 말로 AI에게 변경을 요청하세요.
+
+<!-- lienzo-ui:whats-new -->
+
+## Roblox 및 Fortnite로 내보내기
+
+내보내기(Ctrl+E)를 누르고 프로젝트 폴더를 선택하면 엔진이 자동으로 감지됩니다.
+
+- Roblox(Rojo 프로젝트 또는 플레이스 파일이 있는 폴더): StarterGui에 삽입할 .rbxmx ScreenGui, 내 View 스크립트 및 이미지를 받게 됩니다. 이미지를 업로드하고 images.luau에 ID를 입력하세요. 세로가 긴 화면에서는 세로 레이아웃이 적용됩니다.
+- 번역을 사용하는 경우 캔버스 설정에서 「텍스트를 상자에 맞추기 (Roblox)」를 체크하세요. 길어진 텍스트가 맞게 줄어듭니다.
+- Fortnite(UEFN), 실험적 기능: 아직 UEFN에서 컴파일되지 않은 Verse UI 코드입니다.
+
+가이드: docs/ROBLOX.md 및 docs/FORTNITE.md.
+
+## RPG Maker MV, Visual Novel Maker, RPG in a Box
+
+- RPG Maker MV: Plugin Manager에서 LienzoUI 플러그인을 켜고 「LienzoUI open Name」(메뉴) 또는 「LienzoUI hud Name」 플러그인 명령을 사용하세요. 이벤트 파일이 컨트롤을 스위치, 변수, 공통 이벤트에 연결합니다.
+- Visual Novel Maker: 내보내기 전에 프로젝트를 닫으세요. 그런 다음 아무 스크립트나 편집하고 저장해 에디터가 게임을 다시 빌드하도록 합니다. Script 명령에서 LienzoUI.open("Name")으로 표시하세요.
+- RPG in a Box: 디자인이 위젯이 되며, show_widget("name")으로 표시합니다. 버튼에는 게임의 테마가 사용됩니다.
+
+프로젝트 사본을 보관해 두세요. 가이드: docs/RPGMAKER.md, docs/VNMAKER.md 및 docs/RPGINABOX.md.
+
+## Photopea, PhotoCraft 및 ForgeGUI
+
+- PSD 내보내기: 「이미지…」를 눌러 PSD를 선택하세요. 각 요소는 레이어가 되고 계층 구조는 그룹이 되며, 텍스트는 픽셀로 저장됩니다.
+- PSD 가져오기: 파일 ›「PSD 가져오기…」. 각 레이어가 이미지 요소가 되며 그룹은 유지됩니다.
+- 아트 팩: 이미지 탭의 「팩 가져오기 (ZIP)…」 또는 「폴더 가져오기…」로 ForgeGUI 내보내기(또는 모든 아이콘 팩)의 모든 항목을 가져올 수 있습니다.
+
+가이드: docs/PSD_AND_TOOLS.md 및 docs/FORGEGUI.md.
+
+## 편집 도구
+
+- 스타일 복사 / 스타일 붙여넣기: Ctrl+Alt+C 및 Ctrl+Alt+V.
+- 스포이드: I를 누르고 색상을 클릭하세요. Shift를 누른 채 클릭하면 테두리에 적용됩니다.
+- 기록: Ctrl+H로 작업 단계 목록을 열고, 하나를 클릭해 해당 단계로 이동합니다.
+- 이미지 조정…: 밝기, 대비, 채도, 색조, 뒤집기, 회전, 자르기. 원본 이미지는 라이브러리에 그대로 남습니다.
+- 이미지… (Ctrl+Alt+E): 디자인을 PNG, JPEG, WebP, BMP, PDF 또는 PSD로 저장합니다.
+
+## AI 어시스턴트와 함께 작업하기
+
+Lienzo UI에는 Claude, Cursor, VS Code 및 기타 어시스턴트를 위한 MCP 서버(mcp 폴더)가 포함되어 있습니다. 템플릿으로 디자인을 만들고, 요소를 편집하고, 검토하고, 스크린샷을 찍고, 어떤 엔진으로든 내보낼 수 있습니다.
+
+- 추가 도구로 이미지 팩과 PSD 파일을 가져오고, PSD 파일을 저장하고, Roblox 이미지 ID를 기록할 수 있습니다.
+- 내보내기는 프로젝트에 직접 기록됩니다. 먼저 드라이 런(dry run)을 요청해 목록을 확인하세요.
+
+가이드: docs/MCP.md.
+
+## Lienzo UI 안의 나만의 AI 어시스턴트
+
+Lienzo UI에는 MCP 서버가 포함되어 있습니다. Claude, Cursor, VS Code, Windsurf 같은 어시스턴트가 함께 디자인 작업을 할 수 있게 해 주는 작은 프로그램입니다.
+
+템플릿으로 디자인을 만들고, 요소를 수정하고, 검토하고, 스크린샷을 찍고, 어떤 엔진으로든 내보낼 수 있습니다.
+
+Node.js 18 이상만 있으면 됩니다. 다음 페이지에서 단계별로 연결 방법을 안내하며, 각 페이지에는 필요한 내용을 복사하는 버튼이 있습니다.
+
+## 1단계: Claude Code 연결
+
+터미널을 열고 아래 명령을 붙여넣은 뒤 Enter를 누르세요. 서버가 “lienzo-ui”라는 이름으로 등록됩니다.
+
+그런 다음 Claude Code를 시작하고 /mcp를 입력해 연결되었는지 확인하세요.
+
+```powershell
+claude mcp add lienzo-ui -- node "PATH/TO/lienzo-ui/mcp/lienzo-ui-mcp.mjs"
+```
+
+## 2단계: 또는 다른 앱 연결
+
+Claude Desktop, Cursor 및 Windsurf는 JSON 설정 파일(claude_desktop_config.json, .cursor/mcp.json…)을 사용합니다. 아래 블록을 추가하고 저장한 뒤 앱을 다시 시작하세요.
+
+VS Code는 .vscode/mcp.json을 사용하며, “mcpServers” 대신 “servers”와 "type": "stdio"를 사용합니다.
+
+```json
+{ "mcpServers": { "lienzo-ui": { "command": "node", "args": ["PATH/TO/lienzo-ui/mcp/lienzo-ui-mcp.mjs"] } } }
+```
+
+## 3단계: 첫 번째 디자인
+
+이 요청을 복사해 어시스턴트 채팅에 붙여넣으세요:
+
+> lienzo_info를 호출한 다음, 템플릿으로 제목과 아이템 카드 세 개, 구매 버튼이 있는 상점 디자인을 만들어 줘. 스크린샷도 보여 줘.
+
+디자인은 서버의 designs 폴더에 저장됩니다. Lienzo UI에서 파일 › 열기로 열 수 있습니다.
+
+## 4단계: 다듬고 검토하기
+
+원하는 변경 사항을 편한 말로 요청하세요. 예를 들면:
+
+> 구매 버튼을 더 크고 초록색으로 바꾼 다음, 상점에 review_design을 실행하고 보고된 모든 문제를 수정해 줘.
+
+검토에서는 작은 글자, 낮은 대비, 작은 터치 영역, 페이지 밖에 있는 요소, 빠진 이미지를 확인합니다.
+
+## 5단계: 안전하게 내보내기
+
+내보내기는 게임 프로젝트에 직접 기록됩니다. 유일한 확인 절차는 어시스턴트가 요청하는 확인뿐입니다. 항상 드라이 런(dry run)으로 시작하세요:
+
+> dry_run true로 상점을 C:\Games\MyGame 프로젝트에 내보내고, 파일 목록을 보여 준 다음 내가 OK 할 때까지 실제 내보내기를 기다려 줘.
+
+언제든 내보내기를 되돌릴 수 있도록 프로젝트에 버전 관리를 사용하세요.
+
+## 6단계: 아트, PSD 및 Roblox
+
+서버는 아트와 파일도 가져올 수 있습니다:
+
+> C:\Downloads\icons.zip의 이미지를 가져와서 상점에 코인 아이콘을 사용해 줘.
+
+> C:\Art\menu.psd로 디자인을 만들어 줘.
+
+> 상점을 PSD로 저장해 줘.
+
+> 이 Roblox 에셋 ID들을 내보낸 상점 디자인에 기록하고 다시 내보내 줘.
+
+모든 도구와 매개변수는 docs/MCP.md에 나와 있습니다.

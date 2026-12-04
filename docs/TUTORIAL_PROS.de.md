@@ -162,3 +162,40 @@ Vorschau zeigt eine Schrift mit Beispieltext oder die Befehle, Exporter, Dateien
 - Sie lässt sich unter Barrierefreiheit › Automatisch speichern ausschalten.
 - Der Rückgängig-Verlauf ist auf 200 Schritte und etwa 64 MB begrenzt. Werden die ältesten Schritte verworfen, zeigt die Statusleiste „Verlauf gekürzt“.
 - Jeder Plugin-Befehl und jedes Beheben aus dem Fenster Prüfen ist ein einziger Rückgängig-Schritt.
+
+<!-- lienzo-ui:whats-new -->
+
+## Was jede Engine erhält
+
+- Unity: Assets/EditorGUI (Entwurf, Importer, Prefab, UI Toolkit, IMGUI und View-Skripte).
+- Unreal Engine 5.8: LienzoUI/ sowie das Plugin UI Canvas, das ein Widget Blueprint erstellt.
+- Godot 4: res://lienzo_ui/ mit einer .tscn-Szene und GDScript.
+- Roblox: LienzoUI/&lt;Name>/ mit .rbxmx, Luau und Bildern.
+- Fortnite: Verse-Code in Content/LienzoUI/ (experimentell).
+- RPG Maker MV: data/lienzoui/, img/lienzoui/ und js/plugins/LienzoUI.js.
+- Visual Novel Maker: Spielskripte, die zu data/ hinzugefügt werden.
+- RPG in a Box: widgets/&lt;name>.scn.
+
+Dateien, die dir gehören, werden einmal erstellt und nie überschrieben.
+
+## Kommandozeile und Automatisierung
+
+```text
+lienzo-ui --templates                      listet die Vorlagen auf
+lienzo-ui --template 0 --save menu.editorgui.json
+lienzo-ui --open menu.editorgui.json --review
+lienzo-ui --open menu.editorgui.json --export <project> [--engine unity|unreal|godot|roblox|fortnite|rpgmaker|vnmaker|rpginabox]
+lienzo-ui --open menu.editorgui.json --export-image menu.psd
+lienzo-ui --import-psd art.psd --save art.editorgui.json
+lienzo-ui --import-images pack.zip
+```
+
+Hänge --dry-run an --export an, um ohne zu schreiben aufzulisten, was sich ändern würde. Der Bildexport öffnet kurz ein Fenster; --export, --save und --review nicht.
+
+## MCP-Server und Mitwirken
+
+Der Ordner mcp/ enthält einen MCP-Server ohne Abhängigkeiten (Node 18+) mit 20 Werkzeugen: Vorlagen, Erstellen und Bearbeiten von Entwürfen, Prüfen, Screenshots, export_project für jede Engine, import_images, set_roblox_image_ids, import_psd und export_psd.
+
+export_project schreibt direkt in das Projekt, das die KI nennt, ohne Rückfrage im Editor: Die Freigabe ist die Werkzeugfreigabe deines MCP-Clients. Lass die KI es zuerst mit dry_run: true aufrufen.
+
+Lienzo UI ist Open Source (MIT), geschrieben in Rust mit egui. Lies docs/EXTENDING.md und CONTRIBUTING.md, um Funktionen hinzuzufügen oder Änderungen einzureichen.

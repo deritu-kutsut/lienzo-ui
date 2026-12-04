@@ -127,3 +127,114 @@ Unity 里已经有界面了？把它带进 Lienzo UI：
 
 - [进阶教程](TUTORIAL_PROS.zh.md)：导出会生成什么，以及把你的逻辑放在哪里。
 - [MCP 服务器](MCP.md)：用日常语言让 AI 帮你修改。
+
+<!-- lienzo-ui:whats-new -->
+
+## 导出到 Roblox 和 Fortnite
+
+点击「导出」（Ctrl+E）并选择项目文件夹：系统会自动识别引擎。
+
+- Roblox（Rojo 项目或包含场景文件的文件夹）：你会得到一个可插入 StarterGui 的 .rbxmx ScreenGui、属于你的 View 脚本以及图片。上传图片并在 images.luau 中填写它们的 ID。在竖屏设备上会自动应用竖屏布局。
+- 如需多语言翻译，请在画布设置中勾选「使文字适应文本框 (Roblox)」：较长的文字会自动缩小以适应区域。
+- Fortnite（UEFN），实验性：尚未在 UEFN 中编译过的 Verse UI 代码。
+
+指南：docs/ROBLOX.md 和 docs/FORTNITE.md。
+
+## RPG Maker MV、Visual Novel Maker、RPG in a Box
+
+- RPG Maker MV：在 Plugin Manager 中启用 LienzoUI 插件，并使用插件命令「LienzoUI open Name」（菜单）或「LienzoUI hud Name」。事件文件会将控件连接到开关、变量和公共事件。
+- Visual Novel Maker：导出前请先关闭项目；然后编辑任意脚本并保存，让编辑器重新构建游戏。在 Script 命令中使用 LienzoUI.open("Name") 显示界面。
+- RPG in a Box：设计会变成一个小部件；使用 show_widget("name") 显示它。按钮会使用你游戏的主题。
+
+请保留项目备份。指南：docs/RPGMAKER.md、docs/VNMAKER.md 和 docs/RPGINABOX.md。
+
+## Photopea、PhotoCraft 和 ForgeGUI
+
+- 导出 PSD：点击「图片…」并选择 PSD。每个元素都是一个图层，层级关系会变成图层组；文字会以像素形式保存。
+- 导入 PSD：文件 ›「导入 PSD…」。每个图层都会变成一个图片元素，并保留分组。
+- 美术素材包：在「图片」中，使用「导入图片包（ZIP）…」或「导入文件夹…」可导入 ForgeGUI 导出内容（或任意图标包）中的全部图片。
+
+指南：docs/PSD_AND_TOOLS.md 和 docs/FORGEGUI.md。
+
+## 编辑工具
+
+- 复制样式 / 粘贴样式：Ctrl+Alt+C 和 Ctrl+Alt+V。
+- 吸管：按 I 后点击颜色；按住 Shift 点击则会应用到边框。
+- 历史记录：Ctrl+H 会列出你的操作步骤，点击某一步即可跳转。
+- 调整图片…：亮度、对比度、饱和度、色相、翻转、旋转和裁剪。原图仍会保留在你的库中。
+- 图片…（Ctrl+Alt+E）：将设计保存为 PNG、JPEG、WebP、BMP、PDF 或 PSD。
+
+## 与 AI 助手协作
+
+Lienzo UI 内置了一个 MCP 服务器（mcp 文件夹），支持 Claude、Cursor、VS Code 及其他助手。它们可以从模板创建设计、编辑元素、检查设计、截图并导出到任意引擎。
+
+- 扩展工具支持导入图片包和 PSD 文件、保存 PSD 文件以及写入 Roblox 图片 ID。
+- 导出会直接写入项目：请先要求试运行（dry run）并查看变更列表。
+
+指南：docs/MCP.md。
+
+## 在 Lienzo UI 中使用你的 AI 助手
+
+Lienzo UI 内置了一个 MCP 服务器：这是一个小程序，可让 Claude、Cursor、VS Code 或 Windsurf 等助手与你协作处理设计。
+
+它可以从模板创建设计、修改元素、检查设计、截图并导出到任意引擎。
+
+你只需要 Node.js 18 或更高版本。接下来的页面将一步步带你完成连接；每页都有一个按钮，可一键复制所需内容。
+
+## 步骤 1：连接 Claude Code
+
+打开终端，粘贴下方命令并按 Enter。它会将服务器注册为「lienzo-ui」。
+
+然后启动 Claude Code 并输入 /mcp，检查是否已连接。
+
+```powershell
+claude mcp add lienzo-ui -- node "PATH/TO/lienzo-ui/mcp/lienzo-ui-mcp.mjs"
+```
+
+## 步骤 2：或连接其他应用
+
+Claude Desktop、Cursor 和 Windsurf 使用 JSON 配置文件（claude_desktop_config.json、.cursor/mcp.json…）。添加下方代码块，保存并重启应用。
+
+VS Code 使用 .vscode/mcp.json，需用「servers」代替「mcpServers」，并添加 "type": "stdio"。
+
+```json
+{ "mcpServers": { "lienzo-ui": { "command": "node", "args": ["PATH/TO/lienzo-ui/mcp/lienzo-ui-mcp.mjs"] } } }
+```
+
+## 步骤 3：你的第一个设计
+
+复制这段请求并粘贴到你的助手聊天窗口中：
+
+> 调用 lienzo_info，然后从模板创建一个名为「商店」的设计，包含一个标题、三张商品卡片和一个「购买」按钮。给我看一张截图。
+
+设计会保存在服务器的 designs 文件夹中；在 Lienzo UI 中可通过「文件 › 打开」打开它们。
+
+## 步骤 4：完善并检查
+
+用你自己的话提出修改要求。例如：
+
+> 把「购买」按钮改大并改成绿色，然后对「商店」运行 review_design 并修复它报告的每一个问题。
+
+检查会检测文字过小、对比度不足、触控区域过小、元素超出页面以及缺少图片等问题。
+
+## 步骤 5：安全导出
+
+导出会直接写入你的游戏项目：唯一的确认就是你的助手向你提出的确认。请始终先试运行（dry run）：
+
+> 将「商店」导出到我位于 C:\Games\MyGame 的项目，设置 dry_run true，先给我看文件列表，等我确认后再导出。
+
+请对项目使用版本控制，以便随时撤销任何导出操作。
+
+## 步骤 6：美术素材、PSD 与 Roblox
+
+服务器还可以导入美术素材和处理文件：
+
+> 导入 C:\Downloads\icons.zip 中的图片，并在「商店」中使用金币图标。
+
+> 根据 C:\Art\menu.psd 创建一个设计。
+
+> 将「商店」保存为 PSD。
+
+> 将这些 Roblox 资源 ID 写入已导出的「商店」设计中，然后重新导出。
+
+所有工具及其参数都记录在 docs/MCP.md 中。

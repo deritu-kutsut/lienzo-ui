@@ -1,6 +1,6 @@
 # MCP server for any AI
 
-`mcp/lienzo-ui-mcp.mjs` is an [MCP](https://modelcontextprotocol.io) server that lets any compatible assistant create and edit Lienzo UI designs, export them to Unity, Unreal Engine or Godot and take screenshots.
+`mcp/lienzo-ui-mcp.mjs` is an [MCP](https://modelcontextprotocol.io) server that lets any compatible assistant create and edit Lienzo UI designs, review and fix them, export them to Unity, Unreal Engine, Godot, Roblox, Fortnite (UEFN), RPG Maker MV, Visual Novel Maker and RPG in a Box, save images and layered PSD files, and take screenshots.
 
 - No dependencies: **Node.js 18+**.
 - **stdio** transport.
@@ -16,8 +16,10 @@
 |---|---|
 | `lienzo_info` | Summary, designs folder and recommended workflow. Call it first. |
 | `list_templates` | Included templates. |
-| `create_design` | New design from a template (0-12; 5 = blank), with an optional title. |
+| `create_design` | New design from a template (`list_templates` gives the numbers; 5 = blank), with an optional title. |
 | `review_design` | Checks legibility, contrast, touch target size, elements outside the page, repeated names and missing images. |
+| `fix_design` | Applies the safe fixes of the review (text size, touch size, inside the page, unique names, contrast) and returns what is left. |
+| `export_image` | Saves the design as `png`, `jpg`, `webp`, `bmp`, `pdf` or layered `psd` in `designs/images/` (`scale` 0.5-4, `transparent`). |
 | `list_designs` | Saved designs. |
 | `read_design` | Elements: id, name, type, position, size, text, parent. |
 | `modify_element` | Changes text, position, size, colors, font, visibility, value, options… |
@@ -27,8 +29,10 @@
 | `delete_element` | Deletes an element and its children. |
 | `import_images` | Copies every picture of a ZIP file or folder into the image library (see [FORGEGUI.md](FORGEGUI.md)). Parameter: `source`. |
 | `set_roblox_image_ids` | Writes uploaded Roblox asset ids into `LienzoUI/<design>/images.luau`. Parameters: `project`, `design`, `ids`. |
+| `import_psd` | Creates a design from the layers of a PSD. Parameters: `file`, `source`. |
+| `export_psd` | Saves the design as a layered PSD. Parameter: `file`. |
 | `screenshot` | PNG of the design open in the editor. |
-| `export_project` | Exports to a Unity, Unreal Engine, Godot, Roblox or UEFN project; the engine is detected from the folder (`engine` forces it). With `dry_run: true` it only lists what it would write. |
+| `export_project` | Exports to a Unity, Unreal Engine, Godot, Roblox, Fortnite (UEFN), RPG Maker MV, Visual Novel Maker or RPG in a Box project; the engine is detected from the folder (`engine` forces it). With `dry_run: true` it only lists what it would write. |
 | `export_unity` | Exports to a Unity project (writes to `Assets/EditorGUI`). Kept for older clients; same as `export_project` with `engine: "unity"`. |
 
 Parameters (all tools take `file`, the design name without folders; `.editorgui.json` is optional):
@@ -41,10 +45,14 @@ Parameters (all tools take `file`, the design name without folders; `.editorgui.
 | `add_element` | `file`, `type`, `name`, `x`, `y`, `w`, `h`, optional `parent` (name or id), `text`, `image`, `color` |
 | `duplicate_element` | `file`, `element`, `new_name`, optional `dx`, `dy`, `text` |
 | `delete_element` | `file`, `element` |
-| `export_project` | `file`, `project` (folder of the Unity, Unreal Engine, Godot, Roblox or UEFN project), optional `engine` (`unity`, `unreal`, `godot`, `roblox`, `fortnite`, `rpgmaker`, `vnmaker`, `rpginabox`), `dry_run` |
+| `export_project` | `file`, `project` (folder of the Unity, Unreal Engine, Godot, Roblox, Fortnite (UEFN), RPG Maker MV, Visual Novel Maker or RPG in a Box project), optional `engine` (`unity`, `unreal`, `godot`, `roblox`, `fortnite`, `rpgmaker`, `vnmaker`, `rpginabox`), `dry_run` |
 | `export_unity` | `file`, `unity_project` (the folder that contains `Assets`; a relative path is resolved first and the app receives the absolute one; network (UNC) paths are refused), optional `dry_run` (boolean: write nothing and list each file as `new`, `update`, `same` or `remove`, so a person can review the export before it happens; from the command line: `--export <project> --dry-run`) |
 
 Values are checked with the same types and ranges everywhere (`x`, `y` within ±1,000,000; `w`, `h` greater than 0; `opacity` 0-1…): texts must be text (never converted from numbers), `parent` and `element` are a name or an id, `dx` and `dy` finite numbers. An `image` must be an absolute path to an existing PNG/JPG; UNC paths (`\\server\share`) are refused. If the app does not answer in time, `review_design`, `screenshot`, `create_design` and `export_unity` return an error instead of an empty result. `create_design` validates its arguments (including the title) before starting the app or creating the file.
+
+## Tool annotations
+
+Every tool carries MCP annotations (`title`, `readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`), so clients can approve the read-only tools (`lienzo_info`, `list_templates`, `list_designs`, `read_design`, `review_design`, `screenshot`) more easily and warn before the ones that write into a game project. Design files and the folders the tools save into (`images`, `psd`, `screenshots`) are never followed when they are links.
 
 ## Safe exports (read this before connecting an AI)
 

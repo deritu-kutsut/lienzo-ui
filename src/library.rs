@@ -361,7 +361,7 @@ pub fn resolve_image(name: &str) -> PathBuf {
     let design = DESIGN_FOLDER.lock().ok().and_then(|g| g.clone());
     let p = Path::new(name);
     if p.is_absolute() {
-        if trusted_source() || inside(p, &images_dir()) || design.as_ref().map(|d| inside(p, d)).unwrap_or(false) {
+        if trusted_source() || (!linked_library_dir(&images_dir()) && inside(p, &images_dir())) || design.as_ref().map(|d| inside(p, d)).unwrap_or(false) {
             return p.to_path_buf();
         }
         return blocked_path();
@@ -376,6 +376,9 @@ pub fn resolve_image(name: &str) -> PathBuf {
         }
     }
     let lib = images_dir();
+    if linked_library_dir(&lib) {
+        return blocked_path();
+    }
     let candidate = lib.join(name);
     // A built-in pack image (`pack_<id>.<ext>`) that is not in the library yet is copied there the first time it is needed.
     if name.starts_with("pack_") && !candidate.exists() {
@@ -420,19 +423,48 @@ fn unique_name(dir: &Path, stem: &str, ext: &str) -> String {
     let clean = if is_reserved_device_name(&clean) { format!("{}_", clean) } else { clean };
     let mut name = format!("{}.{}", clean, ext);
     let mut n = 2;
-    while dir.join(&name).exists() {
+    while std::fs::symlink_metadata(dir.join(&name)).is_ok() {
         name = format!("{} ({}).{}", clean, n, ext);
         n += 1;
     }
     name
 }
 
+/// True for a symlink or a junction (the link itself is looked at, not where it leads).
+fn is_link(p: &Path) -> bool {
+    std::fs::symlink_metadata(p).is_ok_and(|m| m.file_type().is_symlink())
+}
+
+/// True when a library folder, or the `biblioteca` folder that holds it, is a link: nothing is read from it or written
+/// to it, since it can lead anywhere. (Folders above the library are not checked: the system may redirect AppData.)
+pub fn linked_library_dir(dir: &Path) -> bool {
+    is_link(dir) || dir.parent().is_some_and(|p| p.file_name().is_some_and(|n| n == "biblioteca") && is_link(p))
+}
+
+/// Creates a library folder if needed and refuses a linked one.
+pub fn library_dir(dir: &Path) -> Result<(), String> {
+    if !linked_library_dir(dir) {
+        std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
+    }
+    if linked_library_dir(dir) {
+        return Err(format!("the library folder {} is a link (symlink or junction): replace it with a real folder", dir.display()));
+    }
+    Ok(())
+}
+
+/// Writes a file that must not exist yet: an existing file or link is never written through.
+fn write_new(path: &Path, data: &[u8]) -> Result<(), String> {
+    use std::io::Write;
+    std::fs::OpenOptions::new().write(true).create_new(true).open(path).and_then(|mut f| f.write_all(data)).map_err(|e| e.to_string())
+}
+
 /// Copy a file into a library folder and return its new file name.
 fn import_file(src: &Path, dir: &Path) -> Result<String, String> {
-    std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
+    library_dir(dir)?;
     let stem = src.file_stem().and_then(|s| s.to_str()).unwrap_or("archivo");
     let name = unique_name(dir, stem, &ext_of(src));
-    std::fs::copy(src, dir.join(&name)).map_err(|e| e.to_string())?;
+    let bytes = std::fs::read(src).map_err(|e| e.to_string())?;
+    write_new(&dir.join(&name), &bytes)?;
     Ok(name)
 }
 
@@ -526,7 +558,7 @@ fn import_pack_into(src: &Path, dir: &Path) -> Result<PackReport, String> {
     if pictures.is_empty() {
         return Err("there are no pictures in that pack".into());
     }
-    std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
+    library_dir(dir)?;
     for (name, bytes) in pictures {
         let readable = image::ImageReader::new(std::io::Cursor::new(bytes.as_slice())).with_guessed_format().ok().and_then(|r| r.into_dimensions().ok());
         if readable.is_none() {
@@ -538,12 +570,12 @@ fn import_pack_into(src: &Path, dir: &Path) -> Result<PackReport, String> {
         let ext = ext_of(p);
         // the name the library would give it, without the "(2)" of a clash
         let plain = unique_name(&dir.join("__no_such_folder__"), stem, &ext);
-        if std::fs::read(dir.join(&plain)).map(|old| old == bytes).unwrap_or(false) {
+        if !is_link(&dir.join(&plain)) && std::fs::read(dir.join(&plain)).map(|old| old == bytes).unwrap_or(false) {
             report.added.push(plain);
             continue;
         }
         let file = unique_name(dir, stem, &ext);
-        std::fs::write(dir.join(&file), &bytes).map_err(|e| e.to_string())?;
+        write_new(&dir.join(&file), &bytes)?;
         report.added.push(file);
     }
     Ok(report)
@@ -603,6 +635,19 @@ impl Library {
         Ok(name)
     }
 
+    /// Saves pixels (RGBA) as a PNG in the library. Returns its file name.
+    pub fn add_picture(&mut self, name: &str, w: u32, h: u32, rgba: &[u8]) -> Result<String, String> {
+        let dir = images_dir();
+        library_dir(&dir)?;
+        let stem: String = name.chars().take(60).collect();
+        let file = unique_name(&dir, &stem, "png");
+        let img = image::RgbaImage::from_raw(w, h, rgba.to_vec()).ok_or("the picture is damaged")?;
+        let mut png = Vec::new();
+        img.write_to(&mut std::io::Cursor::new(&mut png), image::ImageFormat::Png).map_err(|e| e.to_string())?;
+        write_new(&dir.join(&file), &png)?;
+        Ok(file)
+    }
+
     /// Import every picture of a ZIP file or folder (a ForgeGUI export, an icon pack...) into the library.
     pub fn add_pack(&mut self, src: &Path) -> Result<PackReport, String> {
         let r = import_pack_into(src, &images_dir())?;
@@ -656,10 +701,10 @@ impl Library {
             })
             .collect();
         let dir = elements_dir();
-        std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
+        library_dir(&dir)?;
         let file = unique_name(&dir, name, "json");
         let json = serde_json::to_string_pretty(&items).map_err(|e| e.to_string())?;
-        std::fs::write(dir.join(&file), json).map_err(|e| e.to_string())?;
+        write_new(&dir.join(&file), json.as_bytes())?;
         let side = portrait_sidecar(&dir.join(&file));
         let ovs: Vec<crate::docext::ElementOverride> = overrides
             .iter()
@@ -674,7 +719,8 @@ impl Library {
         if ovs.is_empty() {
             let _ = std::fs::remove_file(&side);
         } else {
-            let _ = std::fs::write(&side, serde_json::to_string_pretty(&ovs).map_err(|e| e.to_string())?);
+            // the rename replaces whatever is there, a link included
+            let _ = write_atomic(&side, serde_json::to_string_pretty(&ovs).map_err(|e| e.to_string())?.as_bytes());
         }
         self.refresh();
         Ok(file)
@@ -682,12 +728,12 @@ impl Library {
 
     pub fn save_template(&mut self, name: &str, doc: &Doc) -> Result<String, String> {
         let dir = templates_dir();
-        std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
+        library_dir(&dir)?;
         let file = unique_name(&dir, name, "json");
         let mut d = doc.clone();
         d.title = name.to_string();
         let json = serde_json::to_string_pretty(&d).map_err(|e| e.to_string())?;
-        std::fs::write(dir.join(&file), json).map_err(|e| e.to_string())?;
+        write_new(&dir.join(&file), json.as_bytes())?;
         self.refresh();
         Ok(file)
     }
@@ -716,14 +762,14 @@ pub fn add_font_file(src: &Path) -> Result<(String, Vec<u8>, PathBuf), String> {
     }
     let bytes = std::fs::read(src).map_err(|e| e.to_string())?;
     let dir = fonts_dir();
-    std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
+    library_dir(&dir)?;
     let mut dest = dir.join(src.file_name().ok_or("invalid name")?);
     // Another font with the same file name: stored separately (previously the new one was used this session and the old one after a restart).
-    if dest.exists() && std::fs::read(&dest).map(|b| b != bytes).unwrap_or(true) {
+    if std::fs::symlink_metadata(&dest).is_ok() && (is_link(&dest) || std::fs::read(&dest).map(|b| b != bytes).unwrap_or(true)) {
         dest = dir.join(unique_name(&dir, &stem(src), &ext_of(src)));
     }
     if !dest.exists() {
-        std::fs::write(&dest, &bytes).map_err(|e| e.to_string())?;
+        write_new(&dest, &bytes)?;
     }
     Ok((stem(&dest), bytes, dest))
 }
@@ -816,6 +862,9 @@ fn stem(p: &Path) -> String {
 }
 
 fn list(dir: &Path) -> Vec<PathBuf> {
+    if linked_library_dir(dir) {
+        return Vec::new();
+    }
     let mut v: Vec<PathBuf> = std::fs::read_dir(dir).map(|rd| rd.filter_map(|e| e.ok().map(|e| e.path())).filter(|p| p.is_file()).collect()).unwrap_or_default();
     v.sort();
     v
@@ -1200,5 +1249,56 @@ mod pack_import_tests {
         assert_eq!(again.added.len(), 3);
         assert!(import_pack_into(&root.join("missing.zip"), &lib).is_err());
         let _ = std::fs::remove_dir_all(root);
+    }
+}
+
+#[cfg(test)]
+mod link_tests {
+    use super::*;
+
+    /// A junction on Windows (no special rights needed), a symlink elsewhere.
+    fn link_dir(target: &Path, link: &Path) -> bool {
+        #[cfg(windows)]
+        {
+            std::process::Command::new("cmd").args(["/C", "mklink", "/J"]).arg(link).arg(target).output().is_ok_and(|o| o.status.success())
+        }
+        #[cfg(not(windows))]
+        {
+            std::os::unix::fs::symlink(target, link).is_ok()
+        }
+    }
+
+    #[test]
+    fn a_linked_library_folder_is_neither_read_nor_written() {
+        let root = std::env::temp_dir().join(format!("lienzo_liblink_{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let outside = root.join("outside");
+        let source = root.join("source");
+        std::fs::create_dir_all(&outside).unwrap();
+        std::fs::create_dir_all(&source).unwrap();
+        let mut png = Vec::new();
+        image::RgbaImage::new(2, 2).write_to(&mut std::io::Cursor::new(&mut png), image::ImageFormat::Png).unwrap();
+        std::fs::write(source.join("a.png"), &png).unwrap();
+        std::fs::write(outside.join("secret.png"), &png).unwrap();
+        let dir = root.join("imagenes");
+        assert!(link_dir(&outside, &dir), "could not create the link");
+        assert!(linked_library_dir(&dir));
+        assert!(import_file(&source.join("a.png"), &dir).is_err());
+        assert!(import_pack_into(&source, &dir).is_err());
+        assert!(list(&dir).is_empty());
+        assert_eq!(std::fs::read_dir(&outside).unwrap().count(), 1, "something was written through the link");
+        // the folder that holds the library folders is checked too
+        let holder = root.join("biblioteca");
+        assert!(link_dir(&outside, &holder));
+        assert!(library_dir(&holder.join("fuentes")).is_err());
+        assert!(!outside.join("fuentes").exists());
+        // a real folder works, and an existing file is never written over
+        let real = root.join("real");
+        assert_eq!(import_file(&source.join("a.png"), &real).unwrap(), "a.png");
+        assert!(write_new(&real.join("a.png"), b"x").is_err());
+        // the links are removed first, so deleting the test folder does not follow them
+        let _ = std::fs::remove_dir(&dir);
+        let _ = std::fs::remove_dir(&holder);
+        let _ = std::fs::remove_dir_all(&root);
     }
 }

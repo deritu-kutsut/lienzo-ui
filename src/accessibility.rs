@@ -30,7 +30,7 @@ impl EditorApp {
         }
         let mut open = true;
         let mut change = false;
-        egui::Window::new(t("Accessibility")).open(&mut open).collapsible(false).resizable(false).default_width(380.0).show(ctx, |ui| {
+        egui::Window::new(t("Accessibility")).open(&mut open).collapsible(false).resizable(false).default_width(380.0).pivot(egui::Align2::CENTER_CENTER).default_pos(ctx.content_rect().center()).show(ctx, |ui| {
             egui::Grid::new("accessibility").num_columns(2).spacing([14.0, 10.0]).show(ui, |ui| {
                 ui.label(t("Language"));
                 let current = i18n::LANGUAGES.iter().find(|(c, _, _)| *c == i18n::code()).map(|x| x.1).unwrap_or("English");

@@ -27,6 +27,7 @@
 - **Export as image or PDF:** PNG, JPEG, WebP, BMP or PDF at any scale up to 16×, with a transparent background for PNG and WebP (Ctrl+Alt+E).
 - **Export to Unreal Engine and Godot:** the same Export button detects the engine from the folder you choose. Unreal Engine 5.8 gets a UMG Widget Blueprint through the free UI Canvas plugin (installed for you, re-imports on its own), see [docs/UNREAL.md](docs/UNREAL.md); Godot 4 gets a native scene of Control nodes and a GDScript view, no addon needed, see [docs/GODOT.md](docs/GODOT.md).
 - **Export to Roblox and Fortnite:** Roblox gets a ScreenGui (`.rbxmx`) with its Luau view, see [docs/ROBLOX.md](docs/ROBLOX.md); Fortnite (UEFN) gets Verse UI code (experimental, not yet compiled in UEFN), see [docs/FORTNITE.md](docs/FORTNITE.md).
+- **PSD and editing tools:** layered PSD in and out (Photopea, PhotoCraft), style copy, eyedropper, history panel and picture adjustments, see [docs/PSD_AND_TOOLS.md](docs/PSD_AND_TOOLS.md).
 - **Export to RPG in a Box:** your design as a widget, see [docs/RPGINABOX.md](docs/RPGINABOX.md).
 - **Export to Visual Novel Maker:** menus and HUDs as game scripts, see [docs/VNMAKER.md](docs/VNMAKER.md).
 - **Export to RPG Maker MV:** menus and HUDs through one plugin, bound to switches, variables and common events, see [docs/RPGMAKER.md](docs/RPGMAKER.md).
@@ -42,6 +43,11 @@
 - **MCP server for any AI** (`mcp/`): Claude, Cursor, VS Code or any MCP client can create and edit designs, export them to Unity, Unreal Engine, Godot, Roblox or Fortnite (experimental) and take screenshots.
 
 ## What's new
+
+**1.12.0**
+- **New export targets:** RPG Maker MV, Visual Novel Maker and RPG in a Box, see [docs/RPGMAKER.md](docs/RPGMAKER.md), [docs/VNMAKER.md](docs/VNMAKER.md) and [docs/RPGINABOX.md](docs/RPGINABOX.md).
+- **PSD for Photopea and PhotoCraft** (layered export and import) and new editing tools: copy style, eyedropper, history and picture adjustments, see [docs/PSD_AND_TOOLS.md](docs/PSD_AND_TOOLS.md).
+- **ForgeGUI and image packs**, **Fit text** for Roblox, a longer interactive tutorial with an MCP track, a better MCP server and security fixes.
 
 **1.11.0**
 - **Export to Roblox:** a ScreenGui (`.rbxmx`) with its Luau view, including the portrait layout, see [docs/ROBLOX.md](docs/ROBLOX.md).

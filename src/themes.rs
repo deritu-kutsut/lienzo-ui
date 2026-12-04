@@ -71,7 +71,7 @@ impl EditorApp {
         let current = self.settings.theme.clone().unwrap_or_default();
         let mut new: Option<Theme> = None;
         let mut delete: Option<PathBuf> = None;
-        egui::Window::new(t("Themes")).open(&mut open).collapsible(false).default_width(430.0).show(ctx, |ui| {
+        egui::Window::new(t("Themes")).open(&mut open).collapsible(false).default_width(430.0).pivot(egui::Align2::CENTER_CENTER).default_pos(ctx.content_rect().center()).show(ctx, |ui| {
             egui::ScrollArea::vertical().max_height(ctx.content_rect().height() * 0.8).show(ui, |ui| {
                 ui.label(RichText::new(t("Change the colours, corners and font of the whole app. Saved instantly.")).small().color(MUTED()));
                 ui.add_space(4.0);

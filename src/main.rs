@@ -7,6 +7,9 @@ mod app;
 mod canvas;
 mod export;
 mod image_export;
+mod psd;
+mod psd_design;
+mod tools;
 mod icons;
 mod library;
 mod history;
@@ -91,6 +94,7 @@ impl eframe::App for app::EditorApp {
         self.recovery_window(&ctx);
         self.close_prompt_window(&ctx);
         self.commit(&ctx);
+        self.tools_tick(&ctx);
         self.image_export_tick(&ctx);
 
         if let Some(shot) = &self.screenshot {
@@ -175,6 +179,18 @@ fn arg_after<'a>(args: &'a [String], flag: &str) -> Option<&'a String> {
 
 /// Design given on the command line: `--open <file>`, `--import-unity <file>` or `--template <n>`.
 fn doc_from_args(args: &[String]) -> Result<Option<model::Doc>, String> {
+    let doc = doc_from_args_raw(args)?;
+    // --fix: the safe fixes of the review (text size, touch size, inside the page, unique names, contrast)
+    Ok(doc.map(|mut d| {
+        if args.iter().any(|a| a == "--fix") {
+            let r = review::fix_all_report(&mut d);
+            println!("Fixed {} problems ({} left for another run).", r.fixed, r.left);
+        }
+        d
+    }))
+}
+
+fn doc_from_args_raw(args: &[String]) -> Result<Option<model::Doc>, String> {
     if let Some(file) = arg_after(args, "--import-unity") {
         let imp = unity_import::import_file(std::path::Path::new(file))?;
         for w in &imp.warnings {
@@ -182,6 +198,14 @@ fn doc_from_args(args: &[String]) -> Result<Option<model::Doc>, String> {
         }
         println!("{}", i18n::tf("Imported {} elements from {} ({} warnings)", &[&imp.doc.elements.len().to_string(), file, &imp.warnings.len().to_string()]));
         return Ok(Some(imp.doc));
+    }
+    if let Some(file) = arg_after(args, "--import-psd") {
+        let (doc, warnings) = psd_design::import(std::path::Path::new(file))?;
+        for w in &warnings {
+            eprintln!("{}", i18n::tf("Warning: {}", &[w]));
+        }
+        println!("{}", i18n::tf("Imported {} elements from {} ({} warnings)", &[&doc.elements.len().to_string(), file, &warnings.len().to_string()]));
+        return Ok(Some(doc));
     }
     if let Some(file) = arg_after(args, "--open") {
         library::set_design_folder(std::path::Path::new(file));
@@ -229,6 +253,8 @@ fn headless(args: &[String]) -> Option<i32> {
         println!("  --export <game project>            export to a Unity, Unreal, Godot, Roblox, UEFN, MV, VNM or RPG in a Box project;");
         println!("                                     --engine unity|unreal|godot|roblox|fortnite|rpgmaker|vnmaker|rpginabox; --dry-run lists what it would write, without writing)");
         println!("  --import-unity <file>              import a Unity prefab or Designs/*.json");
+        println!("  --fix                              apply the safe fixes of the review (with --open and --save)");
+        println!("  --import-psd <file.psd>            import the layers of a PSD (Photopea, PhotoCraft...) as a design");
         println!("  --import-images <zip|folder>       copy the pictures of a pack (e.g. a ForgeGUI export) into the library");
         println!("  --import-unity-project <p> --out <folder>   convert every UI prefab of a project");
         println!("  --version, --help                  these messages");
@@ -312,7 +338,7 @@ fn headless(args: &[String]) -> Option<i32> {
             }
         });
     }
-    let importing = args.iter().any(|a| a == "--import-unity");
+    let importing = args.iter().any(|a| a == "--import-unity" || a == "--import-psd");
     if export.is_none() && save.is_none() && !importing {
         return None;
     }
@@ -360,6 +386,7 @@ const VALUE_FLAGS: &[(&str, &str)] = &[
     ("--export", "--export <Unity, Unreal Engine, Godot, Roblox or UEFN project folder>"),
     ("--engine", "--engine unity|unreal|godot|roblox|fortnite|rpgmaker|vnmaker|rpginabox (with --export)"),
     ("--import-images", "--import-images <ZIP file or folder of pictures>"),
+    ("--import-psd", "--import-psd <file.psd>"),
     ("--template", "--template <number> (see --templates)"),
 ];
 
@@ -396,7 +423,7 @@ fn cli_usage_error(args: &[String]) -> Option<String> {
 /// True when the command line asks for a windowless mode that prints to the console.
 fn wants_console(args: &[String]) -> bool {
     const FLAGS: &[&str] = &[
-        "--help", "-h", "--version", "-V", "--templates", "--validate", "--review", "--export", "--save", "--import-unity", "--import-unity-project", "--import-images", "--community-upload",
+        "--help", "-h", "--version", "-V", "--templates", "--validate", "--review", "--export", "--save", "--import-unity", "--import-unity-project", "--import-images", "--import-psd", "--fix", "--community-upload",
         "--community-heart", "--community-follow", "--community-me", "--community-review", "--community-retry",
     ];
     args.iter().any(|a| FLAGS.contains(&a.as_str()))
@@ -622,7 +649,8 @@ fn main() -> eframe::Result<()> {
             let force = args.iter().any(|a| a == "--tutorial");
             let skip = args.iter().any(|a| a == "--no-tutorial");
             if force || (!skip && app.screenshot.is_none() && !app.settings.tutorial_seen) {
-                let track = if args.iter().any(|a| a == "--pro") { tutorial::Track::Pro } else { tutorial::Track::Beginner };
+                let has = |f: &str| args.iter().any(|a| a == f);
+                let track = if has("--pro") { tutorial::Track::Pro } else if has("--mcp") { tutorial::Track::Mcp } else { tutorial::Track::Beginner };
                 app.open_tutorial(track);
             }
             // --page 1080x1920 : page size used by --template (screenshots, checking templates in portrait)

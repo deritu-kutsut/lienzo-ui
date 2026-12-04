@@ -4,7 +4,7 @@
 //! To add a page, add an element to `BEGINNER` and `PRO` (English) and to `BEGINNER_ES` and `PRO_ES` (Spanish), plus a page in each `assets/tutorial/<code>.json`.
 //! The template page names the number of templates: keep it in sync with `model::TEMPLATES` (a test checks it).
 
-use crate::app::EditorApp;
+use crate::app::{EditorApp, Tab};
 use crate::theme::{ACCENT, LINE, MUTED, PANEL, TEXT};
 use eframe::egui::{self, Align, Color32, Layout, RichText, Vec2};
 
@@ -12,11 +12,47 @@ use eframe::egui::{self, Align, Color32, Layout, RichText, Vec2};
 pub enum Track {
     Beginner,
     Pro,
+    /// Working with an AI assistant through the MCP server.
+    Mcp,
 }
 
 pub struct Page {
     pub title: &'static str,
     pub text: &'static str,
+}
+
+/// The feature a page can take you to.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Go {
+    Templates,
+    Elements,
+    Images,
+    Plugins,
+    Community,
+    Export,
+    History,
+    Review,
+    Test,
+    Accessibility,
+}
+
+/// What «Try it» opens on a page (by position: every language has the same pages).
+pub fn go(track: Track, page: usize) -> Option<Go> {
+    match (track, page) {
+        (Track::Beginner, 2) => Some(Go::Templates),
+        (Track::Beginner, 3) => Some(Go::Elements),
+        (Track::Beginner, 4) | (Track::Beginner, 10) => Some(Go::Images),
+        (Track::Beginner, 6) => Some(Go::Test),
+        (Track::Beginner, 7..=9) => Some(Go::Export),
+        (Track::Beginner, 11) => Some(Go::History),
+        (Track::Beginner, 15) => Some(Go::Community),
+        (Track::Pro, 1) | (Track::Pro, 9) => Some(Go::Export),
+        (Track::Pro, 7) => Some(Go::Review),
+        (Track::Pro, 12) => Some(Go::Plugins),
+        (Track::Pro, 13) => Some(Go::Community),
+        (Track::Pro, 15) => Some(Go::Accessibility),
+        _ => None,
+    }
 }
 
 /// State of the open tutorial.
@@ -29,17 +65,11 @@ pub struct Tutorial {
 pub const BEGINNER_ES: &[Page] = &[
     Page {
         title: "Bienvenido a Lienzo UI",
-        text: "Lienzo UI es un editor visual para diseñar las interfaces de tu juego (menús, HUD, ventanas, inventarios) \
-como en una herramienta de diseño, y llevarlas a Unity con un clic.\n\n\
-Al exportar obtienes la misma interfaz en uGUI con TextMeshPro, en UI Toolkit (UXML + USS) y en IMGUI.\n\n\
-Al terminar este tutorial se abre el editor. Puedes volver aquí cuando quieras con el botón «Tutorial» de la barra superior o con F1.",
+        text: "Lienzo UI es un editor visual para diseñar las interfaces de tu juego (menús, HUD, ventanas, inventarios) como en una herramienta de diseño, y llevarlas a tu motor con un clic.\n\nExporta a Unity, Unreal Engine, Godot, Roblox, RPG Maker MV, Visual Novel Maker, RPG in a Box y (experimental) Fortnite, y se lleva bien con Photopea, PhotoCraft, ForgeGUI y los asistentes de IA.\n\nAl terminar este tutorial se abre el editor. Puedes volver cuando quieras con el botón «Tutorial» de la barra superior o con F1. En muchas páginas, «Probar esto» te lleva directo a esa función.",
     },
     Page {
         title: "La pantalla del editor",
-        text: "• Arriba: los menús Archivo, Editar, Ver y Lienzo, el botón Probar, el nombre del diseño, Accesibilidad, Revisar, Temas, Tutorial, Guardar, Código… y Exportar a Unity.\n\
-• A la izquierda, la barra con Jerarquía (las capas), Elementos, Plantillas, Texto, Imágenes, Plugins y Comunidad.\n\
-• En el centro, el lienzo: la pantalla de tu juego a la resolución de referencia (1920 × 1080 por defecto).\n\
-• A la derecha, el Inspector: las propiedades del elemento seleccionado (posición, anclas, colores, texto…).",
+        text: "• Arriba: los menús Archivo, Editar, Ver y Lienzo, el botón Probar, el nombre del diseño, Accesibilidad, Revisar, Temas, Tutorial, Guardar, Imagen…, Código… y Exportar.\n• A la izquierda, la barra con Jerarquía (las capas), Elementos, Plantillas, Texto, Imágenes, Plugins y Comunidad.\n• En el centro, el lienzo: la pantalla de tu juego a la resolución de referencia (1920 × 1080 por defecto).\n• A la derecha, el Inspector: las propiedades del elemento seleccionado (posición, anclas, colores, texto…).\n• El menú Editar reúne deshacer, copiar, agrupar y las herramientas de edición (estilo, cuentagotas, ajustes de imagen, historial).",
     },
     Page {
         title: "Empieza con una plantilla",
@@ -82,6 +112,26 @@ En Unity, al volver a la ventana, el diseño aparece como prefab en Assets/Edito
 Guías: docs/UNREAL.md y docs/GODOT.md.",
     },
     Page {
+        title: "Exportar a Roblox y Fortnite",
+        text: "Pulsa Exportar (Ctrl+E) y elige la carpeta del proyecto: el motor se detecta solo.\n\n• Roblox (un proyecto Rojo o una carpeta con un archivo de lugar): obtienes un ScreenGui .rbxmx para insertar en StarterGui, tu propio script de vista y las imágenes. Sube las imágenes y escribe sus ID en images.luau. El diseño vertical se aplica en pantallas altas.\n• Para las traducciones, marca «Ajustar texto al espacio (Roblox)» en los ajustes del lienzo: los textos largos se reducen para caber.\n• Fortnite (UEFN), experimental: código Verse que todavía no se ha compilado en UEFN.\n\nGuías: docs/ROBLOX.md y docs/FORTNITE.md.",
+    },
+    Page {
+        title: "RPG Maker MV, Visual Novel Maker, RPG in a Box",
+        text: "• RPG Maker MV: activa el plugin LienzoUI en el Plugin Manager y usa el comando «LienzoUI open Nombre» (menú) o «LienzoUI hud Nombre». El archivo de eventos conecta los controles con interruptores, variables y eventos comunes.\n• Visual Novel Maker: cierra el proyecto antes de exportar; luego edita cualquier script y guarda para que el editor reconstruya el juego. Muéstralo desde un comando Script con LienzoUI.open(\"Nombre\").\n• RPG in a Box: el diseño se convierte en un widget; muéstralo con show_widget(\"nombre\"). Los botones usan el tema de tu juego.\n\nGuarda una copia de tu proyecto. Guías: docs/RPGMAKER.md, docs/VNMAKER.md y docs/RPGINABOX.md.",
+    },
+    Page {
+        title: "Photopea, PhotoCraft y ForgeGUI",
+        text: "• Exportar PSD: «Imagen…» y elige PSD. Cada elemento es una capa y la jerarquía se vuelve grupos; los textos se guardan como píxeles.\n• Importar PSD: Archivo › Importar PSD…. Cada capa pasa a ser un elemento de imagen y se conservan los grupos.\n• Paquetes de arte: en Imágenes, «Importar paquete (ZIP)…» o «Importar carpeta…» traen todo lo de una exportación de ForgeGUI (o cualquier paquete de iconos).\n\nGuías: docs/PSD_AND_TOOLS.md y docs/FORGEGUI.md.",
+    },
+    Page {
+        title: "Herramientas de edición",
+        text: "• Copiar estilo / pegar estilo: Ctrl+Alt+C y Ctrl+Alt+V.\n• Cuentagotas: pulsa I y haz clic en un color; con Shift va al borde.\n• Historial: Ctrl+H lista tus pasos; haz clic en uno para saltar a él.\n• Ajustar imagen…: brillo, contraste, saturación, tono, voltear, rotar y recortar. La imagen original queda en tu biblioteca.\n• Imagen… (Ctrl+Alt+E): guarda el diseño como PNG, JPEG, WebP, BMP, PDF o PSD.",
+    },
+    Page {
+        title: "Trabaja con asistentes de IA",
+        text: "Lienzo UI incluye un servidor MCP (la carpeta mcp) para Claude, Cursor, VS Code y otros asistentes. Pueden crear diseños desde plantillas, editar elementos, revisarlos, sacar capturas y exportar a cualquier motor.\n\n• Otras herramientas traen paquetes de imágenes y archivos PSD, guardan PSD y escriben los ID de imágenes de Roblox.\n• Las exportaciones escriben directo en el proyecto: pide primero una simulación (dry run) y lee la lista.\n\nGuía: docs/MCP.md.",
+    },
+    Page {
         title: "Importar desde Unity",
         text: "¿Ya tienes una interfaz en Unity? Tráela a Lienzo UI:\n\n• Archivo › Importar desde Unity…\n• Elige un prefab de uGUI (.prefab) o un diseño que Lienzo UI exportó antes (Assets/EditorGUI/Designs/….json).\n• Se abre como un diseño nuevo sin guardar: guárdalo como proyecto para conservarlo.\n• Si algo no se pudo convertir con exactitud, una ventana muestra los avisos, así que nada se pierde en silencio.\n• Si encuentra la carpeta de tu proyecto de Unity, las imágenes del diseño se localizan solas.",
     },
@@ -105,6 +155,10 @@ pub const PRO_ES: &[Page] = &[
 • UI Toolkit/<Diseño>.uxml y .uss: la versión para UIDocument.\n\
 • Scripts/<Diseño>OnGUI.cs: la versión IMGUI.\n\
 • Scripts/<Diseño>ViewBase.cs (se regenera) y <Diseño>View.cs (tuyo: se crea una vez y nunca se sobrescribe).",
+    },
+    Page {
+        title: "Qué recibe cada motor",
+        text: "• Unity: Assets/EditorGUI (diseño, importador, prefab, UI Toolkit, IMGUI y scripts de vista).\n• Unreal Engine 5.8: LienzoUI/ y el plugin UI Canvas, que crea un Widget Blueprint.\n• Godot 4: res://lienzo_ui/ con una escena .tscn y GDScript.\n• Roblox: LienzoUI/<Nombre>/ con .rbxmx, Luau e imágenes.\n• Fortnite: código Verse en Content/LienzoUI/ (experimental).\n• RPG Maker MV: data/lienzoui/, img/lienzoui/ y js/plugins/LienzoUI.js.\n• Visual Novel Maker: scripts del juego añadidos en data/.\n• RPG in a Box: widgets/<nombre>.scn.\n\nLos archivos que son tuyos se escriben una vez y nunca se sobrescriben.",
     },
     Page {
         title: "Anclas y escalado",
@@ -141,19 +195,11 @@ En Unity, <Diseño>View.cs hereda de <Diseño>ViewBase con referencias tipadas a
     },
     Page {
         title: "Línea de comandos y automatización",
-        text: "lienzo-ui --templates                          lista las plantillas\n\
-lienzo-ui --template 0 --save menu.editorgui.json\n\
-lienzo-ui --open menu.editorgui.json --review         revisa el diseño (código 1 si hay errores)\n\
-lienzo-ui --open menu.editorgui.json --export <proyecto Unity>\n\
-lienzo-ui --open menu.editorgui.json --screenshot capture.png\n\
-lienzo-ui --test   1080x2400                    abre en Probar con esa pantalla\n\n\
-Con --export, --save y --review no se abre ventana: sirve para scripts, CI y el servidor MCP.\n\nAñade --dry-run a --export para listar cada archivo como new, update, same o remove sin escribir nada.",
+        text: "lienzo-ui --templates                      lista las plantillas\nlienzo-ui --template 0 --save menu.editorgui.json\nlienzo-ui --open menu.editorgui.json --review\nlienzo-ui --open menu.editorgui.json --export <proyecto> [--engine unity|unreal|godot|roblox|fortnite|rpgmaker|vnmaker|rpginabox]\nlienzo-ui --open menu.editorgui.json --export-image menu.psd\nlienzo-ui --import-psd arte.psd --save arte.editorgui.json\nlienzo-ui --import-images paquete.zip\n\nAgrega --dry-run a --export para ver qué cambiaría sin escribir. La exportación de imagen abre una ventana un momento; --export, --save y --review no.",
     },
     Page {
         title: "Servidor MCP y contribuir",
-        text: "La carpeta mcp/ trae un servidor MCP sin dependencias (Node 18+): cualquier IA compatible (Claude, Cursor, VS Code…) puede listar plantillas, crear y editar diseños, exportarlos a Unity y sacar capturas.\n\nexport_unity escribe directamente en Assets/EditorGUI del proyecto que indique la IA, sin ningún aviso en el editor: la aprobación es la de herramientas de tu cliente MCP. Pide a la IA que lo llame antes con dry_run: true, lee la lista y después exporta de verdad.\n\n\
-Lienzo UI es de código abierto (MIT). El código está en Rust con egui: src/model.rs (datos), src/canvas.rs (lienzo), src/panels.rs (paneles), src/export/ (Unity).\n\n\
-Lee docs/EXTENDING.md para añadir elementos, plantillas o exportadores, y CONTRIBUTING.md para enviar cambios.",
+        text: "La carpeta mcp/ trae un servidor MCP sin dependencias (Node 18+) con 20 herramientas: plantillas, crear y editar diseños, revisión, capturas, export_project para todos los motores, import_images, set_roblox_image_ids, import_psd y export_psd.\n\nexport_project escribe directo en el proyecto que indique la IA, sin preguntar en el editor: la aprobación es la de herramientas de tu cliente MCP. Pide que lo llame primero con dry_run: true.\n\nLienzo UI es de código abierto (MIT), hecho en Rust con egui. Lee docs/EXTENDING.md y CONTRIBUTING.md para añadir cosas o enviar cambios.",
     },
     Page {
         title: "Pixel art",
@@ -193,17 +239,11 @@ Los idiomas son archivos assets/i18n/<código>.tsv: para añadir uno basta con c
 pub const BEGINNER: &[Page] = &[
     Page {
         title: "Welcome to Lienzo UI",
-        text: "Lienzo UI is a visual editor to design your game's interfaces (menus, HUDs, windows, inventories) \
-like in a design tool, and bring them to Unity in one click.\n\n\
-Exporting gives you the same interface in uGUI with TextMeshPro, in UI Toolkit (UXML + USS) and in IMGUI.\n\n\
-When you finish this tutorial the editor opens. Come back any time with the “Tutorial” button in the top bar or F1.",
+        text: "Lienzo UI is a visual editor to design your game's interfaces (menus, HUDs, windows, inventories) like in a design tool, and bring them into your engine in one click.\n\nIt exports to Unity, Unreal Engine, Godot, Roblox, RPG Maker MV, Visual Novel Maker, RPG in a Box and (experimental) Fortnite, and it works with Photopea, PhotoCraft, ForgeGUI and AI assistants.\n\nWhen you finish this tutorial the editor opens. Come back any time with the “Tutorial” button in the top bar or F1. On many pages, “Try it” takes you straight to that feature.",
     },
     Page {
         title: "The editor screen",
-        text: "• Top: the File, Edit, View and Canvas menus, the Test button, the design name, Accessibility, Review, Themes, Tutorial, Save, Code… and Export to Unity.\n\
-• Left: the bar with Hierarchy (layers), Elements, Templates, Text, Images, Plugins and Community.\n\
-• Center: the canvas, your game screen at the reference resolution (1920 × 1080 by default).\n\
-• Right: the Inspector, with the properties of the selected element (position, anchors, colors, text…).",
+        text: "• Top: the File, Edit, View and Canvas menus, the Test button, the design name, Accessibility, Review, Themes, Tutorial, Save, Image…, Code… and Export.\n• Left: the bar with Hierarchy (layers), Elements, Templates, Text, Images, Plugins and Community.\n• Center: the canvas, your game screen at the reference resolution (1920 × 1080 by default).\n• Right: the Inspector, with the properties of the selected element (position, anchors, colors, text…).\n• The Edit menu holds undo, copy, grouping and the editing tools (style, eyedropper, picture adjustments, history).",
     },
     Page {
         title: "Start from a template",
@@ -246,6 +286,26 @@ Back in Unity, when you return to the window, the design appears as a prefab in 
 Guides: docs/UNREAL.md and docs/GODOT.md.",
     },
     Page {
+        title: "Export to Roblox and Fortnite",
+        text: "Press Export (Ctrl+E) and choose the project folder: the engine is detected.\n\n• Roblox (a Rojo project or a folder with a place file): you get a .rbxmx ScreenGui to insert into StarterGui, your own View script and the pictures. Upload the pictures and write their ids in images.luau. The portrait layout is applied on tall screens.\n• For translations, tick “Fit text to its box (Roblox)” in the canvas settings: longer texts shrink to fit.\n• Fortnite (UEFN), experimental: Verse UI code that has not been compiled in UEFN yet.\n\nGuides: docs/ROBLOX.md and docs/FORTNITE.md.",
+    },
+    Page {
+        title: "RPG Maker MV, Visual Novel Maker, RPG in a Box",
+        text: "• RPG Maker MV: turn on the LienzoUI plugin in the Plugin Manager and use the plugin command “LienzoUI open Name” (menu) or “LienzoUI hud Name”. The events file connects controls to switches, variables and common events.\n• Visual Novel Maker: close the project before exporting; then edit any script and save so the editor rebuilds the game. Show it from a Script command with LienzoUI.open(\"Name\").\n• RPG in a Box: the design becomes a widget; show it with show_widget(\"name\"). Buttons use the theme of your game.\n\nKeep a copy of your project. Guides: docs/RPGMAKER.md, docs/VNMAKER.md and docs/RPGINABOX.md.",
+    },
+    Page {
+        title: "Photopea, PhotoCraft and ForgeGUI",
+        text: "• PSD out: “Image…” and choose PSD. Each element is a layer and the hierarchy becomes groups; texts are saved as pixels.\n• PSD in: File › Import PSD…. Each layer becomes a picture element, groups are kept.\n• Art packs: in Images, “Import pack (ZIP)…” or “Import folder…” bring in everything a ForgeGUI export (or any icon pack) holds.\n\nGuides: docs/PSD_AND_TOOLS.md and docs/FORGEGUI.md.",
+    },
+    Page {
+        title: "Editing tools",
+        text: "• Copy style / paste style: Ctrl+Alt+C and Ctrl+Alt+V.\n• Eyedropper: press I and click a colour; with Shift it goes to the border.\n• History: Ctrl+H lists your steps; click one to jump to it.\n• Adjust picture…: brightness, contrast, saturation, hue, flip, rotate and trim. Your original picture stays in the library.\n• Image… (Ctrl+Alt+E): save the design as PNG, JPEG, WebP, BMP, PDF or PSD.",
+    },
+    Page {
+        title: "Work with AI assistants",
+        text: "Lienzo UI includes an MCP server (the mcp folder) for Claude, Cursor, VS Code and other assistants. They can create designs from templates, edit elements, review them, take screenshots and export to any engine.\n\n• Extra tools bring in image packs and PSD files, save PSD files and write Roblox picture ids.\n• Exports write straight into the project: ask for a dry run first and read the list.\n\nGuide: docs/MCP.md.",
+    },
+    Page {
         title: "Import from Unity",
         text: "Already have an interface in Unity? Bring it into Lienzo UI:\n\n• File › Import from Unity…\n• Choose a uGUI prefab (.prefab) or a design that Lienzo UI exported before (Assets/EditorGUI/Designs/….json).\n• It opens as a new, unsaved design: save it as a project to keep it.\n• If something could not be converted exactly, a window lists the warnings, so nothing is lost silently.\n• If it finds your Unity project folder, the images of the design are found automatically.",
     },
@@ -269,6 +329,10 @@ pub const PRO: &[Page] = &[
 • UI Toolkit/<Design>.uxml and .uss: the UIDocument version.\n\
 • Scripts/<Design>OnGUI.cs: the IMGUI version.\n\
 • Scripts/<Design>ViewBase.cs (regenerated) and <Design>View.cs (yours: created once, never overwritten).",
+    },
+    Page {
+        title: "What each engine receives",
+        text: "• Unity: Assets/EditorGUI (design, importer, prefab, UI Toolkit, IMGUI and view scripts).\n• Unreal Engine 5.8: LienzoUI/ plus the UI Canvas plugin, which builds a Widget Blueprint.\n• Godot 4: res://lienzo_ui/ with a .tscn scene and GDScript.\n• Roblox: LienzoUI/<Name>/ with .rbxmx, Luau and images.\n• Fortnite: Verse code in Content/LienzoUI/ (experimental).\n• RPG Maker MV: data/lienzoui/, img/lienzoui/ and js/plugins/LienzoUI.js.\n• Visual Novel Maker: game scripts added to data/.\n• RPG in a Box: widgets/<name>.scn.\n\nFiles that are yours are written once and never overwritten.",
     },
     Page {
         title: "Anchors and scaling",
@@ -305,19 +369,11 @@ In Unity, <Design>View.cs inherits from <Design>ViewBase with typed references t
     },
     Page {
         title: "Command line and automation",
-        text: "lienzo-ui --templates                          lists the templates\n\
-lienzo-ui --template 0 --save menu.editorgui.json\n\
-lienzo-ui --open menu.editorgui.json --review         reviews the design (exit code 1 on errors)\n\
-lienzo-ui --open menu.editorgui.json --export <Unity project>\n\
-lienzo-ui --open menu.editorgui.json --screenshot capture.png\n\
-lienzo-ui --test   1080x2400                    opens in Test mode with that screen\n\n\
-With --export, --save and --review no window opens: use them for scripts, CI and the MCP server.\n\nAdd --dry-run to --export to list each file as new, update, same or remove without writing anything.",
+        text: "lienzo-ui --templates                      lists the templates\nlienzo-ui --template 0 --save menu.editorgui.json\nlienzo-ui --open menu.editorgui.json --review\nlienzo-ui --open menu.editorgui.json --export <project> [--engine unity|unreal|godot|roblox|fortnite|rpgmaker|vnmaker|rpginabox]\nlienzo-ui --open menu.editorgui.json --export-image menu.psd\nlienzo-ui --import-psd art.psd --save art.editorgui.json\nlienzo-ui --import-images pack.zip\n\nAdd --dry-run to --export to list what would change without writing. Image export opens a window for a moment; --export, --save and --review do not.",
     },
     Page {
         title: "MCP server and contributing",
-        text: "The mcp/ folder ships a dependency-free MCP server (Node 18+): any compatible AI (Claude, Cursor, VS Code…) can list templates, create and edit designs, export them to Unity and take screenshots.\n\nexport_unity writes straight into Assets/EditorGUI of the project the AI names, with no prompt in the editor: the approval is your MCP client’s tool approval. Ask the AI to call it with dry_run: true first, read the list, and then export for real.\n\n\
-Lienzo UI is open source (MIT). The code is Rust with egui: src/model.rs (data), src/canvas.rs (canvas), src/panels.rs (panels), src/export/ (Unity).\n\n\
-Read docs/EXTENDING.md to add elements, templates or exporters, and CONTRIBUTING.md to send changes.",
+        text: "The mcp/ folder ships a dependency-free MCP server (Node 18+) with 20 tools: templates, creating and editing designs, review, screenshots, export_project for every engine, import_images, set_roblox_image_ids, import_psd and export_psd.\n\nexport_project writes straight into the project the AI names, with no prompt in the editor: the approval is your MCP client's tool approval. Ask the AI to call it with dry_run: true first.\n\nLienzo UI is open source (MIT), written in Rust with egui. Read docs/EXTENDING.md and CONTRIBUTING.md to add things or send changes.",
     },
     Page {
         title: "Pixel art",
@@ -354,6 +410,104 @@ Languages are assets/i18n/<code>.tsv files: to add one, copy es.tsv and translat
     },
 ];
 
+pub const MCP_ES: &[Page] = &[
+    Page {
+        title: "Tu asistente de IA, dentro de Lienzo UI",
+        text: "Lienzo UI incluye un servidor MCP: un pequeño programa que permite que un asistente como Claude, Cursor, VS Code o Windsurf trabaje contigo en tus diseños.\n\nPuede crear diseños desde plantillas, cambiar elementos, revisarlos, sacar capturas y exportar a cualquier motor.\n\nSolo necesitas Node.js 18 o más nuevo. Las páginas siguientes lo conectan paso a paso; cada una tiene un botón para copiar lo necesario.",
+    },
+    Page {
+        title: "Paso 1: conectar Claude Code",
+        text: "Abre una terminal, pega el comando de abajo y pulsa Enter. Registra el servidor con el nombre «lienzo-ui».\n\nDespués abre Claude Code y escribe /mcp para comprobar que está conectado.",
+    },
+    Page {
+        title: "Paso 2: o conectar otra app",
+        text: "Claude Desktop, Cursor y Windsurf usan un archivo de ajustes JSON (claude_desktop_config.json, .cursor/mcp.json…). Agrega el bloque de abajo, guarda y reinicia la app.\n\nVS Code usa .vscode/mcp.json con «servers» en lugar de «mcpServers» y \"type\": \"stdio\".",
+    },
+    Page {
+        title: "Paso 3: tu primer diseño",
+        text: "Copia este pedido y pégalo en el chat de tu asistente:\n\n» Llama a lienzo_info y crea un diseño llamado Tienda desde una plantilla, con un título, tres tarjetas de objetos y un botón Comprar. Muéstrame una captura.\n\nLos diseños se guardan en la carpeta designs del servidor; ábrelos en Lienzo UI con Archivo › Abrir.",
+    },
+    Page {
+        title: "Paso 4: afinar y revisar",
+        text: "Pide los cambios con tus palabras. Por ejemplo:\n\n» Haz el botón Comprar más grande y verde, luego usa review_design en Tienda y corrige cada problema que informe.\n\nLa revisión comprueba letra pequeña, poco contraste, botones pequeños para tocar, elementos fuera de la página e imágenes que faltan.",
+    },
+    Page {
+        title: "Paso 5: exportar sin riesgos",
+        text: "Exportar escribe directo en el proyecto de tu juego: la única confirmación es la que pide tu asistente. Empieza siempre con una simulación:\n\n» Exporta Tienda a mi proyecto en C:\\Juegos\\MiJuego con dry_run true, muéstrame la lista de archivos y espera mi visto bueno antes de exportar.\n\nUsa control de versiones en tu proyecto para poder deshacer cualquier exportación.",
+    },
+    Page {
+        title: "Paso 6: arte, PSD y Roblox",
+        text: "El servidor también trae arte y archivos:\n\n» Importa las imágenes de C:\\Descargas\\iconos.zip y usa el icono de moneda en Tienda.\n» Crea un diseño a partir de C:\\Arte\\menu.psd.\n» Guarda Tienda como PSD.\n» Escribe estos ID de imágenes de Roblox en el diseño Tienda exportado y exporta otra vez.\n\nTodas las herramientas y sus parámetros están en docs/MCP.md.",
+    },
+];
+
+pub const MCP: &[Page] = &[
+    Page {
+        title: "Your AI assistant, inside Lienzo UI",
+        text: "Lienzo UI includes an MCP server: a small program that lets an assistant such as Claude, Cursor, VS Code or Windsurf work on your designs with you.\n\nIt can create designs from templates, change elements, review them, take screenshots and export to any engine.\n\nYou only need Node.js 18 or newer. The next pages connect it step by step; each one has a button to copy what you need.",
+    },
+    Page {
+        title: "Step 1: connect Claude Code",
+        text: "Open a terminal, paste the command below and press Enter. It registers the server under the name “lienzo-ui”.\n\nThen start Claude Code and type /mcp to check that it is connected.",
+    },
+    Page {
+        title: "Step 2: or connect another app",
+        text: "Claude Desktop, Cursor and Windsurf use a JSON settings file (claude_desktop_config.json, .cursor/mcp.json…). Add the block below, save and restart the app.\n\nVS Code uses .vscode/mcp.json with “servers” instead of “mcpServers” and \"type\": \"stdio\".",
+    },
+    Page {
+        title: "Step 3: your first design",
+        text: "Copy this request and paste it into the chat of your assistant:\n\n» Call lienzo_info, then create a design called Shop from a template, with a title, three item cards and a Buy button. Show me a screenshot.\n\nDesigns are saved in the server's designs folder; open them in Lienzo UI with File › Open.",
+    },
+    Page {
+        title: "Step 4: refine and review",
+        text: "Ask for changes in your own words. For example:\n\n» Make the Buy button bigger and green, then run review_design on Shop and fix every problem it reports.\n\nThe review checks small text, low contrast, small touch targets, elements outside the page and missing images.",
+    },
+    Page {
+        title: "Step 5: export safely",
+        text: "Exporting writes straight into your game project: the only confirmation is the one your assistant asks for. Always start with a dry run:\n\n» Export Shop to my project at C:\\Games\\MyGame with dry_run true, show me the list of files and wait for my OK before exporting.\n\nUse version control on your project so any export can be undone.",
+    },
+    Page {
+        title: "Step 6: art, PSD and Roblox",
+        text: "The server also brings in art and files:\n\n» Import the pictures of C:\\Downloads\\icons.zip and use the coin icon in Shop.\n» Create a design from C:\\Art\\menu.psd.\n» Save Shop as a PSD.\n» Write these Roblox asset ids into the exported Shop design and export again.\n\nAll the tools and their parameters are in docs/MCP.md.",
+    },
+];
+
+/// What a page of the AI track offers to copy: (shown below the text, copied to the clipboard).
+pub fn snippet(track: Track, page: usize, text: &str) -> Option<(Option<String>, String)> {
+    if track != Track::Mcp {
+        return None;
+    }
+    let server = server_path();
+    match page {
+        1 => {
+            let c = format!("claude mcp add lienzo-ui -- node \"{}\"", server);
+            Some((Some(c.clone()), c))
+        }
+        2 => {
+            let value = serde_json::json!({ "mcpServers": { "lienzo-ui": { "command": "node", "args": [server] } } });
+            let c = serde_json::to_string_pretty(&value).unwrap_or_default();
+            Some((Some(c.clone()), c))
+        }
+        // the requests written in the page, ready to paste into the chat
+        _ => {
+            let lines: Vec<&str> = text.lines().filter_map(|l| l.strip_prefix("» ")).collect();
+            (!lines.is_empty()).then(|| (None, lines.join("\n")))
+        }
+    }
+}
+
+/// Where the MCP server of this copy of the app is (next to the program in the download).
+fn server_path() -> String {
+    let beside = std::env::current_exe().ok().and_then(|e| e.parent().map(|p| p.to_path_buf()));
+    let found = beside.and_then(|dir| {
+        ["mcp", "app/mcp", "../../mcp"].iter().map(|sub| dir.join(sub).join("lienzo-ui-mcp.mjs")).find(|p| p.is_file())
+    });
+    match found.and_then(|p| p.canonicalize().ok()) {
+        Some(p) => p.to_string_lossy().trim_start_matches(r"\\?\").replace('\\', "/"),
+        None => "PATH/TO/lienzo-ui/mcp/lienzo-ui-mcp.mjs".into(),
+    }
+}
+
 /// Tutorials for the other languages: `assets/tutorial/<code>.json` with the same pages as `BEGINNER` and `PRO`.
 const TUTORIALS: &[(&str, &str)] = &[
     ("pt", include_str!("../assets/tutorial/pt.json")),
@@ -381,9 +535,11 @@ struct TutorialJson {
     beginner: Vec<PageJson>,
     #[serde(alias = "profesional")]
     pro: Vec<PageJson>,
+    #[serde(default)]
+    mcp: Vec<PageJson>,
 }
 
-type Tracks = (&'static [Page], &'static [Page]);
+type Tracks = (&'static [Page], &'static [Page], &'static [Page]);
 
 /// Read only once; a malformed or incomplete file is ignored (English is used).
 static OTHERS: std::sync::LazyLock<std::collections::HashMap<&'static str, Tracks>> = std::sync::LazyLock::new(|| {
@@ -394,23 +550,58 @@ static OTHERS: std::sync::LazyLock<std::collections::HashMap<&'static str, Track
         .iter()
         .filter_map(|(code, json)| {
             let t: TutorialJson = serde_json::from_str(json).ok()?;
-            (t.beginner.len() == BEGINNER_ES.len() && t.pro.len() == PRO_ES.len()).then(|| (*code, (leak(t.beginner), leak(t.pro))))
+            (t.beginner.len() == BEGINNER_ES.len() && t.pro.len() == PRO_ES.len()).then(|| {
+                let mcp = if t.mcp.len() == MCP.len() { leak(t.mcp) } else { MCP };
+                (*code, (leak(t.beginner), leak(t.pro), mcp))
+            })
         })
         .collect()
 });
 
 pub fn pages(p: Track) -> &'static [Page] {
-    let (beginner, pro) = match crate::i18n::code() {
-        "es" => (BEGINNER_ES, PRO_ES),
-        code => OTHERS.get(code).copied().unwrap_or((BEGINNER, PRO)),
+    let (beginner, pro, mcp) = match crate::i18n::code() {
+        "es" => (BEGINNER_ES, PRO_ES, MCP_ES),
+        code => OTHERS.get(code).copied().unwrap_or((BEGINNER, PRO, MCP)),
     };
     match p {
         Track::Beginner => beginner,
         Track::Pro => pro,
+        Track::Mcp => mcp,
     }
 }
 
 impl EditorApp {
+    /// «Try it»: leaves the tutorial and opens that feature; F1 comes back to the same page.
+    fn tutorial_try(&mut self, to: Go) {
+        let at = self.tutorial;
+        self.close_tutorial();
+        self.tutorial_resume = at;
+        let tab = |a: &mut EditorApp, t| {
+            a.tab = t;
+            a.drawer_open = true;
+        };
+        match to {
+            Go::Templates => tab(self, Tab::Templates),
+            Go::Elements => tab(self, Tab::Elements),
+            Go::Images => tab(self, Tab::Images),
+            Go::Plugins => tab(self, Tab::Plugins),
+            Go::Community => tab(self, Tab::Community),
+            Go::Export => self.export_open = true,
+            Go::History => self.tools.history_open = true,
+            Go::Review => self.review_open = true,
+            Go::Test => self.set_preview(true),
+            Go::Accessibility => self.accessibility_open = true,
+        }
+    }
+
+    /// F1 / the Tutorial button: back to the page «Try it» left, else from the start.
+    pub fn reopen_tutorial(&mut self, track: Track) {
+        match self.tutorial_resume.take() {
+            Some(at) => self.tutorial = Some(at),
+            None => self.open_tutorial(track),
+        }
+    }
+
     pub fn open_tutorial(&mut self, track: Track) {
         self.tutorial = Some(Tutorial { track, page: 0 });
     }
@@ -451,14 +642,15 @@ impl EditorApp {
             )
         });
 
-        let mut action: Option<u8> = None; // 0 previous, 1 next, 2 close, 3 beginner, 4 pro
+        let mut action: Option<u8> = None; // 0 previous, 1 next, 2 close, 3 beginner, 4 pro, 5 try it
+        let mut jump: Option<usize> = None;
         #[allow(deprecated)]
         let id = egui::Id::new("tutorial");
         let frame = egui::Frame::new().fill(PANEL()).corner_radius(12.0).inner_margin(22.0).stroke(egui::Stroke::new(1.0, LINE()));
         let modal = egui::Modal::new(id).frame(frame).show(ctx, |ui| {
             ui.set_width(760.0);
             ui.horizontal(|ui| {
-                for (p, name, a) in [(Track::Beginner, "Beginner tutorial", 3u8), (Track::Pro, "Pro tutorial", 4u8)] {
+                for (p, name, a) in [(Track::Beginner, "Beginner tutorial", 3u8), (Track::Pro, "Pro tutorial", 4u8), (Track::Mcp, "AI (MCP) tutorial", 6u8)] {
                     let sel = t.track == p;
                     let txt = RichText::new(crate::i18n::t(name)).size(14.5).color(if sel { ACCENT() } else { MUTED() });
                     if ui.add(egui::Button::selectable(sel, txt)).clicked() {
@@ -472,7 +664,11 @@ impl EditorApp {
                 });
             });
             ui.add(egui::Separator::default().spacing(14.0));
-            let track = crate::i18n::t(if t.track == Track::Beginner { "BEGINNERS" } else { "PROFESSIONALS" });
+            let track = crate::i18n::t(match t.track {
+                Track::Beginner => "BEGINNERS",
+                Track::Pro => "PROFESSIONALS",
+                Track::Mcp => "AI ASSISTANTS",
+            });
             ui.label(RichText::new(format!("{} · {} {} / {}", track, crate::i18n::t("STEP"), page + 1, list.len())).size(11.5).strong().color(ACCENT()));
             ui.add_space(4.0);
             ui.label(RichText::new(list[page].title).size(24.0).strong().color(TEXT()));
@@ -480,8 +676,23 @@ impl EditorApp {
             egui::ScrollArea::vertical().max_height(300.0).min_scrolled_height(300.0).show(ui, |ui| {
                 ui.set_min_height(300.0);
                 ui.label(RichText::new(list[page].text).size(15.0).color(TEXT()));
+                if let Some((shown, copy)) = snippet(t.track, page, list[page].text) {
+                    ui.add_space(8.0);
+                    if let Some(code) = shown {
+                        ui.add(egui::Label::new(RichText::new(code).monospace().size(13.0).color(TEXT())).selectable(true).wrap());
+                        ui.add_space(6.0);
+                    }
+                    if ui.button(RichText::new(crate::i18n::t("Copy to clipboard")).color(ACCENT()).strong()).clicked() {
+                        ui.ctx().copy_text(copy);
+                        self.status = crate::i18n::t("Copied");
+                    }
+                }
             });
-            ui.add_space(12.0);
+            ui.add_space(6.0);
+            if go(t.track, page).is_some() && ui.button(RichText::new(crate::i18n::t("Try it")).color(ACCENT()).strong()).clicked() {
+                action = Some(5);
+            }
+            ui.add_space(6.0);
             ui.horizontal(|ui| {
                 if ui.add_enabled(page > 0, egui::Button::new(crate::i18n::t("Previous")).min_size(Vec2::new(96.0, 30.0))).clicked() {
                     action = Some(0);
@@ -490,8 +701,11 @@ impl EditorApp {
                 let points = list.len() as f32 * 14.0;
                 ui.add_space(((width - points - 170.0) / 2.0).max(0.0));
                 for i in 0..list.len() {
-                    let (r, _) = ui.allocate_exact_size(Vec2::new(14.0, 14.0), egui::Sense::hover());
-                    ui.painter().circle_filled(r.center(), 4.0, if i == page { ACCENT() } else { LINE() });
+                    let (r, dot) = ui.allocate_exact_size(Vec2::new(14.0, 14.0), egui::Sense::click());
+                    ui.painter().circle_filled(r.center(), if dot.hovered() { 5.5 } else { 4.0 }, if i == page { ACCENT() } else if dot.hovered() { MUTED() } else { LINE() });
+                    if dot.on_hover_text(list[i].title).clicked() {
+                        jump = Some(i);
+                    }
                 }
                 ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                     let text = crate::i18n::t(if last { "Open the editor" } else { "Next" });
@@ -511,6 +725,9 @@ impl EditorApp {
         if left && page > 0 {
             action = Some(0);
         }
+        if let (Some(i), Some(t)) = (jump, &mut self.tutorial) {
+            t.page = i;
+        }
         match action {
             Some(0) => {
                 if let Some(t) = &mut self.tutorial {
@@ -521,6 +738,12 @@ impl EditorApp {
             Some(2) => self.close_tutorial(),
             Some(3) => self.open_tutorial(Track::Beginner),
             Some(4) => self.open_tutorial(Track::Pro),
+            Some(6) => self.open_tutorial(Track::Mcp),
+            Some(5) => {
+                if let Some(to) = go(t.track, page) {
+                    self.tutorial_try(to);
+                }
+            }
             _ => {}
         }
     }
@@ -567,6 +790,34 @@ mod tests {
         for (code, json) in TUTORIALS {
             let t: TutorialJson = serde_json::from_str(json).unwrap();
             assert!(has_number(&t.beginner[2].text), "{}: template page does not mention {}", code, n);
+        }
+    }
+
+    #[test]
+    fn the_ai_track_has_something_to_copy_on_every_step() {
+        assert_eq!(MCP.len(), MCP_ES.len());
+        for list in [MCP, MCP_ES] {
+            for (i, p) in list.iter().enumerate().skip(1) {
+                let (_, copy) = snippet(Track::Mcp, i, p.text).unwrap_or_else(|| panic!("page {} has nothing to copy", i));
+                assert!(!copy.is_empty());
+            }
+        }
+        assert!(snippet(Track::Mcp, 1, "").unwrap().1.starts_with("claude mcp add lienzo-ui -- node "));
+        let json: serde_json::Value = serde_json::from_str(&snippet(Track::Mcp, 2, "").unwrap().1).unwrap();
+        assert!(json["mcpServers"]["lienzo-ui"]["args"][0].as_str().unwrap().ends_with("lienzo-ui-mcp.mjs"));
+        for (code, json) in TUTORIALS {
+            let t: TutorialJson = serde_json::from_str(json).unwrap();
+            if !t.mcp.is_empty() {
+                assert_eq!(t.mcp.len(), MCP.len(), "{}: MCP pages", code);
+            }
+        }
+    }
+
+    #[test]
+    fn try_it_points_at_existing_pages() {
+        for (track, len) in [(Track::Beginner, BEGINNER.len()), (Track::Pro, PRO.len())] {
+            assert!((0..len).any(|i| go(track, i).is_some()));
+            assert!((len..len + 20).all(|i| go(track, i).is_none()));
         }
     }
 

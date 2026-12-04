@@ -1247,10 +1247,10 @@ Design for the importers: Unity turns it into a prefab (Tools › Lienzo UI) and
 Godot 4 scene: Control nodes with anchors, styles and textures. No addon needed.	Godot 4 씬: 앵커, 스타일, 텍스처가 포함된 Control 노드. 애드온이 필요 없습니다.
 GDScript attached to the scene root: references to the named elements and the on-click actions.	씬 루트에 연결된 GDScript: 이름이 지정된 요소 참조와 클릭 동작을 포함합니다.
 for Unity, Unreal, Godot and Roblox	Unity, Unreal, Godot, Roblox용
-Export as image or PDF…	이미지 또는 PDF로 내보내기…
+Export as image, PDF or PSD…	이미지 또는 PDF / PSD로 내보내기…
 Image…	이미지…
 Export the design as PNG, JPEG, WebP, BMP or PDF (Ctrl+Alt+E)	디자인을 PNG, JPEG, WebP, BMP 또는 PDF로 내보냅니다 (Ctrl+Alt+E)
-Export as image or PDF	이미지 또는 PDF로 내보내기
+Export as image, PDF or PSD	이미지 또는 PDF / PSD로 내보내기
 Format:	형식:
 Scale:	배율:
 Result: {} × {} px	결과: {} × {} px
@@ -1286,3 +1286,39 @@ Game project folder (Unity, Unreal Engine, Godot, Roblox, Fortnite, RPG Maker MV
 Exported to RPG in a Box ({} files) in {} · reopen the project and show the widget with the Show Widget function	RPG in a Box로 내보냈습니다({}개 파일), 경로: {} · 프로젝트를 다시 열고 Show Widget 함수로 위젯을 표시하세요
 Writes the widget widgets/{}.scn (close the project first). Show it in a script with show_widget("{}").	위젯 widgets/{}.scn을 저장합니다(먼저 프로젝트를 닫으세요). 스크립트에서 show_widget("{}")로 표시하세요.
 Choose any Unity, Unreal Engine, Godot, Roblox, Fortnite, RPG Maker MV, Visual Novel Maker or RPG in a Box project: the engine is detected from the folder.	Unity, Unreal Engine, Godot, Roblox, Fortnite, RPG Maker MV, Visual Novel Maker 또는 RPG in a Box 프로젝트를 선택하세요. 폴더에서 엔진을 자동으로 감지합니다.
+Import PSD…	PSD 가져오기…
+Turn the layers of a PSD (Photopea, PhotoCraft...) into an editable design	PSD(Photopea, PhotoCraft...)의 레이어를 편집 가능한 디자인으로 변환합니다
+Copy style	스타일 복사
+Paste style	스타일 붙여넣기
+Eyedropper	스포이드
+Adjust picture…	이미지 조정…
+History…	기록…
+History	기록
+Style copied	스타일 복사됨
+Style pasted on {} elements	{}개 요소에 스타일을 붙여넣었습니다
+Select an element with a picture first	먼저 이미지가 있는 요소를 선택하세요
+That picture is too large to adjust	이 이미지는 너무 커서 조정할 수 없습니다
+Picture adjusted (the original stays in your library)	이미지를 조정했습니다 (원본은 라이브러리에 그대로 남습니다)
+Adjust picture	이미지 조정
+Contrast	대비
+Saturation	채도
+Hue	색조
+Flip horizontally	가로로 뒤집기
+Flip vertically	세로로 뒤집기
+Rotate 90°	90° 회전
+Trim transparent edges	투명 가장자리 자르기
+Apply	적용
+Reset	초기화
+Start	시작
+Added	추가됨
+Removed	제거됨
+Changed	변경됨
+Changed the canvas	캔버스 변경됨
+Eyedropper: click a colour (Shift: for the border, Esc: cancel)	스포이드: 색상을 클릭하세요 (Shift: 테두리에 적용, Esc: 취소)
+Color {} picked	색상 {} 추출됨
+Try it	해 보기
+Unity project detected: {}	Unity 프로젝트 감지됨: {}
+AI (MCP) tutorial	AI (MCP) 튜토리얼
+AI ASSISTANTS	AI 어시스턴트
+Copy to clipboard	클립보드에 복사
+Copied	복사됨

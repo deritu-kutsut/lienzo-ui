@@ -2,11 +2,11 @@
   "beginner": [
     {
       "title": "欢迎使用 Lienzo UI",
-      "text": "Lienzo UI 是一个可视化编辑器，用来设计游戏界面（菜单、HUD、窗口、背包），就像使用设计工具一样，然后一键带到 Unity。\n\n导出后你会得到同样的界面：基于 uGUI + TextMeshPro 的版本、UI Toolkit（UXML + USS）版本和 IMGUI 版本。\n\n本教程结束后会打开编辑器。之后随时可以点顶部的「教程」按钮或按 F1 回到这里。"
+      "text": "Lienzo UI 是一个可视化编辑器，用来设计游戏界面（菜单、HUD、窗口、背包），就像使用设计工具一样，然后一键带到你的引擎中。\n\n它支持导出到 Unity、Unreal Engine、Godot、Roblox、RPG Maker MV、Visual Novel Maker、RPG in a Box 以及（实验性）Fortnite，并且可以与 Photopea、PhotoCraft、ForgeGUI 和 AI 助手配合使用。\n\n本教程结束后会打开编辑器。之后随时可以点顶部的「教程」按钮或按 F1 回到这里。在许多页面上，点击「试一试」即可直达对应功能。"
     },
     {
       "title": "编辑器界面",
-      "text": "• 顶部：文件、编辑、视图和 Canvas 菜单，「测试」按钮，设计名称，无障碍、检查、主题、教程、保存、代码… 以及「导出到 Unity」。\n• 左侧：层级（图层）、元素、模板、文字、图片、插件和社区这些标签页。\n• 中间：画布，也就是你的游戏画面，按参考分辨率显示（默认为 1920 × 1080）。\n• 右侧：Inspector，显示所选元素的属性（位置、锚点、颜色、文字…）。"
+      "text": "• 顶部：文件、编辑、视图和 Canvas 菜单，「测试」按钮，设计名称，无障碍、检查、主题、教程、保存、图片…、代码… 和导出。\n• 左侧：层级（图层）、元素、模板、文字、图片、插件和社区这些标签页。\n• 中间：画布，也就是你的游戏画面，按参考分辨率显示（默认为 1920 × 1080）。\n• 右侧：检查器，显示所选元素的属性（位置、锚点、颜色、文字…）。\n• 「编辑」菜单包含撤销、复制、编组以及编辑工具（样式、吸管、调整图片、历史记录）。"
     },
     {
       "title": "从模板开始",
@@ -33,6 +33,26 @@
       "text": "同一个“导出”按钮 (Ctrl+E) 也适用于 Unreal Engine 和 Godot：选择项目文件夹，Lienzo UI 会自动检测引擎。\n\n• Unreal Engine 5.8：选择包含 .uproject 的文件夹。Lienzo UI 会将设计写入 LienzoUI/ 并安装免费的 UI Canvas 插件。打开 Unreal 编辑器时，它会在 /Game/UICanvas/Widgets 中创建 Widget Blueprint (WBP_…)。\n• Godot 4：选择包含 project.godot 的文件夹。Lienzo UI 会将由 Control 节点组成的场景及其 GDScript 写入 res://lienzo_ui/。打开 .tscn 或在游戏中实例化。\n• 代码… 在导出前显示 Godot 场景和脚本。\n\n指南：docs/UNREAL.md 和 docs/GODOT.md。"
     },
     {
+      "title": "导出到 Roblox 和 Fortnite",
+      "text": "点击「导出」（Ctrl+E）并选择项目文件夹：系统会自动识别引擎。\n\n• Roblox（Rojo 项目或包含场景文件的文件夹）：你会得到一个可插入 StarterGui 的 .rbxmx ScreenGui、属于你的 View 脚本以及图片。上传图片并在 images.luau 中填写它们的 ID。在竖屏设备上会自动应用竖屏布局。\n• 如需多语言翻译，请在画布设置中勾选「使文字适应文本框 (Roblox)」：较长的文字会自动缩小以适应区域。\n• Fortnite（UEFN），实验性：尚未在 UEFN 中编译过的 Verse UI 代码。\n\n指南：docs/ROBLOX.md 和 docs/FORTNITE.md。"
+    },
+    {
+      "title": "RPG Maker MV、Visual Novel Maker、RPG in a Box",
+      "text": "• RPG Maker MV：在 Plugin Manager 中启用 LienzoUI 插件，并使用插件命令「LienzoUI open Name」（菜单）或「LienzoUI hud Name」。事件文件会将控件连接到开关、变量和公共事件。\n• Visual Novel Maker：导出前请先关闭项目；然后编辑任意脚本并保存，让编辑器重新构建游戏。在 Script 命令中使用 LienzoUI.open(\"Name\") 显示界面。\n• RPG in a Box：设计会变成一个小部件；使用 show_widget(\"name\") 显示它。按钮会使用你游戏的主题。\n\n请保留项目备份。指南：docs/RPGMAKER.md、docs/VNMAKER.md 和 docs/RPGINABOX.md。"
+    },
+    {
+      "title": "Photopea、PhotoCraft 和 ForgeGUI",
+      "text": "• 导出 PSD：点击「图片…」并选择 PSD。每个元素都是一个图层，层级关系会变成图层组；文字会以像素形式保存。\n• 导入 PSD：文件 ›「导入 PSD…」。每个图层都会变成一个图片元素，并保留分组。\n• 美术素材包：在「图片」中，使用「导入图片包（ZIP）…」或「导入文件夹…」可导入 ForgeGUI 导出内容（或任意图标包）中的全部图片。\n\n指南：docs/PSD_AND_TOOLS.md 和 docs/FORGEGUI.md。"
+    },
+    {
+      "title": "编辑工具",
+      "text": "• 复制样式 / 粘贴样式：Ctrl+Alt+C 和 Ctrl+Alt+V。\n• 吸管：按 I 后点击颜色；按住 Shift 点击则会应用到边框。\n• 历史记录：Ctrl+H 会列出你的操作步骤，点击某一步即可跳转。\n• 调整图片…：亮度、对比度、饱和度、色相、翻转、旋转和裁剪。原图仍会保留在你的库中。\n• 图片…（Ctrl+Alt+E）：将设计保存为 PNG、JPEG、WebP、BMP、PDF 或 PSD。"
+    },
+    {
+      "title": "与 AI 助手协作",
+      "text": "Lienzo UI 内置了一个 MCP 服务器（mcp 文件夹），支持 Claude、Cursor、VS Code 及其他助手。它们可以从模板创建设计、编辑元素、检查设计、截图并导出到任意引擎。\n\n• 扩展工具支持导入图片包和 PSD 文件、保存 PSD 文件以及写入 Roblox 图片 ID。\n• 导出会直接写入项目：请先要求试运行（dry run）并查看变更列表。\n\n指南：docs/MCP.md。"
+    },
+    {
       "title": "从 Unity 导入",
       "text": "Unity 里已经有界面了？把它带进 Lienzo UI：\n\n• 文件 ›「从 Unity 导入…」\n• 选择一个 uGUI prefab（.prefab），或之前由 Lienzo UI 导出的设计（Assets/EditorGUI/Designs/….json）。\n• 它会作为新的、未保存的设计打开：请保存为项目以便保留。\n• 如果有内容无法精确转换，会弹出窗口列出警告，不会悄悄丢失任何东西。\n• 如果找到了你的 Unity 项目文件夹，设计中的图片会被自动找到。"
     },
@@ -49,6 +69,10 @@
     {
       "title": "导出会生成什么",
       "text": "所有内容都会写到项目的 Assets/EditorGUI 里：\n\n• Designs/<设计>.json：设计本身；每次它发生变化，导入器都会重建 prefab。\n• Editor/EditorGuiImporter.cs：用 uGUI + TextMeshPro 构建 prefab。\n• Prefabs/<设计>.prefab：可以直接拖到场景中。\n• UI Toolkit/<设计>.uxml 和 .uss：用于 UIDocument 的版本。\n• Scripts/<设计>OnGUI.cs：IMGUI 版本。\n• Scripts/<设计>ViewBase.cs（会自动重新生成）和 <设计>View.cs（属于你的文件：只创建一次，永远不会被覆盖）。"
+    },
+    {
+      "title": "各引擎会收到什么",
+      "text": "• Unity：Assets/EditorGUI（设计、导入器、prefab、UI Toolkit、IMGUI 和视图脚本）。\n• Unreal Engine 5.8：LienzoUI/ 以及用于构建 Widget Blueprint 的 UI Canvas 插件。\n• Godot 4：res://lienzo_ui/，包含 .tscn 场景和 GDScript。\n• Roblox：LienzoUI/<Name>/，包含 .rbxmx、Luau 和图片。\n• Fortnite：Content/LienzoUI/ 中的 Verse 代码（实验性）。\n• RPG Maker MV：data/lienzoui/、img/lienzoui/ 和 js/plugins/LienzoUI.js。\n• Visual Novel Maker：添加到 data/ 的游戏脚本。\n• RPG in a Box：widgets/<name>.scn。\n\n属于你自己的文件只写入一次，永远不会被覆盖。"
     },
     {
       "title": "锚点与缩放",
@@ -80,11 +104,11 @@
     },
     {
       "title": "命令行与自动化",
-      "text": "lienzo-ui --templates                         列出所有模板\nlienzo-ui --template 0 --save menu.editorgui.json\nlienzo-ui --open menu.editorgui.json --review        检查设计（有错误时返回代码 1）\nlienzo-ui --open menu.editorgui.json --export <Unity 项目>\nlienzo-ui --open menu.editorgui.json --screenshot capture.png\nlienzo-ui --test 1080x2400                    以该屏幕尺寸在「测试」中打开\n\n使用 --export、--save 和 --review 时不会打开窗口：适合脚本、CI 和 MCP 服务器。\n\n在 --export 后加上 --dry-run，会把每个文件列为 new、update、same 或 remove，而不写入任何内容。"
+      "text": "lienzo-ui --templates                      列出所有模板\nlienzo-ui --template 0 --save menu.editorgui.json\nlienzo-ui --open menu.editorgui.json --review\nlienzo-ui --open menu.editorgui.json --export <project> [--engine unity|unreal|godot|roblox|fortnite|rpgmaker|vnmaker|rpginabox]\nlienzo-ui --open menu.editorgui.json --export-image menu.psd\nlienzo-ui --import-psd art.psd --save art.editorgui.json\nlienzo-ui --import-images pack.zip\n\n在 --export 后加上 --dry-run，即可在不写入文件的情况下列出将要发生的变化。导出图片时会短暂打开窗口；--export、--save 和 --review 则不会。"
     },
     {
       "title": "MCP 服务器与参与贡献",
-      "text": "mcp/ 文件夹里有一个无依赖的 MCP 服务器（Node 18+）：任何兼容的 AI（Claude、Cursor、VS Code…）都可以列出模板、创建和编辑设计、导出到 Unity 并截图。\n\nexport_unity 会直接写入 AI 所指定项目的 Assets/EditorGUI，编辑器中不会弹出任何提示：批准由你的 MCP 客户端的工具批准来完成。请先让 AI 用 dry_run: true 调用它，查看列表，然后再真正导出。\n\nLienzo UI 是开源软件（MIT）。代码使用 Rust 和 egui：src/model.rs（数据）、src/canvas.rs（画布）、src/panels.rs（面板）、src/export/（Unity）。\n\n阅读 docs/EXTENDING.md 了解如何添加元素、模板或导出器，阅读 CONTRIBUTING.md 了解如何提交修改。"
+      "text": "mcp/ 文件夹自带一个无依赖的 MCP 服务器（Node 18+），包含 20 个工具：模板、创建和编辑设计、检查、截图、适用于所有引擎的 export_project、import_images、set_roblox_image_ids、import_psd 和 export_psd。\n\nexport_project 会直接写入 AI 指定的项目，编辑器中不会弹出任何提示：批准由你的 MCP 客户端的工具批准来完成。请先让 AI 使用 dry_run: true 调用它。\n\nLienzo UI 是开源软件（MIT），使用 Rust 和 egui 编写。阅读 docs/EXTENDING.md 和 CONTRIBUTING.md 了解如何添加功能或提交修改。"
     },
     {
       "title": "像素艺术",
@@ -105,6 +129,36 @@
     {
       "title": "无障碍与语言",
       "text": "顶部的「无障碍」按钮可以：\n\n• 切换界面语言（西班牙语、英语、葡萄牙语、法语、德语、意大利语、俄语、简体中文、日语或韩语）。\n• 把界面放大到 250 %（也可以用 Ctrl+Alt+= 和 Ctrl+Alt+-）。\n• 开启高对比度：白色文字和明显的边框。\n• 减少动态效果：关闭动画。\n\n语言都是 assets/i18n/<代码>.tsv 文件：想添加一种语言，只需复制 es.tsv 并翻译副本。"
+    }
+  ],
+  "mcp": [
+    {
+      "title": "在 Lienzo UI 中使用你的 AI 助手",
+      "text": "Lienzo UI 内置了一个 MCP 服务器：这是一个小程序，可让 Claude、Cursor、VS Code 或 Windsurf 等助手与你协作处理设计。\n\n它可以从模板创建设计、修改元素、检查设计、截图并导出到任意引擎。\n\n你只需要 Node.js 18 或更高版本。接下来的页面将一步步带你完成连接；每页都有一个按钮，可一键复制所需内容。"
+    },
+    {
+      "title": "步骤 1：连接 Claude Code",
+      "text": "打开终端，粘贴下方命令并按 Enter。它会将服务器注册为「lienzo-ui」。\n\n然后启动 Claude Code 并输入 /mcp，检查是否已连接。"
+    },
+    {
+      "title": "步骤 2：或连接其他应用",
+      "text": "Claude Desktop、Cursor 和 Windsurf 使用 JSON 配置文件（claude_desktop_config.json、.cursor/mcp.json…）。添加下方代码块，保存并重启应用。\n\nVS Code 使用 .vscode/mcp.json，需用「servers」代替「mcpServers」，并添加 \"type\": \"stdio\"。"
+    },
+    {
+      "title": "步骤 3：你的第一个设计",
+      "text": "复制这段请求并粘贴到你的助手聊天窗口中：\n\n» 调用 lienzo_info，然后从模板创建一个名为「商店」的设计，包含一个标题、三张商品卡片和一个「购买」按钮。给我看一张截图。\n\n设计会保存在服务器的 designs 文件夹中；在 Lienzo UI 中可通过「文件 › 打开」打开它们。"
+    },
+    {
+      "title": "步骤 4：完善并检查",
+      "text": "用你自己的话提出修改要求。例如：\n\n» 把「购买」按钮改大并改成绿色，然后对「商店」运行 review_design 并修复它报告的每一个问题。\n\n检查会检测文字过小、对比度不足、触控区域过小、元素超出页面以及缺少图片等问题。"
+    },
+    {
+      "title": "步骤 5：安全导出",
+      "text": "导出会直接写入你的游戏项目：唯一的确认就是你的助手向你提出的确认。请始终先试运行（dry run）：\n\n» 将「商店」导出到我位于 C:\\Games\\MyGame 的项目，设置 dry_run true，先给我看文件列表，等我确认后再导出。\n\n请对项目使用版本控制，以便随时撤销任何导出操作。"
+    },
+    {
+      "title": "步骤 6：美术素材、PSD 与 Roblox",
+      "text": "服务器还可以导入美术素材和处理文件：\n\n» 导入 C:\\Downloads\\icons.zip 中的图片，并在「商店」中使用金币图标。\n» 根据 C:\\Art\\menu.psd 创建一个设计。\n» 将「商店」保存为 PSD。\n» 将这些 Roblox 资源 ID 写入已导出的「商店」设计中，然后重新导出。\n\n所有工具及其参数都记录在 docs/MCP.md 中。"
     }
   ]
 }

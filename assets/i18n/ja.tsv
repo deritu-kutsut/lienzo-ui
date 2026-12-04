@@ -1247,10 +1247,10 @@ Design for the importers: Unity turns it into a prefab (Tools › Lienzo UI) and
 Godot 4 scene: Control nodes with anchors, styles and textures. No addon needed.	Godot 4 シーン: アンカー、スタイル、テクスチャ付きの Control ノード。アドオン不要。
 GDScript attached to the scene root: references to the named elements and the on-click actions.	シーンのルートにアタッチされる GDScript: 名前付き要素への参照とクリック時のアクションを含みます。
 for Unity, Unreal, Godot and Roblox	Unity・Unreal・Godot・Roblox 向け
-Export as image or PDF…	画像または PDF として書き出す…
+Export as image, PDF or PSD…	画像または PDF / PSD として書き出す…
 Image…	画像…
 Export the design as PNG, JPEG, WebP, BMP or PDF (Ctrl+Alt+E)	デザインを PNG、JPEG、WebP、BMP、PDF で書き出します（Ctrl+Alt+E）
-Export as image or PDF	画像または PDF として書き出す
+Export as image, PDF or PSD	画像または PDF / PSD として書き出す
 Format:	形式:
 Scale:	倍率:
 Result: {} × {} px	結果: {} × {} px
@@ -1286,3 +1286,39 @@ Game project folder (Unity, Unreal Engine, Godot, Roblox, Fortnite, RPG Maker MV
 Exported to RPG in a Box ({} files) in {} · reopen the project and show the widget with the Show Widget function	RPG in a Box にエクスポートしました（{} ファイル）、出力先: {} · プロジェクトを開き直し、Show Widget 関数でウィジェットを表示してください
 Writes the widget widgets/{}.scn (close the project first). Show it in a script with show_widget("{}").	ウィジェット widgets/{}.scn を書き出します（先にプロジェクトを閉じてください）。スクリプト内で show_widget("{}") を使って表示してください。
 Choose any Unity, Unreal Engine, Godot, Roblox, Fortnite, RPG Maker MV, Visual Novel Maker or RPG in a Box project: the engine is detected from the folder.	Unity、Unreal Engine、Godot、Roblox、Fortnite、RPG Maker MV、Visual Novel Maker、または RPG in a Box のプロジェクトを選択してください。フォルダーからエンジンを自動判定します。
+Import PSD…	PSD をインポート…
+Turn the layers of a PSD (Photopea, PhotoCraft...) into an editable design	PSD（Photopea、PhotoCraft...）のレイヤーを編集可能なデザインに変換します
+Copy style	スタイルをコピー
+Paste style	スタイルを貼り付け
+Eyedropper	スポイト
+Adjust picture…	画像を調整…
+History…	履歴…
+History	履歴
+Style copied	スタイルをコピーしました
+Style pasted on {} elements	{} 個の要素にスタイルを貼り付けました
+Select an element with a picture first	まず画像のある要素を選択してください
+That picture is too large to adjust	この画像は大きすぎて調整できません
+Picture adjusted (the original stays in your library)	画像を調整しました（元の画像はライブラリに残ります）
+Adjust picture	画像を調整
+Contrast	コントラスト
+Saturation	彩度
+Hue	色相
+Flip horizontally	左右反転
+Flip vertically	上下反転
+Rotate 90°	90° 回転
+Trim transparent edges	透明な余白を切り抜く
+Apply	適用
+Reset	リセット
+Start	開始
+Added	追加
+Removed	削除
+Changed	変更
+Changed the canvas	キャンバスを変更
+Eyedropper: click a colour (Shift: for the border, Esc: cancel)	スポイト: 色をクリック（Shift: 枠線に適用、Esc: キャンセル）
+Color {} picked	色 {} を取得しました
+Try it	試してみる
+Unity project detected: {}	Unity プロジェクトを検出しました: {}
+AI (MCP) tutorial	AI (MCP) チュートリアル
+AI ASSISTANTS	AI アシスタント
+Copy to clipboard	クリップボードにコピー
+Copied	コピーしました

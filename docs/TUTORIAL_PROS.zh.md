@@ -162,3 +162,40 @@ Rust + [egui](https://github.com/emilk/egui)：
 - 可以在「无障碍 › 自动保存」中关闭。
 - 撤销历史限制为 200 步和约 64 MB。最早的步骤被丢弃时，状态栏会显示「历史记录已精简」。
 - 每个插件命令以及检查窗口中的每次「修复」都只算一步撤销。
+
+<!-- lienzo-ui:whats-new -->
+
+## 各引擎会收到什么
+
+- Unity：Assets/EditorGUI（设计、导入器、prefab、UI Toolkit、IMGUI 和视图脚本）。
+- Unreal Engine 5.8：LienzoUI/ 以及用于构建 Widget Blueprint 的 UI Canvas 插件。
+- Godot 4：res://lienzo_ui/，包含 .tscn 场景和 GDScript。
+- Roblox：LienzoUI/&lt;Name>/，包含 .rbxmx、Luau 和图片。
+- Fortnite：Content/LienzoUI/ 中的 Verse 代码（实验性）。
+- RPG Maker MV：data/lienzoui/、img/lienzoui/ 和 js/plugins/LienzoUI.js。
+- Visual Novel Maker：添加到 data/ 的游戏脚本。
+- RPG in a Box：widgets/&lt;name>.scn。
+
+属于你自己的文件只写入一次，永远不会被覆盖。
+
+## 命令行与自动化
+
+```text
+lienzo-ui --templates                      列出所有模板
+lienzo-ui --template 0 --save menu.editorgui.json
+lienzo-ui --open menu.editorgui.json --review
+lienzo-ui --open menu.editorgui.json --export <project> [--engine unity|unreal|godot|roblox|fortnite|rpgmaker|vnmaker|rpginabox]
+lienzo-ui --open menu.editorgui.json --export-image menu.psd
+lienzo-ui --import-psd art.psd --save art.editorgui.json
+lienzo-ui --import-images pack.zip
+```
+
+在 --export 后加上 --dry-run，即可在不写入文件的情况下列出将要发生的变化。导出图片时会短暂打开窗口；--export、--save 和 --review 则不会。
+
+## MCP 服务器与参与贡献
+
+mcp/ 文件夹自带一个无依赖的 MCP 服务器（Node 18+），包含 20 个工具：模板、创建和编辑设计、检查、截图、适用于所有引擎的 export_project、import_images、set_roblox_image_ids、import_psd 和 export_psd。
+
+export_project 会直接写入 AI 指定的项目，编辑器中不会弹出任何提示：批准由你的 MCP 客户端的工具批准来完成。请先让 AI 使用 dry_run: true 调用它。
+
+Lienzo UI 是开源软件（MIT），使用 Rust 和 egui 编写。阅读 docs/EXTENDING.md 和 CONTRIBUTING.md 了解如何添加功能或提交修改。

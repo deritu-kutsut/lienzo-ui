@@ -57,7 +57,9 @@ const init = await request("initialize", { protocolVersion: "2025-06-18", capabi
 ok("initialize", init.result?.serverInfo?.name === "lienzo-ui");
 ok("initialize instructions warn that export_unity writes directly and say to dry-run first", /writes straight/.test(init.result?.instructions ?? "") && /dry_run: true/.test(init.result?.instructions ?? ""));
 const listed = (await request("tools/list", {})).result?.tools ?? [];
-ok("tools/list: 16 tools", listed.length === 16);
+ok("tools/list: 20 tools", listed.length === 20);
+ok("tools/list: every tool has annotations", listed.every((t) => t.annotations && typeof t.annotations.readOnlyHint === "boolean" && t.title));
+ok("tools/list: read-only and destructive hints", listed.find((t) => t.name === "read_design").annotations.readOnlyHint && listed.find((t) => t.name === "export_project").annotations.destructiveHint && !listed.find((t) => t.name === "export_project").annotations.readOnlyHint);
 ok("tools/list: English names only", listed.every((t) => /^[a-z_]+$/.test(t.name)) && ["lienzo_info", "list_templates", "create_design", "adjust_design", "review_design", "list_designs", "read_design", "modify_element", "add_element", "duplicate_element", "delete_element", "screenshot", "export_unity"].every((n) => listed.some((t) => t.name === n)));
 ok("export_unity description warns about the direct write and the dry run", /no confirmation in the editor/.test(listed.find((t) => t.name === "export_unity")?.description ?? "") && /dry_run: true first/.test(listed.find((t) => t.name === "export_unity")?.description ?? ""));
 ok("lienzo_info repeats the export safety rule", /dry_run: true first/.test(text(await call("lienzo_info", {}))));
