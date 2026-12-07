@@ -6,6 +6,7 @@ pub mod engine;
 pub mod fortnite;
 pub mod godot;
 pub mod imgui;
+pub mod minecraft;
 pub mod roblox;
 pub mod rpgmaker;
 pub mod vnmaker;
@@ -18,6 +19,9 @@ pub mod view;
 
 #[cfg(test)]
 mod ext_tests;
+
+#[cfg(test)]
+mod golden_tests;
 
 use crate::model::{Doc, Element, Frame, Kind, rect_transform_in, RectTransform};
 use std::collections::{HashMap, HashSet};

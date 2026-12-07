@@ -1,0 +1,45 @@
+=== LienzoUI/MainMenu/MainMenu.rbxmx [large text 26311 bytes fnv64=404af08601dd3392] ===
+=== LienzoUI/MainMenu/MainMenuView.client.luau ===
+-- MainMenuView: your code for the design Main menu.
+-- Lienzo UI wrote this file once and never overwrites it: edit it freely.
+-- Roblox Studio: paste it into a LocalScript in StarterPlayer > StarterPlayerScripts.
+-- Rojo: sync it into StarterPlayerScripts (the ScreenGui model goes in StarterGui).
+
+local Players = game:GetService("Players")
+
+local gui = Players.LocalPlayer:WaitForChild("PlayerGui"):WaitForChild("MainMenu")
+local view = require(gui:WaitForChild("MainMenuViewBase")).get(gui)
+
+-- Play button
+view.PlayButton.Activated:Connect(function()
+	-- On click in Lienzo UI:
+	--   set_text("Subtitle", "Loading level 1...!");
+	--   set_color(me, "#46BE78");
+	--   message("Click on " + me);
+	print("PlayButton changed")
+end)
+
+-- Options button
+view.OptionsButton.Activated:Connect(function()
+	-- On click in Lienzo UI:
+	--   message("Open menu: Options");
+	print("OptionsButton changed")
+end)
+
+-- Credits button
+view.CreditsButton.Activated:Connect(function()
+	-- On click in Lienzo UI:
+	--   message("Open menu: Credits");
+	print("CreditsButton changed")
+end)
+
+-- Exit button
+view.ExitButton.Activated:Connect(function()
+	-- On click in Lienzo UI:
+	--   toggle("Moon");
+	--   message("The moon changed visibility");
+	print("ExitButton changed")
+end)
+
+=== default.project.json ===
+{}

@@ -1,0 +1,89 @@
+=== plugins/DalytriaUI/interfaces/glyph_test.dui.json ===
+{
+  "actions": [],
+  "background": null,
+  "components": [
+    {
+      "id": "c1",
+      "name": "Minecraft glyph",
+      "parent": null,
+      "props": {
+        "ascent": 8,
+        "font": "dalytria:glyphs",
+        "height": 8,
+        "key": "coin",
+        "namespace": "dalytria",
+        "texture": "textures/ui/coin.png",
+        "unicode": "U+E000"
+      },
+      "type": "Glyph"
+    }
+  ],
+  "format": "dui-ir",
+  "generator": "Lienzo UI <VERSION>",
+  "id": "glyph_test",
+  "inventory": {
+    "rows": 3,
+    "slots": 27,
+    "type": "chest"
+  },
+  "layout": [],
+  "profile": {
+    "client": "vanilla",
+    "id": "minecraft.inventory",
+    "renderer": "inventory",
+    "server": "paper",
+    "version": "1.20.1"
+  },
+  "requires": {
+    "capabilities": [],
+    "components": [
+      "Glyph"
+    ],
+    "resource_pack": true
+  },
+  "resources": {
+    "fonts": [
+      "dalytria:glyphs"
+    ],
+    "glyphs": [
+      {
+        "char": "",
+        "font": "dalytria:glyphs",
+        "key": "dalytria:coin",
+        "texture": "dalytria:textures/ui/coin.png",
+        "unicode": "U+E000"
+      }
+    ],
+    "pack": {
+      "file": "glyph_test.zip",
+      "pack_format": 15,
+      "sha256": "30c26650a550b0850e9434ea4ea5d3faf9b41666ba594ac75eae835134c298e2"
+    }
+  },
+  "title": "",
+  "version": 1
+}
+=== plugins/DalytriaUI/resourcepacks/glyph_test/assets/dalytria/font/glyphs.json ===
+{
+  "providers": [
+    {
+      "ascent": 8,
+      "chars": [
+        ""
+      ],
+      "file": "dalytria:ui/coin.png",
+      "height": 8,
+      "type": "bitmap"
+    }
+  ]
+}
+=== plugins/DalytriaUI/resourcepacks/glyph_test/assets/dalytria/textures/ui/coin.png [binary 142 bytes fnv64=d15a945143197320] ===
+=== plugins/DalytriaUI/resourcepacks/glyph_test/pack.mcmeta ===
+{
+  "pack": {
+    "description": "Dalytria UI - glyph_test",
+    "pack_format": 15
+  }
+}
+=== plugins/DalytriaUI/resourcepacks/glyph_test.zip [binary 743 bytes fnv64=3770fadd81f58cfb] ===

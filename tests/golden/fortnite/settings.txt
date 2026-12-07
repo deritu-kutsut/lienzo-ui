@@ -1,0 +1,62 @@
+=== Island.uefnproject ===
+{}
+=== Island.uproject ===
+{}
+=== Plugins/Island/Content/LienzoUI/Settings/settings_device.verse ===
+# Your code for the design Settings. Lienzo UI wrote this file once and never overwrites it.
+# Build Verse code, then drag settings_device from the Content Browser into your island.
+using { /Fortnite.com/Devices }
+using { /Fortnite.com/UI }
+using { /UnrealEngine.com/Temporary/UI }
+using { /Verse.org/Simulation }
+using { /UnrealEngine.com/Temporary/Diagnostics }
+
+settings_view := class(settings_view_base):
+    Owner : player
+
+    # Connects the widgets of this player's view to your code.
+    Connect():void =
+        SliderMusicVolume.OnValueChanged().Subscribe(OnSliderMusicVolumeChanged)
+        SliderEffectsVolume.OnValueChanged().Subscribe(OnSliderEffectsVolumeChanged)
+        SliderBrightness.OnValueChanged().Subscribe(OnSliderBrightnessChanged)
+        Fullscreen.OnClick().Subscribe(OnFullscreenClick)
+        Quality.OnClick().Subscribe(OnQualityClick)
+        BackButton.OnClick().Subscribe(OnBackButtonClick)
+
+    # Slider Music volume
+    OnSliderMusicVolumeChanged(Message:widget_message):void =
+        Print("SliderMusicVolume = {SliderMusicVolume.GetValue()}")
+
+    # Slider Effects volume
+    OnSliderEffectsVolumeChanged(Message:widget_message):void =
+        Print("SliderEffectsVolume = {SliderEffectsVolume.GetValue()}")
+
+    # Slider Brightness
+    OnSliderBrightnessChanged(Message:widget_message):void =
+        Print("SliderBrightness = {SliderBrightness.GetValue()}")
+
+    # Fullscreen
+    OnFullscreenClick(Message:widget_message):void =
+        Print("Fullscreen clicked")
+
+    # Quality
+    OnQualityClick(Message:widget_message):void =
+        Print("Quality clicked")
+
+    # Back button
+    OnBackButtonClick(Message:widget_message):void =
+        # On click in Lienzo UI:
+        #   message("Back to the menu");
+        Print("BackButton clicked")
+
+settings_device := class(creative_device):
+    OnBegin<override>()<suspends>:void =
+        for (Player : GetPlayspace().GetPlayers()):
+            ShowTo(Player)
+        GetPlayspace().PlayerAddedEvent().Subscribe(ShowTo)
+
+    ShowTo(Player:player):void =
+        View := settings_view{Owner := Player}
+        View.Connect()
+        View.Show(Player)
+=== Plugins/Island/Content/LienzoUI/Settings/settings_view_base.verse [large text 25723 bytes fnv64=968240ad9ff9487a] ===

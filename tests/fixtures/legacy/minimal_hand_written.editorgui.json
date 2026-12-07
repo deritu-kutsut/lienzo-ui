@@ -1,0 +1,7 @@
+{
+  "title": "Hand written",
+  "elements": [
+    { "id": 1, "kind": "Button", "x": 10.0, "y": 10.0, "w": 100.0, "h": 40.0, "text": "Go" },
+    { "id": 2, "kind": "Dropdown", "x": 10.0, "y": 70.0, "w": 200.0, "h": 40.0, "options": ["Low", "High"] }
+  ]
+}

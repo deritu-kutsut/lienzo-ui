@@ -49,7 +49,7 @@ function designsFolder() {
   const fresh = path.join(ROOT, "designs"), legacy = path.join(ROOT, "disenos");
   return fs.existsSync(fresh) || !fs.existsSync(legacy) ? fresh : legacy;
 }
-const ENGINES = ["unity", "unreal", "godot", "roblox", "fortnite", "rpgmaker", "vnmaker", "rpginabox"];
+const ENGINES = ["unity", "unreal", "godot", "roblox", "fortnite", "rpgmaker", "vnmaker", "rpginabox", "minecraft"];
 const DESIGNS = designsFolder();
 const EXT = ".editorgui.json";
 const TYPES = ["Panel", "Ellipse", "Image", "Text", "Button", "Toggle", "Slider", "InputField", "Dropdown", "ScrollView", "Empty"];
@@ -630,7 +630,7 @@ const TOOLS = [
     },
     run: async ({ file, project, engine, dry_run }) => {
       if (dry_run !== undefined && typeof dry_run !== "boolean") throw new Error("'dry_run' must be true or false.");
-      if (engine !== undefined && !ENGINES.includes(engine)) throw new Error("'engine' must be unity, unreal, godot, roblox, fortnite, rpgmaker, vnmaker or rpginabox.");
+      if (engine !== undefined && !ENGINES.includes(engine)) throw new Error("'engine' must be unity, unreal, godot, roblox, fortnite, rpgmaker, vnmaker, rpginabox or minecraft.");
       const { abs } = load(file);
       if (typeof project !== "string" || !project.trim() || project.includes("\0"))
         throw new Error("'project' must be the folder of a Unity, Unreal Engine, Godot, Roblox, Fortnite (UEFN), RPG Maker MV, Visual Novel Maker or RPG in a Box project.");

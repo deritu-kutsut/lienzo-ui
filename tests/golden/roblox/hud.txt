@@ -1,0 +1,20 @@
+=== LienzoUI/GameHUD/GameHUD.rbxmx [large text 31362 bytes fnv64=7792625674045abe] ===
+=== LienzoUI/GameHUD/GameHUDView.client.luau ===
+-- GameHUDView: your code for the design Game HUD.
+-- Lienzo UI wrote this file once and never overwrites it: edit it freely.
+-- Roblox Studio: paste it into a LocalScript in StarterPlayer > StarterPlayerScripts.
+-- Rojo: sync it into StarterPlayerScripts (the ScreenGui model goes in StarterGui).
+
+local Players = game:GetService("Players")
+
+local gui = Players.LocalPlayer:WaitForChild("PlayerGui"):WaitForChild("GameHUD")
+local view = require(gui:WaitForChild("GameHUDViewBase")).get(gui)
+
+-- Health bar
+view.HealthBar:GetAttributeChangedSignal("Value"):Connect(function()
+	local value = view.HealthBar:GetAttribute("Value")
+	print("HealthBar changed")
+end)
+
+=== default.project.json ===
+{}

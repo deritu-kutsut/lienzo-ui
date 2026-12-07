@@ -1,0 +1,284 @@
+=== plugins/DalytriaUI/interfaces/shop.dui.json ===
+{
+  "actions": [
+    "shop.buy:apple",
+    "shop.buy:arrows",
+    "shop.buy:sword",
+    "shop.next",
+    "shop.prev"
+  ],
+  "background": {
+    "font": "dalytria:bg_shop",
+    "height": 168,
+    "origin": [
+      0,
+      0
+    ],
+    "sequence": "",
+    "texts": 0,
+    "width": 176
+  },
+  "components": [
+    {
+      "id": "c2",
+      "name": "Diamond sword (item)",
+      "parent": null,
+      "props": {
+        "amount": 1,
+        "custom_model_data": 0,
+        "display_name": "Diamond sword",
+        "glint": false,
+        "lore": [
+          "Price: 250 coins",
+          "Click to buy"
+        ],
+        "material": "DIAMOND_SWORD"
+      },
+      "type": "Item"
+    },
+    {
+      "id": "c3",
+      "name": "Diamond sword (slot)",
+      "parent": null,
+      "props": {
+        "action": "shop.buy:sword",
+        "allow_place": false,
+        "interactive": true,
+        "item": "c2",
+        "slot": 11,
+        "slot_type": "product"
+      },
+      "type": "InventorySlot"
+    },
+    {
+      "id": "c4",
+      "name": "Golden apple (item)",
+      "parent": null,
+      "props": {
+        "amount": 1,
+        "custom_model_data": 0,
+        "display_name": "Golden apple",
+        "glint": false,
+        "lore": [
+          "Price: 40 coins",
+          "Click to buy"
+        ],
+        "material": "GOLDEN_APPLE"
+      },
+      "type": "Item"
+    },
+    {
+      "id": "c5",
+      "name": "Golden apple (slot)",
+      "parent": null,
+      "props": {
+        "action": "shop.buy:apple",
+        "allow_place": false,
+        "interactive": true,
+        "item": "c4",
+        "slot": 13,
+        "slot_type": "product"
+      },
+      "type": "InventorySlot"
+    },
+    {
+      "id": "c6",
+      "name": "Arrows (item)",
+      "parent": null,
+      "props": {
+        "amount": 1,
+        "custom_model_data": 0,
+        "display_name": "Arrows",
+        "glint": false,
+        "lore": [
+          "Price: 10 coins",
+          "Click to buy"
+        ],
+        "material": "ARROW"
+      },
+      "type": "Item"
+    },
+    {
+      "id": "c7",
+      "name": "Arrows (slot)",
+      "parent": null,
+      "props": {
+        "action": "shop.buy:arrows",
+        "allow_place": false,
+        "interactive": true,
+        "item": "c6",
+        "slot": 15,
+        "slot_type": "product"
+      },
+      "type": "InventorySlot"
+    },
+    {
+      "id": "c8",
+      "name": "Previous page (item)",
+      "parent": null,
+      "props": {
+        "amount": 1,
+        "custom_model_data": 0,
+        "display_name": "Previous page",
+        "glint": false,
+        "lore": [],
+        "material": "ARROW"
+      },
+      "type": "Item"
+    },
+    {
+      "id": "c9",
+      "name": "Previous page (slot)",
+      "parent": null,
+      "props": {
+        "action": "shop.prev",
+        "allow_place": false,
+        "interactive": true,
+        "item": "c8",
+        "slot": 18,
+        "slot_type": "button"
+      },
+      "type": "InventorySlot"
+    },
+    {
+      "id": "c10",
+      "name": "Next page (item)",
+      "parent": null,
+      "props": {
+        "amount": 1,
+        "custom_model_data": 0,
+        "display_name": "Next page",
+        "glint": false,
+        "lore": [],
+        "material": "SPECTRAL_ARROW"
+      },
+      "type": "Item"
+    },
+    {
+      "id": "c11",
+      "name": "Next page (slot)",
+      "parent": null,
+      "props": {
+        "action": "shop.next",
+        "allow_place": false,
+        "interactive": true,
+        "item": "c10",
+        "slot": 26,
+        "slot_type": "button"
+      },
+      "type": "InventorySlot"
+    }
+  ],
+  "format": "dui-ir",
+  "generator": "Lienzo UI <VERSION>",
+  "id": "shop",
+  "inventory": {
+    "rows": 3,
+    "slots": 27,
+    "type": "chest"
+  },
+  "layout": [
+    {
+      "action": "shop.buy:sword",
+      "component": "c3",
+      "interactive": true,
+      "item": "c2",
+      "slot": 11,
+      "type": "product"
+    },
+    {
+      "action": "shop.buy:apple",
+      "component": "c5",
+      "interactive": true,
+      "item": "c4",
+      "slot": 13,
+      "type": "product"
+    },
+    {
+      "action": "shop.buy:arrows",
+      "component": "c7",
+      "interactive": true,
+      "item": "c6",
+      "slot": 15,
+      "type": "product"
+    },
+    {
+      "action": "shop.prev",
+      "component": "c9",
+      "interactive": true,
+      "item": "c8",
+      "slot": 18,
+      "type": "button"
+    },
+    {
+      "action": "shop.next",
+      "component": "c11",
+      "interactive": true,
+      "item": "c10",
+      "slot": 26,
+      "type": "button"
+    }
+  ],
+  "profile": {
+    "client": "vanilla",
+    "id": "minecraft.inventory",
+    "renderer": "inventory",
+    "server": "paper",
+    "version": "1.20.1"
+  },
+  "requires": {
+    "capabilities": [
+      "click_left"
+    ],
+    "components": [
+      "InventorySlot",
+      "Item"
+    ],
+    "resource_pack": true
+  },
+  "resources": {
+    "fonts": [
+      "dalytria:bg_shop"
+    ],
+    "glyphs": [],
+    "pack": {
+      "file": "shop.zip",
+      "pack_format": 15,
+      "sha256": "3c9c580dc5d4ae91e41467ef0185018b86ec6e02d4a21268bfc24ddfc875a8ce"
+    }
+  },
+  "title": "Shop",
+  "version": 1
+}
+=== plugins/DalytriaUI/resourcepacks/shop/assets/dalytria/font/bg_shop.json ===
+{
+  "providers": [
+    {
+      "ascent": 13,
+      "chars": [
+        ""
+      ],
+      "file": "dalytria:ui/bg_shop_0_0.png",
+      "height": 168,
+      "type": "bitmap"
+    },
+    {
+      "advances": {
+        "": -8,
+        "": -169
+      },
+      "type": "space"
+    }
+  ]
+}
+=== plugins/DalytriaUI/resourcepacks/shop/assets/dalytria/textures/ui/bg_shop_0_0.png [binary 3504 bytes fnv64=2ca66b79a264605d] ===
+=== plugins/DalytriaUI/resourcepacks/shop/pack.mcmeta ===
+{
+  "pack": {
+    "description": "Dalytria UI - shop",
+    "pack_format": 15
+  }
+}
+=== plugins/DalytriaUI/resourcepacks/shop.zip [binary 1448 bytes fnv64=1675e9dd63937c5e] ===
+=== server.properties ===
+motd=test

@@ -1,0 +1,3 @@
+=== game.config ===
+{}
+=== widgets/blacksmith_shop.scn [binary 2329436 bytes fnv64=a4772eb18bd9d9cb] ===

@@ -1,0 +1,23 @@
+elements: 4
+changed: elements (array of 3 -> 4)
+lost: elements[0].group
+changed: elements[0].id (1 -> 4)
+changed: elements[0].kind ("Panel" -> "Empty")
+changed: elements[0].name ("Back" -> "Group 1")
+lost: elements[1].group
+changed: elements[1].h (50.0 -> 300.0)
+changed: elements[1].id (2 -> 1)
+changed: elements[1].kind ("Text" -> "Panel")
+changed: elements[1].name ("Title" -> "Back")
+changed: elements[1].text ("Old file" -> "")
+changed: elements[1].w (300.0 -> 400.0)
+changed: elements[1].x (40.0 -> 20.0)
+changed: elements[1].y (40.0 -> 20.0)
+changed: elements[2].h (120.0 -> 50.0)
+changed: elements[2].id (3 -> 2)
+changed: elements[2].kind ("Ellipse" -> "Text")
+changed: elements[2].name ("Free" -> "Title")
+changed: elements[2].w (120.0 -> 300.0)
+changed: elements[2].x (600.0 -> 40.0)
+changed: elements[2].y (100.0 -> 40.0)
+changed: next_id (4 -> 5)

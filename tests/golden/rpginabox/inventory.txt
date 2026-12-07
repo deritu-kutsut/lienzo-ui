@@ -1,0 +1,3 @@
+=== game.config ===
+{}
+=== widgets/inventory.scn [binary 2187532 bytes fnv64=9fc9d0f386014a15] ===

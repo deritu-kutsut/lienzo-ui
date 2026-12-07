@@ -82,8 +82,13 @@ fn clip_rect(doc: &Doc, e: &Element, v: &View, page: Rect) -> Rect {
 
 /// Paint every visible element of `doc` (hierarchy order, masks applied).
 pub(crate) fn paint_doc(painter: &egui::Painter, doc: &Doc, v: &View, page: Rect, hide_text_of: Option<u64>) {
+    paint_doc_range(painter, doc, v, page, hide_text_of, 0..doc.elements.len());
+}
+
+/// The same for a stretch of the hierarchy (the inventory cells are painted between two stretches).
+pub(crate) fn paint_doc_range(painter: &egui::Painter, doc: &Doc, v: &View, page: Rect, hide_text_of: Option<u64>, range: std::ops::Range<usize>) {
     let shown = doc.shown_all();
-    for e in &doc.elements {
+    for e in doc.elements[range.start.min(doc.elements.len())..range.end.min(doc.elements.len())].iter() {
         if !shown.contains(&e.id) {
             continue;
         }
@@ -92,6 +97,86 @@ pub(crate) fn paint_doc(painter: &egui::Painter, doc: &Doc, v: &View, page: Rect
             continue;
         }
         render::paint_element(&painter.with_clip_rect(clip), e, v, hide_text_of == Some(e.id));
+    }
+}
+
+/// Slot `r` of the profile: is a small element of the design over it, and which Item sits there.
+fn slot_state(doc: &Doc, r: [f32; 4]) -> (bool, Option<String>) {
+    let centre = (r[0] + r[2] / 2.0, r[1] + r[3] / 2.0);
+    let mut item: Option<String> = None;
+    let mut covered = false;
+    for e in doc.elements.iter().filter(|e| doc.shown(e.id)) {
+        let inside = centre.0 >= e.x && centre.0 <= e.x + e.w && centre.1 >= e.y && centre.1 <= e.y + e.h;
+        if inside && e.w < 36.0 && e.h < 36.0 {
+            covered = true;
+            if crate::components::marker(e) == Some("Item") {
+                item = crate::components::get(e, "material").and_then(|m| m.as_str()).map(|m| m.to_string());
+            }
+        }
+    }
+    (covered, item)
+}
+
+/// One vanilla cell: sunken (dark top/left, white bottom/right), filled unless something of the design sits on it.
+fn vanilla_cell(gp: &egui::Painter, v: &View, r: [f32; 4], filled: bool) -> Rect {
+    let (dark, light, fill) = (Color32::from_rgb(55, 55, 55), Color32::WHITE, Color32::from_rgb(139, 139, 139));
+    let a = v.to_screen(r[0], r[1]);
+    let sr = Rect::from_min_max(a, v.to_screen(r[0] + r[2], r[1] + r[3]));
+    let t = v.zoom.max(1.0);
+    if filled {
+        gp.rect_filled(sr, 0.0, fill);
+    }
+    gp.line_segment([sr.left_top(), sr.right_top()], Stroke::new(t, dark));
+    gp.line_segment([sr.left_top(), sr.left_bottom()], Stroke::new(t, dark));
+    gp.line_segment([sr.left_bottom(), sr.right_bottom()], Stroke::new(t, light));
+    gp.line_segment([sr.right_top(), sr.right_bottom()], Stroke::new(t, light));
+    sr
+}
+
+/// The cells of the container and of the player's inventory (guide only: the server draws the second).
+fn paint_cells(gp: &egui::Painter, doc: &Doc, v: &View, p: &crate::mcprofile::Profile) {
+    let l = crate::mcprofile::layout(doc, p);
+    for row in 0..4i64 {
+        let y = l.player_y + row as f32 * 18.0 + if row == 3 { 4.0 } else { 0.0 };
+        for c in 0..9i64 {
+            vanilla_cell(gp, v, [8.0 + c as f32 * 18.0, y, 16.0, 16.0], true);
+        }
+    }
+    for n in 0..l.slot_count() {
+        let r = l.slot_rect(n);
+        let (covered, _) = slot_state(doc, r);
+        vanilla_cell(gp, v, r, !covered);
+    }
+}
+
+/// Reference texts over everything: slot numbers, the material of each Item, the vanilla title and the "Inventory" label.
+fn paint_cell_labels(gp: &egui::Painter, doc: &Doc, v: &View, p: &crate::mcprofile::Profile) {
+    let l = crate::mcprofile::layout(doc, p);
+    let col = Color32::from_rgba_unmultiplied(0, 90, 140, 150);
+    // the title is the vanilla one (menu Minecraft): drawn here only as a reference of where it goes
+    let shown = crate::mcprofile::title(doc);
+    if !shown.is_empty() {
+        let size = FontId::proportional((8.0 * v.zoom).clamp(7.0, 40.0));
+        match l.title_origin() {
+            (Some(x), y) => {
+                gp.text(v.to_screen(x, y), Align2::LEFT_TOP, shown, size, Color32::from_rgb(64, 64, 64));
+            }
+            (None, y) => {
+                gp.text(v.to_screen(l.width / 2.0, y), Align2::CENTER_TOP, shown, size, Color32::from_rgb(64, 64, 64));
+            }
+        }
+    }
+    gp.text(v.to_screen(8.0, l.player_y - 11.0), Align2::LEFT_TOP, "Inventory", FontId::proportional((8.0 * v.zoom).clamp(7.0, 40.0)), Color32::from_rgb(64, 64, 64));
+    for n in 0..l.slot_count() {
+        let r = l.slot_rect(n);
+        let (_, item) = slot_state(doc, r);
+        let sr = Rect::from_min_max(v.to_screen(r[0], r[1]), v.to_screen(r[0] + r[2], r[1] + r[3]));
+        if let Some(m) = item {
+            // no picture of the item is bundled: its material is written on the cell
+            gp.text(sr.center(), Align2::CENTER_CENTER, m.to_lowercase().replace('_', " "), FontId::proportional((sr.width() * 0.16).clamp(6.0, 14.0)), Color32::WHITE);
+        } else if sr.width() >= 14.0 {
+            gp.text(sr.left_top() + Vec2::new(2.0, 1.0), Align2::LEFT_TOP, n.to_string(), FontId::proportional((sr.width() * 0.3).clamp(7.0, 12.0)), col);
+        }
     }
 }
 
@@ -197,7 +282,16 @@ impl EditorApp {
             let label = crate::i18n::tf("Portrait layout · {} × {}", &[&self.doc.width.round().to_string(), &self.doc.height.round().to_string()]);
             painter.text(page.left_top() - Vec2::new(0.0, 6.0), Align2::LEFT_BOTTOM, label, FontId::proportional(12.0), theme::ACCENT());
         }
-        paint_doc(&painter, &self.doc, &v, page.intersect(rect), self.editing);
+        // an inventory design is not limited to the page: its picture may reach outside the container
+        let clip = if crate::mcprofile::of_doc(&self.doc).is_some() { rect } else { page.intersect(rect) };
+        // the cells of an inventory sit in the stacking order where the first slot component is: what is above it covers them
+        let profile = crate::mcprofile::of_doc(&self.doc);
+        let level = if profile.is_some() { crate::mcprofile::cells_level(&self.doc) } else { self.doc.elements.len() };
+        paint_doc_range(&painter, &self.doc, &v, clip, self.editing, 0..level);
+        if let Some(p) = profile {
+            paint_cells(&painter.with_clip_rect(rect), &self.doc, &v, p);
+        }
+        paint_doc_range(&painter, &self.doc, &v, clip, self.editing, level..self.doc.elements.len());
         // parts outside the page are shown faded while selected
         for e in self.doc.elements.iter().filter(|e| self.sel.contains(&e.id)) {
             let a = e.aabb();
@@ -233,6 +327,11 @@ impl EditorApp {
                     y += g.h;
                 }
             }
+        }
+
+        // inventory profile: numbers, item names and the vanilla texts, as references on top
+        if let Some(p) = crate::mcprofile::of_doc(&self.doc) {
+            paint_cell_labels(&painter.with_clip_rect(page.intersect(rect)), &self.doc, &v, p);
         }
 
         // badges for elements that run code on click
@@ -860,8 +959,31 @@ impl EditorApp {
                 self.guides.push(Guide { vertical: false, pos: y, from: span[0].min(mb[0]), to: span[1].max(mb[2]) });
             }
         }
+        // inventory profile: slots and items fall onto the cell under them
+        let mut snapped_slot = None;
+        if let (Some(p), false, [id]) = (crate::mcprofile::of_doc(&self.doc), no_snap, tops.as_slice()) {
+            if let Some(e) = self.doc.get(*id).filter(|e| matches!(crate::components::marker(e), Some("InventorySlot" | "Item"))) {
+                let layout = crate::mcprofile::layout(&self.doc, p);
+                let mut moved = e.clone();
+                moved.x += dx;
+                moved.y += dy;
+                if let Some(n) = crate::mcprofile::slot_under(&moved, &layout) {
+                    let r = layout.slot_rect(n);
+                    dx = r[0] - e.x;
+                    dy = r[1] - e.y;
+                    snapped_slot = Some((*id, n));
+                }
+            }
+        }
         for id in &tops {
             self.doc.translate_subtree(*id, dx, dy);
+        }
+        if let Some((id, n)) = snapped_slot {
+            if let Some(e) = self.doc.get_mut(id) {
+                if crate::components::marker(e) == Some("InventorySlot") {
+                    crate::components::set(e, "slot", serde_json::json!(n));
+                }
+            }
         }
         let driven = tops.iter().any(|t| self.doc.driven_by_layout(*t));
         self.drag_label = Some(if driven {

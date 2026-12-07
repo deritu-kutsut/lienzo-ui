@@ -1,0 +1,376 @@
+=== lienzo_ui/Inventory/Inventory.tscn ===
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://lienzo_ui/Inventory/InventoryView.gd" id="1_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(0.1725, 0.1843, 0.2431, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.3529, 0.3765, 0.5098, 1)
+corner_radius_top_left = 28
+corner_radius_top_right = 28
+corner_radius_bottom_right = 28
+corner_radius_bottom_left = 28
+corner_detail = 16
+shadow_color = Color(0, 0, 0, 0.4314)
+shadow_size = 1
+shadow_offset = Vector2(6, 6)
+
+[sub_resource type="FontVariation" id="FontVariation_2"]
+variation_embolden = 0.6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3"]
+content_margin_left = 16
+content_margin_top = 12
+content_margin_right = 16
+content_margin_bottom = 12
+bg_color = Color(0.9216, 0.2745, 0.3529, 1)
+corner_radius_top_left = 35
+corner_radius_top_right = 35
+corner_radius_bottom_right = 35
+corner_radius_bottom_left = 35
+corner_detail = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4"]
+content_margin_left = 16
+content_margin_top = 12
+content_margin_right = 16
+content_margin_bottom = 12
+bg_color = Color(0.8863, 0.2627, 0.3373, 1)
+corner_radius_top_left = 35
+corner_radius_top_right = 35
+corner_radius_bottom_right = 35
+corner_radius_bottom_left = 35
+corner_detail = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5"]
+content_margin_left = 16
+content_margin_top = 12
+content_margin_right = 16
+content_margin_bottom = 12
+bg_color = Color(0.7176, 0.2157, 0.2745, 1)
+corner_radius_top_left = 35
+corner_radius_top_right = 35
+corner_radius_bottom_right = 35
+corner_radius_bottom_left = 35
+corner_detail = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6"]
+content_margin_left = 16
+content_margin_top = 12
+content_margin_right = 16
+content_margin_bottom = 12
+bg_color = Color(0.7176, 0.2157, 0.2745, 0.502)
+corner_radius_top_left = 35
+corner_radius_top_right = 35
+corner_radius_bottom_right = 35
+corner_radius_bottom_left = 35
+corner_detail = 16
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8"]
+bg_color = Color(0.1176, 0.1255, 0.1725, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_9"]
+bg_color = Color(0.2353, 0.251, 0.3294, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.4314, 0.4549, 0.5882, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[node name="Inventory" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_script")
+metadata/lienzo_design_size = Vector2(1920, 1080)
+metadata/lienzo_canvas_match = 0.5
+
+[node name="__canvas_background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.1098, 0.1176, 0.1569, 1)
+
+[node name="Inventory" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -420
+offset_top = -380
+offset_right = 420
+offset_bottom = 380
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+metadata/lienzo_id = 1
+
+[node name="Title" type="Label" parent="Inventory"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 0
+anchor_bottom = 0
+offset_left = 40
+offset_top = 30
+offset_right = 640
+offset_bottom = 100
+grow_horizontal = 1
+grow_vertical = 1
+mouse_filter = 2
+text = "Inventory"
+theme_override_fonts/font = SubResource("FontVariation_2")
+theme_override_font_sizes/font_size = 52
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 0
+autowrap_mode = 3
+metadata/lienzo_id = 2
+
+[node name="Close" type="Button" parent="Inventory"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -100
+offset_top = 30
+offset_right = -30
+offset_bottom = 100
+grow_horizontal = 0
+grow_vertical = 1
+mouse_filter = 0
+text = "X"
+theme_override_styles/normal = SubResource("StyleBoxFlat_3")
+theme_override_styles/hover = SubResource("StyleBoxFlat_4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_5")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_6")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_7")
+theme_override_fonts/font = SubResource("FontVariation_2")
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 1)
+alignment = 1
+autowrap_mode = 3
+metadata/lienzo_id = 3
+
+[node name="Grid" type="Panel" parent="Inventory"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 40
+offset_top = 130
+offset_right = -40
+offset_bottom = -30
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_8")
+metadata/lienzo_id = 4
+
+[node name="__layout" type="GridContainer" parent="Inventory/Grid"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0
+anchor_right = 0.5
+anchor_bottom = 0
+offset_left = -356
+offset_top = 24
+offset_right = 356
+offset_bottom = 552
+mouse_filter = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 24
+columns = 4
+
+[node name="Cell 1" type="Panel" parent="Inventory/Grid/__layout"]
+layout_mode = 2
+custom_minimum_size = Vector2(160, 160)
+mouse_filter = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_9")
+metadata/lienzo_id = 5
+
+[node name="Cell 2" type="Panel" parent="Inventory/Grid/__layout"]
+layout_mode = 2
+custom_minimum_size = Vector2(160, 160)
+mouse_filter = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_9")
+metadata/lienzo_id = 6
+
+[node name="Cell 3" type="Panel" parent="Inventory/Grid/__layout"]
+layout_mode = 2
+custom_minimum_size = Vector2(160, 160)
+mouse_filter = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_9")
+metadata/lienzo_id = 7
+
+[node name="Cell 4" type="Panel" parent="Inventory/Grid/__layout"]
+layout_mode = 2
+custom_minimum_size = Vector2(160, 160)
+mouse_filter = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_9")
+metadata/lienzo_id = 8
+
+[node name="Cell 5" type="Panel" parent="Inventory/Grid/__layout"]
+layout_mode = 2
+custom_minimum_size = Vector2(160, 160)
+mouse_filter = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_9")
+metadata/lienzo_id = 9
+
+[node name="Cell 6" type="Panel" parent="Inventory/Grid/__layout"]
+layout_mode = 2
+custom_minimum_size = Vector2(160, 160)
+mouse_filter = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_9")
+metadata/lienzo_id = 10
+
+[node name="Cell 7" type="Panel" parent="Inventory/Grid/__layout"]
+layout_mode = 2
+custom_minimum_size = Vector2(160, 160)
+mouse_filter = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_9")
+metadata/lienzo_id = 11
+
+[node name="Cell 8" type="Panel" parent="Inventory/Grid/__layout"]
+layout_mode = 2
+custom_minimum_size = Vector2(160, 160)
+mouse_filter = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_9")
+metadata/lienzo_id = 12
+
+[node name="Cell 9" type="Panel" parent="Inventory/Grid/__layout"]
+layout_mode = 2
+custom_minimum_size = Vector2(160, 160)
+mouse_filter = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_9")
+metadata/lienzo_id = 13
+
+[node name="Cell 10" type="Panel" parent="Inventory/Grid/__layout"]
+layout_mode = 2
+custom_minimum_size = Vector2(160, 160)
+mouse_filter = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_9")
+metadata/lienzo_id = 14
+
+[node name="Cell 11" type="Panel" parent="Inventory/Grid/__layout"]
+layout_mode = 2
+custom_minimum_size = Vector2(160, 160)
+mouse_filter = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_9")
+metadata/lienzo_id = 15
+
+[node name="Cell 12" type="Panel" parent="Inventory/Grid/__layout"]
+layout_mode = 2
+custom_minimum_size = Vector2(160, 160)
+mouse_filter = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_9")
+metadata/lienzo_id = 16
+=== lienzo_ui/Inventory/InventoryView.gd ===
+# Your logic for "Inventory". Lienzo UI creates this file once and never touches it again.
+class_name InventoryView
+extends "InventoryViewBase.gd"
+
+## Override the _on_* methods of InventoryViewBase.gd here (call super() to keep the design's on-click code).
+
+
+func _on_close_pressed() -> void:
+	super()
+	print("Click on Close")
+=== lienzo_ui/Inventory/InventoryViewBase.gd ===
+# Generated by Lienzo UI · "Inventory". Overwritten on every export: write your code in InventoryView.gd.
+extends Control
+
+## References to the elements of the scene "Inventory" and their events.
+## InventoryView.gd (yours, never overwritten) extends this script: override the _on_* methods there. The signals are
+## connected in _notification(NOTIFICATION_READY), so your own _ready() does not need to call super().
+
+@onready var inventory: Panel = get_node_or_null(^"Inventory") as Panel # Inventory
+@onready var title: Label = get_node_or_null(^"Inventory/Title") as Label # Title
+@onready var close: Button = get_node_or_null(^"Inventory/Close") as Button # Close
+@onready var grid: Panel = get_node_or_null(^"Inventory/Grid") as Panel # Grid
+@onready var cell_1: Panel = get_node_or_null(^"Inventory/Grid/__layout/Cell 1") as Panel # Cell 1
+@onready var cell_2: Panel = get_node_or_null(^"Inventory/Grid/__layout/Cell 2") as Panel # Cell 2
+@onready var cell_3: Panel = get_node_or_null(^"Inventory/Grid/__layout/Cell 3") as Panel # Cell 3
+@onready var cell_4: Panel = get_node_or_null(^"Inventory/Grid/__layout/Cell 4") as Panel # Cell 4
+@onready var cell_5: Panel = get_node_or_null(^"Inventory/Grid/__layout/Cell 5") as Panel # Cell 5
+@onready var cell_6: Panel = get_node_or_null(^"Inventory/Grid/__layout/Cell 6") as Panel # Cell 6
+@onready var cell_7: Panel = get_node_or_null(^"Inventory/Grid/__layout/Cell 7") as Panel # Cell 7
+@onready var cell_8: Panel = get_node_or_null(^"Inventory/Grid/__layout/Cell 8") as Panel # Cell 8
+@onready var cell_9: Panel = get_node_or_null(^"Inventory/Grid/__layout/Cell 9") as Panel # Cell 9
+@onready var cell_10: Panel = get_node_or_null(^"Inventory/Grid/__layout/Cell 10") as Panel # Cell 10
+@onready var cell_11: Panel = get_node_or_null(^"Inventory/Grid/__layout/Cell 11") as Panel # Cell 11
+@onready var cell_12: Panel = get_node_or_null(^"Inventory/Grid/__layout/Cell 12") as Panel # Cell 12
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_READY:
+		_lienzo_connect()
+
+
+func _lienzo_connect() -> void:
+	_lienzo_link(close, &"pressed", _on_close_pressed)
+
+
+## Close (Button): pressed.
+func _on_close_pressed() -> void:
+	# Lienzo "on click" code:
+	#   hide("Inventory");
+	_lienzo_set_visible(inventory, false)
+
+
+# ---------------------------------------------------------------- helpers of the translated code
+
+
+func _lienzo_link(node: Object, signal_name: StringName, callable: Callable) -> void:
+	if node != null and not node.is_connected(signal_name, callable):
+		node.connect(signal_name, callable)
+
+
+func _lienzo_set_visible(node: CanvasItem, on: bool) -> void:
+	if node != null:
+		node.visible = on
+=== project.godot ===
+config_version=5

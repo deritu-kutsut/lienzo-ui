@@ -1,0 +1,13 @@
+{
+  "title": "Unknown fields",
+  "width": 1920.0,
+  "height": 1080.0,
+  "elements": [
+    { "id": 1, "name": "Panel", "kind": "Panel", "x": 0.0, "y": 0.0, "w": 400.0, "h": 300.0,
+      "targets": { "minecraft": { "slot": 4, "material": "DIAMOND" } },
+      "future_flag": true }
+  ],
+  "next_id": 2,
+  "schema_version": 2,
+  "targets": { "minecraft": { "profile": "inventory", "version": "1.20.1" }, "other": [1, 2, 3] }
+}

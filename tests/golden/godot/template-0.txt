@@ -1,0 +1,609 @@
+=== lienzo_ui/MainMenu/MainMenu.tscn ===
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://lienzo_ui/MainMenu/MainMenuView.gd" id="1_script"]
+[ext_resource type="Shader" path="res://lienzo_ui/shaders/lienzo_shape.gdshader" id="2_shader"]
+
+[sub_resource type="Gradient" id="Gradient_1"]
+colors = PackedColorArray(0.1804, 0.1255, 0.4314, 1, 0.0471, 0.4706, 0.5882, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2"]
+gradient = SubResource("Gradient_1")
+width = 64
+height = 64
+fill_to = Vector2(1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3"]
+shader = ExtResource("2_shader")
+shader_parameter/ellipse = true
+
+[sub_resource type="FontVariation" id="FontVariation_4"]
+variation_embolden = 0.6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5"]
+content_margin_left = 16
+content_margin_top = 12
+content_margin_right = 16
+content_margin_bottom = 12
+bg_color = Color(0.8824, 0.3725, 0.1176, 1)
+corner_radius_top_left = 44
+corner_radius_top_right = 44
+corner_radius_bottom_right = 44
+corner_radius_bottom_left = 44
+corner_detail = 16
+shadow_color = Color(0, 0, 0, 0.4314)
+shadow_size = 1
+shadow_offset = Vector2(6, 6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6"]
+content_margin_left = 16
+content_margin_top = 12
+content_margin_right = 16
+content_margin_bottom = 12
+bg_color = Color(0.8471, 0.3569, 0.1137, 1)
+corner_radius_top_left = 44
+corner_radius_top_right = 44
+corner_radius_bottom_right = 44
+corner_radius_bottom_left = 44
+corner_detail = 16
+shadow_color = Color(0, 0, 0, 0.4314)
+shadow_size = 1
+shadow_offset = Vector2(6, 6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7"]
+content_margin_left = 16
+content_margin_top = 12
+content_margin_right = 16
+content_margin_bottom = 12
+bg_color = Color(0.6902, 0.2902, 0.0902, 1)
+corner_radius_top_left = 44
+corner_radius_top_right = 44
+corner_radius_bottom_right = 44
+corner_radius_bottom_left = 44
+corner_detail = 16
+shadow_color = Color(0, 0, 0, 0.4314)
+shadow_size = 1
+shadow_offset = Vector2(6, 6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8"]
+content_margin_left = 16
+content_margin_top = 12
+content_margin_right = 16
+content_margin_bottom = 12
+bg_color = Color(0.6902, 0.2902, 0.0902, 0.502)
+corner_radius_top_left = 44
+corner_radius_top_right = 44
+corner_radius_bottom_right = 44
+corner_radius_bottom_left = 44
+corner_detail = 16
+shadow_color = Color(0, 0, 0, 0.4314)
+shadow_size = 1
+shadow_offset = Vector2(6, 6)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_9"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_10"]
+content_margin_left = 16
+content_margin_top = 12
+content_margin_right = 16
+content_margin_bottom = 12
+bg_color = Color(0.4863, 0.3608, 1, 1)
+corner_radius_top_left = 44
+corner_radius_top_right = 44
+corner_radius_bottom_right = 44
+corner_radius_bottom_left = 44
+corner_detail = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_11"]
+content_margin_left = 16
+content_margin_top = 12
+content_margin_right = 16
+content_margin_bottom = 12
+bg_color = Color(0.4667, 0.3451, 0.9608, 1)
+corner_radius_top_left = 44
+corner_radius_top_right = 44
+corner_radius_bottom_right = 44
+corner_radius_bottom_left = 44
+corner_detail = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_12"]
+content_margin_left = 16
+content_margin_top = 12
+content_margin_right = 16
+content_margin_bottom = 12
+bg_color = Color(0.3804, 0.2824, 0.7804, 1)
+corner_radius_top_left = 44
+corner_radius_top_right = 44
+corner_radius_bottom_right = 44
+corner_radius_bottom_left = 44
+corner_detail = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_13"]
+content_margin_left = 16
+content_margin_top = 12
+content_margin_right = 16
+content_margin_bottom = 12
+bg_color = Color(0.3804, 0.2824, 0.7804, 0.502)
+corner_radius_top_left = 44
+corner_radius_top_right = 44
+corner_radius_bottom_right = 44
+corner_radius_bottom_left = 44
+corner_detail = 16
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_script")
+metadata/lienzo_design_size = Vector2(1920, 1080)
+metadata/lienzo_canvas_match = 0.5
+
+[node name="__canvas_background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0941, 0.0863, 0.1882, 1)
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_2")
+expand_mode = 1
+stretch_mode = 0
+metadata/lienzo_id = 1
+
+[node name="Moon" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -537.6
+offset_top = 129.6
+offset_right = -277.6
+offset_bottom = 389.6
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0.8392, 0.4706, 0.7843)
+material = SubResource("ShaderMaterial_3")
+metadata/lienzo_id = 2
+
+[node name="Header" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0
+anchor_right = 0.5
+anchor_bottom = 0
+offset_left = -500
+offset_top = 129.6
+offset_right = 500
+offset_bottom = 319.6
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+metadata/lienzo_id = 3
+
+[node name="Title" type="Label" parent="Header"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 120
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "STAR ADVENTURE"
+theme_override_fonts/font = SubResource("FontVariation_4")
+theme_override_font_sizes/font_size = 96
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 0
+autowrap_mode = 3
+metadata/lienzo_id = 4
+
+[node name="Subtitle" type="Label" parent="Header"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1
+anchor_right = 0.5
+anchor_bottom = 1
+offset_left = -400
+offset_top = -55
+offset_right = 400
+offset_bottom = -5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "An interface demo"
+theme_override_font_sizes/font_size = 36
+theme_override_colors/font_color = Color(0.7451, 0.902, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 0
+autowrap_mode = 3
+metadata/lienzo_id = 5
+
+[node name="Menu" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220
+offset_top = -86.4
+offset_right = 220
+offset_bottom = 383.6
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+metadata/lienzo_id = 6
+
+[node name="__layout" type="VBoxContainer" parent="Menu"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 20
+offset_top = 10
+offset_right = -20
+offset_bottom = -10
+mouse_filter = 2
+theme_override_constants/separation = 22
+alignment = 0
+
+[node name="Play button" type="Button" parent="Menu/__layout"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 88)
+mouse_filter = 0
+text = "Play"
+theme_override_styles/normal = SubResource("StyleBoxFlat_5")
+theme_override_styles/hover = SubResource("StyleBoxFlat_6")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_7")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_7")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_8")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_9")
+theme_override_fonts/font = SubResource("FontVariation_4")
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 1)
+alignment = 1
+autowrap_mode = 3
+metadata/lienzo_id = 7
+
+[node name="Options button" type="Button" parent="Menu/__layout"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 88)
+mouse_filter = 0
+text = "Options"
+theme_override_styles/normal = SubResource("StyleBoxFlat_10")
+theme_override_styles/hover = SubResource("StyleBoxFlat_11")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_12")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_12")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_13")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_9")
+theme_override_fonts/font = SubResource("FontVariation_4")
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 1)
+alignment = 1
+autowrap_mode = 3
+metadata/lienzo_id = 8
+
+[node name="Credits button" type="Button" parent="Menu/__layout"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 88)
+mouse_filter = 0
+text = "Credits"
+theme_override_styles/normal = SubResource("StyleBoxFlat_10")
+theme_override_styles/hover = SubResource("StyleBoxFlat_11")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_12")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_12")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_13")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_9")
+theme_override_fonts/font = SubResource("FontVariation_4")
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 1)
+alignment = 1
+autowrap_mode = 3
+metadata/lienzo_id = 9
+
+[node name="Exit button" type="Button" parent="Menu/__layout"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 88)
+mouse_filter = 0
+text = "Exit"
+theme_override_styles/normal = SubResource("StyleBoxFlat_10")
+theme_override_styles/hover = SubResource("StyleBoxFlat_11")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_12")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_12")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_13")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_9")
+theme_override_fonts/font = SubResource("FontVariation_4")
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 1)
+alignment = 1
+autowrap_mode = 3
+metadata/lienzo_id = 10
+
+[node name="Version" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = -260
+offset_top = -70
+offset_right = -40
+offset_bottom = -30
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+text = "v1.0"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.7843, 0.7843, 0.902, 0.7843)
+horizontal_alignment = 2
+vertical_alignment = 0
+autowrap_mode = 3
+metadata/lienzo_id = 11
+=== lienzo_ui/MainMenu/MainMenuView.gd ===
+# Your logic for "Main menu". Lienzo UI creates this file once and never touches it again.
+class_name MainMenuView
+extends "MainMenuViewBase.gd"
+
+## Override the _on_* methods of MainMenuViewBase.gd here (call super() to keep the design's on-click code).
+
+
+func _on_play_button_pressed() -> void:
+	super()
+	print("Click on Play button")
+=== lienzo_ui/MainMenu/MainMenuViewBase.gd ===
+# Generated by Lienzo UI · "Main menu". Overwritten on every export: write your code in MainMenuView.gd.
+extends Control
+
+## References to the elements of the scene "Main menu" and their events.
+## MainMenuView.gd (yours, never overwritten) extends this script: override the _on_* methods there. The signals are
+## connected in _notification(NOTIFICATION_READY), so your own _ready() does not need to call super().
+
+@onready var background: TextureRect = get_node_or_null(^"Background") as TextureRect # Background
+@onready var moon: ColorRect = get_node_or_null(^"Moon") as ColorRect # Moon
+@onready var header: Control = get_node_or_null(^"Header") as Control # Header
+@onready var title: Label = get_node_or_null(^"Header/Title") as Label # Title
+@onready var subtitle: Label = get_node_or_null(^"Header/Subtitle") as Label # Subtitle
+@onready var menu: Control = get_node_or_null(^"Menu") as Control # Menu
+@onready var play_button: Button = get_node_or_null(^"Menu/__layout/Play button") as Button # Play button
+@onready var options_button: Button = get_node_or_null(^"Menu/__layout/Options button") as Button # Options button
+@onready var credits_button: Button = get_node_or_null(^"Menu/__layout/Credits button") as Button # Credits button
+@onready var exit_button: Button = get_node_or_null(^"Menu/__layout/Exit button") as Button # Exit button
+@onready var version: Label = get_node_or_null(^"Version") as Label # Version
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_READY:
+		_lienzo_connect()
+
+
+func _lienzo_connect() -> void:
+	_lienzo_link(play_button, &"pressed", _on_play_button_pressed)
+	_lienzo_link(options_button, &"pressed", _on_options_button_pressed)
+	_lienzo_link(credits_button, &"pressed", _on_credits_button_pressed)
+	_lienzo_link(exit_button, &"pressed", _on_exit_button_pressed)
+
+
+## Play button (Button): pressed.
+func _on_play_button_pressed() -> void:
+	# Lienzo "on click" code:
+	#   set_text("Subtitle", "Loading level 1...!");
+	#   set_color(me, "#46BE78");
+	#   message("Click on " + me);
+	_lienzo_set_text(subtitle, "Loading level 1...!")
+	_lienzo_set_color(play_button, Color(0.2745, 0.7451, 0.4706, 1))
+	print("Click on " + "Play button")
+
+
+## Options button (Button): pressed.
+func _on_options_button_pressed() -> void:
+	# Lienzo "on click" code:
+	#   message("Open menu: Options");
+	print("Open menu: Options")
+
+
+## Credits button (Button): pressed.
+func _on_credits_button_pressed() -> void:
+	# Lienzo "on click" code:
+	#   message("Open menu: Credits");
+	print("Open menu: Credits")
+
+
+## Exit button (Button): pressed.
+func _on_exit_button_pressed() -> void:
+	# Lienzo "on click" code:
+	#   toggle("Moon");
+	#   message("The moon changed visibility");
+	_lienzo_toggle(moon)
+	print("The moon changed visibility")
+
+
+# ---------------------------------------------------------------- helpers of the translated code
+
+
+func _lienzo_link(node: Object, signal_name: StringName, callable: Callable) -> void:
+	if node != null and not node.is_connected(signal_name, callable):
+		node.connect(signal_name, callable)
+
+
+func _lienzo_toggle(node: CanvasItem) -> void:
+	if node != null:
+		node.visible = not node.visible
+
+
+## The node that shows an element's text: its __text child, or the element itself.
+func _lienzo_text_node(node: Node) -> Node:
+	if node == null:
+		return null
+	var inner := node.get_node_or_null(^"__text")
+	return inner if inner != null else node
+
+
+func _lienzo_set_text(node: Node, value: String) -> void:
+	var t = _lienzo_text_node(node)
+	if t == null:
+		return
+	if t is LineEdit:
+		t.placeholder_text = value
+	elif t is RichTextLabel:
+		t.clear()
+		t.push_underline()
+		t.add_text(value)
+		t.pop()
+	elif t is OptionButton:
+		if t.item_count == 0:
+			t.text = value
+	elif "text" in t:
+		t.text = value
+
+
+func _lienzo_tint_style(node: Control, style_name: StringName, color: Color, k: float) -> bool:
+	if not node.has_theme_stylebox_override(style_name):
+		return false
+	var style = node.get_theme_stylebox(style_name)
+	if not (style is StyleBoxFlat):
+		return false
+	var copy: StyleBoxFlat = style.duplicate()
+	copy.bg_color = Color(color.r * k, color.g * k, color.b * k, color.a * (0.5 if style_name == &"disabled" else 1.0))
+	node.add_theme_stylebox_override(style_name, copy)
+	return true
+
+
+## The fill color, like the editor's set_color (hover / pressed / disabled keep uGUI's tints).
+func _lienzo_set_color(node, color: Color) -> void:
+	if node == null:
+		return
+	if node is ColorRect:
+		node.color = color
+		return
+	if node is TextureRect or node is NinePatchRect:
+		if node.texture is GradientTexture2D:
+			var tex: GradientTexture2D = node.texture.duplicate(true)
+			var same: bool = tex.gradient.get_color(0) == tex.gradient.get_color(1)
+			tex.gradient.set_color(0, color)
+			if same:
+				tex.gradient.set_color(1, color)
+			node.texture = tex
+		return
+	if node is HSlider:
+		_lienzo_tint_style(node, &"grabber_area", color, 1.0)
+		_lienzo_tint_style(node, &"grabber_area_highlight", color, 1.0)
+		return
+	var done := false
+	for style_name in [&"panel", &"normal", &"read_only"]:
+		done = _lienzo_tint_style(node, style_name, color, 1.0) or done
+	done = _lienzo_tint_style(node, &"hover", color, 0.96) or done
+	for style_name in [&"pressed", &"hover_pressed", &"disabled"]:
+		done = _lienzo_tint_style(node, style_name, color, 0.78) or done
+	if not done and (node is Label or node is RichTextLabel):
+		var style := StyleBoxFlat.new()
+		style.bg_color = color
+		node.add_theme_stylebox_override(&"normal", style)
+	elif not done:
+		push_warning("set_color is not supported on " + str(node.name))
+=== lienzo_ui/shaders/lienzo_shape.gdshader ===
+// Generated by Lienzo UI. Shared by every design: do not edit by hand.
+// Rounded rectangle or ellipse with an inner border, for a ColorRect or a TextureRect (UV 0..1 over the rect).
+// The size of the rect is measured in the shader, so the corners stay round when the node is resized.
+shader_type canvas_item;
+
+uniform bool ellipse = false;
+uniform float radius = 0.0;
+uniform float stroke_width = 0.0;
+uniform vec4 stroke_color : source_color = vec4(0.0, 0.0, 0.0, 1.0);
+
+varying vec2 local_pos;
+
+void vertex() {
+	local_pos = VERTEX;
+}
+
+void fragment() {
+	vec2 size = abs(fwidth(local_pos) / max(fwidth(UV), vec2(1e-6)));
+	vec2 half_size = size * 0.5;
+	vec2 p = (UV - 0.5) * size;
+	float d;
+	if (ellipse) {
+		vec2 r = max(half_size, vec2(1e-3));
+		d = (length(p / r) - 1.0) * min(r.x, r.y);
+	} else {
+		float rr = clamp(radius, 0.0, min(half_size.x, half_size.y));
+		vec2 q = abs(p) - half_size + vec2(rr);
+		d = length(max(q, vec2(0.0))) + min(max(q.x, q.y), 0.0) - rr;
+	}
+	float aa = max(fwidth(d), 1e-4);
+	float outer = clamp(0.5 - d / aa, 0.0, 1.0);
+	vec4 base = COLOR;
+	if (stroke_width > 0.0) {
+		float inner = clamp(0.5 - (d + stroke_width) / aa, 0.0, 1.0);
+		float a_ring = stroke_color.a * max(outer - inner, 0.0);
+		float a_fill = base.a * outer;
+		float a = a_ring + a_fill * (1.0 - a_ring);
+		vec3 rgb = (stroke_color.rgb * a_ring + base.rgb * a_fill * (1.0 - a_ring)) / max(a, 1e-4);
+		COLOR = vec4(rgb, a);
+	} else {
+		COLOR = vec4(base.rgb, base.a * outer);
+	}
+}
+=== project.godot ===
+config_version=5

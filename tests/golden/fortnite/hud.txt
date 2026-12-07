@@ -1,0 +1,35 @@
+=== Island.uefnproject ===
+{}
+=== Island.uproject ===
+{}
+=== Plugins/Island/Content/LienzoUI/GameHUD/game_hud_device.verse ===
+# Your code for the design Game HUD. Lienzo UI wrote this file once and never overwrites it.
+# Build Verse code, then drag game_hud_device from the Content Browser into your island.
+using { /Fortnite.com/Devices }
+using { /Fortnite.com/UI }
+using { /UnrealEngine.com/Temporary/UI }
+using { /Verse.org/Simulation }
+using { /UnrealEngine.com/Temporary/Diagnostics }
+
+game_hud_view := class(game_hud_view_base):
+    Owner : player
+
+    # Connects the widgets of this player's view to your code.
+    Connect():void =
+        HealthBar.OnValueChanged().Subscribe(OnHealthBarChanged)
+
+    # Health bar
+    OnHealthBarChanged(Message:widget_message):void =
+        Print("HealthBar = {HealthBar.GetValue()}")
+
+game_hud_device := class(creative_device):
+    OnBegin<override>()<suspends>:void =
+        for (Player : GetPlayspace().GetPlayers()):
+            ShowTo(Player)
+        GetPlayspace().PlayerAddedEvent().Subscribe(ShowTo)
+
+    ShowTo(Player:player):void =
+        View := game_hud_view{Owner := Player}
+        View.Connect()
+        View.Show(Player)
+=== Plugins/Island/Content/LienzoUI/GameHUD/game_hud_view_base.verse [large text 25983 bytes fnv64=50ec0e24a285932b] ===

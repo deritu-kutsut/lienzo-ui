@@ -693,6 +693,12 @@ pub fn paint_element(p: &Painter, e: &Element, v: &View, hide_text: bool) {
     match e.kind {
         Kind::Panel | Kind::Button | Kind::InputField | Kind::Ellipse | Kind::ScrollView => {
             fill_poly(p, &xf, &body, col(e.fill, op), stroke);
+            // pieces of the Minecraft palette: relief and filled part of a bar (the exporter draws the same rectangles)
+            for o in crate::mcpieces::overlays(e) {
+                let [x, y, w, h] = o.rect;
+                let pts = [[x - hw, y - hh], [x + w - hw, y - hh], [x + w - hw, y + h - hh], [x - hw, y + h - hh]];
+                fill_poly(p, &xf, &pts, col(o.color, op), Stroke::NONE);
+            }
             if e.kind == Kind::ScrollView {
                 // vertical scrollbar
                 let bw = 10.0;

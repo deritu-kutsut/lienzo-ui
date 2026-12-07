@@ -1,0 +1,6 @@
+elements: 17
+lost: elements[8].group
+lost: elements[10].group
+lost: elements[12].group
+lost: elements[14].group
+lost: elements[16].group

@@ -1,0 +1,21 @@
+=== LienzoUI/Inventory/Inventory.rbxmx [large text 31734 bytes fnv64=c0da41ecf3eb009e] ===
+=== LienzoUI/Inventory/InventoryView.client.luau ===
+-- InventoryView: your code for the design Inventory.
+-- Lienzo UI wrote this file once and never overwrites it: edit it freely.
+-- Roblox Studio: paste it into a LocalScript in StarterPlayer > StarterPlayerScripts.
+-- Rojo: sync it into StarterPlayerScripts (the ScreenGui model goes in StarterGui).
+
+local Players = game:GetService("Players")
+
+local gui = Players.LocalPlayer:WaitForChild("PlayerGui"):WaitForChild("Inventory")
+local view = require(gui:WaitForChild("InventoryViewBase")).get(gui)
+
+-- Close
+view.Close.Activated:Connect(function()
+	-- On click in Lienzo UI:
+	--   hide("Inventory");
+	print("Close changed")
+end)
+
+=== default.project.json ===
+{}

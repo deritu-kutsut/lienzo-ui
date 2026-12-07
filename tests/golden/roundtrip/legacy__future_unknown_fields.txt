@@ -1,0 +1,2 @@
+elements: 1
+lost: elements[0].future_flag

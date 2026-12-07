@@ -1,0 +1,28 @@
+=== LienzoUI/BlacksmithShop/BlacksmithShop.rbxmx [large text 32848 bytes fnv64=82f191ba87eb8536] ===
+=== LienzoUI/BlacksmithShop/BlacksmithShopView.client.luau ===
+-- BlacksmithShopView: your code for the design Blacksmith shop.
+-- Lienzo UI wrote this file once and never overwrites it: edit it freely.
+-- Roblox Studio: paste it into a LocalScript in StarterPlayer > StarterPlayerScripts.
+-- Rojo: sync it into StarterPlayerScripts (the ScreenGui model goes in StarterGui).
+
+local Players = game:GetService("Players")
+
+local gui = Players.LocalPlayer:WaitForChild("PlayerGui"):WaitForChild("BlacksmithShop")
+local view = require(gui:WaitForChild("BlacksmithShopViewBase")).get(gui)
+
+-- Close
+view.Close.Activated:Connect(function()
+	-- On click in Lienzo UI:
+	--   hide("Inventory");
+	print("Close changed")
+end)
+
+-- Buy
+view.Buy.Activated:Connect(function()
+	-- On click in Lienzo UI:
+	--   hide("Inventory");
+	print("Buy changed")
+end)
+
+=== default.project.json ===
+{}

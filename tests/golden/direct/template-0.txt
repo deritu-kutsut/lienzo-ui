@@ -1,0 +1,4167 @@
+=== ugui.json(project) ===
+{
+  "canvas": {
+    "background": "#181630FF",
+    "className": "MainMenu",
+    "match": 0.5,
+    "name": "Main menu",
+    "pixelArt": false,
+    "referenceResolution": [
+      1920.0,
+      1080.0
+    ]
+  },
+  "elements": [
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "background",
+      "id": 1,
+      "image": {
+        "alpha": 1.0,
+        "color": "#2E206EFF",
+        "gradientTo": "#0C7896FF",
+        "preserveAspect": false,
+        "radius": 0.0,
+        "source": "",
+        "useGradient": true
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Background",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#1E1E28FF",
+        "width": 0.0
+      },
+      "parent": -1,
+      "raycastTarget": false,
+      "rect": {
+        "anchorMax": [
+          1.0,
+          1.0
+        ],
+        "anchorMin": [
+          0.0,
+          0.0
+        ],
+        "anchoredPosition": [
+          0.0,
+          0.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          0.0,
+          0.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        1920.0,
+        1080.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 1,
+        "bold": false,
+        "color": "#14141EFF",
+        "font": "",
+        "fontSize": 32.0,
+        "hasText": false,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": ""
+      },
+      "type": "Image",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "moon",
+      "id": 2,
+      "image": {
+        "alpha": 1.0,
+        "color": "#FFD678C8",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 0.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Moon",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#1E1E28FF",
+        "width": 0.0
+      },
+      "parent": -1,
+      "raycastTarget": false,
+      "rect": {
+        "anchorMax": [
+          1.0,
+          1.0
+        ],
+        "anchorMin": [
+          1.0,
+          1.0
+        ],
+        "anchoredPosition": [
+          -407.6,
+          -259.6
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          260.0,
+          260.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "ellipse",
+      "size": [
+        260.0,
+        260.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 1,
+        "bold": false,
+        "color": "#14141EFF",
+        "font": "",
+        "fontSize": 32.0,
+        "hasText": false,
+        "italic": false,
+        "padding": [
+          39.0,
+          39.0,
+          39.0
+        ],
+        "underline": false,
+        "value": ""
+      },
+      "type": "Image",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "header",
+      "id": 3,
+      "image": {
+        "alpha": 1.0,
+        "color": "#00000000",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 0.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Header",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#1E1E28FF",
+        "width": 0.0
+      },
+      "parent": -1,
+      "raycastTarget": false,
+      "rect": {
+        "anchorMax": [
+          0.5,
+          1.0
+        ],
+        "anchorMin": [
+          0.5,
+          1.0
+        ],
+        "anchoredPosition": [
+          0.0,
+          -224.6
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          1000.0,
+          190.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        1000.0,
+        190.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 1,
+        "bold": false,
+        "color": "#14141EFF",
+        "font": "",
+        "fontSize": 32.0,
+        "hasText": false,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": ""
+      },
+      "type": "Empty",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "title",
+      "id": 4,
+      "image": {
+        "alpha": 1.0,
+        "color": "#00000000",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 0.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Title",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#1E1E28FF",
+        "width": 0.0
+      },
+      "parent": 2,
+      "raycastTarget": false,
+      "rect": {
+        "anchorMax": [
+          1.0,
+          1.0
+        ],
+        "anchorMin": [
+          0.0,
+          1.0
+        ],
+        "anchoredPosition": [
+          0.0,
+          -60.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          0.0,
+          120.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        1000.0,
+        120.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 0,
+        "bold": true,
+        "color": "#FFFFFFFF",
+        "font": "",
+        "fontSize": 96.0,
+        "hasText": true,
+        "italic": false,
+        "padding": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "underline": false,
+        "value": "STAR ADVENTURE"
+      },
+      "type": "Text",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "subtitle",
+      "id": 5,
+      "image": {
+        "alpha": 1.0,
+        "color": "#00000000",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 0.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Subtitle",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#1E1E28FF",
+        "width": 0.0
+      },
+      "parent": 2,
+      "raycastTarget": false,
+      "rect": {
+        "anchorMax": [
+          0.5,
+          0.0
+        ],
+        "anchorMin": [
+          0.5,
+          0.0
+        ],
+        "anchoredPosition": [
+          0.0,
+          30.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          800.0,
+          50.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        800.0,
+        50.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 0,
+        "bold": false,
+        "color": "#BEE6FFFF",
+        "font": "",
+        "fontSize": 36.0,
+        "hasText": true,
+        "italic": false,
+        "padding": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "underline": false,
+        "value": "An interface demo"
+      },
+      "type": "Text",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "menu",
+      "id": 6,
+      "image": {
+        "alpha": 1.0,
+        "color": "#00000000",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 0.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 1,
+        "expandHeight": false,
+        "expandWidth": true,
+        "mode": 2,
+        "padding": [
+          20.0,
+          20.0,
+          10.0,
+          10.0
+        ],
+        "spacing": [
+          0.0,
+          22.0
+        ]
+      },
+      "mask": false,
+      "name": "Menu",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#1E1E28FF",
+        "width": 0.0
+      },
+      "parent": -1,
+      "raycastTarget": false,
+      "rect": {
+        "anchorMax": [
+          0.5,
+          0.5
+        ],
+        "anchorMin": [
+          0.5,
+          0.5
+        ],
+        "anchoredPosition": [
+          0.0,
+          -148.6
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          440.0,
+          470.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        440.0,
+        470.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 1,
+        "bold": false,
+        "color": "#14141EFF",
+        "font": "",
+        "fontSize": 32.0,
+        "hasText": false,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": ""
+      },
+      "type": "Empty",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "playButton",
+      "id": 7,
+      "image": {
+        "alpha": 1.0,
+        "color": "#E15F1EFF",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 44.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Play button",
+      "onClick": "set_text(\"Subtitle\", \"Loading level 1...!\");\nset_color(me, \"#46BE78\");\nmessage(\"Click on \" + me);",
+      "options": [],
+      "outline": {
+        "color": "#1E1E28FF",
+        "width": 0.0
+      },
+      "parent": 5,
+      "raycastTarget": true,
+      "rect": {
+        "anchorMax": [
+          0.5,
+          0.5
+        ],
+        "anchorMin": [
+          0.5,
+          0.5
+        ],
+        "anchoredPosition": [
+          0.0,
+          181.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          400.0,
+          88.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": true,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        400.0,
+        88.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 1,
+        "bold": true,
+        "color": "#FFFFFFFF",
+        "font": "",
+        "fontSize": 30.0,
+        "hasText": true,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": "Play"
+      },
+      "type": "Button",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "optionsButton",
+      "id": 8,
+      "image": {
+        "alpha": 1.0,
+        "color": "#7C5CFFFF",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 44.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Options button",
+      "onClick": "message(\"Open menu: Options\");",
+      "options": [],
+      "outline": {
+        "color": "#1E1E28FF",
+        "width": 0.0
+      },
+      "parent": 5,
+      "raycastTarget": true,
+      "rect": {
+        "anchorMax": [
+          0.5,
+          0.5
+        ],
+        "anchorMin": [
+          0.5,
+          0.5
+        ],
+        "anchoredPosition": [
+          0.0,
+          71.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          400.0,
+          88.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        400.0,
+        88.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 1,
+        "bold": true,
+        "color": "#FFFFFFFF",
+        "font": "",
+        "fontSize": 30.0,
+        "hasText": true,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": "Options"
+      },
+      "type": "Button",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "creditsButton",
+      "id": 9,
+      "image": {
+        "alpha": 1.0,
+        "color": "#7C5CFFFF",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 44.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Credits button",
+      "onClick": "message(\"Open menu: Credits\");",
+      "options": [],
+      "outline": {
+        "color": "#1E1E28FF",
+        "width": 0.0
+      },
+      "parent": 5,
+      "raycastTarget": true,
+      "rect": {
+        "anchorMax": [
+          0.5,
+          0.5
+        ],
+        "anchorMin": [
+          0.5,
+          0.5
+        ],
+        "anchoredPosition": [
+          0.0,
+          -39.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          400.0,
+          88.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        400.0,
+        88.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 1,
+        "bold": true,
+        "color": "#FFFFFFFF",
+        "font": "",
+        "fontSize": 30.0,
+        "hasText": true,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": "Credits"
+      },
+      "type": "Button",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "exitButton",
+      "id": 10,
+      "image": {
+        "alpha": 1.0,
+        "color": "#7C5CFFFF",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 44.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Exit button",
+      "onClick": "toggle(\"Moon\");\nmessage(\"The moon changed visibility\");",
+      "options": [],
+      "outline": {
+        "color": "#1E1E28FF",
+        "width": 0.0
+      },
+      "parent": 5,
+      "raycastTarget": true,
+      "rect": {
+        "anchorMax": [
+          0.5,
+          0.5
+        ],
+        "anchorMin": [
+          0.5,
+          0.5
+        ],
+        "anchoredPosition": [
+          0.0,
+          -149.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          400.0,
+          88.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        400.0,
+        88.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 1,
+        "bold": true,
+        "color": "#FFFFFFFF",
+        "font": "",
+        "fontSize": 30.0,
+        "hasText": true,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": "Exit"
+      },
+      "type": "Button",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "version",
+      "id": 11,
+      "image": {
+        "alpha": 1.0,
+        "color": "#00000000",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 0.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Version",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#1E1E28FF",
+        "width": 0.0
+      },
+      "parent": -1,
+      "raycastTarget": false,
+      "rect": {
+        "anchorMax": [
+          1.0,
+          0.0
+        ],
+        "anchorMin": [
+          1.0,
+          0.0
+        ],
+        "anchoredPosition": [
+          -40.0,
+          30.0
+        ],
+        "pivot": [
+          1.0,
+          0.0
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          220.0,
+          40.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        220.0,
+        40.0
+      ],
+      "text": {
+        "alignH": 2,
+        "alignV": 0,
+        "bold": false,
+        "color": "#C8C8E6C8",
+        "font": "",
+        "fontSize": 24.0,
+        "hasText": true,
+        "italic": false,
+        "padding": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "underline": false,
+        "value": "v1.0"
+      },
+      "type": "Text",
+      "value": 0.5
+    }
+  ],
+  "format": "editor-gui/ugui/2",
+  "unity": {
+    "generate": {
+      "imgui": false,
+      "prefab": true,
+      "uitk": true,
+      "viewScripts": true
+    }
+  }
+}
+=== ugui.json(standalone) ===
+{
+  "canvas": {
+    "background": "#181630FF",
+    "className": "MainMenu",
+    "match": 0.5,
+    "name": "Main menu",
+    "pixelArt": false,
+    "referenceResolution": [
+      1920.0,
+      1080.0
+    ]
+  },
+  "elements": [
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "background",
+      "id": 1,
+      "image": {
+        "alpha": 1.0,
+        "color": "#2E206EFF",
+        "gradientTo": "#0C7896FF",
+        "preserveAspect": false,
+        "radius": 0.0,
+        "source": "",
+        "useGradient": true
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Background",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#1E1E28FF",
+        "width": 0.0
+      },
+      "parent": -1,
+      "raycastTarget": false,
+      "rect": {
+        "anchorMax": [
+          1.0,
+          1.0
+        ],
+        "anchorMin": [
+          0.0,
+          0.0
+        ],
+        "anchoredPosition": [
+          0.0,
+          0.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          0.0,
+          0.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        1920.0,
+        1080.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 1,
+        "bold": false,
+        "color": "#14141EFF",
+        "font": "",
+        "fontSize": 32.0,
+        "hasText": false,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": ""
+      },
+      "type": "Image",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "moon",
+      "id": 2,
+      "image": {
+        "alpha": 1.0,
+        "color": "#FFD678C8",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 0.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Moon",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#1E1E28FF",
+        "width": 0.0
+      },
+      "parent": -1,
+      "raycastTarget": false,
+      "rect": {
+        "anchorMax": [
+          1.0,
+          1.0
+        ],
+        "anchorMin": [
+          1.0,
+          1.0
+        ],
+        "anchoredPosition": [
+          -407.6,
+          -259.6
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          260.0,
+          260.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "ellipse",
+      "size": [
+        260.0,
+        260.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 1,
+        "bold": false,
+        "color": "#14141EFF",
+        "font": "",
+        "fontSize": 32.0,
+        "hasText": false,
+        "italic": false,
+        "padding": [
+          39.0,
+          39.0,
+          39.0
+        ],
+        "underline": false,
+        "value": ""
+      },
+      "type": "Image",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "header",
+      "id": 3,
+      "image": {
+        "alpha": 1.0,
+        "color": "#00000000",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 0.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Header",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#1E1E28FF",
+        "width": 0.0
+      },
+      "parent": -1,
+      "raycastTarget": false,
+      "rect": {
+        "anchorMax": [
+          0.5,
+          1.0
+        ],
+        "anchorMin": [
+          0.5,
+          1.0
+        ],
+        "anchoredPosition": [
+          0.0,
+          -224.6
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          1000.0,
+          190.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        1000.0,
+        190.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 1,
+        "bold": false,
+        "color": "#14141EFF",
+        "font": "",
+        "fontSize": 32.0,
+        "hasText": false,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": ""
+      },
+      "type": "Empty",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "title",
+      "id": 4,
+      "image": {
+        "alpha": 1.0,
+        "color": "#00000000",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 0.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Title",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#1E1E28FF",
+        "width": 0.0
+      },
+      "parent": 2,
+      "raycastTarget": false,
+      "rect": {
+        "anchorMax": [
+          1.0,
+          1.0
+        ],
+        "anchorMin": [
+          0.0,
+          1.0
+        ],
+        "anchoredPosition": [
+          0.0,
+          -60.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          0.0,
+          120.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        1000.0,
+        120.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 0,
+        "bold": true,
+        "color": "#FFFFFFFF",
+        "font": "",
+        "fontSize": 96.0,
+        "hasText": true,
+        "italic": false,
+        "padding": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "underline": false,
+        "value": "STAR ADVENTURE"
+      },
+      "type": "Text",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "subtitle",
+      "id": 5,
+      "image": {
+        "alpha": 1.0,
+        "color": "#00000000",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 0.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Subtitle",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#1E1E28FF",
+        "width": 0.0
+      },
+      "parent": 2,
+      "raycastTarget": false,
+      "rect": {
+        "anchorMax": [
+          0.5,
+          0.0
+        ],
+        "anchorMin": [
+          0.5,
+          0.0
+        ],
+        "anchoredPosition": [
+          0.0,
+          30.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          800.0,
+          50.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        800.0,
+        50.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 0,
+        "bold": false,
+        "color": "#BEE6FFFF",
+        "font": "",
+        "fontSize": 36.0,
+        "hasText": true,
+        "italic": false,
+        "padding": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "underline": false,
+        "value": "An interface demo"
+      },
+      "type": "Text",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "menu",
+      "id": 6,
+      "image": {
+        "alpha": 1.0,
+        "color": "#00000000",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 0.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 1,
+        "expandHeight": false,
+        "expandWidth": true,
+        "mode": 2,
+        "padding": [
+          20.0,
+          20.0,
+          10.0,
+          10.0
+        ],
+        "spacing": [
+          0.0,
+          22.0
+        ]
+      },
+      "mask": false,
+      "name": "Menu",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#1E1E28FF",
+        "width": 0.0
+      },
+      "parent": -1,
+      "raycastTarget": false,
+      "rect": {
+        "anchorMax": [
+          0.5,
+          0.5
+        ],
+        "anchorMin": [
+          0.5,
+          0.5
+        ],
+        "anchoredPosition": [
+          0.0,
+          -148.6
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          440.0,
+          470.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        440.0,
+        470.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 1,
+        "bold": false,
+        "color": "#14141EFF",
+        "font": "",
+        "fontSize": 32.0,
+        "hasText": false,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": ""
+      },
+      "type": "Empty",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "playButton",
+      "id": 7,
+      "image": {
+        "alpha": 1.0,
+        "color": "#E15F1EFF",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 44.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Play button",
+      "onClick": "set_text(\"Subtitle\", \"Loading level 1...!\");\nset_color(me, \"#46BE78\");\nmessage(\"Click on \" + me);",
+      "options": [],
+      "outline": {
+        "color": "#1E1E28FF",
+        "width": 0.0
+      },
+      "parent": 5,
+      "raycastTarget": true,
+      "rect": {
+        "anchorMax": [
+          0.5,
+          0.5
+        ],
+        "anchorMin": [
+          0.5,
+          0.5
+        ],
+        "anchoredPosition": [
+          0.0,
+          181.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          400.0,
+          88.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": true,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        400.0,
+        88.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 1,
+        "bold": true,
+        "color": "#FFFFFFFF",
+        "font": "",
+        "fontSize": 30.0,
+        "hasText": true,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": "Play"
+      },
+      "type": "Button",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "optionsButton",
+      "id": 8,
+      "image": {
+        "alpha": 1.0,
+        "color": "#7C5CFFFF",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 44.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Options button",
+      "onClick": "message(\"Open menu: Options\");",
+      "options": [],
+      "outline": {
+        "color": "#1E1E28FF",
+        "width": 0.0
+      },
+      "parent": 5,
+      "raycastTarget": true,
+      "rect": {
+        "anchorMax": [
+          0.5,
+          0.5
+        ],
+        "anchorMin": [
+          0.5,
+          0.5
+        ],
+        "anchoredPosition": [
+          0.0,
+          71.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          400.0,
+          88.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        400.0,
+        88.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 1,
+        "bold": true,
+        "color": "#FFFFFFFF",
+        "font": "",
+        "fontSize": 30.0,
+        "hasText": true,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": "Options"
+      },
+      "type": "Button",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "creditsButton",
+      "id": 9,
+      "image": {
+        "alpha": 1.0,
+        "color": "#7C5CFFFF",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 44.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Credits button",
+      "onClick": "message(\"Open menu: Credits\");",
+      "options": [],
+      "outline": {
+        "color": "#1E1E28FF",
+        "width": 0.0
+      },
+      "parent": 5,
+      "raycastTarget": true,
+      "rect": {
+        "anchorMax": [
+          0.5,
+          0.5
+        ],
+        "anchorMin": [
+          0.5,
+          0.5
+        ],
+        "anchoredPosition": [
+          0.0,
+          -39.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          400.0,
+          88.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        400.0,
+        88.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 1,
+        "bold": true,
+        "color": "#FFFFFFFF",
+        "font": "",
+        "fontSize": 30.0,
+        "hasText": true,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": "Credits"
+      },
+      "type": "Button",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "exitButton",
+      "id": 10,
+      "image": {
+        "alpha": 1.0,
+        "color": "#7C5CFFFF",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 44.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Exit button",
+      "onClick": "toggle(\"Moon\");\nmessage(\"The moon changed visibility\");",
+      "options": [],
+      "outline": {
+        "color": "#1E1E28FF",
+        "width": 0.0
+      },
+      "parent": 5,
+      "raycastTarget": true,
+      "rect": {
+        "anchorMax": [
+          0.5,
+          0.5
+        ],
+        "anchorMin": [
+          0.5,
+          0.5
+        ],
+        "anchoredPosition": [
+          0.0,
+          -149.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          400.0,
+          88.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        400.0,
+        88.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 1,
+        "bold": true,
+        "color": "#FFFFFFFF",
+        "font": "",
+        "fontSize": 30.0,
+        "hasText": true,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": "Exit"
+      },
+      "type": "Button",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "version",
+      "id": 11,
+      "image": {
+        "alpha": 1.0,
+        "color": "#00000000",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 0.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Version",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#1E1E28FF",
+        "width": 0.0
+      },
+      "parent": -1,
+      "raycastTarget": false,
+      "rect": {
+        "anchorMax": [
+          1.0,
+          0.0
+        ],
+        "anchorMin": [
+          1.0,
+          0.0
+        ],
+        "anchoredPosition": [
+          -40.0,
+          30.0
+        ],
+        "pivot": [
+          1.0,
+          0.0
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          220.0,
+          40.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        220.0,
+        40.0
+      ],
+      "text": {
+        "alignH": 2,
+        "alignV": 0,
+        "bold": false,
+        "color": "#C8C8E6C8",
+        "font": "",
+        "fontSize": 24.0,
+        "hasText": true,
+        "italic": false,
+        "padding": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "underline": false,
+        "value": "v1.0"
+      },
+      "type": "Text",
+      "value": 0.5
+    }
+  ],
+  "format": "editor-gui/ugui/2",
+  "unity": {
+    "generate": {
+      "imgui": false,
+      "prefab": true,
+      "uitk": true,
+      "viewScripts": true
+    }
+  }
+}
+=== uitk.uxml ===
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <!-- Generated by Lienzo UI · Main menu · 1920x1080 -->
+    <!-- PanelSettings recomendado: Scale Mode = Scale With Screen Size, Reference Resolution = 1920 x 1080, Match = 0.5 -->
+    <Style src="MainMenu.uss" />
+    <ui:VisualElement name="MainMenu" class="eg-root" picking-mode="Ignore">
+        <ui:VisualElement name="Background" class="eg-1" picking-mode="Ignore" />
+        <ui:VisualElement name="Moon" class="eg-2" picking-mode="Ignore" />
+        <ui:VisualElement name="Header" class="eg-3" picking-mode="Ignore">
+            <ui:Label name="Title" class="eg-4" text="STAR ADVENTURE" enable-rich-text="false" picking-mode="Ignore" />
+            <ui:Label name="Subtitle" class="eg-5" text="An interface demo" enable-rich-text="false" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="Menu" class="eg-6" picking-mode="Ignore">
+            <ui:Button name="Play button" class="eg-7" text="Play" enable-rich-text="false" />
+            <ui:Button name="Options button" class="eg-8" text="Options" enable-rich-text="false" />
+            <ui:Button name="Credits button" class="eg-9" text="Credits" enable-rich-text="false" />
+            <ui:Button name="Exit button" class="eg-10" text="Exit" enable-rich-text="false" />
+        </ui:VisualElement>
+        <ui:Label name="Version" class="eg-11" text="v1.0" enable-rich-text="false" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>
+=== uitk.uss ===
+/* Generated by Lienzo UI · Main menu */
+.eg-root {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(24, 22, 48, 1);
+}
+
+/* Background (Image) */
+.eg-1 {
+    margin: 0;
+    padding: 0;
+    position: absolute;
+    left: 0%;
+    right: 0%;
+    margin-left: 0px;
+    margin-right: 0px;
+    top: 0%;
+    bottom: 0%;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    background-color: rgba(46, 32, 110, 1);
+    border-width: 0;
+    font-size: 32px;
+    color: rgba(20, 20, 30, 1);
+    -unity-font-style: normal;
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+
+/* Moon (Image) */
+.eg-2 {
+    margin: 0;
+    padding: 0;
+    position: absolute;
+    left: 100%;
+    margin-left: -537.6px;
+    width: 260px;
+    top: 0%;
+    margin-top: 129.6px;
+    height: 260px;
+    background-color: rgba(255, 214, 120, 0.78);
+    border-radius: 50%;
+    border-width: 0;
+    font-size: 32px;
+    color: rgba(20, 20, 30, 1);
+    -unity-font-style: normal;
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+
+/* Header (Empty) */
+.eg-3 {
+    margin: 0;
+    padding: 0;
+    position: absolute;
+    left: 50%;
+    margin-left: -500px;
+    width: 1000px;
+    top: 0%;
+    margin-top: 129.6px;
+    height: 190px;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+}
+
+/* Title (Text) */
+.eg-4 {
+    margin: 0;
+    padding: 0;
+    position: absolute;
+    left: 0%;
+    right: 0%;
+    margin-left: 0px;
+    margin-right: 0px;
+    top: 0%;
+    margin-top: 0px;
+    height: 120px;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    font-size: 96px;
+    color: rgba(255, 255, 255, 1);
+    -unity-font-style: bold;
+    -unity-text-align: upper-center;
+    white-space: normal;
+}
+
+/* Subtitle (Text) */
+.eg-5 {
+    margin: 0;
+    padding: 0;
+    position: absolute;
+    left: 50%;
+    margin-left: -400px;
+    width: 800px;
+    top: 100%;
+    margin-top: -55px;
+    height: 50px;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    font-size: 36px;
+    color: rgba(190, 230, 255, 1);
+    -unity-font-style: normal;
+    -unity-text-align: upper-center;
+    white-space: normal;
+}
+
+/* Menu (Empty) */
+.eg-6 {
+    margin: 0;
+    padding: 0;
+    position: absolute;
+    left: 50%;
+    margin-left: -220px;
+    width: 440px;
+    top: 50%;
+    margin-top: -86.4px;
+    height: 470px;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    padding-left: 20px;
+    padding-right: 20px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+/* Play button (Button) */
+.eg-7 {
+    margin: 0;
+    padding: 0;
+    position: relative;
+    height: 88px;
+    align-self: stretch;
+    background-color: rgba(225, 95, 30, 1);
+    border-radius: 44px;
+    border-width: 0;
+    font-size: 30px;
+    color: rgba(255, 255, 255, 1);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    white-space: normal;
+    padding-left: 16px;
+    padding-right: 16px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+
+/* Options button (Button) */
+.eg-8 {
+    margin: 0;
+    padding: 0;
+    position: relative;
+    height: 88px;
+    align-self: stretch;
+    margin-top: 22px;
+    background-color: rgba(124, 92, 255, 1);
+    border-radius: 44px;
+    border-width: 0;
+    font-size: 30px;
+    color: rgba(255, 255, 255, 1);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    white-space: normal;
+    padding-left: 16px;
+    padding-right: 16px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+
+/* Credits button (Button) */
+.eg-9 {
+    margin: 0;
+    padding: 0;
+    position: relative;
+    height: 88px;
+    align-self: stretch;
+    margin-top: 22px;
+    background-color: rgba(124, 92, 255, 1);
+    border-radius: 44px;
+    border-width: 0;
+    font-size: 30px;
+    color: rgba(255, 255, 255, 1);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    white-space: normal;
+    padding-left: 16px;
+    padding-right: 16px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+
+/* Exit button (Button) */
+.eg-10 {
+    margin: 0;
+    padding: 0;
+    position: relative;
+    height: 88px;
+    align-self: stretch;
+    margin-top: 22px;
+    background-color: rgba(124, 92, 255, 1);
+    border-radius: 44px;
+    border-width: 0;
+    font-size: 30px;
+    color: rgba(255, 255, 255, 1);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    white-space: normal;
+    padding-left: 16px;
+    padding-right: 16px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+
+/* Version (Text) */
+.eg-11 {
+    margin: 0;
+    padding: 0;
+    position: absolute;
+    left: 100%;
+    margin-left: -260px;
+    width: 220px;
+    top: 100%;
+    margin-top: -70px;
+    height: 40px;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    font-size: 24px;
+    color: rgba(200, 200, 230, 0.78);
+    -unity-font-style: normal;
+    -unity-text-align: upper-right;
+    white-space: normal;
+}
+
+=== imgui.script ===
+// Generated by Lienzo UI · “Main menu” — IMGUI interface (UnityEngine.GUI).
+// Add this component to any GameObject. It is drawn in OnGUI and adapts to the
+// screen like a CanvasScaler "Scale With Screen Size" (1920 x 1080, match 0.5).
+// It is overwritten on every export: for your logic, inherit from this class and
+// override the OnClick… methods or listen to the Clicked event.
+using System;
+using UnityEngine;
+
+public class MainMenuOnGUI : MonoBehaviour
+{
+    [Header("Canvas")]
+    public Vector2 referenceResolution = new Vector2(1920f, 1080f);
+    [Range(0f, 1f)] public float match = 0.5f;
+    public int depth = 0;
+    public bool drawBackground = true;
+    [Tooltip("Optional font for all texts")]
+    public Font font;
+
+    /// Invoked with the name of the pressed button.
+#pragma warning disable CS0067
+    public event Action<string> Clicked;
+#pragma warning restore CS0067
+
+    // ---- state and elements
+    public bool showBackground = true;
+    public bool showMoon = true;
+    public bool showHeader = true;
+    public bool showTitle = true;
+    public string textTitle = "STAR ADVENTURE";
+    public bool showSubtitle = true;
+    public string textSubtitle = "An interface demo";
+    public bool showMenu = true;
+    public bool showPlayButton = true;
+    public bool showOptionsButton = true;
+    public bool showCreditsButton = true;
+    public bool showExitButton = true;
+    public bool showVersion = true;
+    public string textVersion = "v1.0";
+
+    GUIStyle[] st;
+    GUIStyle tick;
+    Action overlay;
+
+    protected virtual void OnGUI()
+    {
+        GUI.depth = depth;
+        float s = Mathf.Pow(2f, Mathf.Lerp(Mathf.Log(Screen.width / referenceResolution.x, 2f), Mathf.Log(Screen.height / referenceResolution.y, 2f), match));
+        var baseMatrix = GUI.matrix;
+        var m0 = baseMatrix * Matrix4x4.Scale(new Vector3(s, s, 1f));
+        GUI.matrix = m0;
+        var root = new Rect(0f, 0f, Screen.width / s, Screen.height / s);
+        if (st == null) Styles();
+        overlay = null;
+        if (drawBackground) Box(root, new Color(0.09f, 0.09f, 0.19f, 1f), 0f);
+        // Background (Image)
+        if (showBackground)
+        {
+            var rBackground = Place(root, new Vector2(0f, 0f), new Vector2(1f, 1f), new Vector2(0.5f, 0.5f), new Vector2(0f, 0f), new Vector2(0f, 0f));
+            // editor gradient: IMGUI uses the first color
+            Box(rBackground, new Color(0.18f, 0.13f, 0.43f, 1f), 0f);
+        }
+        // Moon (Image)
+        if (showMoon)
+        {
+            var rMoon = Place(root, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 0.5f), new Vector2(-407.6f, -259.6f), new Vector2(260f, 260f));
+            Box(rMoon, new Color(1f, 0.84f, 0.47f, 0.78f), Mathf.Min(rMoon.width, rMoon.height) * 0.5f);
+        }
+        // Header (Empty)
+        if (showHeader)
+        {
+            var rHeader = Place(root, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0.5f, 0.5f), new Vector2(0f, -224.6f), new Vector2(1000f, 190f));
+            // Title (Text)
+            if (showTitle)
+            {
+                var rTitle = Place(rHeader, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 0.5f), new Vector2(0f, -60f), new Vector2(0f, 120f));
+                GUI.Label(rTitle, textTitle, st[0]);
+            }
+            // Subtitle (Text)
+            if (showSubtitle)
+            {
+                var rSubtitle = Place(rHeader, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0.5f), new Vector2(0f, 30f), new Vector2(800f, 50f));
+                GUI.Label(rSubtitle, textSubtitle, st[1]);
+            }
+        }
+        // Menu (Empty)
+        if (showMenu)
+        {
+            var rMenu = Place(root, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -148.6f), new Vector2(440f, 470f));
+            // Play button (Button)
+            if (showPlayButton)
+            {
+                var rPlayButton = Place(rMenu, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 181f), new Vector2(400f, 88f));
+                Box(new Rect(rPlayButton.x + 6f, rPlayButton.y + 6f, rPlayButton.width, rPlayButton.height), new Color(0f, 0f, 0f, 0.43f), 44f);
+                Box(rPlayButton, GUI.enabled && Hover(rPlayButton) ? Color.Lerp(new Color(0.88f, 0.37f, 0.12f, 1f), Color.white, 0.15f) : new Color(0.88f, 0.37f, 0.12f, 1f), 44f);
+                if (GUI.Button(rPlayButton, GUIContent.none, GUIStyle.none)) { Clicked?.Invoke("Play button"); OnClickPlayButton(); }
+                GUI.Label(Inset(rPlayButton, 16f, 16f, 12f), "Play", st[2]);
+            }
+            // Options button (Button)
+            if (showOptionsButton)
+            {
+                var rOptionsButton = Place(rMenu, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 71f), new Vector2(400f, 88f));
+                Box(rOptionsButton, GUI.enabled && Hover(rOptionsButton) ? Color.Lerp(new Color(0.49f, 0.36f, 1f, 1f), Color.white, 0.15f) : new Color(0.49f, 0.36f, 1f, 1f), 44f);
+                if (GUI.Button(rOptionsButton, GUIContent.none, GUIStyle.none)) { Clicked?.Invoke("Options button"); OnClickOptionsButton(); }
+                GUI.Label(Inset(rOptionsButton, 16f, 16f, 12f), "Options", st[3]);
+            }
+            // Credits button (Button)
+            if (showCreditsButton)
+            {
+                var rCreditsButton = Place(rMenu, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -39f), new Vector2(400f, 88f));
+                Box(rCreditsButton, GUI.enabled && Hover(rCreditsButton) ? Color.Lerp(new Color(0.49f, 0.36f, 1f, 1f), Color.white, 0.15f) : new Color(0.49f, 0.36f, 1f, 1f), 44f);
+                if (GUI.Button(rCreditsButton, GUIContent.none, GUIStyle.none)) { Clicked?.Invoke("Credits button"); OnClickCreditsButton(); }
+                GUI.Label(Inset(rCreditsButton, 16f, 16f, 12f), "Credits", st[4]);
+            }
+            // Exit button (Button)
+            if (showExitButton)
+            {
+                var rExitButton = Place(rMenu, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -149f), new Vector2(400f, 88f));
+                Box(rExitButton, GUI.enabled && Hover(rExitButton) ? Color.Lerp(new Color(0.49f, 0.36f, 1f, 1f), Color.white, 0.15f) : new Color(0.49f, 0.36f, 1f, 1f), 44f);
+                if (GUI.Button(rExitButton, GUIContent.none, GUIStyle.none)) { Clicked?.Invoke("Exit button"); OnClickExitButton(); }
+                GUI.Label(Inset(rExitButton, 16f, 16f, 12f), "Exit", st[5]);
+            }
+        }
+        // Version (Text)
+        if (showVersion)
+        {
+            var rVersion = Place(root, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(-40f, 30f), new Vector2(220f, 40f));
+            GUI.Label(rVersion, textVersion, st[6]);
+        }
+
+        if (overlay != null) overlay();
+        GUI.matrix = baseMatrix;
+    }
+
+    /// Click on “Play button”.
+    protected virtual void OnClickPlayButton()
+    {
+        // Editor “on click” code (translate it to C#):
+        // set_text("Subtitle", "Loading level 1...!");
+        // set_color(me, "#46BE78");
+        // message("Click on " + me);
+    }
+
+    /// Click on “Options button”.
+    protected virtual void OnClickOptionsButton()
+    {
+        // Editor “on click” code (translate it to C#):
+        // message("Open menu: Options");
+    }
+
+    /// Click on “Credits button”.
+    protected virtual void OnClickCreditsButton()
+    {
+        // Editor “on click” code (translate it to C#):
+        // message("Open menu: Credits");
+    }
+
+    /// Click on “Exit button”.
+    protected virtual void OnClickExitButton()
+    {
+        // Editor “on click” code (translate it to C#):
+        // toggle("Moon");
+        // message("The moon changed visibility");
+    }
+
+    // ---- utilidades
+    void Styles()
+    {
+        st = new GUIStyle[7];
+        st[0] = Txt(96, FontStyle.Bold, TextAnchor.UpperCenter, new Color(1f, 1f, 1f, 1f));
+        st[1] = Txt(36, FontStyle.Normal, TextAnchor.UpperCenter, new Color(0.75f, 0.9f, 1f, 1f));
+        st[2] = Txt(30, FontStyle.Bold, TextAnchor.MiddleCenter, new Color(1f, 1f, 1f, 1f));
+        st[3] = Txt(30, FontStyle.Bold, TextAnchor.MiddleCenter, new Color(1f, 1f, 1f, 1f));
+        st[4] = Txt(30, FontStyle.Bold, TextAnchor.MiddleCenter, new Color(1f, 1f, 1f, 1f));
+        st[5] = Txt(30, FontStyle.Bold, TextAnchor.MiddleCenter, new Color(1f, 1f, 1f, 1f));
+        st[6] = Txt(24, FontStyle.Normal, TextAnchor.UpperRight, new Color(0.78f, 0.78f, 0.9f, 0.78f));
+        tick = Txt(20, FontStyle.Bold, TextAnchor.MiddleCenter, Color.white);
+    }
+
+    GUIStyle Txt(int size, FontStyle fs, TextAnchor a, Color c)
+    {
+        var s = new GUIStyle(GUI.skin.label) { fontSize = size, fontStyle = fs, alignment = a, wordWrap = true, richText = false, clipping = TextClipping.Overflow, padding = new RectOffset(0, 0, 0, 0), margin = new RectOffset(0, 0, 0, 0) };
+        if (font != null) s.font = font;
+        s.normal.textColor = s.hover.textColor = s.active.textColor = s.focused.textColor = c;
+        return s;
+    }
+
+    GUIStyle Field(int size, TextAnchor a, Color c)
+    {
+        var s = new GUIStyle(GUI.skin.textField) { fontSize = size, alignment = a, wordWrap = false, richText = false, padding = new RectOffset(0, 0, 0, 0), margin = new RectOffset(0, 0, 0, 0) };
+        if (font != null) s.font = font;
+        s.normal.background = s.hover.background = s.focused.background = s.active.background = null;
+        s.normal.textColor = s.hover.textColor = s.focused.textColor = s.active.textColor = c;
+        return s;
+    }
+
+    /// Rectangle of a RectTransform (anchors, pivot, anchoredPosition, sizeDelta) inside `p` (y grows downward).
+    protected static Rect Place(Rect p, Vector2 aMin, Vector2 aMax, Vector2 pivot, Vector2 pos, Vector2 size)
+    {
+        float x0 = aMin.x * p.width, x1 = aMax.x * p.width;
+        float y0 = aMin.y * p.height, y1 = aMax.y * p.height;
+        float w = size.x + (x1 - x0), h = size.y + (y1 - y0);
+        float px = x0 + pivot.x * (x1 - x0) + pos.x;
+        float py = y0 + pivot.y * (y1 - y0) + pos.y;
+        float left = px - pivot.x * w, top = py + (1f - pivot.y) * h;
+        return new Rect(p.x + left, p.y + p.height - top, w, h);
+    }
+
+    protected static Matrix4x4 Rot(Rect r, Vector2 pivot, float degrees)
+    {
+        var p = new Vector3(r.x + r.width * pivot.x, r.y + r.height * (1f - pivot.y), 0f);
+        return Matrix4x4.TRS(p, Quaternion.Euler(0f, 0f, degrees), Vector3.one) * Matrix4x4.TRS(-p, Quaternion.identity, Vector3.one);
+    }
+
+    protected static Rect Inset(Rect r, float left, float right, float vertical) =>
+        new Rect(r.x + left, r.y + vertical, Mathf.Max(0f, r.width - left - right), Mathf.Max(0f, r.height - 2f * vertical));
+
+    protected static bool Hover(Rect r) => r.Contains(Event.current.mousePosition);
+
+    protected static void Box(Rect r, Color c, float radius)
+    {
+        if (c.a > 0f) GUI.DrawTexture(r, Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0f, c, 0f, radius);
+    }
+
+    protected static void Border(Rect r, Color c, float width, float radius)
+    {
+        if (width > 0f && c.a > 0f) GUI.DrawTexture(r, Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0f, c, width, radius);
+    }
+}
+=== view.base_script ===
+// Generated by Lienzo UI · “Main menu”. Overwritten on every export: write your code in MainMenuView.cs.
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+/// References to the elements of the prefab “Main menu” and its events.
+/// The Lienzo importer assigns these fields as serialized references when it builds the prefab, so renaming an
+/// element in Lienzo or in Unity does not break the code. `Bind()` only fills the ones that are still empty
+/// (prefabs generated by older versions) by looking the elements up by their path.
+public abstract class MainMenuViewBase : MonoBehaviour
+{
+    public Image background; // Background
+    public Image moon; // Moon
+    public RectTransform header; // Header
+    public TextMeshProUGUI title; // Title
+    public TextMeshProUGUI subtitle; // Subtitle
+    public RectTransform menu; // Menu
+    public Button playButton; // Play button
+    public Button optionsButton; // Options button
+    public Button creditsButton; // Credits button
+    public Button exitButton; // Exit button
+    public TextMeshProUGUI version; // Version
+
+    protected virtual void Awake() => Bind();
+
+    /// Fills the empty references by path (fallback for old prefabs).
+    [ContextMenu("Bind elements")]
+    public void Bind()
+    {
+        if (!background) background = Find<Image>("Background");
+        if (!moon) moon = Find<Image>("Moon");
+        if (!header) header = Find<RectTransform>("Header");
+        if (!title) title = Find<TextMeshProUGUI>("Header/Title");
+        if (!subtitle) subtitle = Find<TextMeshProUGUI>("Header/Subtitle");
+        if (!menu) menu = Find<RectTransform>("Menu");
+        if (!playButton) playButton = Find<Button>("Menu/Play button");
+        if (!optionsButton) optionsButton = Find<Button>("Menu/Options button");
+        if (!creditsButton) creditsButton = Find<Button>("Menu/Credits button");
+        if (!exitButton) exitButton = Find<Button>("Menu/Exit button");
+        if (!version) version = Find<TextMeshProUGUI>("Version");
+    }
+
+    protected virtual void OnEnable()
+    {
+        if (playButton) playButton.onClick.AddListener(OnPlayButtonClick);
+        if (optionsButton) optionsButton.onClick.AddListener(OnOptionsButtonClick);
+        if (creditsButton) creditsButton.onClick.AddListener(OnCreditsButtonClick);
+        if (exitButton) exitButton.onClick.AddListener(OnExitButtonClick);
+    }
+
+    protected virtual void OnDisable()
+    {
+        if (playButton) playButton.onClick.RemoveListener(OnPlayButtonClick);
+        if (optionsButton) optionsButton.onClick.RemoveListener(OnOptionsButtonClick);
+        if (creditsButton) creditsButton.onClick.RemoveListener(OnCreditsButtonClick);
+        if (exitButton) exitButton.onClick.RemoveListener(OnExitButtonClick);
+    }
+
+    protected virtual void OnPlayButtonClick()
+    {
+        // Editor “on click” code (translate it to C#):
+        // set_text("Subtitle", "Loading level 1...!");
+        // set_color(me, "#46BE78");
+        // message("Click on " + me);
+    }
+
+    protected virtual void OnOptionsButtonClick()
+    {
+        // Editor “on click” code (translate it to C#):
+        // message("Open menu: Options");
+    }
+
+    protected virtual void OnCreditsButtonClick()
+    {
+        // Editor “on click” code (translate it to C#):
+        // message("Open menu: Credits");
+    }
+
+    protected virtual void OnExitButtonClick()
+    {
+        // Editor “on click” code (translate it to C#):
+        // toggle("Moon");
+        // message("The moon changed visibility");
+    }
+
+    protected T Find<T>(string path) where T : Component
+    {
+        var t = transform.Find(path);
+        if (t == null) { global::UnityEngine.Debug.LogWarning("[MainMenu] Not found: " + path, this); return null; }
+        return t.GetComponent<T>();
+    }
+}
+=== godot.tscn ===
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://lienzo_ui/MainMenu/MainMenuView.gd" id="1_script"]
+[ext_resource type="Shader" path="res://lienzo_ui/shaders/lienzo_shape.gdshader" id="2_shader"]
+
+[sub_resource type="Gradient" id="Gradient_1"]
+colors = PackedColorArray(0.1804, 0.1255, 0.4314, 1, 0.0471, 0.4706, 0.5882, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2"]
+gradient = SubResource("Gradient_1")
+width = 64
+height = 64
+fill_to = Vector2(1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3"]
+shader = ExtResource("2_shader")
+shader_parameter/ellipse = true
+
+[sub_resource type="FontVariation" id="FontVariation_4"]
+variation_embolden = 0.6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5"]
+content_margin_left = 16
+content_margin_top = 12
+content_margin_right = 16
+content_margin_bottom = 12
+bg_color = Color(0.8824, 0.3725, 0.1176, 1)
+corner_radius_top_left = 44
+corner_radius_top_right = 44
+corner_radius_bottom_right = 44
+corner_radius_bottom_left = 44
+corner_detail = 16
+shadow_color = Color(0, 0, 0, 0.4314)
+shadow_size = 1
+shadow_offset = Vector2(6, 6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6"]
+content_margin_left = 16
+content_margin_top = 12
+content_margin_right = 16
+content_margin_bottom = 12
+bg_color = Color(0.8471, 0.3569, 0.1137, 1)
+corner_radius_top_left = 44
+corner_radius_top_right = 44
+corner_radius_bottom_right = 44
+corner_radius_bottom_left = 44
+corner_detail = 16
+shadow_color = Color(0, 0, 0, 0.4314)
+shadow_size = 1
+shadow_offset = Vector2(6, 6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7"]
+content_margin_left = 16
+content_margin_top = 12
+content_margin_right = 16
+content_margin_bottom = 12
+bg_color = Color(0.6902, 0.2902, 0.0902, 1)
+corner_radius_top_left = 44
+corner_radius_top_right = 44
+corner_radius_bottom_right = 44
+corner_radius_bottom_left = 44
+corner_detail = 16
+shadow_color = Color(0, 0, 0, 0.4314)
+shadow_size = 1
+shadow_offset = Vector2(6, 6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8"]
+content_margin_left = 16
+content_margin_top = 12
+content_margin_right = 16
+content_margin_bottom = 12
+bg_color = Color(0.6902, 0.2902, 0.0902, 0.502)
+corner_radius_top_left = 44
+corner_radius_top_right = 44
+corner_radius_bottom_right = 44
+corner_radius_bottom_left = 44
+corner_detail = 16
+shadow_color = Color(0, 0, 0, 0.4314)
+shadow_size = 1
+shadow_offset = Vector2(6, 6)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_9"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_10"]
+content_margin_left = 16
+content_margin_top = 12
+content_margin_right = 16
+content_margin_bottom = 12
+bg_color = Color(0.4863, 0.3608, 1, 1)
+corner_radius_top_left = 44
+corner_radius_top_right = 44
+corner_radius_bottom_right = 44
+corner_radius_bottom_left = 44
+corner_detail = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_11"]
+content_margin_left = 16
+content_margin_top = 12
+content_margin_right = 16
+content_margin_bottom = 12
+bg_color = Color(0.4667, 0.3451, 0.9608, 1)
+corner_radius_top_left = 44
+corner_radius_top_right = 44
+corner_radius_bottom_right = 44
+corner_radius_bottom_left = 44
+corner_detail = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_12"]
+content_margin_left = 16
+content_margin_top = 12
+content_margin_right = 16
+content_margin_bottom = 12
+bg_color = Color(0.3804, 0.2824, 0.7804, 1)
+corner_radius_top_left = 44
+corner_radius_top_right = 44
+corner_radius_bottom_right = 44
+corner_radius_bottom_left = 44
+corner_detail = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_13"]
+content_margin_left = 16
+content_margin_top = 12
+content_margin_right = 16
+content_margin_bottom = 12
+bg_color = Color(0.3804, 0.2824, 0.7804, 0.502)
+corner_radius_top_left = 44
+corner_radius_top_right = 44
+corner_radius_bottom_right = 44
+corner_radius_bottom_left = 44
+corner_detail = 16
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_script")
+metadata/lienzo_design_size = Vector2(1920, 1080)
+metadata/lienzo_canvas_match = 0.5
+
+[node name="__canvas_background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0941, 0.0863, 0.1882, 1)
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_2")
+expand_mode = 1
+stretch_mode = 0
+metadata/lienzo_id = 1
+
+[node name="Moon" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -537.6
+offset_top = 129.6
+offset_right = -277.6
+offset_bottom = 389.6
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0.8392, 0.4706, 0.7843)
+material = SubResource("ShaderMaterial_3")
+metadata/lienzo_id = 2
+
+[node name="Header" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0
+anchor_right = 0.5
+anchor_bottom = 0
+offset_left = -500
+offset_top = 129.6
+offset_right = 500
+offset_bottom = 319.6
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+metadata/lienzo_id = 3
+
+[node name="Title" type="Label" parent="Header"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 120
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "STAR ADVENTURE"
+theme_override_fonts/font = SubResource("FontVariation_4")
+theme_override_font_sizes/font_size = 96
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 0
+autowrap_mode = 3
+metadata/lienzo_id = 4
+
+[node name="Subtitle" type="Label" parent="Header"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1
+anchor_right = 0.5
+anchor_bottom = 1
+offset_left = -400
+offset_top = -55
+offset_right = 400
+offset_bottom = -5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "An interface demo"
+theme_override_font_sizes/font_size = 36
+theme_override_colors/font_color = Color(0.7451, 0.902, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 0
+autowrap_mode = 3
+metadata/lienzo_id = 5
+
+[node name="Menu" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220
+offset_top = -86.4
+offset_right = 220
+offset_bottom = 383.6
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+metadata/lienzo_id = 6
+
+[node name="__layout" type="VBoxContainer" parent="Menu"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 20
+offset_top = 10
+offset_right = -20
+offset_bottom = -10
+mouse_filter = 2
+theme_override_constants/separation = 22
+alignment = 0
+
+[node name="Play button" type="Button" parent="Menu/__layout"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 88)
+mouse_filter = 0
+text = "Play"
+theme_override_styles/normal = SubResource("StyleBoxFlat_5")
+theme_override_styles/hover = SubResource("StyleBoxFlat_6")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_7")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_7")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_8")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_9")
+theme_override_fonts/font = SubResource("FontVariation_4")
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 1)
+alignment = 1
+autowrap_mode = 3
+metadata/lienzo_id = 7
+
+[node name="Options button" type="Button" parent="Menu/__layout"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 88)
+mouse_filter = 0
+text = "Options"
+theme_override_styles/normal = SubResource("StyleBoxFlat_10")
+theme_override_styles/hover = SubResource("StyleBoxFlat_11")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_12")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_12")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_13")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_9")
+theme_override_fonts/font = SubResource("FontVariation_4")
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 1)
+alignment = 1
+autowrap_mode = 3
+metadata/lienzo_id = 8
+
+[node name="Credits button" type="Button" parent="Menu/__layout"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 88)
+mouse_filter = 0
+text = "Credits"
+theme_override_styles/normal = SubResource("StyleBoxFlat_10")
+theme_override_styles/hover = SubResource("StyleBoxFlat_11")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_12")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_12")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_13")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_9")
+theme_override_fonts/font = SubResource("FontVariation_4")
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 1)
+alignment = 1
+autowrap_mode = 3
+metadata/lienzo_id = 9
+
+[node name="Exit button" type="Button" parent="Menu/__layout"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 88)
+mouse_filter = 0
+text = "Exit"
+theme_override_styles/normal = SubResource("StyleBoxFlat_10")
+theme_override_styles/hover = SubResource("StyleBoxFlat_11")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_12")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_12")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_13")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_9")
+theme_override_fonts/font = SubResource("FontVariation_4")
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 1)
+alignment = 1
+autowrap_mode = 3
+metadata/lienzo_id = 10
+
+[node name="Version" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = -260
+offset_top = -70
+offset_right = -40
+offset_bottom = -30
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+text = "v1.0"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.7843, 0.7843, 0.902, 0.7843)
+horizontal_alignment = 2
+vertical_alignment = 0
+autowrap_mode = 3
+metadata/lienzo_id = 11
+=== roblox.rbxmx ===
+<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">
+	<Item class="ScreenGui" referent="RBX00000001">
+		<Properties>
+			<string name="Name">MainMenu</string>
+			<bool name="ResetOnSpawn">false</bool>
+			<token name="ZIndexBehavior">1</token>
+			<token name="ScreenInsets">0</token>
+			<int name="DisplayOrder">0</int>
+		</Properties>
+		<Item class="Frame" referent="RBX00000002">
+			<Properties>
+				<string name="Name">Canvas</string>
+				<Color3 name="BackgroundColor3"><R>0.0941</R><G>0.0863</G><B>0.1882</B></Color3>
+				<float name="BackgroundTransparency">0</float>
+				<int name="BorderSizePixel">0</int>
+				<Vector2 name="AnchorPoint"><X>0.5</X><Y>0.5</Y></Vector2>
+				<UDim2 name="Position"><XS>0.5</XS><XO>0</XO><YS>0.5</YS><YO>0</YO></UDim2>
+				<UDim2 name="Size"><XS>0</XS><XO>1920</XO><YS>0</YS><YO>1080</YO></UDim2>
+				<bool name="Active">false</bool>
+			</Properties>
+			<Item class="UIScale" referent="RBX00000003">
+				<Properties>
+					<string name="Name">UIScale</string>
+					<float name="Scale">1</float>
+				</Properties>
+			</Item>
+			<Item class="ImageLabel" referent="RBX00000004">
+				<Properties>
+					<string name="Name">Background</string>
+					<int name="BorderSizePixel">0</int>
+					<Color3 name="BackgroundColor3"><R>1</R><G>1</G><B>1</B></Color3>
+					<float name="BackgroundTransparency">0</float>
+					<Content name="Image"><null></null></Content>
+					<UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2>
+					<Vector2 name="AnchorPoint"><X>0.5</X><Y>0.5</Y></Vector2>
+					<UDim2 name="Position"><XS>0.5</XS><XO>0</XO><YS>0.5</YS><YO>0</YO></UDim2>
+					<int name="ZIndex">2</int>
+					<int name="LayoutOrder">1</int>
+				</Properties>
+				<Item class="UIGradient" referent="RBX00000005">
+					<Properties>
+						<string name="Name">__gradient</string>
+						<ColorSequence name="Color">0 0.1804 0.1255 0.4314 0 1 0.0471 0.4706 0.5882 0 </ColorSequence>
+						<NumberSequence name="Transparency">0 0 0 1 0 0 </NumberSequence>
+						<float name="Rotation">45</float>
+					</Properties>
+				</Item>
+			</Item>
+			<Item class="Frame" referent="RBX00000006">
+				<Properties>
+					<string name="Name">Moon</string>
+					<Color3 name="BackgroundColor3"><R>1</R><G>0.8392</G><B>0.4706</B></Color3>
+					<float name="BackgroundTransparency">0.2157</float>
+					<int name="BorderSizePixel">0</int>
+					<UDim2 name="Size"><XS>0</XS><XO>260</XO><YS>0</YS><YO>260</YO></UDim2>
+					<Vector2 name="AnchorPoint"><X>0.5</X><Y>0.5</Y></Vector2>
+					<UDim2 name="Position"><XS>1</XS><XO>-408</XO><YS>0</YS><YO>260</YO></UDim2>
+					<int name="ZIndex">4</int>
+					<int name="LayoutOrder">2</int>
+				</Properties>
+				<Item class="UICorner" referent="RBX00000007">
+					<Properties>
+						<string name="Name">__corner</string>
+						<UDim name="CornerRadius"><S>0.5</S><O>0</O></UDim>
+					</Properties>
+				</Item>
+			</Item>
+			<Item class="Frame" referent="RBX00000008">
+				<Properties>
+					<string name="Name">Header</string>
+					<float name="BackgroundTransparency">1</float>
+					<int name="BorderSizePixel">0</int>
+					<UDim2 name="Size"><XS>0</XS><XO>1000</XO><YS>0</YS><YO>190</YO></UDim2>
+					<Vector2 name="AnchorPoint"><X>0.5</X><Y>0.5</Y></Vector2>
+					<UDim2 name="Position"><XS>0.5</XS><XO>0</XO><YS>0</YS><YO>225</YO></UDim2>
+					<int name="ZIndex">6</int>
+					<int name="LayoutOrder">3</int>
+				</Properties>
+				<Item class="TextLabel" referent="RBX00000009">
+					<Properties>
+						<string name="Name">Title</string>
+						<float name="BackgroundTransparency">1</float>
+						<int name="BorderSizePixel">0</int>
+						<string name="Text">STAR ADVENTURE</string>
+						<Font name="FontFace"><Family><url>rbxasset://fonts/families/BuilderSans.json</url></Family><Weight>700</Weight><Style>Normal</Style></Font>
+						<float name="TextSize">96</float>
+						<Color3 name="TextColor3"><R>1</R><G>1</G><B>1</B></Color3>
+						<float name="TextTransparency">0</float>
+						<bool name="TextWrapped">true</bool>
+						<token name="TextXAlignment">2</token>
+						<token name="TextYAlignment">1</token>
+						<UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>0</YS><YO>120</YO></UDim2>
+						<Vector2 name="AnchorPoint"><X>0.5</X><Y>0.5</Y></Vector2>
+						<UDim2 name="Position"><XS>0.5</XS><XO>0</XO><YS>0</YS><YO>60</YO></UDim2>
+						<int name="ZIndex">2</int>
+						<int name="LayoutOrder">1</int>
+					</Properties>
+				</Item>
+				<Item class="TextLabel" referent="RBX0000000A">
+					<Properties>
+						<string name="Name">Subtitle</string>
+						<float name="BackgroundTransparency">1</float>
+						<int name="BorderSizePixel">0</int>
+						<string name="Text">An interface demo</string>
+						<Font name="FontFace"><Family><url>rbxasset://fonts/families/BuilderSans.json</url></Family><Weight>400</Weight><Style>Normal</Style></Font>
+						<float name="TextSize">36</float>
+						<Color3 name="TextColor3"><R>0.7451</R><G>0.902</G><B>1</B></Color3>
+						<float name="TextTransparency">0</float>
+						<bool name="TextWrapped">true</bool>
+						<token name="TextXAlignment">2</token>
+						<token name="TextYAlignment">1</token>
+						<UDim2 name="Size"><XS>0</XS><XO>800</XO><YS>0</YS><YO>50</YO></UDim2>
+						<Vector2 name="AnchorPoint"><X>0.5</X><Y>0.5</Y></Vector2>
+						<UDim2 name="Position"><XS>0.5</XS><XO>0</XO><YS>1</YS><YO>-30</YO></UDim2>
+						<int name="ZIndex">4</int>
+						<int name="LayoutOrder">2</int>
+					</Properties>
+				</Item>
+			</Item>
+			<Item class="Frame" referent="RBX0000000B">
+				<Properties>
+					<string name="Name">Menu</string>
+					<float name="BackgroundTransparency">1</float>
+					<int name="BorderSizePixel">0</int>
+					<UDim2 name="Size"><XS>0</XS><XO>440</XO><YS>0</YS><YO>470</YO></UDim2>
+					<Vector2 name="AnchorPoint"><X>0.5</X><Y>0.5</Y></Vector2>
+					<UDim2 name="Position"><XS>0.5</XS><XO>0</XO><YS>0.5</YS><YO>149</YO></UDim2>
+					<int name="ZIndex">8</int>
+					<int name="LayoutOrder">4</int>
+				</Properties>
+				<Item class="Frame" referent="RBX0000000C">
+					<Properties>
+						<string name="Name">__layout</string>
+						<float name="BackgroundTransparency">1</float>
+						<int name="BorderSizePixel">0</int>
+						<UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2>
+						<int name="ZIndex">1</int>
+					</Properties>
+					<Item class="UIListLayout" referent="RBX0000000D">
+						<Properties>
+							<string name="Name">__list</string>
+							<token name="FillDirection">1</token>
+							<UDim name="Padding"><S>0</S><O>22</O></UDim>
+							<token name="SortOrder">2</token>
+							<token name="HorizontalAlignment">0</token>
+							<token name="VerticalAlignment">1</token>
+						</Properties>
+					</Item>
+					<Item class="UIPadding" referent="RBX0000000E">
+						<Properties>
+							<string name="Name">__padding</string>
+							<UDim name="PaddingLeft"><S>0</S><O>20</O></UDim>
+							<UDim name="PaddingRight"><S>0</S><O>20</O></UDim>
+							<UDim name="PaddingTop"><S>0</S><O>10</O></UDim>
+							<UDim name="PaddingBottom"><S>0</S><O>10</O></UDim>
+						</Properties>
+					</Item>
+					<Item class="TextButton" referent="RBX0000000F">
+						<Properties>
+							<string name="Name">Play button</string>
+							<Color3 name="BackgroundColor3"><R>0.8824</R><G>0.3725</G><B>0.1176</B></Color3>
+							<float name="BackgroundTransparency">0</float>
+							<int name="BorderSizePixel">0</int>
+							<string name="Text"></string>
+							<bool name="AutoButtonColor">true</bool>
+							<UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>0</YS><YO>88</YO></UDim2>
+							<int name="ZIndex">2</int>
+							<int name="LayoutOrder">1</int>
+						</Properties>
+						<Item class="UICorner" referent="RBX00000010">
+							<Properties>
+								<string name="Name">__corner</string>
+								<UDim name="CornerRadius"><S>0</S><O>44</O></UDim>
+							</Properties>
+						</Item>
+						<Item class="TextLabel" referent="RBX00000011">
+							<Properties>
+								<string name="Name">__text</string>
+								<float name="BackgroundTransparency">1</float>
+								<int name="BorderSizePixel">0</int>
+								<UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2>
+								<int name="ZIndex">1</int>
+								<bool name="Active">false</bool>
+								<string name="Text">Play</string>
+								<Font name="FontFace"><Family><url>rbxasset://fonts/families/BuilderSans.json</url></Family><Weight>700</Weight><Style>Normal</Style></Font>
+								<float name="TextSize">30</float>
+								<Color3 name="TextColor3"><R>1</R><G>1</G><B>1</B></Color3>
+								<float name="TextTransparency">0</float>
+								<bool name="TextWrapped">true</bool>
+								<token name="TextXAlignment">2</token>
+								<token name="TextYAlignment">1</token>
+							</Properties>
+							<Item class="UIPadding" referent="RBX00000012">
+								<Properties>
+									<string name="Name">__padding</string>
+									<UDim name="PaddingLeft"><S>0</S><O>16</O></UDim>
+									<UDim name="PaddingRight"><S>0</S><O>16</O></UDim>
+									<UDim name="PaddingTop"><S>0</S><O>12</O></UDim>
+									<UDim name="PaddingBottom"><S>0</S><O>12</O></UDim>
+								</Properties>
+							</Item>
+						</Item>
+					</Item>
+					<Item class="TextButton" referent="RBX00000013">
+						<Properties>
+							<string name="Name">Options button</string>
+							<Color3 name="BackgroundColor3"><R>0.4863</R><G>0.3608</G><B>1</B></Color3>
+							<float name="BackgroundTransparency">0</float>
+							<int name="BorderSizePixel">0</int>
+							<string name="Text"></string>
+							<bool name="AutoButtonColor">true</bool>
+							<UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>0</YS><YO>88</YO></UDim2>
+							<int name="ZIndex">4</int>
+							<int name="LayoutOrder">2</int>
+						</Properties>
+						<Item class="UICorner" referent="RBX00000014">
+							<Properties>
+								<string name="Name">__corner</string>
+								<UDim name="CornerRadius"><S>0</S><O>44</O></UDim>
+							</Properties>
+						</Item>
+						<Item class="TextLabel" referent="RBX00000015">
+							<Properties>
+								<string name="Name">__text</string>
+								<float name="BackgroundTransparency">1</float>
+								<int name="BorderSizePixel">0</int>
+								<UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2>
+								<int name="ZIndex">1</int>
+								<bool name="Active">false</bool>
+								<string name="Text">Options</string>
+								<Font name="FontFace"><Family><url>rbxasset://fonts/families/BuilderSans.json</url></Family><Weight>700</Weight><Style>Normal</Style></Font>
+								<float name="TextSize">30</float>
+								<Color3 name="TextColor3"><R>1</R><G>1</G><B>1</B></Color3>
+								<float name="TextTransparency">0</float>
+								<bool name="TextWrapped">true</bool>
+								<token name="TextXAlignment">2</token>
+								<token name="TextYAlignment">1</token>
+							</Properties>
+							<Item class="UIPadding" referent="RBX00000016">
+								<Properties>
+									<string name="Name">__padding</string>
+									<UDim name="PaddingLeft"><S>0</S><O>16</O></UDim>
+									<UDim name="PaddingRight"><S>0</S><O>16</O></UDim>
+									<UDim name="PaddingTop"><S>0</S><O>12</O></UDim>
+									<UDim name="PaddingBottom"><S>0</S><O>12</O></UDim>
+								</Properties>
+							</Item>
+						</Item>
+					</Item>
+					<Item class="TextButton" referent="RBX00000017">
+						<Properties>
+							<string name="Name">Credits button</string>
+							<Color3 name="BackgroundColor3"><R>0.4863</R><G>0.3608</G><B>1</B></Color3>
+							<float name="BackgroundTransparency">0</float>
+							<int name="BorderSizePixel">0</int>
+							<string name="Text"></string>
+							<bool name="AutoButtonColor">true</bool>
+							<UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>0</YS><YO>88</YO></UDim2>
+							<int name="ZIndex">6</int>
+							<int name="LayoutOrder">3</int>
+						</Properties>
+						<Item class="UICorner" referent="RBX00000018">
+							<Properties>
+								<string name="Name">__corner</string>
+								<UDim name="CornerRadius"><S>0</S><O>44</O></UDim>
+							</Properties>
+						</Item>
+						<Item class="TextLabel" referent="RBX00000019">
+							<Properties>
+								<string name="Name">__text</string>
+								<float name="BackgroundTransparency">1</float>
+								<int name="BorderSizePixel">0</int>
+								<UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2>
+								<int name="ZIndex">1</int>
+								<bool name="Active">false</bool>
+								<string name="Text">Credits</string>
+								<Font name="FontFace"><Family><url>rbxasset://fonts/families/BuilderSans.json</url></Family><Weight>700</Weight><Style>Normal</Style></Font>
+								<float name="TextSize">30</float>
+								<Color3 name="TextColor3"><R>1</R><G>1</G><B>1</B></Color3>
+								<float name="TextTransparency">0</float>
+								<bool name="TextWrapped">true</bool>
+								<token name="TextXAlignment">2</token>
+								<token name="TextYAlignment">1</token>
+							</Properties>
+							<Item class="UIPadding" referent="RBX0000001A">
+								<Properties>
+									<string name="Name">__padding</string>
+									<UDim name="PaddingLeft"><S>0</S><O>16</O></UDim>
+									<UDim name="PaddingRight"><S>0</S><O>16</O></UDim>
+									<UDim name="PaddingTop"><S>0</S><O>12</O></UDim>
+									<UDim name="PaddingBottom"><S>0</S><O>12</O></UDim>
+								</Properties>
+							</Item>
+						</Item>
+					</Item>
+					<Item class="TextButton" referent="RBX0000001B">
+						<Properties>
+							<string name="Name">Exit button</string>
+							<Color3 name="BackgroundColor3"><R>0.4863</R><G>0.3608</G><B>1</B></Color3>
+							<float name="BackgroundTransparency">0</float>
+							<int name="BorderSizePixel">0</int>
+							<string name="Text"></string>
+							<bool name="AutoButtonColor">true</bool>
+							<UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>0</YS><YO>88</YO></UDim2>
+							<int name="ZIndex">8</int>
+							<int name="LayoutOrder">4</int>
+						</Properties>
+						<Item class="UICorner" referent="RBX0000001C">
+							<Properties>
+								<string name="Name">__corner</string>
+								<UDim name="CornerRadius"><S>0</S><O>44</O></UDim>
+							</Properties>
+						</Item>
+						<Item class="TextLabel" referent="RBX0000001D">
+							<Properties>
+								<string name="Name">__text</string>
+								<float name="BackgroundTransparency">1</float>
+								<int name="BorderSizePixel">0</int>
+								<UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2>
+								<int name="ZIndex">1</int>
+								<bool name="Active">false</bool>
+								<string name="Text">Exit</string>
+								<Font name="FontFace"><Family><url>rbxasset://fonts/families/BuilderSans.json</url></Family><Weight>700</Weight><Style>Normal</Style></Font>
+								<float name="TextSize">30</float>
+								<Color3 name="TextColor3"><R>1</R><G>1</G><B>1</B></Color3>
+								<float name="TextTransparency">0</float>
+								<bool name="TextWrapped">true</bool>
+								<token name="TextXAlignment">2</token>
+								<token name="TextYAlignment">1</token>
+							</Properties>
+							<Item class="UIPadding" referent="RBX0000001E">
+								<Properties>
+									<string name="Name">__padding</string>
+									<UDim name="PaddingLeft"><S>0</S><O>16</O></UDim>
+									<UDim name="PaddingRight"><S>0</S><O>16</O></UDim>
+									<UDim name="PaddingTop"><S>0</S><O>12</O></UDim>
+									<UDim name="PaddingBottom"><S>0</S><O>12</O></UDim>
+								</Properties>
+							</Item>
+						</Item>
+					</Item>
+				</Item>
+			</Item>
+			<Item class="TextLabel" referent="RBX0000001F">
+				<Properties>
+					<string name="Name">Version</string>
+					<float name="BackgroundTransparency">1</float>
+					<int name="BorderSizePixel">0</int>
+					<string name="Text">v1.0</string>
+					<Font name="FontFace"><Family><url>rbxasset://fonts/families/BuilderSans.json</url></Family><Weight>400</Weight><Style>Normal</Style></Font>
+					<float name="TextSize">24</float>
+					<Color3 name="TextColor3"><R>0.7843</R><G>0.7843</G><B>0.902</B></Color3>
+					<float name="TextTransparency">0.2157</float>
+					<bool name="TextWrapped">true</bool>
+					<token name="TextXAlignment">1</token>
+					<token name="TextYAlignment">1</token>
+					<UDim2 name="Size"><XS>0</XS><XO>220</XO><YS>0</YS><YO>40</YO></UDim2>
+					<Vector2 name="AnchorPoint"><X>1</X><Y>1</Y></Vector2>
+					<UDim2 name="Position"><XS>1</XS><XO>-40</XO><YS>1</YS><YO>-30</YO></UDim2>
+					<int name="ZIndex">10</int>
+					<int name="LayoutOrder">5</int>
+				</Properties>
+			</Item>
+		</Item>
+		<Item class="ModuleScript" referent="RBX00000020">
+			<Properties>
+				<string name="Name">MainMenuViewBase</string>
+				<ProtectedString name="Source"><![CDATA[-- Generated by Lienzo UI from the design Main menu. Do not edit: the next export overwrites it.
+-- Your code goes in MainMenuView.client.luau (Lienzo UI writes that file once and never overwrites it).
+--
+-- local view = require(gui.MainMenuViewBase).get(gui)  -- the same view every time for one ScreenGui
+-- view.<Element>        the instance of each element (see FIELDS below)
+-- view:SetText(obj, s)  changes the text of an element (its __text label when it has one)
+-- Toggles: attribute "On" (boolean). Sliders: "Value" (0 to 1). Dropdowns: "Selected" (1 = first option).
+
+local UserInputService = game:GetService("UserInputService")
+
+local DESIGN_SIZE = Vector2.new(1920, 1080)
+local MATCH = 0.5 -- 0 follows the screen width, 1 its height (Unity's CanvasScaler match)
+
+local FIELDS = {
+	Background = {"Canvas", "Background"},
+	Moon = {"Canvas", "Moon"},
+	Header = {"Canvas", "Header"},
+	Title = {"Canvas", "Header", "Title"},
+	Subtitle = {"Canvas", "Header", "Subtitle"},
+	Menu = {"Canvas", "Menu"},
+	PlayButton = {"Canvas", "Menu", "__layout", "Play button"},
+	OptionsButton = {"Canvas", "Menu", "__layout", "Options button"},
+	CreditsButton = {"Canvas", "Menu", "__layout", "Credits button"},
+	ExitButton = {"Canvas", "Menu", "__layout", "Exit button"},
+	Version = {"Canvas", "Version"},
+}
+
+local TOGGLES = {
+}
+
+local SLIDERS = {
+}
+
+local DROPDOWNS = {
+}
+
+-- an enum item from its number
+local function enum(kind, value)
+	for _, item in kind:GetEnumItems() do
+		if item.Value == value then
+			return item
+		end
+	end
+	return kind:GetEnumItems()[1]
+end
+
+local PORTRAIT = nil
+
+local ViewBase = {}
+ViewBase.__index = ViewBase
+
+local views = setmetatable({}, { __mode = "k" })
+
+local function find(root, path)
+	local node = root
+	for _, name in path do
+		node = node:WaitForChild(name)
+	end
+	return node
+end
+
+local function pressed(input)
+	return input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch
+end
+
+function ViewBase.get(gui)
+	local view = views[gui]
+	if view then
+		return view
+	end
+	view = setmetatable({ Gui = gui }, ViewBase)
+	views[gui] = view
+	view.Canvas = gui:WaitForChild("Canvas")
+	for field, path in FIELDS do
+		view[field] = find(gui, path)
+	end
+	view._sliders = {}
+	for _, path in TOGGLES do
+		view:_toggle(find(gui, path))
+	end
+	for _, s in SLIDERS do
+		view:_slider(find(gui, s.path), s.height, s.value)
+	end
+	for _, d in DROPDOWNS do
+		view:_dropdown(find(gui, d.path), d.options, d.selected)
+	end
+	view:_fit()
+	return view
+end
+
+function ViewBase:SetText(obj, text)
+	local label = obj:FindFirstChild("__text") or obj
+	label.Text = text
+end
+
+function ViewBase:GetText(obj)
+	local label = obj:FindFirstChild("__text") or obj
+	return label.Text
+end
+
+-- The canvas keeps the design's proportions and grows with the screen, like Unity's CanvasScaler (Scale With Screen Size).
+function ViewBase:_fit()
+	local canvas = self.Canvas
+	local scale = canvas:WaitForChild("UIScale")
+	local function fit()
+		local screen = self.Gui.AbsoluteSize
+		if screen.X < 1 or screen.Y < 1 then
+			return
+		end
+		local portrait = PORTRAIT ~= nil and screen.X < screen.Y
+		local size = if portrait then PORTRAIT.size else DESIGN_SIZE
+		local match = if portrait then PORTRAIT.match else MATCH
+		if PORTRAIT ~= nil and portrait ~= (self._portrait == true) then
+			self:_orient(portrait)
+		end
+		local s = math.exp((1 - match) * math.log(screen.X / size.X) + match * math.log(screen.Y / size.Y))
+		scale.Scale = s
+		canvas.Size = UDim2.fromOffset(screen.X / s, screen.Y / s)
+		self:_textLimits(s)
+	end
+	self.Gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(fit)
+	fit()
+end
+
+-- Applies the portrait (true) or the landscape (false) state of what the design lays out differently.
+function ViewBase:_orient(portrait)
+	self._portrait = portrait
+	for _, e in PORTRAIT.entries do
+		local node = find(self.Gui, e.path)
+		local state = if portrait then e.portrait else e.landscape
+		if state.class then
+			for _, child in node:GetChildren() do
+				if child:IsA("UIListLayout") or child:IsA("UIGridLayout") then
+					child:Destroy()
+				end
+			end
+			local layout = Instance.new(state.class)
+			layout.Name = state.name
+			for name, value in state.props do
+				layout[name] = value
+			end
+			layout.Parent = node
+		elseif node:IsA("UITextSizeConstraint") then
+			-- the design size; _textLimits scales it
+			if state.props.MaxTextSize then
+				node:SetAttribute("Design", state.props.MaxTextSize)
+			end
+		else
+			for name, value in state.props do
+				node[name] = value
+			end
+		end
+	end
+	for i, slider in self._sliders do
+		slider.setHeight(if portrait then PORTRAIT.sliderHeights[i] else SLIDERS[i].height)
+	end
+end
+
+-- Roblox measures the limits of scaled texts in screen pixels, not in the pixels of the scaled canvas.
+function ViewBase:_textLimits(scale)
+	for _, limit in self.Canvas:GetDescendants() do
+		if limit:IsA("UITextSizeConstraint") and limit.Name == "__fit" then
+			local design = limit:GetAttribute("Design")
+			if design == nil then
+				design = limit.MaxTextSize
+				limit:SetAttribute("Design", design)
+			end
+			local largest = math.clamp(math.floor(design * scale + 0.5), 1, 100)
+			limit.MinTextSize = 1
+			limit.MaxTextSize = largest
+			limit.MinTextSize = math.clamp(math.floor(math.min(design, 8) * scale), 1, largest)
+		end
+	end
+end
+
+function ViewBase:_toggle(button)
+	local tick = button:WaitForChild("__box"):WaitForChild("__tick")
+	button:SetAttribute("On", tick.Visible)
+	button:GetAttributeChangedSignal("On"):Connect(function()
+		tick.Visible = button:GetAttribute("On") == true
+	end)
+	button.Activated:Connect(function()
+		if button.Active then
+			button:SetAttribute("On", not button:GetAttribute("On"))
+		end
+	end)
+end
+
+function ViewBase:_slider(frame, height, value)
+	local fill = frame:WaitForChild("__track"):WaitForChild("__fill")
+	local knob = frame:WaitForChild("__knob")
+	local function show()
+		local v = math.clamp(tonumber(frame:GetAttribute("Value")) or 0, 0, 1)
+		fill.Size = UDim2.new(v, 0, 1, 0)
+		knob.Position = UDim2.new(v, height * (0.5 - v), 0.5, 0)
+	end
+	local function setFrom(x)
+		local k = frame.AbsoluteSize.Y / height -- screen pixels per design pixel
+		local width = frame.AbsoluteSize.X / math.max(k, 1e-6)
+		local local_x = (x - frame.AbsolutePosition.X) / math.max(k, 1e-6)
+		frame:SetAttribute("Value", math.clamp((local_x - height / 2) / math.max(width - height, 1), 0, 1))
+	end
+	frame:SetAttribute("Value", value)
+	frame:GetAttributeChangedSignal("Value"):Connect(show)
+	show()
+	table.insert(self._sliders, {
+		setHeight = function(h)
+			height = h
+			show()
+		end,
+	})
+	local dragging = false
+	frame.InputBegan:Connect(function(input)
+		if frame.Active and pressed(input) then
+			dragging = true
+			setFrom(input.Position.X)
+		end
+	end)
+	UserInputService.InputChanged:Connect(function(input)
+		if dragging and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
+			setFrom(input.Position.X)
+		end
+	end)
+	UserInputService.InputEnded:Connect(function(input)
+		if pressed(input) then
+			dragging = false
+		end
+	end)
+end
+
+function ViewBase:_dropdown(button, options, selected)
+	local label = button:WaitForChild("__text")
+	local list = nil
+	local function close()
+		if list then
+			list:Destroy()
+			list = nil
+		end
+	end
+	button:SetAttribute("Selected", selected)
+	button:GetAttributeChangedSignal("Selected"):Connect(function()
+		local i = math.clamp(math.floor(tonumber(button:GetAttribute("Selected")) or 1), 1, #options)
+		label.Text = options[i]
+	end)
+	button.Activated:Connect(function()
+		if list then
+			close()
+			return
+		end
+		if not button.Active then
+			return
+		end
+		-- the list opens below the button, on top of everything (in screen pixels, outside the scaled canvas)
+		local k = self.Canvas.UIScale.Scale
+		list = Instance.new("Frame")
+		list.Name = "__options"
+		list.BorderSizePixel = 0
+		list.BackgroundColor3 = button.BackgroundColor3
+		list.ZIndex = 1000
+		-- relative to the ScreenGui: AbsolutePosition does not start at its corner when there is a top bar inset
+		local at = button.AbsolutePosition - self.Gui.AbsolutePosition
+		list.Position = UDim2.fromOffset(at.X, at.Y + button.AbsoluteSize.Y)
+		list.Size = UDim2.fromOffset(button.AbsoluteSize.X, button.AbsoluteSize.Y * #options)
+		local layout = Instance.new("UIListLayout")
+		layout.SortOrder = Enum.SortOrder.LayoutOrder
+		layout.Parent = list
+		for i, text in options do
+			local item = Instance.new("TextButton")
+			item.LayoutOrder = i
+			item.Size = UDim2.new(1, 0, 0, button.AbsoluteSize.Y)
+			item.BackgroundColor3 = button.BackgroundColor3
+			item.BackgroundTransparency = button.BackgroundTransparency
+			item.BorderSizePixel = 0
+			item.FontFace = label.FontFace
+			item.TextSize = math.min(label.TextSize * k, 100)
+			item.TextColor3 = label.TextColor3
+			item.TextXAlignment = label.TextXAlignment
+			item.Text = "  " .. text
+			item.ZIndex = 1001
+			item.Activated:Connect(function()
+				button:SetAttribute("Selected", i)
+				close()
+			end)
+			item.Parent = list
+		end
+		list.Parent = self.Gui
+	end)
+end
+
+return ViewBase
+]]></ProtectedString>
+			</Properties>
+		</Item>
+		<Item class="LocalScript" referent="RBX00000021">
+			<Properties>
+				<string name="Name">LienzoRuntime</string>
+				<ProtectedString name="Source"><![CDATA[-- Generated by Lienzo UI: starts the view of this ScreenGui (scaling, toggles, sliders, dropdowns).
+-- Your code goes in MainMenuView.client.luau; this script does not need changes.
+require(script.Parent:WaitForChild("MainMenuViewBase")).get(script.Parent)
+]]></ProtectedString>
+			</Properties>
+		</Item>
+	</Item>
+</roblox>
+=== fortnite.verse ===
+# Generated by Lienzo UI from the design Main menu. Do not edit: the next export overwrites it.
+# Your code goes in main_menu_device.verse (Lienzo UI writes that file once and never overwrites it).
+using { /Fortnite.com/UI }
+using { /Fortnite.com/Devices }
+using { /UnrealEngine.com/Temporary/UI }
+using { /UnrealEngine.com/Temporary/SpatialMath }
+using { /Verse.org/Colors }
+using { /Verse.org/Simulation }
+
+LienzoText<localizes>(Text:string):message = "{Text}"
+
+# One view per player: Verse shows a widget to one player at a time.
+main_menu_view_base := class:
+    # Title
+    Title : text_block = text_block:
+        DefaultText := LienzoText("STAR ADVENTURE")
+        DefaultTextColor := color{R := 1.0, G := 1.0, B := 1.0}
+        DefaultTextOpacity := 1.0
+        DefaultJustification := text_justification.Center
+    # Subtitle
+    Subtitle : text_block = text_block:
+        DefaultText := LienzoText("An interface demo")
+        DefaultTextColor := color{R := 0.745, G := 0.902, B := 1.0}
+        DefaultTextOpacity := 1.0
+        DefaultJustification := text_justification.Center
+    # Play button
+    PlayButton : button_quiet = button_quiet:
+        DefaultText := LienzoText("Play")
+    # Options button
+    OptionsButton : button_quiet = button_quiet:
+        DefaultText := LienzoText("Options")
+    # Credits button
+    CreditsButton : button_quiet = button_quiet:
+        DefaultText := LienzoText("Credits")
+    # Exit button
+    ExitButton : button_quiet = button_quiet:
+        DefaultText := LienzoText("Exit")
+    # Version
+    Version : text_block = text_block:
+        DefaultText := LienzoText("v1.0")
+        DefaultTextColor := color{R := 0.784, G := 0.784, B := 0.902}
+        DefaultTextOpacity := 0.784
+        DefaultJustification := text_justification.Right
+    var MaybePlayerUI : ?player_ui = false
+    var MaybeRoot : ?widget = false
+
+    # The whole design as one widget.
+    Build():widget =
+        overlay:
+            Slots := array:
+                overlay_slot:
+                    Widget := color_block:
+                        DefaultColor := color{R := 0.094, G := 0.086, B := 0.188}
+                        DefaultOpacity := 1.0
+                    HorizontalAlignment := horizontal_alignment.Fill
+                    VerticalAlignment := vertical_alignment.Fill
+                overlay_slot:
+                    Widget := canvas:
+                        Slots := array:
+                            canvas_slot:
+                                Anchors := anchors{Minimum := vector2{X := 0.0, Y := 0.0}, Maximum := vector2{X := 1.0, Y := 1.0}}
+                                Offsets := margin{Left := 0.0, Top := -0.0, Right := -0.0, Bottom := 0.0}
+                                Alignment := vector2{X := 0.0, Y := 0.0}
+                                SizeToContent := false
+                                ZOrder := 0
+                                Widget := overlay:
+                                    Slots := array:
+                                        overlay_slot:
+                                            Widget := color_block:
+                                                DefaultColor := color{R := 0.18, G := 0.125, B := 0.431}
+                                                DefaultOpacity := 1.0
+                                            HorizontalAlignment := horizontal_alignment.Fill
+                                            VerticalAlignment := vertical_alignment.Fill
+                            canvas_slot:
+                                Anchors := anchors{Minimum := vector2{X := 1.0, Y := 0.0}, Maximum := vector2{X := 1.0, Y := 0.0}}
+                                Offsets := margin{Left := -407.6, Top := 259.6, Right := 260.0, Bottom := 260.0}
+                                Alignment := vector2{X := 0.5, Y := 0.5}
+                                SizeToContent := false
+                                ZOrder := 1
+                                Widget := overlay:
+                                    Slots := array:
+                                        overlay_slot:
+                                            Widget := color_block:
+                                                DefaultColor := color{R := 1.0, G := 0.839, B := 0.471}
+                                                DefaultOpacity := 0.784
+                                            HorizontalAlignment := horizontal_alignment.Fill
+                                            VerticalAlignment := vertical_alignment.Fill
+                            canvas_slot:
+                                Anchors := anchors{Minimum := vector2{X := 0.5, Y := 0.0}, Maximum := vector2{X := 0.5, Y := 0.0}}
+                                Offsets := margin{Left := 0.0, Top := 224.6, Right := 1000.0, Bottom := 190.0}
+                                Alignment := vector2{X := 0.5, Y := 0.5}
+                                SizeToContent := false
+                                ZOrder := 2
+                                Widget := overlay:
+                                    Slots := array:
+                                        overlay_slot:
+                                            Widget := canvas:
+                                                Slots := array:
+                                                    canvas_slot:
+                                                        Anchors := anchors{Minimum := vector2{X := 0.0, Y := 0.0}, Maximum := vector2{X := 1.0, Y := 0.0}}
+                                                        Offsets := margin{Left := 0.0, Top := 60.0, Right := -0.0, Bottom := 120.0}
+                                                        Alignment := vector2{X := 0.0, Y := 0.5}
+                                                        SizeToContent := false
+                                                        ZOrder := 0
+                                                        Widget := overlay:
+                                                            Slots := array:
+                                                                overlay_slot:
+                                                                    Widget := Title
+                                                                    HorizontalAlignment := horizontal_alignment.Fill
+                                                                    VerticalAlignment := vertical_alignment.Fill
+                                                    canvas_slot:
+                                                        Anchors := anchors{Minimum := vector2{X := 0.5, Y := 1.0}, Maximum := vector2{X := 0.5, Y := 1.0}}
+                                                        Offsets := margin{Left := 0.0, Top := -30.0, Right := 800.0, Bottom := 50.0}
+                                                        Alignment := vector2{X := 0.5, Y := 0.5}
+                                                        SizeToContent := false
+                                                        ZOrder := 1
+                                                        Widget := overlay:
+                                                            Slots := array:
+                                                                overlay_slot:
+                                                                    Widget := Subtitle
+                                                                    HorizontalAlignment := horizontal_alignment.Fill
+                                                                    VerticalAlignment := vertical_alignment.Fill
+                                            HorizontalAlignment := horizontal_alignment.Fill
+                                            VerticalAlignment := vertical_alignment.Fill
+                            canvas_slot:
+                                Anchors := anchors{Minimum := vector2{X := 0.5, Y := 0.5}, Maximum := vector2{X := 0.5, Y := 0.5}}
+                                Offsets := margin{Left := 0.0, Top := 148.6, Right := 440.0, Bottom := 470.0}
+                                Alignment := vector2{X := 0.5, Y := 0.5}
+                                SizeToContent := false
+                                ZOrder := 3
+                                Widget := overlay:
+                                    Slots := array:
+                                        overlay_slot:
+                                            Widget := canvas:
+                                                Slots := array:
+                                                    canvas_slot:
+                                                        Anchors := anchors{Minimum := vector2{X := 0.5, Y := 0.5}, Maximum := vector2{X := 0.5, Y := 0.5}}
+                                                        Offsets := margin{Left := 0.0, Top := -181.0, Right := 400.0, Bottom := 88.0}
+                                                        Alignment := vector2{X := 0.5, Y := 0.5}
+                                                        SizeToContent := false
+                                                        ZOrder := 0
+                                                        Widget := overlay:
+                                                            Slots := array:
+                                                                overlay_slot:
+                                                                    Widget := color_block:
+                                                                        DefaultColor := color{R := 0.882, G := 0.373, B := 0.118}
+                                                                        DefaultOpacity := 1.0
+                                                                    HorizontalAlignment := horizontal_alignment.Fill
+                                                                    VerticalAlignment := vertical_alignment.Fill
+                                                                overlay_slot:
+                                                                    Widget := PlayButton
+                                                                    HorizontalAlignment := horizontal_alignment.Fill
+                                                                    VerticalAlignment := vertical_alignment.Fill
+                                                    canvas_slot:
+                                                        Anchors := anchors{Minimum := vector2{X := 0.5, Y := 0.5}, Maximum := vector2{X := 0.5, Y := 0.5}}
+                                                        Offsets := margin{Left := 0.0, Top := -71.0, Right := 400.0, Bottom := 88.0}
+                                                        Alignment := vector2{X := 0.5, Y := 0.5}
+                                                        SizeToContent := false
+                                                        ZOrder := 1
+                                                        Widget := overlay:
+                                                            Slots := array:
+                                                                overlay_slot:
+                                                                    Widget := color_block:
+                                                                        DefaultColor := color{R := 0.486, G := 0.361, B := 1.0}
+                                                                        DefaultOpacity := 1.0
+                                                                    HorizontalAlignment := horizontal_alignment.Fill
+                                                                    VerticalAlignment := vertical_alignment.Fill
+                                                                overlay_slot:
+                                                                    Widget := OptionsButton
+                                                                    HorizontalAlignment := horizontal_alignment.Fill
+                                                                    VerticalAlignment := vertical_alignment.Fill
+                                                    canvas_slot:
+                                                        Anchors := anchors{Minimum := vector2{X := 0.5, Y := 0.5}, Maximum := vector2{X := 0.5, Y := 0.5}}
+                                                        Offsets := margin{Left := 0.0, Top := 39.0, Right := 400.0, Bottom := 88.0}
+                                                        Alignment := vector2{X := 0.5, Y := 0.5}
+                                                        SizeToContent := false
+                                                        ZOrder := 2
+                                                        Widget := overlay:
+                                                            Slots := array:
+                                                                overlay_slot:
+                                                                    Widget := color_block:
+                                                                        DefaultColor := color{R := 0.486, G := 0.361, B := 1.0}
+                                                                        DefaultOpacity := 1.0
+                                                                    HorizontalAlignment := horizontal_alignment.Fill
+                                                                    VerticalAlignment := vertical_alignment.Fill
+                                                                overlay_slot:
+                                                                    Widget := CreditsButton
+                                                                    HorizontalAlignment := horizontal_alignment.Fill
+                                                                    VerticalAlignment := vertical_alignment.Fill
+                                                    canvas_slot:
+                                                        Anchors := anchors{Minimum := vector2{X := 0.5, Y := 0.5}, Maximum := vector2{X := 0.5, Y := 0.5}}
+                                                        Offsets := margin{Left := 0.0, Top := 149.0, Right := 400.0, Bottom := 88.0}
+                                                        Alignment := vector2{X := 0.5, Y := 0.5}
+                                                        SizeToContent := false
+                                                        ZOrder := 3
+                                                        Widget := overlay:
+                                                            Slots := array:
+                                                                overlay_slot:
+                                                                    Widget := color_block:
+                                                                        DefaultColor := color{R := 0.486, G := 0.361, B := 1.0}
+                                                                        DefaultOpacity := 1.0
+                                                                    HorizontalAlignment := horizontal_alignment.Fill
+                                                                    VerticalAlignment := vertical_alignment.Fill
+                                                                overlay_slot:
+                                                                    Widget := ExitButton
+                                                                    HorizontalAlignment := horizontal_alignment.Fill
+                                                                    VerticalAlignment := vertical_alignment.Fill
+                                            HorizontalAlignment := horizontal_alignment.Fill
+                                            VerticalAlignment := vertical_alignment.Fill
+                            canvas_slot:
+                                Anchors := anchors{Minimum := vector2{X := 1.0, Y := 1.0}, Maximum := vector2{X := 1.0, Y := 1.0}}
+                                Offsets := margin{Left := -40.0, Top := -30.0, Right := 220.0, Bottom := 40.0}
+                                Alignment := vector2{X := 1.0, Y := 1.0}
+                                SizeToContent := false
+                                ZOrder := 4
+                                Widget := overlay:
+                                    Slots := array:
+                                        overlay_slot:
+                                            Widget := Version
+                                            HorizontalAlignment := horizontal_alignment.Fill
+                                            VerticalAlignment := vertical_alignment.Fill
+                    HorizontalAlignment := horizontal_alignment.Fill
+                    VerticalAlignment := vertical_alignment.Fill
+
+    # Shows the design to ForPlayer (InputMode All lets them click it).
+    Show(ForPlayer:player):void =
+        Hide()
+        if (PlayerUI := GetPlayerUI[ForPlayer]):
+            # built once: a widget can only be in one place
+            Root := if (Built := MaybeRoot?) then Built else Build()
+            PlayerUI.AddWidget(Root, player_ui_slot{InputMode := ui_input_mode.All})
+            set MaybePlayerUI = option{PlayerUI}
+            set MaybeRoot = option{Root}
+
+    Hide():void =
+        if (PlayerUI := MaybePlayerUI?, Root := MaybeRoot?):
+            PlayerUI.RemoveWidget(Root)
+        set MaybePlayerUI = false

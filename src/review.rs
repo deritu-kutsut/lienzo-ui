@@ -185,6 +185,8 @@ pub fn review(doc: &Doc) -> Vec<Problem> {
         let resolved = doc.resolved_for(crate::docext::Orientation::Portrait);
         out.extend(review_layout(&resolved, true));
     }
+    out.extend(crate::components::review_problems(doc));
+    out.extend(crate::mcprofile::review_problems(doc));
     out.sort_by(|a, b| b.level.cmp(&a.level));
     out
 }

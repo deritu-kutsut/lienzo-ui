@@ -1,0 +1,5581 @@
+=== ugui.json(project) ===
+{
+  "canvas": {
+    "background": "#1C1E28FF",
+    "className": "BlacksmithShop",
+    "match": 0.5,
+    "name": "Blacksmith shop",
+    "pixelArt": false,
+    "referenceResolution": [
+      1920.0,
+      1080.0
+    ]
+  },
+  "elements": [
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "inventory",
+      "id": 1,
+      "image": {
+        "alpha": 1.0,
+        "color": "#2C2F3EFF",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 28.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Inventory",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#5A6082FF",
+        "width": 3.0
+      },
+      "parent": -1,
+      "raycastTarget": true,
+      "rect": {
+        "anchorMax": [
+          0.5,
+          0.5
+        ],
+        "anchorMin": [
+          0.5,
+          0.5
+        ],
+        "anchoredPosition": [
+          0.0,
+          -40.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          840.0,
+          900.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": true,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        840.0,
+        900.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 1,
+        "bold": false,
+        "color": "#14141EFF",
+        "font": "",
+        "fontSize": 32.0,
+        "hasText": false,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": ""
+      },
+      "type": "Panel",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "title",
+      "id": 2,
+      "image": {
+        "alpha": 1.0,
+        "color": "#00000000",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 0.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Title",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#1E1E28FF",
+        "width": 0.0
+      },
+      "parent": 0,
+      "raycastTarget": false,
+      "rect": {
+        "anchorMax": [
+          0.0,
+          1.0
+        ],
+        "anchorMin": [
+          0.0,
+          1.0
+        ],
+        "anchoredPosition": [
+          40.0,
+          -30.0
+        ],
+        "pivot": [
+          0.0,
+          1.0
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          600.0,
+          70.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        600.0,
+        70.0
+      ],
+      "text": {
+        "alignH": 0,
+        "alignV": 0,
+        "bold": true,
+        "color": "#FFD27AFF",
+        "font": "",
+        "fontSize": 52.0,
+        "hasText": true,
+        "italic": false,
+        "padding": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "underline": false,
+        "value": "Blacksmith"
+      },
+      "type": "Text",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "close",
+      "id": 3,
+      "image": {
+        "alpha": 1.0,
+        "color": "#EB465AFF",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 35.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Close",
+      "onClick": "hide(\"Inventory\");",
+      "options": [],
+      "outline": {
+        "color": "#1E1E28FF",
+        "width": 0.0
+      },
+      "parent": 0,
+      "raycastTarget": true,
+      "rect": {
+        "anchorMax": [
+          1.0,
+          1.0
+        ],
+        "anchorMin": [
+          1.0,
+          1.0
+        ],
+        "anchoredPosition": [
+          -30.0,
+          -30.0
+        ],
+        "pivot": [
+          1.0,
+          1.0
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          70.0,
+          70.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        70.0,
+        70.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 1,
+        "bold": true,
+        "color": "#FFFFFFFF",
+        "font": "",
+        "fontSize": 32.0,
+        "hasText": true,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": "X"
+      },
+      "type": "Button",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "buy",
+      "id": 17,
+      "image": {
+        "alpha": 1.0,
+        "color": "#3FB46AFF",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 14.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Buy",
+      "onClick": "hide(\"Inventory\");",
+      "options": [],
+      "outline": {
+        "color": "#1E1E28FF",
+        "width": 0.0
+      },
+      "parent": 0,
+      "raycastTarget": true,
+      "rect": {
+        "anchorMax": [
+          1.0,
+          1.0
+        ],
+        "anchorMin": [
+          1.0,
+          1.0
+        ],
+        "anchoredPosition": [
+          -40.0,
+          -790.0
+        ],
+        "pivot": [
+          1.0,
+          1.0
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          300.0,
+          76.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        300.0,
+        76.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 1,
+        "bold": true,
+        "color": "#FFFFFFFF",
+        "font": "",
+        "fontSize": 30.0,
+        "hasText": true,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": "Buy · 120 gold"
+      },
+      "type": "Button",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "grid",
+      "id": 4,
+      "image": {
+        "alpha": 1.0,
+        "color": "#1E202CFF",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 18.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          160.0,
+          160.0
+        ],
+        "childAlignment": 1,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 3,
+        "padding": [
+          24.0,
+          24.0,
+          24.0,
+          24.0
+        ],
+        "spacing": [
+          24.0,
+          24.0
+        ]
+      },
+      "mask": false,
+      "name": "Grid",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#1E1E28FF",
+        "width": 0.0
+      },
+      "parent": 0,
+      "raycastTarget": true,
+      "rect": {
+        "anchorMax": [
+          1.0,
+          1.0
+        ],
+        "anchorMin": [
+          0.0,
+          0.0
+        ],
+        "anchoredPosition": [
+          0.0,
+          20.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          -80.0,
+          -300.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        760.0,
+        600.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 1,
+        "bold": false,
+        "color": "#14141EFF",
+        "font": "",
+        "fontSize": 32.0,
+        "hasText": false,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": ""
+      },
+      "type": "Panel",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "cell1",
+      "id": 5,
+      "image": {
+        "alpha": 1.0,
+        "color": "#3C4054FF",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 14.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Cell 1",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#6E7496FF",
+        "width": 2.0
+      },
+      "parent": 4,
+      "raycastTarget": true,
+      "rect": {
+        "anchorMax": [
+          0.5,
+          0.5
+        ],
+        "anchorMin": [
+          0.5,
+          0.5
+        ],
+        "anchoredPosition": [
+          -276.0,
+          166.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          160.0,
+          160.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        160.0,
+        160.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 1,
+        "bold": false,
+        "color": "#14141EFF",
+        "font": "",
+        "fontSize": 32.0,
+        "hasText": false,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": ""
+      },
+      "type": "Panel",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "cell2",
+      "id": 6,
+      "image": {
+        "alpha": 1.0,
+        "color": "#3C4054FF",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 14.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Cell 2",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#6E7496FF",
+        "width": 2.0
+      },
+      "parent": 4,
+      "raycastTarget": true,
+      "rect": {
+        "anchorMax": [
+          0.5,
+          0.5
+        ],
+        "anchorMin": [
+          0.5,
+          0.5
+        ],
+        "anchoredPosition": [
+          -92.0,
+          166.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          160.0,
+          160.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        160.0,
+        160.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 1,
+        "bold": false,
+        "color": "#14141EFF",
+        "font": "",
+        "fontSize": 32.0,
+        "hasText": false,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": ""
+      },
+      "type": "Panel",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "cell3",
+      "id": 7,
+      "image": {
+        "alpha": 1.0,
+        "color": "#3C4054FF",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 14.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Cell 3",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#6E7496FF",
+        "width": 2.0
+      },
+      "parent": 4,
+      "raycastTarget": true,
+      "rect": {
+        "anchorMax": [
+          0.5,
+          0.5
+        ],
+        "anchorMin": [
+          0.5,
+          0.5
+        ],
+        "anchoredPosition": [
+          92.0,
+          166.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          160.0,
+          160.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        160.0,
+        160.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 1,
+        "bold": false,
+        "color": "#14141EFF",
+        "font": "",
+        "fontSize": 32.0,
+        "hasText": false,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": ""
+      },
+      "type": "Panel",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "cell4",
+      "id": 8,
+      "image": {
+        "alpha": 1.0,
+        "color": "#3C4054FF",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 14.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Cell 4",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#6E7496FF",
+        "width": 2.0
+      },
+      "parent": 4,
+      "raycastTarget": true,
+      "rect": {
+        "anchorMax": [
+          0.5,
+          0.5
+        ],
+        "anchorMin": [
+          0.5,
+          0.5
+        ],
+        "anchoredPosition": [
+          276.0,
+          166.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          160.0,
+          160.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        160.0,
+        160.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 1,
+        "bold": false,
+        "color": "#14141EFF",
+        "font": "",
+        "fontSize": 32.0,
+        "hasText": false,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": ""
+      },
+      "type": "Panel",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "cell5",
+      "id": 9,
+      "image": {
+        "alpha": 1.0,
+        "color": "#3C4054FF",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 14.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Cell 5",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#6E7496FF",
+        "width": 2.0
+      },
+      "parent": 4,
+      "raycastTarget": true,
+      "rect": {
+        "anchorMax": [
+          0.5,
+          0.5
+        ],
+        "anchorMin": [
+          0.5,
+          0.5
+        ],
+        "anchoredPosition": [
+          -276.0,
+          -18.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          160.0,
+          160.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        160.0,
+        160.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 1,
+        "bold": false,
+        "color": "#14141EFF",
+        "font": "",
+        "fontSize": 32.0,
+        "hasText": false,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": ""
+      },
+      "type": "Panel",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "cell6",
+      "id": 10,
+      "image": {
+        "alpha": 1.0,
+        "color": "#3C4054FF",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 14.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Cell 6",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#6E7496FF",
+        "width": 2.0
+      },
+      "parent": 4,
+      "raycastTarget": true,
+      "rect": {
+        "anchorMax": [
+          0.5,
+          0.5
+        ],
+        "anchorMin": [
+          0.5,
+          0.5
+        ],
+        "anchoredPosition": [
+          -92.0,
+          -18.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          160.0,
+          160.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        160.0,
+        160.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 1,
+        "bold": false,
+        "color": "#14141EFF",
+        "font": "",
+        "fontSize": 32.0,
+        "hasText": false,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": ""
+      },
+      "type": "Panel",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "cell7",
+      "id": 11,
+      "image": {
+        "alpha": 1.0,
+        "color": "#3C4054FF",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 14.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Cell 7",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#6E7496FF",
+        "width": 2.0
+      },
+      "parent": 4,
+      "raycastTarget": true,
+      "rect": {
+        "anchorMax": [
+          0.5,
+          0.5
+        ],
+        "anchorMin": [
+          0.5,
+          0.5
+        ],
+        "anchoredPosition": [
+          92.0,
+          -18.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          160.0,
+          160.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        160.0,
+        160.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 1,
+        "bold": false,
+        "color": "#14141EFF",
+        "font": "",
+        "fontSize": 32.0,
+        "hasText": false,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": ""
+      },
+      "type": "Panel",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "cell8",
+      "id": 12,
+      "image": {
+        "alpha": 1.0,
+        "color": "#3C4054FF",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 14.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Cell 8",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#6E7496FF",
+        "width": 2.0
+      },
+      "parent": 4,
+      "raycastTarget": true,
+      "rect": {
+        "anchorMax": [
+          0.5,
+          0.5
+        ],
+        "anchorMin": [
+          0.5,
+          0.5
+        ],
+        "anchoredPosition": [
+          276.0,
+          -18.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          160.0,
+          160.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        160.0,
+        160.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 1,
+        "bold": false,
+        "color": "#14141EFF",
+        "font": "",
+        "fontSize": 32.0,
+        "hasText": false,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": ""
+      },
+      "type": "Panel",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "cell9",
+      "id": 13,
+      "image": {
+        "alpha": 1.0,
+        "color": "#3C4054FF",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 14.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Cell 9",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#6E7496FF",
+        "width": 2.0
+      },
+      "parent": 4,
+      "raycastTarget": true,
+      "rect": {
+        "anchorMax": [
+          0.5,
+          0.5
+        ],
+        "anchorMin": [
+          0.5,
+          0.5
+        ],
+        "anchoredPosition": [
+          -276.0,
+          -202.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          160.0,
+          160.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        160.0,
+        160.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 1,
+        "bold": false,
+        "color": "#14141EFF",
+        "font": "",
+        "fontSize": 32.0,
+        "hasText": false,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": ""
+      },
+      "type": "Panel",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "cell10",
+      "id": 14,
+      "image": {
+        "alpha": 1.0,
+        "color": "#3C4054FF",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 14.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Cell 10",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#6E7496FF",
+        "width": 2.0
+      },
+      "parent": 4,
+      "raycastTarget": true,
+      "rect": {
+        "anchorMax": [
+          0.5,
+          0.5
+        ],
+        "anchorMin": [
+          0.5,
+          0.5
+        ],
+        "anchoredPosition": [
+          -92.0,
+          -202.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          160.0,
+          160.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        160.0,
+        160.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 1,
+        "bold": false,
+        "color": "#14141EFF",
+        "font": "",
+        "fontSize": 32.0,
+        "hasText": false,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": ""
+      },
+      "type": "Panel",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "cell11",
+      "id": 15,
+      "image": {
+        "alpha": 1.0,
+        "color": "#3C4054FF",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 14.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Cell 11",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#6E7496FF",
+        "width": 2.0
+      },
+      "parent": 4,
+      "raycastTarget": true,
+      "rect": {
+        "anchorMax": [
+          0.5,
+          0.5
+        ],
+        "anchorMin": [
+          0.5,
+          0.5
+        ],
+        "anchoredPosition": [
+          92.0,
+          -202.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          160.0,
+          160.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        160.0,
+        160.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 1,
+        "bold": false,
+        "color": "#14141EFF",
+        "font": "",
+        "fontSize": 32.0,
+        "hasText": false,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": ""
+      },
+      "type": "Panel",
+      "value": 0.5
+    }
+  ],
+  "format": "editor-gui/ugui/2"
+}
+=== ugui.json(standalone) ===
+{
+  "canvas": {
+    "background": "#1C1E28FF",
+    "className": "BlacksmithShop",
+    "match": 0.5,
+    "name": "Blacksmith shop",
+    "pixelArt": false,
+    "referenceResolution": [
+      1920.0,
+      1080.0
+    ]
+  },
+  "elements": [
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "inventory",
+      "id": 1,
+      "image": {
+        "alpha": 1.0,
+        "color": "#2C2F3EFF",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 28.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Inventory",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#5A6082FF",
+        "width": 3.0
+      },
+      "parent": -1,
+      "raycastTarget": true,
+      "rect": {
+        "anchorMax": [
+          0.5,
+          0.5
+        ],
+        "anchorMin": [
+          0.5,
+          0.5
+        ],
+        "anchoredPosition": [
+          0.0,
+          -40.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          840.0,
+          900.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": true,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        840.0,
+        900.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 1,
+        "bold": false,
+        "color": "#14141EFF",
+        "font": "",
+        "fontSize": 32.0,
+        "hasText": false,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": ""
+      },
+      "type": "Panel",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "title",
+      "id": 2,
+      "image": {
+        "alpha": 1.0,
+        "color": "#00000000",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 0.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Title",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#1E1E28FF",
+        "width": 0.0
+      },
+      "parent": 0,
+      "raycastTarget": false,
+      "rect": {
+        "anchorMax": [
+          0.0,
+          1.0
+        ],
+        "anchorMin": [
+          0.0,
+          1.0
+        ],
+        "anchoredPosition": [
+          40.0,
+          -30.0
+        ],
+        "pivot": [
+          0.0,
+          1.0
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          600.0,
+          70.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        600.0,
+        70.0
+      ],
+      "text": {
+        "alignH": 0,
+        "alignV": 0,
+        "bold": true,
+        "color": "#FFD27AFF",
+        "font": "",
+        "fontSize": 52.0,
+        "hasText": true,
+        "italic": false,
+        "padding": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "underline": false,
+        "value": "Blacksmith"
+      },
+      "type": "Text",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "close",
+      "id": 3,
+      "image": {
+        "alpha": 1.0,
+        "color": "#EB465AFF",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 35.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Close",
+      "onClick": "hide(\"Inventory\");",
+      "options": [],
+      "outline": {
+        "color": "#1E1E28FF",
+        "width": 0.0
+      },
+      "parent": 0,
+      "raycastTarget": true,
+      "rect": {
+        "anchorMax": [
+          1.0,
+          1.0
+        ],
+        "anchorMin": [
+          1.0,
+          1.0
+        ],
+        "anchoredPosition": [
+          -30.0,
+          -30.0
+        ],
+        "pivot": [
+          1.0,
+          1.0
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          70.0,
+          70.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        70.0,
+        70.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 1,
+        "bold": true,
+        "color": "#FFFFFFFF",
+        "font": "",
+        "fontSize": 32.0,
+        "hasText": true,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": "X"
+      },
+      "type": "Button",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "buy",
+      "id": 17,
+      "image": {
+        "alpha": 1.0,
+        "color": "#3FB46AFF",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 14.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Buy",
+      "onClick": "hide(\"Inventory\");",
+      "options": [],
+      "outline": {
+        "color": "#1E1E28FF",
+        "width": 0.0
+      },
+      "parent": 0,
+      "raycastTarget": true,
+      "rect": {
+        "anchorMax": [
+          1.0,
+          1.0
+        ],
+        "anchorMin": [
+          1.0,
+          1.0
+        ],
+        "anchoredPosition": [
+          -40.0,
+          -790.0
+        ],
+        "pivot": [
+          1.0,
+          1.0
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          300.0,
+          76.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        300.0,
+        76.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 1,
+        "bold": true,
+        "color": "#FFFFFFFF",
+        "font": "",
+        "fontSize": 30.0,
+        "hasText": true,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": "Buy · 120 gold"
+      },
+      "type": "Button",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "grid",
+      "id": 4,
+      "image": {
+        "alpha": 1.0,
+        "color": "#1E202CFF",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 18.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          160.0,
+          160.0
+        ],
+        "childAlignment": 1,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 3,
+        "padding": [
+          24.0,
+          24.0,
+          24.0,
+          24.0
+        ],
+        "spacing": [
+          24.0,
+          24.0
+        ]
+      },
+      "mask": false,
+      "name": "Grid",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#1E1E28FF",
+        "width": 0.0
+      },
+      "parent": 0,
+      "raycastTarget": true,
+      "rect": {
+        "anchorMax": [
+          1.0,
+          1.0
+        ],
+        "anchorMin": [
+          0.0,
+          0.0
+        ],
+        "anchoredPosition": [
+          0.0,
+          20.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          -80.0,
+          -300.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        760.0,
+        600.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 1,
+        "bold": false,
+        "color": "#14141EFF",
+        "font": "",
+        "fontSize": 32.0,
+        "hasText": false,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": ""
+      },
+      "type": "Panel",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "cell1",
+      "id": 5,
+      "image": {
+        "alpha": 1.0,
+        "color": "#3C4054FF",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 14.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Cell 1",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#6E7496FF",
+        "width": 2.0
+      },
+      "parent": 4,
+      "raycastTarget": true,
+      "rect": {
+        "anchorMax": [
+          0.5,
+          0.5
+        ],
+        "anchorMin": [
+          0.5,
+          0.5
+        ],
+        "anchoredPosition": [
+          -276.0,
+          166.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          160.0,
+          160.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        160.0,
+        160.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 1,
+        "bold": false,
+        "color": "#14141EFF",
+        "font": "",
+        "fontSize": 32.0,
+        "hasText": false,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": ""
+      },
+      "type": "Panel",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "cell2",
+      "id": 6,
+      "image": {
+        "alpha": 1.0,
+        "color": "#3C4054FF",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 14.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Cell 2",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#6E7496FF",
+        "width": 2.0
+      },
+      "parent": 4,
+      "raycastTarget": true,
+      "rect": {
+        "anchorMax": [
+          0.5,
+          0.5
+        ],
+        "anchorMin": [
+          0.5,
+          0.5
+        ],
+        "anchoredPosition": [
+          -92.0,
+          166.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          160.0,
+          160.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        160.0,
+        160.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 1,
+        "bold": false,
+        "color": "#14141EFF",
+        "font": "",
+        "fontSize": 32.0,
+        "hasText": false,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": ""
+      },
+      "type": "Panel",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "cell3",
+      "id": 7,
+      "image": {
+        "alpha": 1.0,
+        "color": "#3C4054FF",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 14.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Cell 3",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#6E7496FF",
+        "width": 2.0
+      },
+      "parent": 4,
+      "raycastTarget": true,
+      "rect": {
+        "anchorMax": [
+          0.5,
+          0.5
+        ],
+        "anchorMin": [
+          0.5,
+          0.5
+        ],
+        "anchoredPosition": [
+          92.0,
+          166.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          160.0,
+          160.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        160.0,
+        160.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 1,
+        "bold": false,
+        "color": "#14141EFF",
+        "font": "",
+        "fontSize": 32.0,
+        "hasText": false,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": ""
+      },
+      "type": "Panel",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "cell4",
+      "id": 8,
+      "image": {
+        "alpha": 1.0,
+        "color": "#3C4054FF",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 14.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Cell 4",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#6E7496FF",
+        "width": 2.0
+      },
+      "parent": 4,
+      "raycastTarget": true,
+      "rect": {
+        "anchorMax": [
+          0.5,
+          0.5
+        ],
+        "anchorMin": [
+          0.5,
+          0.5
+        ],
+        "anchoredPosition": [
+          276.0,
+          166.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          160.0,
+          160.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        160.0,
+        160.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 1,
+        "bold": false,
+        "color": "#14141EFF",
+        "font": "",
+        "fontSize": 32.0,
+        "hasText": false,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": ""
+      },
+      "type": "Panel",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "cell5",
+      "id": 9,
+      "image": {
+        "alpha": 1.0,
+        "color": "#3C4054FF",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 14.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Cell 5",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#6E7496FF",
+        "width": 2.0
+      },
+      "parent": 4,
+      "raycastTarget": true,
+      "rect": {
+        "anchorMax": [
+          0.5,
+          0.5
+        ],
+        "anchorMin": [
+          0.5,
+          0.5
+        ],
+        "anchoredPosition": [
+          -276.0,
+          -18.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          160.0,
+          160.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        160.0,
+        160.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 1,
+        "bold": false,
+        "color": "#14141EFF",
+        "font": "",
+        "fontSize": 32.0,
+        "hasText": false,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": ""
+      },
+      "type": "Panel",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "cell6",
+      "id": 10,
+      "image": {
+        "alpha": 1.0,
+        "color": "#3C4054FF",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 14.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Cell 6",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#6E7496FF",
+        "width": 2.0
+      },
+      "parent": 4,
+      "raycastTarget": true,
+      "rect": {
+        "anchorMax": [
+          0.5,
+          0.5
+        ],
+        "anchorMin": [
+          0.5,
+          0.5
+        ],
+        "anchoredPosition": [
+          -92.0,
+          -18.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          160.0,
+          160.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        160.0,
+        160.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 1,
+        "bold": false,
+        "color": "#14141EFF",
+        "font": "",
+        "fontSize": 32.0,
+        "hasText": false,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": ""
+      },
+      "type": "Panel",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "cell7",
+      "id": 11,
+      "image": {
+        "alpha": 1.0,
+        "color": "#3C4054FF",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 14.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Cell 7",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#6E7496FF",
+        "width": 2.0
+      },
+      "parent": 4,
+      "raycastTarget": true,
+      "rect": {
+        "anchorMax": [
+          0.5,
+          0.5
+        ],
+        "anchorMin": [
+          0.5,
+          0.5
+        ],
+        "anchoredPosition": [
+          92.0,
+          -18.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          160.0,
+          160.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        160.0,
+        160.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 1,
+        "bold": false,
+        "color": "#14141EFF",
+        "font": "",
+        "fontSize": 32.0,
+        "hasText": false,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": ""
+      },
+      "type": "Panel",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "cell8",
+      "id": 12,
+      "image": {
+        "alpha": 1.0,
+        "color": "#3C4054FF",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 14.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Cell 8",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#6E7496FF",
+        "width": 2.0
+      },
+      "parent": 4,
+      "raycastTarget": true,
+      "rect": {
+        "anchorMax": [
+          0.5,
+          0.5
+        ],
+        "anchorMin": [
+          0.5,
+          0.5
+        ],
+        "anchoredPosition": [
+          276.0,
+          -18.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          160.0,
+          160.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        160.0,
+        160.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 1,
+        "bold": false,
+        "color": "#14141EFF",
+        "font": "",
+        "fontSize": 32.0,
+        "hasText": false,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": ""
+      },
+      "type": "Panel",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "cell9",
+      "id": 13,
+      "image": {
+        "alpha": 1.0,
+        "color": "#3C4054FF",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 14.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Cell 9",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#6E7496FF",
+        "width": 2.0
+      },
+      "parent": 4,
+      "raycastTarget": true,
+      "rect": {
+        "anchorMax": [
+          0.5,
+          0.5
+        ],
+        "anchorMin": [
+          0.5,
+          0.5
+        ],
+        "anchoredPosition": [
+          -276.0,
+          -202.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          160.0,
+          160.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        160.0,
+        160.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 1,
+        "bold": false,
+        "color": "#14141EFF",
+        "font": "",
+        "fontSize": 32.0,
+        "hasText": false,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": ""
+      },
+      "type": "Panel",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "cell10",
+      "id": 14,
+      "image": {
+        "alpha": 1.0,
+        "color": "#3C4054FF",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 14.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Cell 10",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#6E7496FF",
+        "width": 2.0
+      },
+      "parent": 4,
+      "raycastTarget": true,
+      "rect": {
+        "anchorMax": [
+          0.5,
+          0.5
+        ],
+        "anchorMin": [
+          0.5,
+          0.5
+        ],
+        "anchoredPosition": [
+          -92.0,
+          -202.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          160.0,
+          160.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        160.0,
+        160.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 1,
+        "bold": false,
+        "color": "#14141EFF",
+        "font": "",
+        "fontSize": 32.0,
+        "hasText": false,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": ""
+      },
+      "type": "Panel",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "cell11",
+      "id": 15,
+      "image": {
+        "alpha": 1.0,
+        "color": "#3C4054FF",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 14.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Cell 11",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#6E7496FF",
+        "width": 2.0
+      },
+      "parent": 4,
+      "raycastTarget": true,
+      "rect": {
+        "anchorMax": [
+          0.5,
+          0.5
+        ],
+        "anchorMin": [
+          0.5,
+          0.5
+        ],
+        "anchoredPosition": [
+          92.0,
+          -202.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          160.0,
+          160.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        160.0,
+        160.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 1,
+        "bold": false,
+        "color": "#14141EFF",
+        "font": "",
+        "fontSize": 32.0,
+        "hasText": false,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": ""
+      },
+      "type": "Panel",
+      "value": 0.5
+    }
+  ],
+  "format": "editor-gui/ugui/2"
+}
+=== uitk.uxml ===
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <!-- Generated by Lienzo UI · Blacksmith shop · 1920x1080 -->
+    <!-- PanelSettings recomendado: Scale Mode = Scale With Screen Size, Reference Resolution = 1920 x 1080, Match = 0.5 -->
+    <Style src="BlacksmithShop.uss" />
+    <ui:VisualElement name="BlacksmithShop" class="eg-root" picking-mode="Ignore">
+        <ui:VisualElement name="Inventory" class="eg-1">
+            <ui:Label name="Title" class="eg-2" text="Blacksmith" enable-rich-text="false" picking-mode="Ignore" />
+            <ui:Button name="Close" class="eg-3" text="X" enable-rich-text="false" />
+            <ui:Button name="Buy" class="eg-17" text="Buy · 120 gold" enable-rich-text="false" />
+            <ui:VisualElement name="Grid" class="eg-4">
+                <ui:VisualElement name="Cell 1" class="eg-5" />
+                <ui:VisualElement name="Cell 2" class="eg-6" />
+                <ui:VisualElement name="Cell 3" class="eg-7" />
+                <ui:VisualElement name="Cell 4" class="eg-8" />
+                <ui:VisualElement name="Cell 5" class="eg-9" />
+                <ui:VisualElement name="Cell 6" class="eg-10" />
+                <ui:VisualElement name="Cell 7" class="eg-11" />
+                <ui:VisualElement name="Cell 8" class="eg-12" />
+                <ui:VisualElement name="Cell 9" class="eg-13" />
+                <ui:VisualElement name="Cell 10" class="eg-14" />
+                <ui:VisualElement name="Cell 11" class="eg-15" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
+=== uitk.uss ===
+/* Generated by Lienzo UI · Blacksmith shop */
+.eg-root {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(28, 30, 40, 1);
+}
+
+/* Inventory (Panel) */
+.eg-1 {
+    margin: 0;
+    padding: 0;
+    position: absolute;
+    left: 50%;
+    margin-left: -420px;
+    width: 840px;
+    top: 50%;
+    margin-top: -410px;
+    height: 900px;
+    background-color: rgba(44, 47, 62, 1);
+    border-radius: 28px;
+    border-width: 3px;
+    border-color: rgba(90, 96, 130, 1);
+    font-size: 32px;
+    color: rgba(20, 20, 30, 1);
+    -unity-font-style: normal;
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+
+/* Title (Text) */
+.eg-2 {
+    margin: 0;
+    padding: 0;
+    position: absolute;
+    left: 0%;
+    margin-left: 37px;
+    width: 600px;
+    top: 0%;
+    margin-top: 27px;
+    height: 70px;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    font-size: 52px;
+    color: rgba(255, 210, 122, 1);
+    -unity-font-style: bold;
+    -unity-text-align: upper-left;
+    white-space: normal;
+}
+
+/* Close (Button) */
+.eg-3 {
+    margin: 0;
+    padding: 0;
+    position: absolute;
+    left: 100%;
+    margin-left: -103px;
+    width: 70px;
+    top: 0%;
+    margin-top: 27px;
+    height: 70px;
+    background-color: rgba(235, 70, 90, 1);
+    border-radius: 35px;
+    border-width: 0;
+    font-size: 32px;
+    color: rgba(255, 255, 255, 1);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    white-space: normal;
+    padding-left: 16px;
+    padding-right: 16px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+
+/* Buy (Button) */
+.eg-17 {
+    margin: 0;
+    padding: 0;
+    position: absolute;
+    left: 100%;
+    margin-left: -343px;
+    width: 300px;
+    top: 0%;
+    margin-top: 787px;
+    height: 76px;
+    background-color: rgba(63, 180, 106, 1);
+    border-radius: 14px;
+    border-width: 0;
+    font-size: 30px;
+    color: rgba(255, 255, 255, 1);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    white-space: normal;
+    padding-left: 16px;
+    padding-right: 16px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+
+/* Grid (Panel) */
+.eg-4 {
+    margin: 0;
+    padding: 0;
+    position: absolute;
+    left: 0%;
+    right: 0%;
+    margin-left: 37px;
+    margin-right: 37px;
+    top: 0%;
+    bottom: 0%;
+    margin-top: 127px;
+    margin-bottom: 167px;
+    background-color: rgba(30, 32, 44, 1);
+    border-radius: 18px;
+    border-width: 0;
+    font-size: 32px;
+    color: rgba(20, 20, 30, 1);
+    -unity-font-style: normal;
+    -unity-text-align: middle-center;
+    white-space: normal;
+    padding-left: 24px;
+    padding-right: 0px;
+    padding-top: 24px;
+    padding-bottom: 24px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: flex-start;
+}
+
+/* Cell 1 (Panel) */
+.eg-5 {
+    margin: 0;
+    padding: 0;
+    position: relative;
+    width: 160px;
+    height: 160px;
+    margin-right: 23.75px;
+    margin-bottom: 24px;
+    background-color: rgba(60, 64, 84, 1);
+    border-radius: 14px;
+    border-width: 2px;
+    border-color: rgba(110, 116, 150, 1);
+    font-size: 32px;
+    color: rgba(20, 20, 30, 1);
+    -unity-font-style: normal;
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+
+/* Cell 2 (Panel) */
+.eg-6 {
+    margin: 0;
+    padding: 0;
+    position: relative;
+    width: 160px;
+    height: 160px;
+    margin-right: 23.75px;
+    margin-bottom: 24px;
+    background-color: rgba(60, 64, 84, 1);
+    border-radius: 14px;
+    border-width: 2px;
+    border-color: rgba(110, 116, 150, 1);
+    font-size: 32px;
+    color: rgba(20, 20, 30, 1);
+    -unity-font-style: normal;
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+
+/* Cell 3 (Panel) */
+.eg-7 {
+    margin: 0;
+    padding: 0;
+    position: relative;
+    width: 160px;
+    height: 160px;
+    margin-right: 23.75px;
+    margin-bottom: 24px;
+    background-color: rgba(60, 64, 84, 1);
+    border-radius: 14px;
+    border-width: 2px;
+    border-color: rgba(110, 116, 150, 1);
+    font-size: 32px;
+    color: rgba(20, 20, 30, 1);
+    -unity-font-style: normal;
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+
+/* Cell 4 (Panel) */
+.eg-8 {
+    margin: 0;
+    padding: 0;
+    position: relative;
+    width: 160px;
+    height: 160px;
+    margin-right: 23.75px;
+    margin-bottom: 24px;
+    background-color: rgba(60, 64, 84, 1);
+    border-radius: 14px;
+    border-width: 2px;
+    border-color: rgba(110, 116, 150, 1);
+    font-size: 32px;
+    color: rgba(20, 20, 30, 1);
+    -unity-font-style: normal;
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+
+/* Cell 5 (Panel) */
+.eg-9 {
+    margin: 0;
+    padding: 0;
+    position: relative;
+    width: 160px;
+    height: 160px;
+    margin-right: 23.75px;
+    margin-bottom: 24px;
+    background-color: rgba(60, 64, 84, 1);
+    border-radius: 14px;
+    border-width: 2px;
+    border-color: rgba(110, 116, 150, 1);
+    font-size: 32px;
+    color: rgba(20, 20, 30, 1);
+    -unity-font-style: normal;
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+
+/* Cell 6 (Panel) */
+.eg-10 {
+    margin: 0;
+    padding: 0;
+    position: relative;
+    width: 160px;
+    height: 160px;
+    margin-right: 23.75px;
+    margin-bottom: 24px;
+    background-color: rgba(60, 64, 84, 1);
+    border-radius: 14px;
+    border-width: 2px;
+    border-color: rgba(110, 116, 150, 1);
+    font-size: 32px;
+    color: rgba(20, 20, 30, 1);
+    -unity-font-style: normal;
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+
+/* Cell 7 (Panel) */
+.eg-11 {
+    margin: 0;
+    padding: 0;
+    position: relative;
+    width: 160px;
+    height: 160px;
+    margin-right: 23.75px;
+    margin-bottom: 24px;
+    background-color: rgba(60, 64, 84, 1);
+    border-radius: 14px;
+    border-width: 2px;
+    border-color: rgba(110, 116, 150, 1);
+    font-size: 32px;
+    color: rgba(20, 20, 30, 1);
+    -unity-font-style: normal;
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+
+/* Cell 8 (Panel) */
+.eg-12 {
+    margin: 0;
+    padding: 0;
+    position: relative;
+    width: 160px;
+    height: 160px;
+    margin-right: 23.75px;
+    margin-bottom: 24px;
+    background-color: rgba(60, 64, 84, 1);
+    border-radius: 14px;
+    border-width: 2px;
+    border-color: rgba(110, 116, 150, 1);
+    font-size: 32px;
+    color: rgba(20, 20, 30, 1);
+    -unity-font-style: normal;
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+
+/* Cell 9 (Panel) */
+.eg-13 {
+    margin: 0;
+    padding: 0;
+    position: relative;
+    width: 160px;
+    height: 160px;
+    margin-right: 23.75px;
+    margin-bottom: 24px;
+    background-color: rgba(60, 64, 84, 1);
+    border-radius: 14px;
+    border-width: 2px;
+    border-color: rgba(110, 116, 150, 1);
+    font-size: 32px;
+    color: rgba(20, 20, 30, 1);
+    -unity-font-style: normal;
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+
+/* Cell 10 (Panel) */
+.eg-14 {
+    margin: 0;
+    padding: 0;
+    position: relative;
+    width: 160px;
+    height: 160px;
+    margin-right: 23.75px;
+    margin-bottom: 24px;
+    background-color: rgba(60, 64, 84, 1);
+    border-radius: 14px;
+    border-width: 2px;
+    border-color: rgba(110, 116, 150, 1);
+    font-size: 32px;
+    color: rgba(20, 20, 30, 1);
+    -unity-font-style: normal;
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+
+/* Cell 11 (Panel) */
+.eg-15 {
+    margin: 0;
+    padding: 0;
+    position: relative;
+    width: 160px;
+    height: 160px;
+    margin-right: 23.75px;
+    margin-bottom: 24px;
+    background-color: rgba(60, 64, 84, 1);
+    border-radius: 14px;
+    border-width: 2px;
+    border-color: rgba(110, 116, 150, 1);
+    font-size: 32px;
+    color: rgba(20, 20, 30, 1);
+    -unity-font-style: normal;
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+
+=== imgui.script ===
+// Generated by Lienzo UI · “Blacksmith shop” — IMGUI interface (UnityEngine.GUI).
+// Add this component to any GameObject. It is drawn in OnGUI and adapts to the
+// screen like a CanvasScaler "Scale With Screen Size" (1920 x 1080, match 0.5).
+// It is overwritten on every export: for your logic, inherit from this class and
+// override the OnClick… methods or listen to the Clicked event.
+using System;
+using UnityEngine;
+
+public class BlacksmithShopOnGUI : MonoBehaviour
+{
+    [Header("Canvas")]
+    public Vector2 referenceResolution = new Vector2(1920f, 1080f);
+    [Range(0f, 1f)] public float match = 0.5f;
+    public int depth = 0;
+    public bool drawBackground = true;
+    [Tooltip("Optional font for all texts")]
+    public Font font;
+
+    /// Invoked with the name of the pressed button.
+#pragma warning disable CS0067
+    public event Action<string> Clicked;
+#pragma warning restore CS0067
+
+    // ---- state and elements
+    public bool showInventory = true;
+    public bool showTitle = true;
+    public string textTitle = "Blacksmith";
+    public bool showClose = true;
+    public bool showBuy = true;
+    public bool showGrid = true;
+    public bool showCell1 = true;
+    public bool showCell2 = true;
+    public bool showCell3 = true;
+    public bool showCell4 = true;
+    public bool showCell5 = true;
+    public bool showCell6 = true;
+    public bool showCell7 = true;
+    public bool showCell8 = true;
+    public bool showCell9 = true;
+    public bool showCell10 = true;
+    public bool showCell11 = true;
+
+    GUIStyle[] st;
+    GUIStyle tick;
+    Action overlay;
+
+    protected virtual void OnGUI()
+    {
+        GUI.depth = depth;
+        float s = Mathf.Pow(2f, Mathf.Lerp(Mathf.Log(Screen.width / referenceResolution.x, 2f), Mathf.Log(Screen.height / referenceResolution.y, 2f), match));
+        var baseMatrix = GUI.matrix;
+        var m0 = baseMatrix * Matrix4x4.Scale(new Vector3(s, s, 1f));
+        GUI.matrix = m0;
+        var root = new Rect(0f, 0f, Screen.width / s, Screen.height / s);
+        if (st == null) Styles();
+        overlay = null;
+        if (drawBackground) Box(root, new Color(0.11f, 0.12f, 0.16f, 1f), 0f);
+        // Inventory (Panel)
+        if (showInventory)
+        {
+            var rInventory = Place(root, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -40f), new Vector2(840f, 900f));
+            Box(new Rect(rInventory.x + 6f, rInventory.y + 6f, rInventory.width, rInventory.height), new Color(0f, 0f, 0f, 0.43f), 28f);
+            Box(rInventory, new Color(0.17f, 0.18f, 0.24f, 1f), 28f);
+            Border(rInventory, new Color(0.35f, 0.38f, 0.51f, 1f), 3f, 28f);
+            // Title (Text)
+            if (showTitle)
+            {
+                var rTitle = Place(rInventory, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(40f, -30f), new Vector2(600f, 70f));
+                GUI.Label(rTitle, textTitle, st[0]);
+            }
+            // Close (Button)
+            if (showClose)
+            {
+                var rClose = Place(rInventory, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-30f, -30f), new Vector2(70f, 70f));
+                Box(rClose, GUI.enabled && Hover(rClose) ? Color.Lerp(new Color(0.92f, 0.27f, 0.35f, 1f), Color.white, 0.15f) : new Color(0.92f, 0.27f, 0.35f, 1f), 35f);
+                if (GUI.Button(rClose, GUIContent.none, GUIStyle.none)) { Clicked?.Invoke("Close"); OnClickClose(); }
+                GUI.Label(Inset(rClose, 16f, 16f, 12f), "X", st[1]);
+            }
+            // Buy (Button)
+            if (showBuy)
+            {
+                var rBuy = Place(rInventory, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-40f, -790f), new Vector2(300f, 76f));
+                Box(rBuy, GUI.enabled && Hover(rBuy) ? Color.Lerp(new Color(0.25f, 0.71f, 0.42f, 1f), Color.white, 0.15f) : new Color(0.25f, 0.71f, 0.42f, 1f), 14f);
+                if (GUI.Button(rBuy, GUIContent.none, GUIStyle.none)) { Clicked?.Invoke("Buy"); OnClickBuy(); }
+                GUI.Label(Inset(rBuy, 16f, 16f, 12f), "Buy · 120 gold", st[2]);
+            }
+            // Grid (Panel)
+            if (showGrid)
+            {
+                var rGrid = Place(rInventory, new Vector2(0f, 0f), new Vector2(1f, 1f), new Vector2(0.5f, 0.5f), new Vector2(0f, 20f), new Vector2(-80f, -300f));
+                Box(rGrid, new Color(0.12f, 0.13f, 0.17f, 1f), 18f);
+                // Cell 1 (Panel)
+                if (showCell1)
+                {
+                    var rCell1 = Place(rGrid, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-276f, 166f), new Vector2(160f, 160f));
+                    Box(rCell1, new Color(0.24f, 0.25f, 0.33f, 1f), 14f);
+                    Border(rCell1, new Color(0.43f, 0.45f, 0.59f, 1f), 2f, 14f);
+                }
+                // Cell 2 (Panel)
+                if (showCell2)
+                {
+                    var rCell2 = Place(rGrid, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-92f, 166f), new Vector2(160f, 160f));
+                    Box(rCell2, new Color(0.24f, 0.25f, 0.33f, 1f), 14f);
+                    Border(rCell2, new Color(0.43f, 0.45f, 0.59f, 1f), 2f, 14f);
+                }
+                // Cell 3 (Panel)
+                if (showCell3)
+                {
+                    var rCell3 = Place(rGrid, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(92f, 166f), new Vector2(160f, 160f));
+                    Box(rCell3, new Color(0.24f, 0.25f, 0.33f, 1f), 14f);
+                    Border(rCell3, new Color(0.43f, 0.45f, 0.59f, 1f), 2f, 14f);
+                }
+                // Cell 4 (Panel)
+                if (showCell4)
+                {
+                    var rCell4 = Place(rGrid, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(276f, 166f), new Vector2(160f, 160f));
+                    Box(rCell4, new Color(0.24f, 0.25f, 0.33f, 1f), 14f);
+                    Border(rCell4, new Color(0.43f, 0.45f, 0.59f, 1f), 2f, 14f);
+                }
+                // Cell 5 (Panel)
+                if (showCell5)
+                {
+                    var rCell5 = Place(rGrid, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-276f, -18f), new Vector2(160f, 160f));
+                    Box(rCell5, new Color(0.24f, 0.25f, 0.33f, 1f), 14f);
+                    Border(rCell5, new Color(0.43f, 0.45f, 0.59f, 1f), 2f, 14f);
+                }
+                // Cell 6 (Panel)
+                if (showCell6)
+                {
+                    var rCell6 = Place(rGrid, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-92f, -18f), new Vector2(160f, 160f));
+                    Box(rCell6, new Color(0.24f, 0.25f, 0.33f, 1f), 14f);
+                    Border(rCell6, new Color(0.43f, 0.45f, 0.59f, 1f), 2f, 14f);
+                }
+                // Cell 7 (Panel)
+                if (showCell7)
+                {
+                    var rCell7 = Place(rGrid, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(92f, -18f), new Vector2(160f, 160f));
+                    Box(rCell7, new Color(0.24f, 0.25f, 0.33f, 1f), 14f);
+                    Border(rCell7, new Color(0.43f, 0.45f, 0.59f, 1f), 2f, 14f);
+                }
+                // Cell 8 (Panel)
+                if (showCell8)
+                {
+                    var rCell8 = Place(rGrid, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(276f, -18f), new Vector2(160f, 160f));
+                    Box(rCell8, new Color(0.24f, 0.25f, 0.33f, 1f), 14f);
+                    Border(rCell8, new Color(0.43f, 0.45f, 0.59f, 1f), 2f, 14f);
+                }
+                // Cell 9 (Panel)
+                if (showCell9)
+                {
+                    var rCell9 = Place(rGrid, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-276f, -202f), new Vector2(160f, 160f));
+                    Box(rCell9, new Color(0.24f, 0.25f, 0.33f, 1f), 14f);
+                    Border(rCell9, new Color(0.43f, 0.45f, 0.59f, 1f), 2f, 14f);
+                }
+                // Cell 10 (Panel)
+                if (showCell10)
+                {
+                    var rCell10 = Place(rGrid, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-92f, -202f), new Vector2(160f, 160f));
+                    Box(rCell10, new Color(0.24f, 0.25f, 0.33f, 1f), 14f);
+                    Border(rCell10, new Color(0.43f, 0.45f, 0.59f, 1f), 2f, 14f);
+                }
+                // Cell 11 (Panel)
+                if (showCell11)
+                {
+                    var rCell11 = Place(rGrid, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(92f, -202f), new Vector2(160f, 160f));
+                    Box(rCell11, new Color(0.24f, 0.25f, 0.33f, 1f), 14f);
+                    Border(rCell11, new Color(0.43f, 0.45f, 0.59f, 1f), 2f, 14f);
+                }
+            }
+        }
+
+        if (overlay != null) overlay();
+        GUI.matrix = baseMatrix;
+    }
+
+    /// Click on “Close”.
+    protected virtual void OnClickClose()
+    {
+        // Editor “on click” code (translate it to C#):
+        // hide("Inventory");
+    }
+
+    /// Click on “Buy”.
+    protected virtual void OnClickBuy()
+    {
+        // Editor “on click” code (translate it to C#):
+        // hide("Inventory");
+    }
+
+    // ---- utilidades
+    void Styles()
+    {
+        st = new GUIStyle[3];
+        st[0] = Txt(52, FontStyle.Bold, TextAnchor.UpperLeft, new Color(1f, 0.82f, 0.48f, 1f));
+        st[1] = Txt(32, FontStyle.Bold, TextAnchor.MiddleCenter, new Color(1f, 1f, 1f, 1f));
+        st[2] = Txt(30, FontStyle.Bold, TextAnchor.MiddleCenter, new Color(1f, 1f, 1f, 1f));
+        tick = Txt(20, FontStyle.Bold, TextAnchor.MiddleCenter, Color.white);
+    }
+
+    GUIStyle Txt(int size, FontStyle fs, TextAnchor a, Color c)
+    {
+        var s = new GUIStyle(GUI.skin.label) { fontSize = size, fontStyle = fs, alignment = a, wordWrap = true, richText = false, clipping = TextClipping.Overflow, padding = new RectOffset(0, 0, 0, 0), margin = new RectOffset(0, 0, 0, 0) };
+        if (font != null) s.font = font;
+        s.normal.textColor = s.hover.textColor = s.active.textColor = s.focused.textColor = c;
+        return s;
+    }
+
+    GUIStyle Field(int size, TextAnchor a, Color c)
+    {
+        var s = new GUIStyle(GUI.skin.textField) { fontSize = size, alignment = a, wordWrap = false, richText = false, padding = new RectOffset(0, 0, 0, 0), margin = new RectOffset(0, 0, 0, 0) };
+        if (font != null) s.font = font;
+        s.normal.background = s.hover.background = s.focused.background = s.active.background = null;
+        s.normal.textColor = s.hover.textColor = s.focused.textColor = s.active.textColor = c;
+        return s;
+    }
+
+    /// Rectangle of a RectTransform (anchors, pivot, anchoredPosition, sizeDelta) inside `p` (y grows downward).
+    protected static Rect Place(Rect p, Vector2 aMin, Vector2 aMax, Vector2 pivot, Vector2 pos, Vector2 size)
+    {
+        float x0 = aMin.x * p.width, x1 = aMax.x * p.width;
+        float y0 = aMin.y * p.height, y1 = aMax.y * p.height;
+        float w = size.x + (x1 - x0), h = size.y + (y1 - y0);
+        float px = x0 + pivot.x * (x1 - x0) + pos.x;
+        float py = y0 + pivot.y * (y1 - y0) + pos.y;
+        float left = px - pivot.x * w, top = py + (1f - pivot.y) * h;
+        return new Rect(p.x + left, p.y + p.height - top, w, h);
+    }
+
+    protected static Matrix4x4 Rot(Rect r, Vector2 pivot, float degrees)
+    {
+        var p = new Vector3(r.x + r.width * pivot.x, r.y + r.height * (1f - pivot.y), 0f);
+        return Matrix4x4.TRS(p, Quaternion.Euler(0f, 0f, degrees), Vector3.one) * Matrix4x4.TRS(-p, Quaternion.identity, Vector3.one);
+    }
+
+    protected static Rect Inset(Rect r, float left, float right, float vertical) =>
+        new Rect(r.x + left, r.y + vertical, Mathf.Max(0f, r.width - left - right), Mathf.Max(0f, r.height - 2f * vertical));
+
+    protected static bool Hover(Rect r) => r.Contains(Event.current.mousePosition);
+
+    protected static void Box(Rect r, Color c, float radius)
+    {
+        if (c.a > 0f) GUI.DrawTexture(r, Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0f, c, 0f, radius);
+    }
+
+    protected static void Border(Rect r, Color c, float width, float radius)
+    {
+        if (width > 0f && c.a > 0f) GUI.DrawTexture(r, Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0f, c, width, radius);
+    }
+}
+=== view.base_script ===
+// Generated by Lienzo UI · “Blacksmith shop”. Overwritten on every export: write your code in BlacksmithShopView.cs.
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+/// References to the elements of the prefab “Blacksmith shop” and its events.
+/// The Lienzo importer assigns these fields as serialized references when it builds the prefab, so renaming an
+/// element in Lienzo or in Unity does not break the code. `Bind()` only fills the ones that are still empty
+/// (prefabs generated by older versions) by looking the elements up by their path.
+public abstract class BlacksmithShopViewBase : MonoBehaviour
+{
+    public Image inventory; // Inventory
+    public TextMeshProUGUI title; // Title
+    public Button close; // Close
+    public Button buy; // Buy
+    public Image grid; // Grid
+    public Image cell1; // Cell 1
+    public Image cell2; // Cell 2
+    public Image cell3; // Cell 3
+    public Image cell4; // Cell 4
+    public Image cell5; // Cell 5
+    public Image cell6; // Cell 6
+    public Image cell7; // Cell 7
+    public Image cell8; // Cell 8
+    public Image cell9; // Cell 9
+    public Image cell10; // Cell 10
+    public Image cell11; // Cell 11
+
+    protected virtual void Awake() => Bind();
+
+    /// Fills the empty references by path (fallback for old prefabs).
+    [ContextMenu("Bind elements")]
+    public void Bind()
+    {
+        if (!inventory) inventory = Find<Image>("Inventory");
+        if (!title) title = Find<TextMeshProUGUI>("Inventory/Title");
+        if (!close) close = Find<Button>("Inventory/Close");
+        if (!buy) buy = Find<Button>("Inventory/Buy");
+        if (!grid) grid = Find<Image>("Inventory/Grid");
+        if (!cell1) cell1 = Find<Image>("Inventory/Grid/Cell 1");
+        if (!cell2) cell2 = Find<Image>("Inventory/Grid/Cell 2");
+        if (!cell3) cell3 = Find<Image>("Inventory/Grid/Cell 3");
+        if (!cell4) cell4 = Find<Image>("Inventory/Grid/Cell 4");
+        if (!cell5) cell5 = Find<Image>("Inventory/Grid/Cell 5");
+        if (!cell6) cell6 = Find<Image>("Inventory/Grid/Cell 6");
+        if (!cell7) cell7 = Find<Image>("Inventory/Grid/Cell 7");
+        if (!cell8) cell8 = Find<Image>("Inventory/Grid/Cell 8");
+        if (!cell9) cell9 = Find<Image>("Inventory/Grid/Cell 9");
+        if (!cell10) cell10 = Find<Image>("Inventory/Grid/Cell 10");
+        if (!cell11) cell11 = Find<Image>("Inventory/Grid/Cell 11");
+    }
+
+    protected virtual void OnEnable()
+    {
+        if (close) close.onClick.AddListener(OnCloseClick);
+        if (buy) buy.onClick.AddListener(OnBuyClick);
+    }
+
+    protected virtual void OnDisable()
+    {
+        if (close) close.onClick.RemoveListener(OnCloseClick);
+        if (buy) buy.onClick.RemoveListener(OnBuyClick);
+    }
+
+    protected virtual void OnCloseClick()
+    {
+        // Editor “on click” code (translate it to C#):
+        // hide("Inventory");
+    }
+
+    protected virtual void OnBuyClick()
+    {
+        // Editor “on click” code (translate it to C#):
+        // hide("Inventory");
+    }
+
+    protected T Find<T>(string path) where T : Component
+    {
+        var t = transform.Find(path);
+        if (t == null) { global::UnityEngine.Debug.LogWarning("[BlacksmithShop] Not found: " + path, this); return null; }
+        return t.GetComponent<T>();
+    }
+}
+=== godot.tscn ===
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://lienzo_ui/BlacksmithShop/BlacksmithShopView.gd" id="1_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(0.1725, 0.1843, 0.2431, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.3529, 0.3765, 0.5098, 1)
+corner_radius_top_left = 28
+corner_radius_top_right = 28
+corner_radius_bottom_right = 28
+corner_radius_bottom_left = 28
+corner_detail = 16
+shadow_color = Color(0, 0, 0, 0.4314)
+shadow_size = 1
+shadow_offset = Vector2(6, 6)
+
+[sub_resource type="FontVariation" id="FontVariation_2"]
+variation_embolden = 0.6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3"]
+content_margin_left = 16
+content_margin_top = 12
+content_margin_right = 16
+content_margin_bottom = 12
+bg_color = Color(0.9216, 0.2745, 0.3529, 1)
+corner_radius_top_left = 35
+corner_radius_top_right = 35
+corner_radius_bottom_right = 35
+corner_radius_bottom_left = 35
+corner_detail = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4"]
+content_margin_left = 16
+content_margin_top = 12
+content_margin_right = 16
+content_margin_bottom = 12
+bg_color = Color(0.8863, 0.2627, 0.3373, 1)
+corner_radius_top_left = 35
+corner_radius_top_right = 35
+corner_radius_bottom_right = 35
+corner_radius_bottom_left = 35
+corner_detail = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5"]
+content_margin_left = 16
+content_margin_top = 12
+content_margin_right = 16
+content_margin_bottom = 12
+bg_color = Color(0.7176, 0.2157, 0.2745, 1)
+corner_radius_top_left = 35
+corner_radius_top_right = 35
+corner_radius_bottom_right = 35
+corner_radius_bottom_left = 35
+corner_detail = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6"]
+content_margin_left = 16
+content_margin_top = 12
+content_margin_right = 16
+content_margin_bottom = 12
+bg_color = Color(0.7176, 0.2157, 0.2745, 0.502)
+corner_radius_top_left = 35
+corner_radius_top_right = 35
+corner_radius_bottom_right = 35
+corner_radius_bottom_left = 35
+corner_detail = 16
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8"]
+content_margin_left = 16
+content_margin_top = 12
+content_margin_right = 16
+content_margin_bottom = 12
+bg_color = Color(0.2471, 0.7059, 0.4157, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_9"]
+content_margin_left = 16
+content_margin_top = 12
+content_margin_right = 16
+content_margin_bottom = 12
+bg_color = Color(0.2353, 0.6784, 0.4, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_10"]
+content_margin_left = 16
+content_margin_top = 12
+content_margin_right = 16
+content_margin_bottom = 12
+bg_color = Color(0.1922, 0.549, 0.3255, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_11"]
+content_margin_left = 16
+content_margin_top = 12
+content_margin_right = 16
+content_margin_bottom = 12
+bg_color = Color(0.1922, 0.549, 0.3255, 0.502)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_12"]
+bg_color = Color(0.1176, 0.1255, 0.1725, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_13"]
+bg_color = Color(0.2353, 0.251, 0.3294, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.4314, 0.4549, 0.5882, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[node name="BlacksmithShop" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_script")
+metadata/lienzo_design_size = Vector2(1920, 1080)
+metadata/lienzo_canvas_match = 0.5
+
+[node name="__canvas_background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.1098, 0.1176, 0.1569, 1)
+
+[node name="Inventory" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -420
+offset_top = -410
+offset_right = 420
+offset_bottom = 490
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+metadata/lienzo_id = 1
+
+[node name="Title" type="Label" parent="Inventory"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 0
+anchor_bottom = 0
+offset_left = 40
+offset_top = 30
+offset_right = 640
+offset_bottom = 100
+grow_horizontal = 1
+grow_vertical = 1
+mouse_filter = 2
+text = "Blacksmith"
+theme_override_fonts/font = SubResource("FontVariation_2")
+theme_override_font_sizes/font_size = 52
+theme_override_colors/font_color = Color(1, 0.8235, 0.4784, 1)
+horizontal_alignment = 0
+vertical_alignment = 0
+autowrap_mode = 3
+metadata/lienzo_id = 2
+
+[node name="Close" type="Button" parent="Inventory"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -100
+offset_top = 30
+offset_right = -30
+offset_bottom = 100
+grow_horizontal = 0
+grow_vertical = 1
+mouse_filter = 0
+text = "X"
+theme_override_styles/normal = SubResource("StyleBoxFlat_3")
+theme_override_styles/hover = SubResource("StyleBoxFlat_4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_5")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_6")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_7")
+theme_override_fonts/font = SubResource("FontVariation_2")
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 1)
+alignment = 1
+autowrap_mode = 3
+metadata/lienzo_id = 3
+
+[node name="Buy" type="Button" parent="Inventory"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -340
+offset_top = 790
+offset_right = -40
+offset_bottom = 866
+grow_horizontal = 0
+grow_vertical = 1
+mouse_filter = 0
+text = "Buy · 120 gold"
+theme_override_styles/normal = SubResource("StyleBoxFlat_8")
+theme_override_styles/hover = SubResource("StyleBoxFlat_9")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_10")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_10")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_11")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_7")
+theme_override_fonts/font = SubResource("FontVariation_2")
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 1)
+alignment = 1
+autowrap_mode = 3
+metadata/lienzo_id = 17
+
+[node name="Grid" type="Panel" parent="Inventory"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 40
+offset_top = 130
+offset_right = -40
+offset_bottom = -170
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_12")
+metadata/lienzo_id = 4
+
+[node name="__layout" type="GridContainer" parent="Inventory/Grid"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0
+anchor_right = 0.5
+anchor_bottom = 0
+offset_left = -356
+offset_top = 24
+offset_right = 356
+offset_bottom = 552
+mouse_filter = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 24
+columns = 4
+
+[node name="Cell 1" type="Panel" parent="Inventory/Grid/__layout"]
+layout_mode = 2
+custom_minimum_size = Vector2(160, 160)
+mouse_filter = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_13")
+metadata/lienzo_id = 5
+
+[node name="Cell 2" type="Panel" parent="Inventory/Grid/__layout"]
+layout_mode = 2
+custom_minimum_size = Vector2(160, 160)
+mouse_filter = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_13")
+metadata/lienzo_id = 6
+
+[node name="Cell 3" type="Panel" parent="Inventory/Grid/__layout"]
+layout_mode = 2
+custom_minimum_size = Vector2(160, 160)
+mouse_filter = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_13")
+metadata/lienzo_id = 7
+
+[node name="Cell 4" type="Panel" parent="Inventory/Grid/__layout"]
+layout_mode = 2
+custom_minimum_size = Vector2(160, 160)
+mouse_filter = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_13")
+metadata/lienzo_id = 8
+
+[node name="Cell 5" type="Panel" parent="Inventory/Grid/__layout"]
+layout_mode = 2
+custom_minimum_size = Vector2(160, 160)
+mouse_filter = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_13")
+metadata/lienzo_id = 9
+
+[node name="Cell 6" type="Panel" parent="Inventory/Grid/__layout"]
+layout_mode = 2
+custom_minimum_size = Vector2(160, 160)
+mouse_filter = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_13")
+metadata/lienzo_id = 10
+
+[node name="Cell 7" type="Panel" parent="Inventory/Grid/__layout"]
+layout_mode = 2
+custom_minimum_size = Vector2(160, 160)
+mouse_filter = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_13")
+metadata/lienzo_id = 11
+
+[node name="Cell 8" type="Panel" parent="Inventory/Grid/__layout"]
+layout_mode = 2
+custom_minimum_size = Vector2(160, 160)
+mouse_filter = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_13")
+metadata/lienzo_id = 12
+
+[node name="Cell 9" type="Panel" parent="Inventory/Grid/__layout"]
+layout_mode = 2
+custom_minimum_size = Vector2(160, 160)
+mouse_filter = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_13")
+metadata/lienzo_id = 13
+
+[node name="Cell 10" type="Panel" parent="Inventory/Grid/__layout"]
+layout_mode = 2
+custom_minimum_size = Vector2(160, 160)
+mouse_filter = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_13")
+metadata/lienzo_id = 14
+
+[node name="Cell 11" type="Panel" parent="Inventory/Grid/__layout"]
+layout_mode = 2
+custom_minimum_size = Vector2(160, 160)
+mouse_filter = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_13")
+metadata/lienzo_id = 15
+=== roblox.rbxmx ===
+<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">
+	<Item class="ScreenGui" referent="RBX00000001">
+		<Properties>
+			<string name="Name">BlacksmithShop</string>
+			<bool name="ResetOnSpawn">false</bool>
+			<token name="ZIndexBehavior">1</token>
+			<token name="ScreenInsets">0</token>
+			<int name="DisplayOrder">0</int>
+		</Properties>
+		<Item class="Frame" referent="RBX00000002">
+			<Properties>
+				<string name="Name">Canvas</string>
+				<Color3 name="BackgroundColor3"><R>0.1098</R><G>0.1176</G><B>0.1569</B></Color3>
+				<float name="BackgroundTransparency">0</float>
+				<int name="BorderSizePixel">0</int>
+				<Vector2 name="AnchorPoint"><X>0.5</X><Y>0.5</Y></Vector2>
+				<UDim2 name="Position"><XS>0.5</XS><XO>0</XO><YS>0.5</YS><YO>0</YO></UDim2>
+				<UDim2 name="Size"><XS>0</XS><XO>1920</XO><YS>0</YS><YO>1080</YO></UDim2>
+				<bool name="Active">false</bool>
+			</Properties>
+			<Item class="UIScale" referent="RBX00000003">
+				<Properties>
+					<string name="Name">UIScale</string>
+					<float name="Scale">1</float>
+				</Properties>
+			</Item>
+			<Item class="Frame" referent="RBX00000004">
+				<Properties>
+					<string name="Name">Inventory__shadow</string>
+					<Color3 name="BackgroundColor3"><R>0</R><G>0</G><B>0</B></Color3>
+					<float name="BackgroundTransparency">0.5686</float>
+					<int name="BorderSizePixel">0</int>
+					<bool name="Visible">true</bool>
+					<int name="ZIndex">1</int>
+					<bool name="Active">false</bool>
+					<UDim2 name="Size"><XS>0</XS><XO>840</XO><YS>0</YS><YO>900</YO></UDim2>
+					<Vector2 name="AnchorPoint"><X>0.5</X><Y>0.5</Y></Vector2>
+					<UDim2 name="Position"><XS>0.5</XS><XO>6</XO><YS>0.5</YS><YO>46</YO></UDim2>
+				</Properties>
+				<Item class="UICorner" referent="RBX00000005">
+					<Properties>
+						<string name="Name">__corner</string>
+						<UDim name="CornerRadius"><S>0</S><O>28</O></UDim>
+					</Properties>
+				</Item>
+			</Item>
+			<Item class="Frame" referent="RBX00000006">
+				<Properties>
+					<string name="Name">Inventory</string>
+					<Color3 name="BackgroundColor3"><R>0.1725</R><G>0.1843</G><B>0.2431</B></Color3>
+					<float name="BackgroundTransparency">0</float>
+					<int name="BorderSizePixel">0</int>
+					<UDim2 name="Size"><XS>0</XS><XO>840</XO><YS>0</YS><YO>900</YO></UDim2>
+					<Vector2 name="AnchorPoint"><X>0.5</X><Y>0.5</Y></Vector2>
+					<UDim2 name="Position"><XS>0.5</XS><XO>0</XO><YS>0.5</YS><YO>40</YO></UDim2>
+					<int name="ZIndex">2</int>
+					<int name="LayoutOrder">1</int>
+				</Properties>
+				<Item class="UICorner" referent="RBX00000007">
+					<Properties>
+						<string name="Name">__corner</string>
+						<UDim name="CornerRadius"><S>0</S><O>28</O></UDim>
+					</Properties>
+				</Item>
+				<Item class="UIStroke" referent="RBX00000008">
+					<Properties>
+						<string name="Name">__stroke</string>
+						<Color3 name="Color"><R>0.3529</R><G>0.3765</G><B>0.5098</B></Color3>
+						<float name="Thickness">3</float>
+						<float name="Transparency">0</float>
+						<token name="ApplyStrokeMode">1</token>
+					</Properties>
+				</Item>
+				<Item class="TextLabel" referent="RBX00000009">
+					<Properties>
+						<string name="Name">Title</string>
+						<float name="BackgroundTransparency">1</float>
+						<int name="BorderSizePixel">0</int>
+						<string name="Text">Blacksmith</string>
+						<Font name="FontFace"><Family><url>rbxasset://fonts/families/BuilderSans.json</url></Family><Weight>700</Weight><Style>Normal</Style></Font>
+						<float name="TextSize">52</float>
+						<Color3 name="TextColor3"><R>1</R><G>0.8235</G><B>0.4784</B></Color3>
+						<float name="TextTransparency">0</float>
+						<bool name="TextWrapped">true</bool>
+						<token name="TextXAlignment">0</token>
+						<token name="TextYAlignment">1</token>
+						<UDim2 name="Size"><XS>0</XS><XO>600</XO><YS>0</YS><YO>70</YO></UDim2>
+						<Vector2 name="AnchorPoint"><X>0</X><Y>0</Y></Vector2>
+						<UDim2 name="Position"><XS>0</XS><XO>40</XO><YS>0</YS><YO>30</YO></UDim2>
+						<int name="ZIndex">2</int>
+						<int name="LayoutOrder">1</int>
+					</Properties>
+				</Item>
+				<Item class="TextButton" referent="RBX0000000A">
+					<Properties>
+						<string name="Name">Close</string>
+						<Color3 name="BackgroundColor3"><R>0.9216</R><G>0.2745</G><B>0.3529</B></Color3>
+						<float name="BackgroundTransparency">0</float>
+						<int name="BorderSizePixel">0</int>
+						<string name="Text"></string>
+						<bool name="AutoButtonColor">true</bool>
+						<UDim2 name="Size"><XS>0</XS><XO>70</XO><YS>0</YS><YO>70</YO></UDim2>
+						<Vector2 name="AnchorPoint"><X>1</X><Y>0</Y></Vector2>
+						<UDim2 name="Position"><XS>1</XS><XO>-30</XO><YS>0</YS><YO>30</YO></UDim2>
+						<int name="ZIndex">4</int>
+						<int name="LayoutOrder">2</int>
+					</Properties>
+					<Item class="UICorner" referent="RBX0000000B">
+						<Properties>
+							<string name="Name">__corner</string>
+							<UDim name="CornerRadius"><S>0</S><O>35</O></UDim>
+						</Properties>
+					</Item>
+					<Item class="TextLabel" referent="RBX0000000C">
+						<Properties>
+							<string name="Name">__text</string>
+							<float name="BackgroundTransparency">1</float>
+							<int name="BorderSizePixel">0</int>
+							<UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2>
+							<int name="ZIndex">1</int>
+							<bool name="Active">false</bool>
+							<string name="Text">X</string>
+							<Font name="FontFace"><Family><url>rbxasset://fonts/families/BuilderSans.json</url></Family><Weight>700</Weight><Style>Normal</Style></Font>
+							<float name="TextSize">32</float>
+							<Color3 name="TextColor3"><R>1</R><G>1</G><B>1</B></Color3>
+							<float name="TextTransparency">0</float>
+							<bool name="TextWrapped">true</bool>
+							<token name="TextXAlignment">2</token>
+							<token name="TextYAlignment">1</token>
+						</Properties>
+						<Item class="UIPadding" referent="RBX0000000D">
+							<Properties>
+								<string name="Name">__padding</string>
+								<UDim name="PaddingLeft"><S>0</S><O>16</O></UDim>
+								<UDim name="PaddingRight"><S>0</S><O>16</O></UDim>
+								<UDim name="PaddingTop"><S>0</S><O>12</O></UDim>
+								<UDim name="PaddingBottom"><S>0</S><O>12</O></UDim>
+							</Properties>
+						</Item>
+					</Item>
+				</Item>
+				<Item class="TextButton" referent="RBX0000000E">
+					<Properties>
+						<string name="Name">Buy</string>
+						<Color3 name="BackgroundColor3"><R>0.2471</R><G>0.7059</G><B>0.4157</B></Color3>
+						<float name="BackgroundTransparency">0</float>
+						<int name="BorderSizePixel">0</int>
+						<string name="Text"></string>
+						<bool name="AutoButtonColor">true</bool>
+						<UDim2 name="Size"><XS>0</XS><XO>300</XO><YS>0</YS><YO>76</YO></UDim2>
+						<Vector2 name="AnchorPoint"><X>1</X><Y>0</Y></Vector2>
+						<UDim2 name="Position"><XS>1</XS><XO>-40</XO><YS>0</YS><YO>790</YO></UDim2>
+						<int name="ZIndex">6</int>
+						<int name="LayoutOrder">3</int>
+					</Properties>
+					<Item class="UICorner" referent="RBX0000000F">
+						<Properties>
+							<string name="Name">__corner</string>
+							<UDim name="CornerRadius"><S>0</S><O>14</O></UDim>
+						</Properties>
+					</Item>
+					<Item class="TextLabel" referent="RBX00000010">
+						<Properties>
+							<string name="Name">__text</string>
+							<float name="BackgroundTransparency">1</float>
+							<int name="BorderSizePixel">0</int>
+							<UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2>
+							<int name="ZIndex">1</int>
+							<bool name="Active">false</bool>
+							<string name="Text">Buy · 120 gold</string>
+							<Font name="FontFace"><Family><url>rbxasset://fonts/families/BuilderSans.json</url></Family><Weight>700</Weight><Style>Normal</Style></Font>
+							<float name="TextSize">30</float>
+							<Color3 name="TextColor3"><R>1</R><G>1</G><B>1</B></Color3>
+							<float name="TextTransparency">0</float>
+							<bool name="TextWrapped">true</bool>
+							<token name="TextXAlignment">2</token>
+							<token name="TextYAlignment">1</token>
+						</Properties>
+						<Item class="UIPadding" referent="RBX00000011">
+							<Properties>
+								<string name="Name">__padding</string>
+								<UDim name="PaddingLeft"><S>0</S><O>16</O></UDim>
+								<UDim name="PaddingRight"><S>0</S><O>16</O></UDim>
+								<UDim name="PaddingTop"><S>0</S><O>12</O></UDim>
+								<UDim name="PaddingBottom"><S>0</S><O>12</O></UDim>
+							</Properties>
+						</Item>
+					</Item>
+				</Item>
+				<Item class="Frame" referent="RBX00000012">
+					<Properties>
+						<string name="Name">Grid</string>
+						<Color3 name="BackgroundColor3"><R>0.1176</R><G>0.1255</G><B>0.1725</B></Color3>
+						<float name="BackgroundTransparency">0</float>
+						<int name="BorderSizePixel">0</int>
+						<UDim2 name="Size"><XS>1</XS><XO>-80</XO><YS>1</YS><YO>-300</YO></UDim2>
+						<Vector2 name="AnchorPoint"><X>0.5</X><Y>0.5</Y></Vector2>
+						<UDim2 name="Position"><XS>0.5</XS><XO>0</XO><YS>0.5</YS><YO>-20</YO></UDim2>
+						<int name="ZIndex">8</int>
+						<int name="LayoutOrder">4</int>
+					</Properties>
+					<Item class="UICorner" referent="RBX00000013">
+						<Properties>
+							<string name="Name">__corner</string>
+							<UDim name="CornerRadius"><S>0</S><O>18</O></UDim>
+						</Properties>
+					</Item>
+					<Item class="Frame" referent="RBX00000014">
+						<Properties>
+							<string name="Name">__layout</string>
+							<float name="BackgroundTransparency">1</float>
+							<int name="BorderSizePixel">0</int>
+							<UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2>
+							<int name="ZIndex">1</int>
+						</Properties>
+						<Item class="UIGridLayout" referent="RBX00000015">
+							<Properties>
+								<string name="Name">__grid</string>
+								<UDim2 name="CellSize"><XS>0</XS><XO>160</XO><YS>0</YS><YO>160</YO></UDim2>
+								<UDim2 name="CellPadding"><XS>0</XS><XO>24</XO><YS>0</YS><YO>24</YO></UDim2>
+								<token name="FillDirection">0</token>
+								<token name="SortOrder">2</token>
+								<token name="HorizontalAlignment">0</token>
+								<token name="VerticalAlignment">1</token>
+							</Properties>
+						</Item>
+						<Item class="UIPadding" referent="RBX00000016">
+							<Properties>
+								<string name="Name">__padding</string>
+								<UDim name="PaddingLeft"><S>0</S><O>24</O></UDim>
+								<UDim name="PaddingRight"><S>0</S><O>24</O></UDim>
+								<UDim name="PaddingTop"><S>0</S><O>24</O></UDim>
+								<UDim name="PaddingBottom"><S>0</S><O>24</O></UDim>
+							</Properties>
+						</Item>
+						<Item class="Frame" referent="RBX00000017">
+							<Properties>
+								<string name="Name">Cell 1</string>
+								<Color3 name="BackgroundColor3"><R>0.2353</R><G>0.251</G><B>0.3294</B></Color3>
+								<float name="BackgroundTransparency">0</float>
+								<int name="BorderSizePixel">0</int>
+								<UDim2 name="Size"><XS>0</XS><XO>160</XO><YS>0</YS><YO>160</YO></UDim2>
+								<int name="ZIndex">2</int>
+								<int name="LayoutOrder">1</int>
+							</Properties>
+							<Item class="UICorner" referent="RBX00000018">
+								<Properties>
+									<string name="Name">__corner</string>
+									<UDim name="CornerRadius"><S>0</S><O>14</O></UDim>
+								</Properties>
+							</Item>
+							<Item class="UIStroke" referent="RBX00000019">
+								<Properties>
+									<string name="Name">__stroke</string>
+									<Color3 name="Color"><R>0.4314</R><G>0.4549</G><B>0.5882</B></Color3>
+									<float name="Thickness">2</float>
+									<float name="Transparency">0</float>
+									<token name="ApplyStrokeMode">1</token>
+								</Properties>
+							</Item>
+						</Item>
+						<Item class="Frame" referent="RBX0000001A">
+							<Properties>
+								<string name="Name">Cell 2</string>
+								<Color3 name="BackgroundColor3"><R>0.2353</R><G>0.251</G><B>0.3294</B></Color3>
+								<float name="BackgroundTransparency">0</float>
+								<int name="BorderSizePixel">0</int>
+								<UDim2 name="Size"><XS>0</XS><XO>160</XO><YS>0</YS><YO>160</YO></UDim2>
+								<int name="ZIndex">4</int>
+								<int name="LayoutOrder">2</int>
+							</Properties>
+							<Item class="UICorner" referent="RBX0000001B">
+								<Properties>
+									<string name="Name">__corner</string>
+									<UDim name="CornerRadius"><S>0</S><O>14</O></UDim>
+								</Properties>
+							</Item>
+							<Item class="UIStroke" referent="RBX0000001C">
+								<Properties>
+									<string name="Name">__stroke</string>
+									<Color3 name="Color"><R>0.4314</R><G>0.4549</G><B>0.5882</B></Color3>
+									<float name="Thickness">2</float>
+									<float name="Transparency">0</float>
+									<token name="ApplyStrokeMode">1</token>
+								</Properties>
+							</Item>
+						</Item>
+						<Item class="Frame" referent="RBX0000001D">
+							<Properties>
+								<string name="Name">Cell 3</string>
+								<Color3 name="BackgroundColor3"><R>0.2353</R><G>0.251</G><B>0.3294</B></Color3>
+								<float name="BackgroundTransparency">0</float>
+								<int name="BorderSizePixel">0</int>
+								<UDim2 name="Size"><XS>0</XS><XO>160</XO><YS>0</YS><YO>160</YO></UDim2>
+								<int name="ZIndex">6</int>
+								<int name="LayoutOrder">3</int>
+							</Properties>
+							<Item class="UICorner" referent="RBX0000001E">
+								<Properties>
+									<string name="Name">__corner</string>
+									<UDim name="CornerRadius"><S>0</S><O>14</O></UDim>
+								</Properties>
+							</Item>
+							<Item class="UIStroke" referent="RBX0000001F">
+								<Properties>
+									<string name="Name">__stroke</string>
+									<Color3 name="Color"><R>0.4314</R><G>0.4549</G><B>0.5882</B></Color3>
+									<float name="Thickness">2</float>
+									<float name="Transparency">0</float>
+									<token name="ApplyStrokeMode">1</token>
+								</Properties>
+							</Item>
+						</Item>
+						<Item class="Frame" referent="RBX00000020">
+							<Properties>
+								<string name="Name">Cell 4</string>
+								<Color3 name="BackgroundColor3"><R>0.2353</R><G>0.251</G><B>0.3294</B></Color3>
+								<float name="BackgroundTransparency">0</float>
+								<int name="BorderSizePixel">0</int>
+								<UDim2 name="Size"><XS>0</XS><XO>160</XO><YS>0</YS><YO>160</YO></UDim2>
+								<int name="ZIndex">8</int>
+								<int name="LayoutOrder">4</int>
+							</Properties>
+							<Item class="UICorner" referent="RBX00000021">
+								<Properties>
+									<string name="Name">__corner</string>
+									<UDim name="CornerRadius"><S>0</S><O>14</O></UDim>
+								</Properties>
+							</Item>
+							<Item class="UIStroke" referent="RBX00000022">
+								<Properties>
+									<string name="Name">__stroke</string>
+									<Color3 name="Color"><R>0.4314</R><G>0.4549</G><B>0.5882</B></Color3>
+									<float name="Thickness">2</float>
+									<float name="Transparency">0</float>
+									<token name="ApplyStrokeMode">1</token>
+								</Properties>
+							</Item>
+						</Item>
+						<Item class="Frame" referent="RBX00000023">
+							<Properties>
+								<string name="Name">Cell 5</string>
+								<Color3 name="BackgroundColor3"><R>0.2353</R><G>0.251</G><B>0.3294</B></Color3>
+								<float name="BackgroundTransparency">0</float>
+								<int name="BorderSizePixel">0</int>
+								<UDim2 name="Size"><XS>0</XS><XO>160</XO><YS>0</YS><YO>160</YO></UDim2>
+								<int name="ZIndex">10</int>
+								<int name="LayoutOrder">5</int>
+							</Properties>
+							<Item class="UICorner" referent="RBX00000024">
+								<Properties>
+									<string name="Name">__corner</string>
+									<UDim name="CornerRadius"><S>0</S><O>14</O></UDim>
+								</Properties>
+							</Item>
+							<Item class="UIStroke" referent="RBX00000025">
+								<Properties>
+									<string name="Name">__stroke</string>
+									<Color3 name="Color"><R>0.4314</R><G>0.4549</G><B>0.5882</B></Color3>
+									<float name="Thickness">2</float>
+									<float name="Transparency">0</float>
+									<token name="ApplyStrokeMode">1</token>
+								</Properties>
+							</Item>
+						</Item>
+						<Item class="Frame" referent="RBX00000026">
+							<Properties>
+								<string name="Name">Cell 6</string>
+								<Color3 name="BackgroundColor3"><R>0.2353</R><G>0.251</G><B>0.3294</B></Color3>
+								<float name="BackgroundTransparency">0</float>
+								<int name="BorderSizePixel">0</int>
+								<UDim2 name="Size"><XS>0</XS><XO>160</XO><YS>0</YS><YO>160</YO></UDim2>
+								<int name="ZIndex">12</int>
+								<int name="LayoutOrder">6</int>
+							</Properties>
+							<Item class="UICorner" referent="RBX00000027">
+								<Properties>
+									<string name="Name">__corner</string>
+									<UDim name="CornerRadius"><S>0</S><O>14</O></UDim>
+								</Properties>
+							</Item>
+							<Item class="UIStroke" referent="RBX00000028">
+								<Properties>
+									<string name="Name">__stroke</string>
+									<Color3 name="Color"><R>0.4314</R><G>0.4549</G><B>0.5882</B></Color3>
+									<float name="Thickness">2</float>
+									<float name="Transparency">0</float>
+									<token name="ApplyStrokeMode">1</token>
+								</Properties>
+							</Item>
+						</Item>
+						<Item class="Frame" referent="RBX00000029">
+							<Properties>
+								<string name="Name">Cell 7</string>
+								<Color3 name="BackgroundColor3"><R>0.2353</R><G>0.251</G><B>0.3294</B></Color3>
+								<float name="BackgroundTransparency">0</float>
+								<int name="BorderSizePixel">0</int>
+								<UDim2 name="Size"><XS>0</XS><XO>160</XO><YS>0</YS><YO>160</YO></UDim2>
+								<int name="ZIndex">14</int>
+								<int name="LayoutOrder">7</int>
+							</Properties>
+							<Item class="UICorner" referent="RBX0000002A">
+								<Properties>
+									<string name="Name">__corner</string>
+									<UDim name="CornerRadius"><S>0</S><O>14</O></UDim>
+								</Properties>
+							</Item>
+							<Item class="UIStroke" referent="RBX0000002B">
+								<Properties>
+									<string name="Name">__stroke</string>
+									<Color3 name="Color"><R>0.4314</R><G>0.4549</G><B>0.5882</B></Color3>
+									<float name="Thickness">2</float>
+									<float name="Transparency">0</float>
+									<token name="ApplyStrokeMode">1</token>
+								</Properties>
+							</Item>
+						</Item>
+						<Item class="Frame" referent="RBX0000002C">
+							<Properties>
+								<string name="Name">Cell 8</string>
+								<Color3 name="BackgroundColor3"><R>0.2353</R><G>0.251</G><B>0.3294</B></Color3>
+								<float name="BackgroundTransparency">0</float>
+								<int name="BorderSizePixel">0</int>
+								<UDim2 name="Size"><XS>0</XS><XO>160</XO><YS>0</YS><YO>160</YO></UDim2>
+								<int name="ZIndex">16</int>
+								<int name="LayoutOrder">8</int>
+							</Properties>
+							<Item class="UICorner" referent="RBX0000002D">
+								<Properties>
+									<string name="Name">__corner</string>
+									<UDim name="CornerRadius"><S>0</S><O>14</O></UDim>
+								</Properties>
+							</Item>
+							<Item class="UIStroke" referent="RBX0000002E">
+								<Properties>
+									<string name="Name">__stroke</string>
+									<Color3 name="Color"><R>0.4314</R><G>0.4549</G><B>0.5882</B></Color3>
+									<float name="Thickness">2</float>
+									<float name="Transparency">0</float>
+									<token name="ApplyStrokeMode">1</token>
+								</Properties>
+							</Item>
+						</Item>
+						<Item class="Frame" referent="RBX0000002F">
+							<Properties>
+								<string name="Name">Cell 9</string>
+								<Color3 name="BackgroundColor3"><R>0.2353</R><G>0.251</G><B>0.3294</B></Color3>
+								<float name="BackgroundTransparency">0</float>
+								<int name="BorderSizePixel">0</int>
+								<UDim2 name="Size"><XS>0</XS><XO>160</XO><YS>0</YS><YO>160</YO></UDim2>
+								<int name="ZIndex">18</int>
+								<int name="LayoutOrder">9</int>
+							</Properties>
+							<Item class="UICorner" referent="RBX00000030">
+								<Properties>
+									<string name="Name">__corner</string>
+									<UDim name="CornerRadius"><S>0</S><O>14</O></UDim>
+								</Properties>
+							</Item>
+							<Item class="UIStroke" referent="RBX00000031">
+								<Properties>
+									<string name="Name">__stroke</string>
+									<Color3 name="Color"><R>0.4314</R><G>0.4549</G><B>0.5882</B></Color3>
+									<float name="Thickness">2</float>
+									<float name="Transparency">0</float>
+									<token name="ApplyStrokeMode">1</token>
+								</Properties>
+							</Item>
+						</Item>
+						<Item class="Frame" referent="RBX00000032">
+							<Properties>
+								<string name="Name">Cell 10</string>
+								<Color3 name="BackgroundColor3"><R>0.2353</R><G>0.251</G><B>0.3294</B></Color3>
+								<float name="BackgroundTransparency">0</float>
+								<int name="BorderSizePixel">0</int>
+								<UDim2 name="Size"><XS>0</XS><XO>160</XO><YS>0</YS><YO>160</YO></UDim2>
+								<int name="ZIndex">20</int>
+								<int name="LayoutOrder">10</int>
+							</Properties>
+							<Item class="UICorner" referent="RBX00000033">
+								<Properties>
+									<string name="Name">__corner</string>
+									<UDim name="CornerRadius"><S>0</S><O>14</O></UDim>
+								</Properties>
+							</Item>
+							<Item class="UIStroke" referent="RBX00000034">
+								<Properties>
+									<string name="Name">__stroke</string>
+									<Color3 name="Color"><R>0.4314</R><G>0.4549</G><B>0.5882</B></Color3>
+									<float name="Thickness">2</float>
+									<float name="Transparency">0</float>
+									<token name="ApplyStrokeMode">1</token>
+								</Properties>
+							</Item>
+						</Item>
+						<Item class="Frame" referent="RBX00000035">
+							<Properties>
+								<string name="Name">Cell 11</string>
+								<Color3 name="BackgroundColor3"><R>0.2353</R><G>0.251</G><B>0.3294</B></Color3>
+								<float name="BackgroundTransparency">0</float>
+								<int name="BorderSizePixel">0</int>
+								<UDim2 name="Size"><XS>0</XS><XO>160</XO><YS>0</YS><YO>160</YO></UDim2>
+								<int name="ZIndex">22</int>
+								<int name="LayoutOrder">11</int>
+							</Properties>
+							<Item class="UICorner" referent="RBX00000036">
+								<Properties>
+									<string name="Name">__corner</string>
+									<UDim name="CornerRadius"><S>0</S><O>14</O></UDim>
+								</Properties>
+							</Item>
+							<Item class="UIStroke" referent="RBX00000037">
+								<Properties>
+									<string name="Name">__stroke</string>
+									<Color3 name="Color"><R>0.4314</R><G>0.4549</G><B>0.5882</B></Color3>
+									<float name="Thickness">2</float>
+									<float name="Transparency">0</float>
+									<token name="ApplyStrokeMode">1</token>
+								</Properties>
+							</Item>
+						</Item>
+					</Item>
+				</Item>
+			</Item>
+		</Item>
+		<Item class="ModuleScript" referent="RBX00000038">
+			<Properties>
+				<string name="Name">BlacksmithShopViewBase</string>
+				<ProtectedString name="Source"><![CDATA[-- Generated by Lienzo UI from the design Blacksmith shop. Do not edit: the next export overwrites it.
+-- Your code goes in BlacksmithShopView.client.luau (Lienzo UI writes that file once and never overwrites it).
+--
+-- local view = require(gui.BlacksmithShopViewBase).get(gui)  -- the same view every time for one ScreenGui
+-- view.<Element>        the instance of each element (see FIELDS below)
+-- view:SetText(obj, s)  changes the text of an element (its __text label when it has one)
+-- Toggles: attribute "On" (boolean). Sliders: "Value" (0 to 1). Dropdowns: "Selected" (1 = first option).
+
+local UserInputService = game:GetService("UserInputService")
+
+local DESIGN_SIZE = Vector2.new(1920, 1080)
+local MATCH = 0.5 -- 0 follows the screen width, 1 its height (Unity's CanvasScaler match)
+
+local FIELDS = {
+	Inventory = {"Canvas", "Inventory"},
+	Title = {"Canvas", "Inventory", "Title"},
+	Close = {"Canvas", "Inventory", "Close"},
+	Buy = {"Canvas", "Inventory", "Buy"},
+	Grid = {"Canvas", "Inventory", "Grid"},
+	Cell1 = {"Canvas", "Inventory", "Grid", "__layout", "Cell 1"},
+	Cell2 = {"Canvas", "Inventory", "Grid", "__layout", "Cell 2"},
+	Cell3 = {"Canvas", "Inventory", "Grid", "__layout", "Cell 3"},
+	Cell4 = {"Canvas", "Inventory", "Grid", "__layout", "Cell 4"},
+	Cell5 = {"Canvas", "Inventory", "Grid", "__layout", "Cell 5"},
+	Cell6 = {"Canvas", "Inventory", "Grid", "__layout", "Cell 6"},
+	Cell7 = {"Canvas", "Inventory", "Grid", "__layout", "Cell 7"},
+	Cell8 = {"Canvas", "Inventory", "Grid", "__layout", "Cell 8"},
+	Cell9 = {"Canvas", "Inventory", "Grid", "__layout", "Cell 9"},
+	Cell10 = {"Canvas", "Inventory", "Grid", "__layout", "Cell 10"},
+	Cell11 = {"Canvas", "Inventory", "Grid", "__layout", "Cell 11"},
+}
+
+local TOGGLES = {
+}
+
+local SLIDERS = {
+}
+
+local DROPDOWNS = {
+}
+
+-- an enum item from its number
+local function enum(kind, value)
+	for _, item in kind:GetEnumItems() do
+		if item.Value == value then
+			return item
+		end
+	end
+	return kind:GetEnumItems()[1]
+end
+
+local PORTRAIT = nil
+
+local ViewBase = {}
+ViewBase.__index = ViewBase
+
+local views = setmetatable({}, { __mode = "k" })
+
+local function find(root, path)
+	local node = root
+	for _, name in path do
+		node = node:WaitForChild(name)
+	end
+	return node
+end
+
+local function pressed(input)
+	return input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch
+end
+
+function ViewBase.get(gui)
+	local view = views[gui]
+	if view then
+		return view
+	end
+	view = setmetatable({ Gui = gui }, ViewBase)
+	views[gui] = view
+	view.Canvas = gui:WaitForChild("Canvas")
+	for field, path in FIELDS do
+		view[field] = find(gui, path)
+	end
+	view._sliders = {}
+	for _, path in TOGGLES do
+		view:_toggle(find(gui, path))
+	end
+	for _, s in SLIDERS do
+		view:_slider(find(gui, s.path), s.height, s.value)
+	end
+	for _, d in DROPDOWNS do
+		view:_dropdown(find(gui, d.path), d.options, d.selected)
+	end
+	view:_fit()
+	return view
+end
+
+function ViewBase:SetText(obj, text)
+	local label = obj:FindFirstChild("__text") or obj
+	label.Text = text
+end
+
+function ViewBase:GetText(obj)
+	local label = obj:FindFirstChild("__text") or obj
+	return label.Text
+end
+
+-- The canvas keeps the design's proportions and grows with the screen, like Unity's CanvasScaler (Scale With Screen Size).
+function ViewBase:_fit()
+	local canvas = self.Canvas
+	local scale = canvas:WaitForChild("UIScale")
+	local function fit()
+		local screen = self.Gui.AbsoluteSize
+		if screen.X < 1 or screen.Y < 1 then
+			return
+		end
+		local portrait = PORTRAIT ~= nil and screen.X < screen.Y
+		local size = if portrait then PORTRAIT.size else DESIGN_SIZE
+		local match = if portrait then PORTRAIT.match else MATCH
+		if PORTRAIT ~= nil and portrait ~= (self._portrait == true) then
+			self:_orient(portrait)
+		end
+		local s = math.exp((1 - match) * math.log(screen.X / size.X) + match * math.log(screen.Y / size.Y))
+		scale.Scale = s
+		canvas.Size = UDim2.fromOffset(screen.X / s, screen.Y / s)
+		self:_textLimits(s)
+	end
+	self.Gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(fit)
+	fit()
+end
+
+-- Applies the portrait (true) or the landscape (false) state of what the design lays out differently.
+function ViewBase:_orient(portrait)
+	self._portrait = portrait
+	for _, e in PORTRAIT.entries do
+		local node = find(self.Gui, e.path)
+		local state = if portrait then e.portrait else e.landscape
+		if state.class then
+			for _, child in node:GetChildren() do
+				if child:IsA("UIListLayout") or child:IsA("UIGridLayout") then
+					child:Destroy()
+				end
+			end
+			local layout = Instance.new(state.class)
+			layout.Name = state.name
+			for name, value in state.props do
+				layout[name] = value
+			end
+			layout.Parent = node
+		elseif node:IsA("UITextSizeConstraint") then
+			-- the design size; _textLimits scales it
+			if state.props.MaxTextSize then
+				node:SetAttribute("Design", state.props.MaxTextSize)
+			end
+		else
+			for name, value in state.props do
+				node[name] = value
+			end
+		end
+	end
+	for i, slider in self._sliders do
+		slider.setHeight(if portrait then PORTRAIT.sliderHeights[i] else SLIDERS[i].height)
+	end
+end
+
+-- Roblox measures the limits of scaled texts in screen pixels, not in the pixels of the scaled canvas.
+function ViewBase:_textLimits(scale)
+	for _, limit in self.Canvas:GetDescendants() do
+		if limit:IsA("UITextSizeConstraint") and limit.Name == "__fit" then
+			local design = limit:GetAttribute("Design")
+			if design == nil then
+				design = limit.MaxTextSize
+				limit:SetAttribute("Design", design)
+			end
+			local largest = math.clamp(math.floor(design * scale + 0.5), 1, 100)
+			limit.MinTextSize = 1
+			limit.MaxTextSize = largest
+			limit.MinTextSize = math.clamp(math.floor(math.min(design, 8) * scale), 1, largest)
+		end
+	end
+end
+
+function ViewBase:_toggle(button)
+	local tick = button:WaitForChild("__box"):WaitForChild("__tick")
+	button:SetAttribute("On", tick.Visible)
+	button:GetAttributeChangedSignal("On"):Connect(function()
+		tick.Visible = button:GetAttribute("On") == true
+	end)
+	button.Activated:Connect(function()
+		if button.Active then
+			button:SetAttribute("On", not button:GetAttribute("On"))
+		end
+	end)
+end
+
+function ViewBase:_slider(frame, height, value)
+	local fill = frame:WaitForChild("__track"):WaitForChild("__fill")
+	local knob = frame:WaitForChild("__knob")
+	local function show()
+		local v = math.clamp(tonumber(frame:GetAttribute("Value")) or 0, 0, 1)
+		fill.Size = UDim2.new(v, 0, 1, 0)
+		knob.Position = UDim2.new(v, height * (0.5 - v), 0.5, 0)
+	end
+	local function setFrom(x)
+		local k = frame.AbsoluteSize.Y / height -- screen pixels per design pixel
+		local width = frame.AbsoluteSize.X / math.max(k, 1e-6)
+		local local_x = (x - frame.AbsolutePosition.X) / math.max(k, 1e-6)
+		frame:SetAttribute("Value", math.clamp((local_x - height / 2) / math.max(width - height, 1), 0, 1))
+	end
+	frame:SetAttribute("Value", value)
+	frame:GetAttributeChangedSignal("Value"):Connect(show)
+	show()
+	table.insert(self._sliders, {
+		setHeight = function(h)
+			height = h
+			show()
+		end,
+	})
+	local dragging = false
+	frame.InputBegan:Connect(function(input)
+		if frame.Active and pressed(input) then
+			dragging = true
+			setFrom(input.Position.X)
+		end
+	end)
+	UserInputService.InputChanged:Connect(function(input)
+		if dragging and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
+			setFrom(input.Position.X)
+		end
+	end)
+	UserInputService.InputEnded:Connect(function(input)
+		if pressed(input) then
+			dragging = false
+		end
+	end)
+end
+
+function ViewBase:_dropdown(button, options, selected)
+	local label = button:WaitForChild("__text")
+	local list = nil
+	local function close()
+		if list then
+			list:Destroy()
+			list = nil
+		end
+	end
+	button:SetAttribute("Selected", selected)
+	button:GetAttributeChangedSignal("Selected"):Connect(function()
+		local i = math.clamp(math.floor(tonumber(button:GetAttribute("Selected")) or 1), 1, #options)
+		label.Text = options[i]
+	end)
+	button.Activated:Connect(function()
+		if list then
+			close()
+			return
+		end
+		if not button.Active then
+			return
+		end
+		-- the list opens below the button, on top of everything (in screen pixels, outside the scaled canvas)
+		local k = self.Canvas.UIScale.Scale
+		list = Instance.new("Frame")
+		list.Name = "__options"
+		list.BorderSizePixel = 0
+		list.BackgroundColor3 = button.BackgroundColor3
+		list.ZIndex = 1000
+		-- relative to the ScreenGui: AbsolutePosition does not start at its corner when there is a top bar inset
+		local at = button.AbsolutePosition - self.Gui.AbsolutePosition
+		list.Position = UDim2.fromOffset(at.X, at.Y + button.AbsoluteSize.Y)
+		list.Size = UDim2.fromOffset(button.AbsoluteSize.X, button.AbsoluteSize.Y * #options)
+		local layout = Instance.new("UIListLayout")
+		layout.SortOrder = Enum.SortOrder.LayoutOrder
+		layout.Parent = list
+		for i, text in options do
+			local item = Instance.new("TextButton")
+			item.LayoutOrder = i
+			item.Size = UDim2.new(1, 0, 0, button.AbsoluteSize.Y)
+			item.BackgroundColor3 = button.BackgroundColor3
+			item.BackgroundTransparency = button.BackgroundTransparency
+			item.BorderSizePixel = 0
+			item.FontFace = label.FontFace
+			item.TextSize = math.min(label.TextSize * k, 100)
+			item.TextColor3 = label.TextColor3
+			item.TextXAlignment = label.TextXAlignment
+			item.Text = "  " .. text
+			item.ZIndex = 1001
+			item.Activated:Connect(function()
+				button:SetAttribute("Selected", i)
+				close()
+			end)
+			item.Parent = list
+		end
+		list.Parent = self.Gui
+	end)
+end
+
+return ViewBase
+]]></ProtectedString>
+			</Properties>
+		</Item>
+		<Item class="LocalScript" referent="RBX00000039">
+			<Properties>
+				<string name="Name">LienzoRuntime</string>
+				<ProtectedString name="Source"><![CDATA[-- Generated by Lienzo UI: starts the view of this ScreenGui (scaling, toggles, sliders, dropdowns).
+-- Your code goes in BlacksmithShopView.client.luau; this script does not need changes.
+require(script.Parent:WaitForChild("BlacksmithShopViewBase")).get(script.Parent)
+]]></ProtectedString>
+			</Properties>
+		</Item>
+	</Item>
+</roblox>
+=== fortnite.verse ===
+# Generated by Lienzo UI from the design Blacksmith shop. Do not edit: the next export overwrites it.
+# Your code goes in blacksmith_shop_device.verse (Lienzo UI writes that file once and never overwrites it).
+using { /Fortnite.com/UI }
+using { /Fortnite.com/Devices }
+using { /UnrealEngine.com/Temporary/UI }
+using { /UnrealEngine.com/Temporary/SpatialMath }
+using { /Verse.org/Colors }
+using { /Verse.org/Simulation }
+
+LienzoText<localizes>(Text:string):message = "{Text}"
+
+# One view per player: Verse shows a widget to one player at a time.
+blacksmith_shop_view_base := class:
+    # Title
+    Title : text_block = text_block:
+        DefaultText := LienzoText("Blacksmith")
+        DefaultTextColor := color{R := 1.0, G := 0.824, B := 0.478}
+        DefaultTextOpacity := 1.0
+        DefaultJustification := text_justification.Left
+    # Close
+    Close : button_quiet = button_quiet:
+        DefaultText := LienzoText("X")
+    # Buy
+    Buy : button_quiet = button_quiet:
+        DefaultText := LienzoText("Buy · 120 gold")
+    var MaybePlayerUI : ?player_ui = false
+    var MaybeRoot : ?widget = false
+
+    # The whole design as one widget.
+    Build():widget =
+        overlay:
+            Slots := array:
+                overlay_slot:
+                    Widget := color_block:
+                        DefaultColor := color{R := 0.11, G := 0.118, B := 0.157}
+                        DefaultOpacity := 1.0
+                    HorizontalAlignment := horizontal_alignment.Fill
+                    VerticalAlignment := vertical_alignment.Fill
+                overlay_slot:
+                    Widget := canvas:
+                        Slots := array:
+                            canvas_slot:
+                                Anchors := anchors{Minimum := vector2{X := 0.5, Y := 0.5}, Maximum := vector2{X := 0.5, Y := 0.5}}
+                                Offsets := margin{Left := 0.0, Top := 40.0, Right := 840.0, Bottom := 900.0}
+                                Alignment := vector2{X := 0.5, Y := 0.5}
+                                SizeToContent := false
+                                ZOrder := 0
+                                Widget := overlay:
+                                    Slots := array:
+                                        overlay_slot:
+                                            Widget := color_block:
+                                                DefaultColor := color{R := 0.353, G := 0.376, B := 0.51}
+                                                DefaultOpacity := 1.0
+                                            HorizontalAlignment := horizontal_alignment.Fill
+                                            VerticalAlignment := vertical_alignment.Fill
+                                        overlay_slot:
+                                            Widget := color_block:
+                                                DefaultColor := color{R := 0.173, G := 0.184, B := 0.243}
+                                                DefaultOpacity := 1.0
+                                            HorizontalAlignment := horizontal_alignment.Fill
+                                            VerticalAlignment := vertical_alignment.Fill
+                                            Padding := margin{Left := 3.0, Top := 3.0, Right := 3.0, Bottom := 3.0}
+                                        overlay_slot:
+                                            Widget := canvas:
+                                                Slots := array:
+                                                    canvas_slot:
+                                                        Anchors := anchors{Minimum := vector2{X := 0.0, Y := 0.0}, Maximum := vector2{X := 0.0, Y := 0.0}}
+                                                        Offsets := margin{Left := 40.0, Top := 30.0, Right := 600.0, Bottom := 70.0}
+                                                        Alignment := vector2{X := 0.0, Y := 0.0}
+                                                        SizeToContent := false
+                                                        ZOrder := 0
+                                                        Widget := overlay:
+                                                            Slots := array:
+                                                                overlay_slot:
+                                                                    Widget := Title
+                                                                    HorizontalAlignment := horizontal_alignment.Fill
+                                                                    VerticalAlignment := vertical_alignment.Fill
+                                                    canvas_slot:
+                                                        Anchors := anchors{Minimum := vector2{X := 1.0, Y := 0.0}, Maximum := vector2{X := 1.0, Y := 0.0}}
+                                                        Offsets := margin{Left := -30.0, Top := 30.0, Right := 70.0, Bottom := 70.0}
+                                                        Alignment := vector2{X := 1.0, Y := 0.0}
+                                                        SizeToContent := false
+                                                        ZOrder := 1
+                                                        Widget := overlay:
+                                                            Slots := array:
+                                                                overlay_slot:
+                                                                    Widget := color_block:
+                                                                        DefaultColor := color{R := 0.922, G := 0.275, B := 0.353}
+                                                                        DefaultOpacity := 1.0
+                                                                    HorizontalAlignment := horizontal_alignment.Fill
+                                                                    VerticalAlignment := vertical_alignment.Fill
+                                                                overlay_slot:
+                                                                    Widget := Close
+                                                                    HorizontalAlignment := horizontal_alignment.Fill
+                                                                    VerticalAlignment := vertical_alignment.Fill
+                                                    canvas_slot:
+                                                        Anchors := anchors{Minimum := vector2{X := 1.0, Y := 0.0}, Maximum := vector2{X := 1.0, Y := 0.0}}
+                                                        Offsets := margin{Left := -40.0, Top := 790.0, Right := 300.0, Bottom := 76.0}
+                                                        Alignment := vector2{X := 1.0, Y := 0.0}
+                                                        SizeToContent := false
+                                                        ZOrder := 2
+                                                        Widget := overlay:
+                                                            Slots := array:
+                                                                overlay_slot:
+                                                                    Widget := color_block:
+                                                                        DefaultColor := color{R := 0.247, G := 0.706, B := 0.416}
+                                                                        DefaultOpacity := 1.0
+                                                                    HorizontalAlignment := horizontal_alignment.Fill
+                                                                    VerticalAlignment := vertical_alignment.Fill
+                                                                overlay_slot:
+                                                                    Widget := Buy
+                                                                    HorizontalAlignment := horizontal_alignment.Fill
+                                                                    VerticalAlignment := vertical_alignment.Fill
+                                                    canvas_slot:
+                                                        Anchors := anchors{Minimum := vector2{X := 0.0, Y := 0.0}, Maximum := vector2{X := 1.0, Y := 1.0}}
+                                                        Offsets := margin{Left := 40.0, Top := 130.0, Right := 40.0, Bottom := 170.0}
+                                                        Alignment := vector2{X := 0.0, Y := 0.0}
+                                                        SizeToContent := false
+                                                        ZOrder := 3
+                                                        Widget := overlay:
+                                                            Slots := array:
+                                                                overlay_slot:
+                                                                    Widget := color_block:
+                                                                        DefaultColor := color{R := 0.118, G := 0.125, B := 0.173}
+                                                                        DefaultOpacity := 1.0
+                                                                    HorizontalAlignment := horizontal_alignment.Fill
+                                                                    VerticalAlignment := vertical_alignment.Fill
+                                                                overlay_slot:
+                                                                    Widget := canvas:
+                                                                        Slots := array:
+                                                                            canvas_slot:
+                                                                                Anchors := anchors{Minimum := vector2{X := 0.5, Y := 0.5}, Maximum := vector2{X := 0.5, Y := 0.5}}
+                                                                                Offsets := margin{Left := -276.0, Top := -166.0, Right := 160.0, Bottom := 160.0}
+                                                                                Alignment := vector2{X := 0.5, Y := 0.5}
+                                                                                SizeToContent := false
+                                                                                ZOrder := 0
+                                                                                Widget := overlay:
+                                                                                    Slots := array:
+                                                                                        overlay_slot:
+                                                                                            Widget := color_block:
+                                                                                                DefaultColor := color{R := 0.431, G := 0.455, B := 0.588}
+                                                                                                DefaultOpacity := 1.0
+                                                                                            HorizontalAlignment := horizontal_alignment.Fill
+                                                                                            VerticalAlignment := vertical_alignment.Fill
+                                                                                        overlay_slot:
+                                                                                            Widget := color_block:
+                                                                                                DefaultColor := color{R := 0.235, G := 0.251, B := 0.329}
+                                                                                                DefaultOpacity := 1.0
+                                                                                            HorizontalAlignment := horizontal_alignment.Fill
+                                                                                            VerticalAlignment := vertical_alignment.Fill
+                                                                                            Padding := margin{Left := 2.0, Top := 2.0, Right := 2.0, Bottom := 2.0}
+                                                                            canvas_slot:
+                                                                                Anchors := anchors{Minimum := vector2{X := 0.5, Y := 0.5}, Maximum := vector2{X := 0.5, Y := 0.5}}
+                                                                                Offsets := margin{Left := -92.0, Top := -166.0, Right := 160.0, Bottom := 160.0}
+                                                                                Alignment := vector2{X := 0.5, Y := 0.5}
+                                                                                SizeToContent := false
+                                                                                ZOrder := 1
+                                                                                Widget := overlay:
+                                                                                    Slots := array:
+                                                                                        overlay_slot:
+                                                                                            Widget := color_block:
+                                                                                                DefaultColor := color{R := 0.431, G := 0.455, B := 0.588}
+                                                                                                DefaultOpacity := 1.0
+                                                                                            HorizontalAlignment := horizontal_alignment.Fill
+                                                                                            VerticalAlignment := vertical_alignment.Fill
+                                                                                        overlay_slot:
+                                                                                            Widget := color_block:
+                                                                                                DefaultColor := color{R := 0.235, G := 0.251, B := 0.329}
+                                                                                                DefaultOpacity := 1.0
+                                                                                            HorizontalAlignment := horizontal_alignment.Fill
+                                                                                            VerticalAlignment := vertical_alignment.Fill
+                                                                                            Padding := margin{Left := 2.0, Top := 2.0, Right := 2.0, Bottom := 2.0}
+                                                                            canvas_slot:
+                                                                                Anchors := anchors{Minimum := vector2{X := 0.5, Y := 0.5}, Maximum := vector2{X := 0.5, Y := 0.5}}
+                                                                                Offsets := margin{Left := 92.0, Top := -166.0, Right := 160.0, Bottom := 160.0}
+                                                                                Alignment := vector2{X := 0.5, Y := 0.5}
+                                                                                SizeToContent := false
+                                                                                ZOrder := 2
+                                                                                Widget := overlay:
+                                                                                    Slots := array:
+                                                                                        overlay_slot:
+                                                                                            Widget := color_block:
+                                                                                                DefaultColor := color{R := 0.431, G := 0.455, B := 0.588}
+                                                                                                DefaultOpacity := 1.0
+                                                                                            HorizontalAlignment := horizontal_alignment.Fill
+                                                                                            VerticalAlignment := vertical_alignment.Fill
+                                                                                        overlay_slot:
+                                                                                            Widget := color_block:
+                                                                                                DefaultColor := color{R := 0.235, G := 0.251, B := 0.329}
+                                                                                                DefaultOpacity := 1.0
+                                                                                            HorizontalAlignment := horizontal_alignment.Fill
+                                                                                            VerticalAlignment := vertical_alignment.Fill
+                                                                                            Padding := margin{Left := 2.0, Top := 2.0, Right := 2.0, Bottom := 2.0}
+                                                                            canvas_slot:
+                                                                                Anchors := anchors{Minimum := vector2{X := 0.5, Y := 0.5}, Maximum := vector2{X := 0.5, Y := 0.5}}
+                                                                                Offsets := margin{Left := 276.0, Top := -166.0, Right := 160.0, Bottom := 160.0}
+                                                                                Alignment := vector2{X := 0.5, Y := 0.5}
+                                                                                SizeToContent := false
+                                                                                ZOrder := 3
+                                                                                Widget := overlay:
+                                                                                    Slots := array:
+                                                                                        overlay_slot:
+                                                                                            Widget := color_block:
+                                                                                                DefaultColor := color{R := 0.431, G := 0.455, B := 0.588}
+                                                                                                DefaultOpacity := 1.0
+                                                                                            HorizontalAlignment := horizontal_alignment.Fill
+                                                                                            VerticalAlignment := vertical_alignment.Fill
+                                                                                        overlay_slot:
+                                                                                            Widget := color_block:
+                                                                                                DefaultColor := color{R := 0.235, G := 0.251, B := 0.329}
+                                                                                                DefaultOpacity := 1.0
+                                                                                            HorizontalAlignment := horizontal_alignment.Fill
+                                                                                            VerticalAlignment := vertical_alignment.Fill
+                                                                                            Padding := margin{Left := 2.0, Top := 2.0, Right := 2.0, Bottom := 2.0}
+                                                                            canvas_slot:
+                                                                                Anchors := anchors{Minimum := vector2{X := 0.5, Y := 0.5}, Maximum := vector2{X := 0.5, Y := 0.5}}
+                                                                                Offsets := margin{Left := -276.0, Top := 18.0, Right := 160.0, Bottom := 160.0}
+                                                                                Alignment := vector2{X := 0.5, Y := 0.5}
+                                                                                SizeToContent := false
+                                                                                ZOrder := 4
+                                                                                Widget := overlay:
+                                                                                    Slots := array:
+                                                                                        overlay_slot:
+                                                                                            Widget := color_block:
+                                                                                                DefaultColor := color{R := 0.431, G := 0.455, B := 0.588}
+                                                                                                DefaultOpacity := 1.0
+                                                                                            HorizontalAlignment := horizontal_alignment.Fill
+                                                                                            VerticalAlignment := vertical_alignment.Fill
+                                                                                        overlay_slot:
+                                                                                            Widget := color_block:
+                                                                                                DefaultColor := color{R := 0.235, G := 0.251, B := 0.329}
+                                                                                                DefaultOpacity := 1.0
+                                                                                            HorizontalAlignment := horizontal_alignment.Fill
+                                                                                            VerticalAlignment := vertical_alignment.Fill
+                                                                                            Padding := margin{Left := 2.0, Top := 2.0, Right := 2.0, Bottom := 2.0}
+                                                                            canvas_slot:
+                                                                                Anchors := anchors{Minimum := vector2{X := 0.5, Y := 0.5}, Maximum := vector2{X := 0.5, Y := 0.5}}
+                                                                                Offsets := margin{Left := -92.0, Top := 18.0, Right := 160.0, Bottom := 160.0}
+                                                                                Alignment := vector2{X := 0.5, Y := 0.5}
+                                                                                SizeToContent := false
+                                                                                ZOrder := 5
+                                                                                Widget := overlay:
+                                                                                    Slots := array:
+                                                                                        overlay_slot:
+                                                                                            Widget := color_block:
+                                                                                                DefaultColor := color{R := 0.431, G := 0.455, B := 0.588}
+                                                                                                DefaultOpacity := 1.0
+                                                                                            HorizontalAlignment := horizontal_alignment.Fill
+                                                                                            VerticalAlignment := vertical_alignment.Fill
+                                                                                        overlay_slot:
+                                                                                            Widget := color_block:
+                                                                                                DefaultColor := color{R := 0.235, G := 0.251, B := 0.329}
+                                                                                                DefaultOpacity := 1.0
+                                                                                            HorizontalAlignment := horizontal_alignment.Fill
+                                                                                            VerticalAlignment := vertical_alignment.Fill
+                                                                                            Padding := margin{Left := 2.0, Top := 2.0, Right := 2.0, Bottom := 2.0}
+                                                                            canvas_slot:
+                                                                                Anchors := anchors{Minimum := vector2{X := 0.5, Y := 0.5}, Maximum := vector2{X := 0.5, Y := 0.5}}
+                                                                                Offsets := margin{Left := 92.0, Top := 18.0, Right := 160.0, Bottom := 160.0}
+                                                                                Alignment := vector2{X := 0.5, Y := 0.5}
+                                                                                SizeToContent := false
+                                                                                ZOrder := 6
+                                                                                Widget := overlay:
+                                                                                    Slots := array:
+                                                                                        overlay_slot:
+                                                                                            Widget := color_block:
+                                                                                                DefaultColor := color{R := 0.431, G := 0.455, B := 0.588}
+                                                                                                DefaultOpacity := 1.0
+                                                                                            HorizontalAlignment := horizontal_alignment.Fill
+                                                                                            VerticalAlignment := vertical_alignment.Fill
+                                                                                        overlay_slot:
+                                                                                            Widget := color_block:
+                                                                                                DefaultColor := color{R := 0.235, G := 0.251, B := 0.329}
+                                                                                                DefaultOpacity := 1.0
+                                                                                            HorizontalAlignment := horizontal_alignment.Fill
+                                                                                            VerticalAlignment := vertical_alignment.Fill
+                                                                                            Padding := margin{Left := 2.0, Top := 2.0, Right := 2.0, Bottom := 2.0}
+                                                                            canvas_slot:
+                                                                                Anchors := anchors{Minimum := vector2{X := 0.5, Y := 0.5}, Maximum := vector2{X := 0.5, Y := 0.5}}
+                                                                                Offsets := margin{Left := 276.0, Top := 18.0, Right := 160.0, Bottom := 160.0}
+                                                                                Alignment := vector2{X := 0.5, Y := 0.5}
+                                                                                SizeToContent := false
+                                                                                ZOrder := 7
+                                                                                Widget := overlay:
+                                                                                    Slots := array:
+                                                                                        overlay_slot:
+                                                                                            Widget := color_block:
+                                                                                                DefaultColor := color{R := 0.431, G := 0.455, B := 0.588}
+                                                                                                DefaultOpacity := 1.0
+                                                                                            HorizontalAlignment := horizontal_alignment.Fill
+                                                                                            VerticalAlignment := vertical_alignment.Fill
+                                                                                        overlay_slot:
+                                                                                            Widget := color_block:
+                                                                                                DefaultColor := color{R := 0.235, G := 0.251, B := 0.329}
+                                                                                                DefaultOpacity := 1.0
+                                                                                            HorizontalAlignment := horizontal_alignment.Fill
+                                                                                            VerticalAlignment := vertical_alignment.Fill
+                                                                                            Padding := margin{Left := 2.0, Top := 2.0, Right := 2.0, Bottom := 2.0}
+                                                                            canvas_slot:
+                                                                                Anchors := anchors{Minimum := vector2{X := 0.5, Y := 0.5}, Maximum := vector2{X := 0.5, Y := 0.5}}
+                                                                                Offsets := margin{Left := -276.0, Top := 202.0, Right := 160.0, Bottom := 160.0}
+                                                                                Alignment := vector2{X := 0.5, Y := 0.5}
+                                                                                SizeToContent := false
+                                                                                ZOrder := 8
+                                                                                Widget := overlay:
+                                                                                    Slots := array:
+                                                                                        overlay_slot:
+                                                                                            Widget := color_block:
+                                                                                                DefaultColor := color{R := 0.431, G := 0.455, B := 0.588}
+                                                                                                DefaultOpacity := 1.0
+                                                                                            HorizontalAlignment := horizontal_alignment.Fill
+                                                                                            VerticalAlignment := vertical_alignment.Fill
+                                                                                        overlay_slot:
+                                                                                            Widget := color_block:
+                                                                                                DefaultColor := color{R := 0.235, G := 0.251, B := 0.329}
+                                                                                                DefaultOpacity := 1.0
+                                                                                            HorizontalAlignment := horizontal_alignment.Fill
+                                                                                            VerticalAlignment := vertical_alignment.Fill
+                                                                                            Padding := margin{Left := 2.0, Top := 2.0, Right := 2.0, Bottom := 2.0}
+                                                                            canvas_slot:
+                                                                                Anchors := anchors{Minimum := vector2{X := 0.5, Y := 0.5}, Maximum := vector2{X := 0.5, Y := 0.5}}
+                                                                                Offsets := margin{Left := -92.0, Top := 202.0, Right := 160.0, Bottom := 160.0}
+                                                                                Alignment := vector2{X := 0.5, Y := 0.5}
+                                                                                SizeToContent := false
+                                                                                ZOrder := 9
+                                                                                Widget := overlay:
+                                                                                    Slots := array:
+                                                                                        overlay_slot:
+                                                                                            Widget := color_block:
+                                                                                                DefaultColor := color{R := 0.431, G := 0.455, B := 0.588}
+                                                                                                DefaultOpacity := 1.0
+                                                                                            HorizontalAlignment := horizontal_alignment.Fill
+                                                                                            VerticalAlignment := vertical_alignment.Fill
+                                                                                        overlay_slot:
+                                                                                            Widget := color_block:
+                                                                                                DefaultColor := color{R := 0.235, G := 0.251, B := 0.329}
+                                                                                                DefaultOpacity := 1.0
+                                                                                            HorizontalAlignment := horizontal_alignment.Fill
+                                                                                            VerticalAlignment := vertical_alignment.Fill
+                                                                                            Padding := margin{Left := 2.0, Top := 2.0, Right := 2.0, Bottom := 2.0}
+                                                                            canvas_slot:
+                                                                                Anchors := anchors{Minimum := vector2{X := 0.5, Y := 0.5}, Maximum := vector2{X := 0.5, Y := 0.5}}
+                                                                                Offsets := margin{Left := 92.0, Top := 202.0, Right := 160.0, Bottom := 160.0}
+                                                                                Alignment := vector2{X := 0.5, Y := 0.5}
+                                                                                SizeToContent := false
+                                                                                ZOrder := 10
+                                                                                Widget := overlay:
+                                                                                    Slots := array:
+                                                                                        overlay_slot:
+                                                                                            Widget := color_block:
+                                                                                                DefaultColor := color{R := 0.431, G := 0.455, B := 0.588}
+                                                                                                DefaultOpacity := 1.0
+                                                                                            HorizontalAlignment := horizontal_alignment.Fill
+                                                                                            VerticalAlignment := vertical_alignment.Fill
+                                                                                        overlay_slot:
+                                                                                            Widget := color_block:
+                                                                                                DefaultColor := color{R := 0.235, G := 0.251, B := 0.329}
+                                                                                                DefaultOpacity := 1.0
+                                                                                            HorizontalAlignment := horizontal_alignment.Fill
+                                                                                            VerticalAlignment := vertical_alignment.Fill
+                                                                                            Padding := margin{Left := 2.0, Top := 2.0, Right := 2.0, Bottom := 2.0}
+                                                                    HorizontalAlignment := horizontal_alignment.Fill
+                                                                    VerticalAlignment := vertical_alignment.Fill
+                                            HorizontalAlignment := horizontal_alignment.Fill
+                                            VerticalAlignment := vertical_alignment.Fill
+                    HorizontalAlignment := horizontal_alignment.Fill
+                    VerticalAlignment := vertical_alignment.Fill
+
+    # Shows the design to ForPlayer (InputMode All lets them click it).
+    Show(ForPlayer:player):void =
+        Hide()
+        if (PlayerUI := GetPlayerUI[ForPlayer]):
+            # built once: a widget can only be in one place
+            Root := if (Built := MaybeRoot?) then Built else Build()
+            PlayerUI.AddWidget(Root, player_ui_slot{InputMode := ui_input_mode.All})
+            set MaybePlayerUI = option{PlayerUI}
+            set MaybeRoot = option{Root}
+
+    Hide():void =
+        if (PlayerUI := MaybePlayerUI?, Root := MaybeRoot?):
+            PlayerUI.RemoveWidget(Root)
+        set MaybePlayerUI = false

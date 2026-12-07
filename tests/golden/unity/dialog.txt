@@ -1,0 +1,1161 @@
+=== Assets/EditorGUI/Designs/DialogWindow.json ===
+{
+  "canvas": {
+    "background": "#282C3CFF",
+    "className": "DialogWindow",
+    "match": 0.5,
+    "name": "Dialog window",
+    "pixelArt": false,
+    "referenceResolution": [
+      1920.0,
+      1080.0
+    ]
+  },
+  "elements": [
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "dim",
+      "id": 1,
+      "image": {
+        "alpha": 1.0,
+        "color": "#00000078",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 0.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Dim",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#1E1E28FF",
+        "width": 0.0
+      },
+      "parent": -1,
+      "raycastTarget": true,
+      "rect": {
+        "anchorMax": [
+          1.0,
+          1.0
+        ],
+        "anchorMin": [
+          0.0,
+          0.0
+        ],
+        "anchoredPosition": [
+          0.0,
+          0.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          0.0,
+          0.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        1920.0,
+        1080.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 1,
+        "bold": false,
+        "color": "#14141EFF",
+        "font": "",
+        "fontSize": 32.0,
+        "hasText": false,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": ""
+      },
+      "type": "Panel",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "window",
+      "id": 2,
+      "image": {
+        "alpha": 1.0,
+        "color": "#FFFFFFFF",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 32.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Window",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#1E1E28FF",
+        "width": 0.0
+      },
+      "parent": -1,
+      "raycastTarget": true,
+      "rect": {
+        "anchorMax": [
+          0.5,
+          0.5
+        ],
+        "anchorMin": [
+          0.5,
+          0.5
+        ],
+        "anchoredPosition": [
+          0.0,
+          0.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          900.0,
+          520.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": true,
+        "offset": [
+          0.0,
+          -10.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        900.0,
+        520.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 1,
+        "bold": false,
+        "color": "#14141EFF",
+        "font": "",
+        "fontSize": 32.0,
+        "hasText": false,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": ""
+      },
+      "type": "Panel",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "windowTitle",
+      "id": 3,
+      "image": {
+        "alpha": 1.0,
+        "color": "#00000000",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 0.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Window title",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#1E1E28FF",
+        "width": 0.0
+      },
+      "parent": 1,
+      "raycastTarget": false,
+      "rect": {
+        "anchorMax": [
+          1.0,
+          1.0
+        ],
+        "anchorMin": [
+          0.0,
+          1.0
+        ],
+        "anchoredPosition": [
+          0.0,
+          -45.0
+        ],
+        "pivot": [
+          0.5,
+          1.0
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          -100.0,
+          70.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        800.0,
+        70.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 0,
+        "bold": true,
+        "color": "#14141EFF",
+        "font": "",
+        "fontSize": 52.0,
+        "hasText": true,
+        "italic": false,
+        "padding": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "underline": false,
+        "value": "Save the game?"
+      },
+      "type": "Text",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "message",
+      "id": 4,
+      "image": {
+        "alpha": 1.0,
+        "color": "#00000000",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 0.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Message",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#1E1E28FF",
+        "width": 0.0
+      },
+      "parent": 1,
+      "raycastTarget": false,
+      "rect": {
+        "anchorMax": [
+          1.0,
+          0.5
+        ],
+        "anchorMin": [
+          0.0,
+          0.5
+        ],
+        "anchoredPosition": [
+          0.0,
+          70.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          -140.0,
+          100.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        760.0,
+        100.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 0,
+        "bold": false,
+        "color": "#5A5A69FF",
+        "font": "",
+        "fontSize": 30.0,
+        "hasText": true,
+        "italic": false,
+        "padding": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "underline": false,
+        "value": "Your progress will be saved in slot 1. You can continue later."
+      },
+      "type": "Text",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "buttons",
+      "id": 5,
+      "image": {
+        "alpha": 1.0,
+        "color": "#00000000",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 0.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": true,
+        "expandWidth": true,
+        "mode": 1,
+        "padding": [
+          10.0,
+          10.0,
+          15.0,
+          15.0
+        ],
+        "spacing": [
+          30.0,
+          0.0
+        ]
+      },
+      "mask": false,
+      "name": "Buttons",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#1E1E28FF",
+        "width": 0.0
+      },
+      "parent": 1,
+      "raycastTarget": false,
+      "rect": {
+        "anchorMax": [
+          1.0,
+          0.0
+        ],
+        "anchorMin": [
+          0.0,
+          0.0
+        ],
+        "anchoredPosition": [
+          0.0,
+          40.0
+        ],
+        "pivot": [
+          0.5,
+          0.0
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          -80.0,
+          120.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        820.0,
+        120.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 1,
+        "bold": false,
+        "color": "#14141EFF",
+        "font": "",
+        "fontSize": 32.0,
+        "hasText": false,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": ""
+      },
+      "type": "Empty",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "cancelButton",
+      "id": 6,
+      "image": {
+        "alpha": 1.0,
+        "color": "#EBEBF2FF",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 18.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Cancel button",
+      "onClick": "hide(\"Window\");\nhide(\"Dim\");",
+      "options": [],
+      "outline": {
+        "color": "#1E1E28FF",
+        "width": 0.0
+      },
+      "parent": 4,
+      "raycastTarget": true,
+      "rect": {
+        "anchorMax": [
+          0.5,
+          0.5
+        ],
+        "anchorMin": [
+          0.5,
+          0.5
+        ],
+        "anchoredPosition": [
+          -207.5,
+          0.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          385.0,
+          90.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        385.0,
+        90.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 1,
+        "bold": true,
+        "color": "#282832FF",
+        "font": "",
+        "fontSize": 30.0,
+        "hasText": true,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": "Cancel"
+      },
+      "type": "Button",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "saveButton",
+      "id": 7,
+      "image": {
+        "alpha": 1.0,
+        "color": "#7C5CFFFF",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 18.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Save button",
+      "onClick": "set_text(\"Message\", \"Game saved!\");",
+      "options": [],
+      "outline": {
+        "color": "#1E1E28FF",
+        "width": 0.0
+      },
+      "parent": 4,
+      "raycastTarget": true,
+      "rect": {
+        "anchorMax": [
+          0.5,
+          0.5
+        ],
+        "anchorMin": [
+          0.5,
+          0.5
+        ],
+        "anchoredPosition": [
+          207.5,
+          0.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          385.0,
+          90.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        385.0,
+        90.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 1,
+        "bold": true,
+        "color": "#FFFFFFFF",
+        "font": "",
+        "fontSize": 30.0,
+        "hasText": true,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": "Save"
+      },
+      "type": "Button",
+      "value": 0.5
+    }
+  ],
+  "format": "editor-gui/ugui/2"
+}
+=== Assets/EditorGUI/Editor/EditorGuiImporter.cs [large text 84681 bytes fnv64=f059d93326960000] ===
+=== Assets/EditorGUI/Scripts/DialogWindowOnGUI.cs ===
+// Generated by Lienzo UI · “Dialog window” — IMGUI interface (UnityEngine.GUI).
+// Add this component to any GameObject. It is drawn in OnGUI and adapts to the
+// screen like a CanvasScaler "Scale With Screen Size" (1920 x 1080, match 0.5).
+// It is overwritten on every export: for your logic, inherit from this class and
+// override the OnClick… methods or listen to the Clicked event.
+using System;
+using UnityEngine;
+
+public class DialogWindowOnGUI : MonoBehaviour
+{
+    [Header("Canvas")]
+    public Vector2 referenceResolution = new Vector2(1920f, 1080f);
+    [Range(0f, 1f)] public float match = 0.5f;
+    public int depth = 0;
+    public bool drawBackground = true;
+    [Tooltip("Optional font for all texts")]
+    public Font font;
+
+    /// Invoked with the name of the pressed button.
+#pragma warning disable CS0067
+    public event Action<string> Clicked;
+#pragma warning restore CS0067
+
+    // ---- state and elements
+    public bool showDim = true;
+    public bool showWindow = true;
+    public bool showWindowTitle = true;
+    public string textWindowTitle = "Save the game?";
+    public bool showMessage = true;
+    public string textMessage = "Your progress will be saved in slot 1. You can continue later.";
+    public bool showButtons = true;
+    public bool showCancelButton = true;
+    public bool showSaveButton = true;
+
+    GUIStyle[] st;
+    GUIStyle tick;
+    Action overlay;
+
+    protected virtual void OnGUI()
+    {
+        GUI.depth = depth;
+        float s = Mathf.Pow(2f, Mathf.Lerp(Mathf.Log(Screen.width / referenceResolution.x, 2f), Mathf.Log(Screen.height / referenceResolution.y, 2f), match));
+        var baseMatrix = GUI.matrix;
+        var m0 = baseMatrix * Matrix4x4.Scale(new Vector3(s, s, 1f));
+        GUI.matrix = m0;
+        var root = new Rect(0f, 0f, Screen.width / s, Screen.height / s);
+        if (st == null) Styles();
+        overlay = null;
+        if (drawBackground) Box(root, new Color(0.16f, 0.17f, 0.24f, 1f), 0f);
+        // Dim (Panel)
+        if (showDim)
+        {
+            var rDim = Place(root, new Vector2(0f, 0f), new Vector2(1f, 1f), new Vector2(0.5f, 0.5f), new Vector2(0f, 0f), new Vector2(0f, 0f));
+            Box(rDim, new Color(0f, 0f, 0f, 0.47f), 0f);
+        }
+        // Window (Panel)
+        if (showWindow)
+        {
+            var rWindow = Place(root, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 0f), new Vector2(900f, 520f));
+            Box(new Rect(rWindow.x + 0f, rWindow.y + 10f, rWindow.width, rWindow.height), new Color(0f, 0f, 0f, 0.43f), 32f);
+            Box(rWindow, new Color(1f, 1f, 1f, 1f), 32f);
+            // Window title (Text)
+            if (showWindowTitle)
+            {
+                var rWindowTitle = Place(rWindow, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -45f), new Vector2(-100f, 70f));
+                GUI.Label(rWindowTitle, textWindowTitle, st[0]);
+            }
+            // Message (Text)
+            if (showMessage)
+            {
+                var rMessage = Place(rWindow, new Vector2(0f, 0.5f), new Vector2(1f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 70f), new Vector2(-140f, 100f));
+                GUI.Label(rMessage, textMessage, st[1]);
+            }
+            // Buttons (Empty)
+            if (showButtons)
+            {
+                var rButtons = Place(rWindow, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 40f), new Vector2(-80f, 120f));
+                // Cancel button (Button)
+                if (showCancelButton)
+                {
+                    var rCancelButton = Place(rButtons, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-207.5f, 0f), new Vector2(385f, 90f));
+                    Box(rCancelButton, GUI.enabled && Hover(rCancelButton) ? Color.Lerp(new Color(0.92f, 0.92f, 0.95f, 1f), Color.white, 0.15f) : new Color(0.92f, 0.92f, 0.95f, 1f), 18f);
+                    if (GUI.Button(rCancelButton, GUIContent.none, GUIStyle.none)) { Clicked?.Invoke("Cancel button"); OnClickCancelButton(); }
+                    GUI.Label(Inset(rCancelButton, 16f, 16f, 12f), "Cancel", st[2]);
+                }
+                // Save button (Button)
+                if (showSaveButton)
+                {
+                    var rSaveButton = Place(rButtons, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(207.5f, 0f), new Vector2(385f, 90f));
+                    Box(rSaveButton, GUI.enabled && Hover(rSaveButton) ? Color.Lerp(new Color(0.49f, 0.36f, 1f, 1f), Color.white, 0.15f) : new Color(0.49f, 0.36f, 1f, 1f), 18f);
+                    if (GUI.Button(rSaveButton, GUIContent.none, GUIStyle.none)) { Clicked?.Invoke("Save button"); OnClickSaveButton(); }
+                    GUI.Label(Inset(rSaveButton, 16f, 16f, 12f), "Save", st[3]);
+                }
+            }
+        }
+
+        if (overlay != null) overlay();
+        GUI.matrix = baseMatrix;
+    }
+
+    /// Click on “Cancel button”.
+    protected virtual void OnClickCancelButton()
+    {
+        // Editor “on click” code (translate it to C#):
+        // hide("Window");
+        // hide("Dim");
+    }
+
+    /// Click on “Save button”.
+    protected virtual void OnClickSaveButton()
+    {
+        // Editor “on click” code (translate it to C#):
+        // set_text("Message", "Game saved!");
+    }
+
+    // ---- utilidades
+    void Styles()
+    {
+        st = new GUIStyle[4];
+        st[0] = Txt(52, FontStyle.Bold, TextAnchor.UpperCenter, new Color(0.08f, 0.08f, 0.12f, 1f));
+        st[1] = Txt(30, FontStyle.Normal, TextAnchor.UpperCenter, new Color(0.35f, 0.35f, 0.41f, 1f));
+        st[2] = Txt(30, FontStyle.Bold, TextAnchor.MiddleCenter, new Color(0.16f, 0.16f, 0.2f, 1f));
+        st[3] = Txt(30, FontStyle.Bold, TextAnchor.MiddleCenter, new Color(1f, 1f, 1f, 1f));
+        tick = Txt(20, FontStyle.Bold, TextAnchor.MiddleCenter, Color.white);
+    }
+
+    GUIStyle Txt(int size, FontStyle fs, TextAnchor a, Color c)
+    {
+        var s = new GUIStyle(GUI.skin.label) { fontSize = size, fontStyle = fs, alignment = a, wordWrap = true, richText = false, clipping = TextClipping.Overflow, padding = new RectOffset(0, 0, 0, 0), margin = new RectOffset(0, 0, 0, 0) };
+        if (font != null) s.font = font;
+        s.normal.textColor = s.hover.textColor = s.active.textColor = s.focused.textColor = c;
+        return s;
+    }
+
+    GUIStyle Field(int size, TextAnchor a, Color c)
+    {
+        var s = new GUIStyle(GUI.skin.textField) { fontSize = size, alignment = a, wordWrap = false, richText = false, padding = new RectOffset(0, 0, 0, 0), margin = new RectOffset(0, 0, 0, 0) };
+        if (font != null) s.font = font;
+        s.normal.background = s.hover.background = s.focused.background = s.active.background = null;
+        s.normal.textColor = s.hover.textColor = s.focused.textColor = s.active.textColor = c;
+        return s;
+    }
+
+    /// Rectangle of a RectTransform (anchors, pivot, anchoredPosition, sizeDelta) inside `p` (y grows downward).
+    protected static Rect Place(Rect p, Vector2 aMin, Vector2 aMax, Vector2 pivot, Vector2 pos, Vector2 size)
+    {
+        float x0 = aMin.x * p.width, x1 = aMax.x * p.width;
+        float y0 = aMin.y * p.height, y1 = aMax.y * p.height;
+        float w = size.x + (x1 - x0), h = size.y + (y1 - y0);
+        float px = x0 + pivot.x * (x1 - x0) + pos.x;
+        float py = y0 + pivot.y * (y1 - y0) + pos.y;
+        float left = px - pivot.x * w, top = py + (1f - pivot.y) * h;
+        return new Rect(p.x + left, p.y + p.height - top, w, h);
+    }
+
+    protected static Matrix4x4 Rot(Rect r, Vector2 pivot, float degrees)
+    {
+        var p = new Vector3(r.x + r.width * pivot.x, r.y + r.height * (1f - pivot.y), 0f);
+        return Matrix4x4.TRS(p, Quaternion.Euler(0f, 0f, degrees), Vector3.one) * Matrix4x4.TRS(-p, Quaternion.identity, Vector3.one);
+    }
+
+    protected static Rect Inset(Rect r, float left, float right, float vertical) =>
+        new Rect(r.x + left, r.y + vertical, Mathf.Max(0f, r.width - left - right), Mathf.Max(0f, r.height - 2f * vertical));
+
+    protected static bool Hover(Rect r) => r.Contains(Event.current.mousePosition);
+
+    protected static void Box(Rect r, Color c, float radius)
+    {
+        if (c.a > 0f) GUI.DrawTexture(r, Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0f, c, 0f, radius);
+    }
+
+    protected static void Border(Rect r, Color c, float width, float radius)
+    {
+        if (width > 0f && c.a > 0f) GUI.DrawTexture(r, Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0f, c, width, radius);
+    }
+}
+=== Assets/EditorGUI/Scripts/DialogWindowView.cs ===
+// Your logic for “Dialog window”. Lienzo UI creates this file once and never touches it again.
+using UnityEngine;
+
+public class DialogWindowView : DialogWindowViewBase
+{
+    protected override void OnCancelButtonClick()
+    {
+        global::UnityEngine.Debug.Log("Click on Cancel button");
+    }
+}
+=== Assets/EditorGUI/Scripts/DialogWindowViewBase.cs ===
+// Generated by Lienzo UI · “Dialog window”. Overwritten on every export: write your code in DialogWindowView.cs.
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+/// References to the elements of the prefab “Dialog window” and its events.
+/// The Lienzo importer assigns these fields as serialized references when it builds the prefab, so renaming an
+/// element in Lienzo or in Unity does not break the code. `Bind()` only fills the ones that are still empty
+/// (prefabs generated by older versions) by looking the elements up by their path.
+public abstract class DialogWindowViewBase : MonoBehaviour
+{
+    public Image dim; // Dim
+    public Image window; // Window
+    public TextMeshProUGUI windowTitle; // Window title
+    public TextMeshProUGUI message; // Message
+    public RectTransform buttons; // Buttons
+    public Button cancelButton; // Cancel button
+    public Button saveButton; // Save button
+
+    protected virtual void Awake() => Bind();
+
+    /// Fills the empty references by path (fallback for old prefabs).
+    [ContextMenu("Bind elements")]
+    public void Bind()
+    {
+        if (!dim) dim = Find<Image>("Dim");
+        if (!window) window = Find<Image>("Window");
+        if (!windowTitle) windowTitle = Find<TextMeshProUGUI>("Window/Window title");
+        if (!message) message = Find<TextMeshProUGUI>("Window/Message");
+        if (!buttons) buttons = Find<RectTransform>("Window/Buttons");
+        if (!cancelButton) cancelButton = Find<Button>("Window/Buttons/Cancel button");
+        if (!saveButton) saveButton = Find<Button>("Window/Buttons/Save button");
+    }
+
+    protected virtual void OnEnable()
+    {
+        if (cancelButton) cancelButton.onClick.AddListener(OnCancelButtonClick);
+        if (saveButton) saveButton.onClick.AddListener(OnSaveButtonClick);
+    }
+
+    protected virtual void OnDisable()
+    {
+        if (cancelButton) cancelButton.onClick.RemoveListener(OnCancelButtonClick);
+        if (saveButton) saveButton.onClick.RemoveListener(OnSaveButtonClick);
+    }
+
+    protected virtual void OnCancelButtonClick()
+    {
+        // Editor “on click” code (translate it to C#):
+        // hide("Window");
+        // hide("Dim");
+    }
+
+    protected virtual void OnSaveButtonClick()
+    {
+        // Editor “on click” code (translate it to C#):
+        // set_text("Message", "Game saved!");
+    }
+
+    protected T Find<T>(string path) where T : Component
+    {
+        var t = transform.Find(path);
+        if (t == null) { global::UnityEngine.Debug.LogWarning("[DialogWindow] Not found: " + path, this); return null; }
+        return t.GetComponent<T>();
+    }
+}
+=== Assets/EditorGUI/UI Toolkit/DialogWindow.uss ===
+/* Generated by Lienzo UI · Dialog window */
+.eg-root {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(40, 44, 60, 1);
+}
+
+/* Dim (Panel) */
+.eg-1 {
+    margin: 0;
+    padding: 0;
+    position: absolute;
+    left: 0%;
+    right: 0%;
+    margin-left: 0px;
+    margin-right: 0px;
+    top: 0%;
+    bottom: 0%;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    background-color: rgba(0, 0, 0, 0.47);
+    border-width: 0;
+    font-size: 32px;
+    color: rgba(20, 20, 30, 1);
+    -unity-font-style: normal;
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+
+/* Window (Panel) */
+.eg-2 {
+    margin: 0;
+    padding: 0;
+    position: absolute;
+    left: 50%;
+    margin-left: -450px;
+    width: 900px;
+    top: 50%;
+    margin-top: -260px;
+    height: 520px;
+    background-color: rgba(255, 255, 255, 1);
+    border-radius: 32px;
+    border-width: 0;
+    font-size: 32px;
+    color: rgba(20, 20, 30, 1);
+    -unity-font-style: normal;
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+
+/* Window title (Text) */
+.eg-3 {
+    margin: 0;
+    padding: 0;
+    position: absolute;
+    left: 0%;
+    right: 0%;
+    margin-left: 50px;
+    margin-right: 50px;
+    top: 0%;
+    margin-top: 45px;
+    height: 70px;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    font-size: 52px;
+    color: rgba(20, 20, 30, 1);
+    -unity-font-style: bold;
+    -unity-text-align: upper-center;
+    white-space: normal;
+}
+
+/* Message (Text) */
+.eg-4 {
+    margin: 0;
+    padding: 0;
+    position: absolute;
+    left: 0%;
+    right: 0%;
+    margin-left: 70px;
+    margin-right: 70px;
+    top: 50%;
+    margin-top: -120px;
+    height: 100px;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    font-size: 30px;
+    color: rgba(90, 90, 105, 1);
+    -unity-font-style: normal;
+    -unity-text-align: upper-center;
+    white-space: normal;
+}
+
+/* Buttons (Empty) */
+.eg-5 {
+    margin: 0;
+    padding: 0;
+    position: absolute;
+    left: 0%;
+    right: 0%;
+    margin-left: 40px;
+    margin-right: 40px;
+    top: 100%;
+    margin-top: -160px;
+    height: 120px;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-top: 15px;
+    padding-bottom: 15px;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: flex-start;
+}
+
+/* Cancel button (Button) */
+.eg-6 {
+    margin: 0;
+    padding: 0;
+    position: relative;
+    flex-grow: 1;
+    flex-basis: 0;
+    align-self: stretch;
+    background-color: rgba(235, 235, 242, 1);
+    border-radius: 18px;
+    border-width: 0;
+    font-size: 30px;
+    color: rgba(40, 40, 50, 1);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    white-space: normal;
+    padding-left: 16px;
+    padding-right: 16px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+
+/* Save button (Button) */
+.eg-7 {
+    margin: 0;
+    padding: 0;
+    position: relative;
+    flex-grow: 1;
+    flex-basis: 0;
+    align-self: stretch;
+    margin-left: 30px;
+    background-color: rgba(124, 92, 255, 1);
+    border-radius: 18px;
+    border-width: 0;
+    font-size: 30px;
+    color: rgba(255, 255, 255, 1);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    white-space: normal;
+    padding-left: 16px;
+    padding-right: 16px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+
+=== Assets/EditorGUI/UI Toolkit/DialogWindow.uxml ===
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <!-- Generated by Lienzo UI · Dialog window · 1920x1080 -->
+    <!-- PanelSettings recomendado: Scale Mode = Scale With Screen Size, Reference Resolution = 1920 x 1080, Match = 0.5 -->
+    <Style src="DialogWindow.uss" />
+    <ui:VisualElement name="DialogWindow" class="eg-root" picking-mode="Ignore">
+        <ui:VisualElement name="Dim" class="eg-1" />
+        <ui:VisualElement name="Window" class="eg-2">
+            <ui:Label name="Window title" class="eg-3" text="Save the game?" enable-rich-text="false" picking-mode="Ignore" />
+            <ui:Label name="Message" class="eg-4" text="Your progress will be saved in slot 1. You can continue later." enable-rich-text="false" picking-mode="Ignore" />
+            <ui:VisualElement name="Buttons" class="eg-5" picking-mode="Ignore">
+                <ui:Button name="Cancel button" class="eg-6" text="Cancel" enable-rich-text="false" />
+                <ui:Button name="Save button" class="eg-7" text="Save" enable-rich-text="false" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

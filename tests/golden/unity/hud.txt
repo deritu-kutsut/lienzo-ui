@@ -1,0 +1,1834 @@
+=== Assets/EditorGUI/Designs/GameHUD.json ===
+{
+  "canvas": {
+    "background": "#46785AFF",
+    "className": "GameHUD",
+    "match": 0.5,
+    "name": "Game HUD",
+    "pixelArt": false,
+    "referenceResolution": [
+      1920.0,
+      1080.0
+    ]
+  },
+  "elements": [
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "scenePreview",
+      "id": 1,
+      "image": {
+        "alpha": 1.0,
+        "color": "#78BEF0FF",
+        "gradientTo": "#468C50FF",
+        "preserveAspect": false,
+        "radius": 0.0,
+        "source": "",
+        "useGradient": true
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Scene (preview)",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#1E1E28FF",
+        "width": 0.0
+      },
+      "parent": -1,
+      "raycastTarget": false,
+      "rect": {
+        "anchorMax": [
+          1.0,
+          1.0
+        ],
+        "anchorMin": [
+          0.0,
+          0.0
+        ],
+        "anchoredPosition": [
+          0.0,
+          0.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          0.0,
+          0.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        1920.0,
+        1080.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 1,
+        "bold": false,
+        "color": "#14141EFF",
+        "font": "",
+        "fontSize": 32.0,
+        "hasText": false,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": ""
+      },
+      "type": "Image",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "topBar",
+      "id": 2,
+      "image": {
+        "alpha": 1.0,
+        "color": "#00000000",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 0.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Top bar",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#1E1E28FF",
+        "width": 0.0
+      },
+      "parent": -1,
+      "raycastTarget": false,
+      "rect": {
+        "anchorMax": [
+          1.0,
+          1.0
+        ],
+        "anchorMin": [
+          0.0,
+          1.0
+        ],
+        "anchoredPosition": [
+          0.0,
+          0.0
+        ],
+        "pivot": [
+          0.5,
+          1.0
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          0.0,
+          170.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        1920.0,
+        170.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 1,
+        "bold": false,
+        "color": "#14141EFF",
+        "font": "",
+        "fontSize": 32.0,
+        "hasText": false,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": ""
+      },
+      "type": "Empty",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "healthFrame",
+      "id": 3,
+      "image": {
+        "alpha": 1.0,
+        "color": "#0A0A14A0",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 24.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Health frame",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#1E1E28FF",
+        "width": 0.0
+      },
+      "parent": 1,
+      "raycastTarget": true,
+      "rect": {
+        "anchorMax": [
+          0.0,
+          1.0
+        ],
+        "anchorMin": [
+          0.0,
+          1.0
+        ],
+        "anchoredPosition": [
+          40.0,
+          -40.0
+        ],
+        "pivot": [
+          0.0,
+          1.0
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          520.0,
+          110.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        520.0,
+        110.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 1,
+        "bold": false,
+        "color": "#14141EFF",
+        "font": "",
+        "fontSize": 32.0,
+        "hasText": false,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": ""
+      },
+      "type": "Panel",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "healthLabel",
+      "id": 4,
+      "image": {
+        "alpha": 1.0,
+        "color": "#00000000",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 0.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Health label",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#1E1E28FF",
+        "width": 0.0
+      },
+      "parent": 2,
+      "raycastTarget": false,
+      "rect": {
+        "anchorMax": [
+          0.0,
+          1.0
+        ],
+        "anchorMin": [
+          0.0,
+          1.0
+        ],
+        "anchoredPosition": [
+          30.0,
+          -10.0
+        ],
+        "pivot": [
+          0.0,
+          1.0
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          300.0,
+          40.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        300.0,
+        40.0
+      ],
+      "text": {
+        "alignH": 0,
+        "alignV": 0,
+        "bold": true,
+        "color": "#FFFFFFFF",
+        "font": "",
+        "fontSize": 28.0,
+        "hasText": true,
+        "italic": false,
+        "padding": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "underline": false,
+        "value": "HEALTH 72/100"
+      },
+      "type": "Text",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "healthBar",
+      "id": 5,
+      "image": {
+        "alpha": 1.0,
+        "color": "#EB465AFF",
+        "gradientTo": "#3C3C46FF",
+        "preserveAspect": false,
+        "radius": 0.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": false,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Health bar",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#1E1E28FF",
+        "width": 0.0
+      },
+      "parent": 2,
+      "raycastTarget": true,
+      "rect": {
+        "anchorMax": [
+          1.0,
+          0.0
+        ],
+        "anchorMin": [
+          0.0,
+          0.0
+        ],
+        "anchoredPosition": [
+          0.0,
+          21.0
+        ],
+        "pivot": [
+          0.5,
+          0.0
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          -60.0,
+          34.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        460.0,
+        34.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 1,
+        "bold": false,
+        "color": "#14141EFF",
+        "font": "",
+        "fontSize": 32.0,
+        "hasText": false,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": ""
+      },
+      "type": "Slider",
+      "value": 0.72
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "score",
+      "id": 6,
+      "image": {
+        "alpha": 1.0,
+        "color": "#00000000",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 0.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Score",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#1E1E28FF",
+        "width": 0.0
+      },
+      "parent": 1,
+      "raycastTarget": false,
+      "rect": {
+        "anchorMax": [
+          1.0,
+          1.0
+        ],
+        "anchorMin": [
+          1.0,
+          1.0
+        ],
+        "anchoredPosition": [
+          -40.0,
+          -50.0
+        ],
+        "pivot": [
+          1.0,
+          1.0
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          400.0,
+          60.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        400.0,
+        60.0
+      ],
+      "text": {
+        "alignH": 2,
+        "alignV": 0,
+        "bold": true,
+        "color": "#FFF096FF",
+        "font": "",
+        "fontSize": 52.0,
+        "hasText": true,
+        "italic": false,
+        "padding": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "underline": false,
+        "value": "12 450"
+      },
+      "type": "Text",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "actionBar",
+      "id": 7,
+      "image": {
+        "alpha": 1.0,
+        "color": "#0A0A1478",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 20.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 4,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 1,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          16.0,
+          0.0
+        ]
+      },
+      "mask": false,
+      "name": "Action bar",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#1E1E28FF",
+        "width": 0.0
+      },
+      "parent": -1,
+      "raycastTarget": true,
+      "rect": {
+        "anchorMax": [
+          0.5,
+          0.0
+        ],
+        "anchorMin": [
+          0.5,
+          0.0
+        ],
+        "anchoredPosition": [
+          0.0,
+          30.0
+        ],
+        "pivot": [
+          0.5,
+          0.0
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          580.0,
+          140.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        580.0,
+        140.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 1,
+        "bold": false,
+        "color": "#14141EFF",
+        "font": "",
+        "fontSize": 32.0,
+        "hasText": false,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": ""
+      },
+      "type": "Panel",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "slot1",
+      "id": 8,
+      "image": {
+        "alpha": 1.0,
+        "color": "#0A0A1496",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 16.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Slot 1",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#FFFFFFC8",
+        "width": 3.0
+      },
+      "parent": 6,
+      "raycastTarget": true,
+      "rect": {
+        "anchorMax": [
+          0.5,
+          0.5
+        ],
+        "anchorMin": [
+          0.5,
+          0.5
+        ],
+        "anchoredPosition": [
+          -192.0,
+          0.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          112.0,
+          112.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        112.0,
+        112.0
+      ],
+      "text": {
+        "alignH": 2,
+        "alignV": 2,
+        "bold": false,
+        "color": "#FFFFFFB4",
+        "font": "",
+        "fontSize": 22.0,
+        "hasText": true,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": "1"
+      },
+      "type": "Panel",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "slot2",
+      "id": 9,
+      "image": {
+        "alpha": 1.0,
+        "color": "#0A0A1496",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 16.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Slot 2",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#FFFFFFC8",
+        "width": 3.0
+      },
+      "parent": 6,
+      "raycastTarget": true,
+      "rect": {
+        "anchorMax": [
+          0.5,
+          0.5
+        ],
+        "anchorMin": [
+          0.5,
+          0.5
+        ],
+        "anchoredPosition": [
+          -64.0,
+          0.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          112.0,
+          112.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        112.0,
+        112.0
+      ],
+      "text": {
+        "alignH": 2,
+        "alignV": 2,
+        "bold": false,
+        "color": "#FFFFFFB4",
+        "font": "",
+        "fontSize": 22.0,
+        "hasText": true,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": "2"
+      },
+      "type": "Panel",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "slot3",
+      "id": 10,
+      "image": {
+        "alpha": 1.0,
+        "color": "#0A0A1496",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 16.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Slot 3",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#FFFFFFC8",
+        "width": 3.0
+      },
+      "parent": 6,
+      "raycastTarget": true,
+      "rect": {
+        "anchorMax": [
+          0.5,
+          0.5
+        ],
+        "anchorMin": [
+          0.5,
+          0.5
+        ],
+        "anchoredPosition": [
+          64.0,
+          0.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          112.0,
+          112.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        112.0,
+        112.0
+      ],
+      "text": {
+        "alignH": 2,
+        "alignV": 2,
+        "bold": false,
+        "color": "#FFFFFFB4",
+        "font": "",
+        "fontSize": 22.0,
+        "hasText": true,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": "3"
+      },
+      "type": "Panel",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "slot4",
+      "id": 11,
+      "image": {
+        "alpha": 1.0,
+        "color": "#0A0A1496",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 16.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": false,
+      "name": "Slot 4",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#FFFFFFC8",
+        "width": 3.0
+      },
+      "parent": 6,
+      "raycastTarget": true,
+      "rect": {
+        "anchorMax": [
+          0.5,
+          0.5
+        ],
+        "anchorMin": [
+          0.5,
+          0.5
+        ],
+        "anchoredPosition": [
+          192.0,
+          0.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          112.0,
+          112.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "rect",
+      "size": [
+        112.0,
+        112.0
+      ],
+      "text": {
+        "alignH": 2,
+        "alignV": 2,
+        "bold": false,
+        "color": "#FFFFFFB4",
+        "font": "",
+        "fontSize": 22.0,
+        "hasText": true,
+        "italic": false,
+        "padding": [
+          16.0,
+          16.0,
+          12.0
+        ],
+        "underline": false,
+        "value": "4"
+      },
+      "type": "Panel",
+      "value": 0.5
+    },
+    {
+      "active": true,
+      "contentHeight": 0.0,
+      "field": "minimap",
+      "id": 12,
+      "image": {
+        "alpha": 1.0,
+        "color": "#14281EC8",
+        "gradientTo": "#00C4CCFF",
+        "preserveAspect": false,
+        "radius": 0.0,
+        "source": "",
+        "useGradient": false
+      },
+      "interactable": true,
+      "layout": {
+        "cellSize": [
+          100.0,
+          100.0
+        ],
+        "childAlignment": 0,
+        "expandHeight": false,
+        "expandWidth": false,
+        "mode": 0,
+        "padding": [
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        "spacing": [
+          12.0,
+          12.0
+        ]
+      },
+      "mask": true,
+      "name": "Minimap",
+      "onClick": "",
+      "options": [],
+      "outline": {
+        "color": "#FFFFFFDC",
+        "width": 4.0
+      },
+      "parent": -1,
+      "raycastTarget": true,
+      "rect": {
+        "anchorMax": [
+          1.0,
+          0.0
+        ],
+        "anchorMin": [
+          1.0,
+          0.0
+        ],
+        "anchoredPosition": [
+          -170.0,
+          170.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "rotationZ": 0.0,
+        "sizeDelta": [
+          260.0,
+          260.0
+        ]
+      },
+      "shadow": {
+        "color": "#0000006E",
+        "enabled": false,
+        "offset": [
+          6.0,
+          -6.0
+        ]
+      },
+      "shape": "ellipse",
+      "size": [
+        260.0,
+        260.0
+      ],
+      "text": {
+        "alignH": 1,
+        "alignV": 1,
+        "bold": false,
+        "color": "#14141EFF",
+        "font": "",
+        "fontSize": 32.0,
+        "hasText": false,
+        "italic": false,
+        "padding": [
+          39.0,
+          39.0,
+          39.0
+        ],
+        "underline": false,
+        "value": ""
+      },
+      "type": "Image",
+      "value": 0.5
+    }
+  ],
+  "format": "editor-gui/ugui/2"
+}
+=== Assets/EditorGUI/Editor/EditorGuiImporter.cs [large text 84681 bytes fnv64=f059d93326960000] ===
+=== Assets/EditorGUI/Scripts/GameHUDOnGUI.cs ===
+// Generated by Lienzo UI · “Game HUD” — IMGUI interface (UnityEngine.GUI).
+// Add this component to any GameObject. It is drawn in OnGUI and adapts to the
+// screen like a CanvasScaler "Scale With Screen Size" (1920 x 1080, match 0.5).
+// It is overwritten on every export: for your logic, inherit from this class and
+// override the OnClick… methods or listen to the Clicked event.
+using System;
+using UnityEngine;
+
+public class GameHUDOnGUI : MonoBehaviour
+{
+    [Header("Canvas")]
+    public Vector2 referenceResolution = new Vector2(1920f, 1080f);
+    [Range(0f, 1f)] public float match = 0.5f;
+    public int depth = 0;
+    public bool drawBackground = true;
+    [Tooltip("Optional font for all texts")]
+    public Font font;
+
+    /// Invoked with the name of the pressed button.
+#pragma warning disable CS0067
+    public event Action<string> Clicked;
+#pragma warning restore CS0067
+
+    // ---- state and elements
+    public bool showScenePreview = true;
+    public bool showTopBar = true;
+    public bool showHealthFrame = true;
+    public bool showHealthLabel = true;
+    public string textHealthLabel = "HEALTH 72/100";
+    public bool showHealthBar = true;
+    [Range(0f, 1f)] public float sliderHealthBar = 0.72f;
+    public bool showScore = true;
+    public string textScore = "12 450";
+    public bool showActionBar = true;
+    public bool showSlot1 = true;
+    public bool showSlot2 = true;
+    public bool showSlot3 = true;
+    public bool showSlot4 = true;
+    public bool showMinimap = true;
+
+    GUIStyle[] st;
+    GUIStyle tick;
+    Action overlay;
+
+    protected virtual void OnGUI()
+    {
+        GUI.depth = depth;
+        float s = Mathf.Pow(2f, Mathf.Lerp(Mathf.Log(Screen.width / referenceResolution.x, 2f), Mathf.Log(Screen.height / referenceResolution.y, 2f), match));
+        var baseMatrix = GUI.matrix;
+        var m0 = baseMatrix * Matrix4x4.Scale(new Vector3(s, s, 1f));
+        GUI.matrix = m0;
+        var root = new Rect(0f, 0f, Screen.width / s, Screen.height / s);
+        if (st == null) Styles();
+        overlay = null;
+        if (drawBackground) Box(root, new Color(0.27f, 0.47f, 0.35f, 1f), 0f);
+        // Scene (preview) (Image)
+        if (showScenePreview)
+        {
+            var rScenePreview = Place(root, new Vector2(0f, 0f), new Vector2(1f, 1f), new Vector2(0.5f, 0.5f), new Vector2(0f, 0f), new Vector2(0f, 0f));
+            // editor gradient: IMGUI uses the first color
+            Box(rScenePreview, new Color(0.47f, 0.75f, 0.94f, 1f), 0f);
+        }
+        // Top bar (Empty)
+        if (showTopBar)
+        {
+            var rTopBar = Place(root, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, 0f), new Vector2(0f, 170f));
+            // Health frame (Panel)
+            if (showHealthFrame)
+            {
+                var rHealthFrame = Place(rTopBar, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(40f, -40f), new Vector2(520f, 110f));
+                Box(rHealthFrame, new Color(0.04f, 0.04f, 0.08f, 0.63f), 24f);
+                // Health label (Text)
+                if (showHealthLabel)
+                {
+                    var rHealthLabel = Place(rHealthFrame, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(30f, -10f), new Vector2(300f, 40f));
+                    GUI.Label(rHealthLabel, textHealthLabel, st[0]);
+                }
+                // Health bar (Slider)
+                if (showHealthBar)
+                {
+                    var rHealthBar = Place(rHealthFrame, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 21f), new Vector2(-60f, 34f));
+                    GUI.enabled = false;
+                    sliderHealthBar = GUI.HorizontalSlider(rHealthBar, sliderHealthBar, 0f, 1f, GUIStyle.none, st[1]);
+                    var trackHealthBar = new Rect(rHealthBar.x + 17f, rHealthBar.center.y - 5.44f, rHealthBar.width - 2f * 17f, 10.88f);
+                    Box(trackHealthBar, new Color(0.24f, 0.24f, 0.27f, 1f), 5.44f);
+                    Box(new Rect(trackHealthBar.x, trackHealthBar.y, Mathf.Max(10.88f, trackHealthBar.width * sliderHealthBar), 10.88f), new Color(0.92f, 0.27f, 0.35f, 1f), 5.44f);
+                    var knobHealthBar = new Rect(trackHealthBar.x + trackHealthBar.width * sliderHealthBar - 13.6f, rHealthBar.center.y - 13.6f, 2f * 13.6f, 2f * 13.6f);
+                    Box(knobHealthBar, new Color(1f, 1f, 1f, 1f), 13.6f);
+                    Border(knobHealthBar, new Color(0.92f, 0.27f, 0.35f, 1f), 2f, 13.6f);
+                    GUI.enabled = true;
+                }
+            }
+            // Score (Text)
+            if (showScore)
+            {
+                var rScore = Place(rTopBar, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-40f, -50f), new Vector2(400f, 60f));
+                GUI.Label(rScore, textScore, st[2]);
+            }
+        }
+        // Action bar (Panel)
+        if (showActionBar)
+        {
+            var rActionBar = Place(root, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 30f), new Vector2(580f, 140f));
+            Box(rActionBar, new Color(0.04f, 0.04f, 0.08f, 0.47f), 20f);
+            // Slot 1 (Panel)
+            if (showSlot1)
+            {
+                var rSlot1 = Place(rActionBar, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-192f, 0f), new Vector2(112f, 112f));
+                Box(rSlot1, new Color(0.04f, 0.04f, 0.08f, 0.59f), 16f);
+                Border(rSlot1, new Color(1f, 1f, 1f, 0.78f), 3f, 16f);
+                GUI.Label(Inset(rSlot1, 16f, 16f, 12f), "1", st[3]);
+            }
+            // Slot 2 (Panel)
+            if (showSlot2)
+            {
+                var rSlot2 = Place(rActionBar, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-64f, 0f), new Vector2(112f, 112f));
+                Box(rSlot2, new Color(0.04f, 0.04f, 0.08f, 0.59f), 16f);
+                Border(rSlot2, new Color(1f, 1f, 1f, 0.78f), 3f, 16f);
+                GUI.Label(Inset(rSlot2, 16f, 16f, 12f), "2", st[4]);
+            }
+            // Slot 3 (Panel)
+            if (showSlot3)
+            {
+                var rSlot3 = Place(rActionBar, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(64f, 0f), new Vector2(112f, 112f));
+                Box(rSlot3, new Color(0.04f, 0.04f, 0.08f, 0.59f), 16f);
+                Border(rSlot3, new Color(1f, 1f, 1f, 0.78f), 3f, 16f);
+                GUI.Label(Inset(rSlot3, 16f, 16f, 12f), "3", st[5]);
+            }
+            // Slot 4 (Panel)
+            if (showSlot4)
+            {
+                var rSlot4 = Place(rActionBar, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(192f, 0f), new Vector2(112f, 112f));
+                Box(rSlot4, new Color(0.04f, 0.04f, 0.08f, 0.59f), 16f);
+                Border(rSlot4, new Color(1f, 1f, 1f, 0.78f), 3f, 16f);
+                GUI.Label(Inset(rSlot4, 16f, 16f, 12f), "4", st[6]);
+            }
+        }
+        // Minimap (Image)
+        if (showMinimap)
+        {
+            var rMinimap = Place(root, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(0.5f, 0.5f), new Vector2(-170f, 170f), new Vector2(260f, 260f));
+            Box(rMinimap, new Color(0.08f, 0.16f, 0.12f, 0.78f), Mathf.Min(rMinimap.width, rMinimap.height) * 0.5f);
+            Border(rMinimap, new Color(1f, 1f, 1f, 0.86f), 4f, Mathf.Min(rMinimap.width, rMinimap.height) * 0.5f);
+        }
+
+        if (overlay != null) overlay();
+        GUI.matrix = baseMatrix;
+    }
+
+    // ---- utilidades
+    void Styles()
+    {
+        st = new GUIStyle[7];
+        st[0] = Txt(28, FontStyle.Bold, TextAnchor.UpperLeft, new Color(1f, 1f, 1f, 1f));
+        st[1] = new GUIStyle { fixedWidth = 34f, fixedHeight = 34f };
+        st[2] = Txt(52, FontStyle.Bold, TextAnchor.UpperRight, new Color(1f, 0.94f, 0.59f, 1f));
+        st[3] = Txt(22, FontStyle.Normal, TextAnchor.LowerRight, new Color(1f, 1f, 1f, 0.71f));
+        st[4] = Txt(22, FontStyle.Normal, TextAnchor.LowerRight, new Color(1f, 1f, 1f, 0.71f));
+        st[5] = Txt(22, FontStyle.Normal, TextAnchor.LowerRight, new Color(1f, 1f, 1f, 0.71f));
+        st[6] = Txt(22, FontStyle.Normal, TextAnchor.LowerRight, new Color(1f, 1f, 1f, 0.71f));
+        tick = Txt(20, FontStyle.Bold, TextAnchor.MiddleCenter, Color.white);
+    }
+
+    GUIStyle Txt(int size, FontStyle fs, TextAnchor a, Color c)
+    {
+        var s = new GUIStyle(GUI.skin.label) { fontSize = size, fontStyle = fs, alignment = a, wordWrap = true, richText = false, clipping = TextClipping.Overflow, padding = new RectOffset(0, 0, 0, 0), margin = new RectOffset(0, 0, 0, 0) };
+        if (font != null) s.font = font;
+        s.normal.textColor = s.hover.textColor = s.active.textColor = s.focused.textColor = c;
+        return s;
+    }
+
+    GUIStyle Field(int size, TextAnchor a, Color c)
+    {
+        var s = new GUIStyle(GUI.skin.textField) { fontSize = size, alignment = a, wordWrap = false, richText = false, padding = new RectOffset(0, 0, 0, 0), margin = new RectOffset(0, 0, 0, 0) };
+        if (font != null) s.font = font;
+        s.normal.background = s.hover.background = s.focused.background = s.active.background = null;
+        s.normal.textColor = s.hover.textColor = s.focused.textColor = s.active.textColor = c;
+        return s;
+    }
+
+    /// Rectangle of a RectTransform (anchors, pivot, anchoredPosition, sizeDelta) inside `p` (y grows downward).
+    protected static Rect Place(Rect p, Vector2 aMin, Vector2 aMax, Vector2 pivot, Vector2 pos, Vector2 size)
+    {
+        float x0 = aMin.x * p.width, x1 = aMax.x * p.width;
+        float y0 = aMin.y * p.height, y1 = aMax.y * p.height;
+        float w = size.x + (x1 - x0), h = size.y + (y1 - y0);
+        float px = x0 + pivot.x * (x1 - x0) + pos.x;
+        float py = y0 + pivot.y * (y1 - y0) + pos.y;
+        float left = px - pivot.x * w, top = py + (1f - pivot.y) * h;
+        return new Rect(p.x + left, p.y + p.height - top, w, h);
+    }
+
+    protected static Matrix4x4 Rot(Rect r, Vector2 pivot, float degrees)
+    {
+        var p = new Vector3(r.x + r.width * pivot.x, r.y + r.height * (1f - pivot.y), 0f);
+        return Matrix4x4.TRS(p, Quaternion.Euler(0f, 0f, degrees), Vector3.one) * Matrix4x4.TRS(-p, Quaternion.identity, Vector3.one);
+    }
+
+    protected static Rect Inset(Rect r, float left, float right, float vertical) =>
+        new Rect(r.x + left, r.y + vertical, Mathf.Max(0f, r.width - left - right), Mathf.Max(0f, r.height - 2f * vertical));
+
+    protected static bool Hover(Rect r) => r.Contains(Event.current.mousePosition);
+
+    protected static void Box(Rect r, Color c, float radius)
+    {
+        if (c.a > 0f) GUI.DrawTexture(r, Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0f, c, 0f, radius);
+    }
+
+    protected static void Border(Rect r, Color c, float width, float radius)
+    {
+        if (width > 0f && c.a > 0f) GUI.DrawTexture(r, Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0f, c, width, radius);
+    }
+}
+=== Assets/EditorGUI/Scripts/GameHUDView.cs ===
+// Your logic for “Game HUD”. Lienzo UI creates this file once and never touches it again.
+using UnityEngine;
+
+public class GameHUDView : GameHUDViewBase
+{
+}
+=== Assets/EditorGUI/Scripts/GameHUDViewBase.cs ===
+// Generated by Lienzo UI · “Game HUD”. Overwritten on every export: write your code in GameHUDView.cs.
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+/// References to the elements of the prefab “Game HUD” and its events.
+/// The Lienzo importer assigns these fields as serialized references when it builds the prefab, so renaming an
+/// element in Lienzo or in Unity does not break the code. `Bind()` only fills the ones that are still empty
+/// (prefabs generated by older versions) by looking the elements up by their path.
+public abstract class GameHUDViewBase : MonoBehaviour
+{
+    public Image scenePreview; // Scene (preview)
+    public RectTransform topBar; // Top bar
+    public Image healthFrame; // Health frame
+    public TextMeshProUGUI healthLabel; // Health label
+    public Slider healthBar; // Health bar
+    public TextMeshProUGUI score; // Score
+    public Image actionBar; // Action bar
+    public Image slot1; // Slot 1
+    public Image slot2; // Slot 2
+    public Image slot3; // Slot 3
+    public Image slot4; // Slot 4
+    public Image minimap; // Minimap
+
+    protected virtual void Awake() => Bind();
+
+    /// Fills the empty references by path (fallback for old prefabs).
+    [ContextMenu("Bind elements")]
+    public void Bind()
+    {
+        if (!scenePreview) scenePreview = Find<Image>("Scene (preview)");
+        if (!topBar) topBar = Find<RectTransform>("Top bar");
+        if (!healthFrame) healthFrame = Find<Image>("Top bar/Health frame");
+        if (!healthLabel) healthLabel = Find<TextMeshProUGUI>("Top bar/Health frame/Health label");
+        if (!healthBar) healthBar = Find<Slider>("Top bar/Health frame/Health bar");
+        if (!score) score = Find<TextMeshProUGUI>("Top bar/Score");
+        if (!actionBar) actionBar = Find<Image>("Action bar");
+        if (!slot1) slot1 = Find<Image>("Action bar/Slot 1");
+        if (!slot2) slot2 = Find<Image>("Action bar/Slot 2");
+        if (!slot3) slot3 = Find<Image>("Action bar/Slot 3");
+        if (!slot4) slot4 = Find<Image>("Action bar/Slot 4");
+        if (!minimap) minimap = Find<Image>("Minimap");
+    }
+
+    protected virtual void OnEnable()
+    {
+        if (healthBar) healthBar.onValueChanged.AddListener(OnHealthBarChanged);
+    }
+
+    protected virtual void OnDisable()
+    {
+        if (healthBar) healthBar.onValueChanged.RemoveListener(OnHealthBarChanged);
+    }
+
+    protected virtual void OnHealthBarChanged(float value)
+    {
+    }
+
+    protected T Find<T>(string path) where T : Component
+    {
+        var t = transform.Find(path);
+        if (t == null) { global::UnityEngine.Debug.LogWarning("[GameHUD] Not found: " + path, this); return null; }
+        return t.GetComponent<T>();
+    }
+}
+=== Assets/EditorGUI/UI Toolkit/GameHUD.uss ===
+/* Generated by Lienzo UI · Game HUD */
+.eg-root {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(70, 120, 90, 1);
+}
+
+/* Scene (preview) (Image) */
+.eg-1 {
+    margin: 0;
+    padding: 0;
+    position: absolute;
+    left: 0%;
+    right: 0%;
+    margin-left: 0px;
+    margin-right: 0px;
+    top: 0%;
+    bottom: 0%;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    background-color: rgba(120, 190, 240, 1);
+    border-width: 0;
+    font-size: 32px;
+    color: rgba(20, 20, 30, 1);
+    -unity-font-style: normal;
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+
+/* Top bar (Empty) */
+.eg-2 {
+    margin: 0;
+    padding: 0;
+    position: absolute;
+    left: 0%;
+    right: 0%;
+    margin-left: 0px;
+    margin-right: 0px;
+    top: 0%;
+    margin-top: 0px;
+    height: 170px;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+}
+
+/* Health frame (Panel) */
+.eg-3 {
+    margin: 0;
+    padding: 0;
+    position: absolute;
+    left: 0%;
+    margin-left: 40px;
+    width: 520px;
+    top: 0%;
+    margin-top: 40px;
+    height: 110px;
+    background-color: rgba(10, 10, 20, 0.63);
+    border-radius: 24px;
+    border-width: 0;
+    font-size: 32px;
+    color: rgba(20, 20, 30, 1);
+    -unity-font-style: normal;
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+
+/* Health label (Text) */
+.eg-4 {
+    margin: 0;
+    padding: 0;
+    position: absolute;
+    left: 0%;
+    margin-left: 30px;
+    width: 300px;
+    top: 0%;
+    margin-top: 10px;
+    height: 40px;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    font-size: 28px;
+    color: rgba(255, 255, 255, 1);
+    -unity-font-style: bold;
+    -unity-text-align: upper-left;
+    white-space: normal;
+}
+
+/* Health bar (Slider) */
+.eg-5 {
+    margin: 0;
+    padding: 0;
+    position: absolute;
+    left: 0%;
+    right: 0%;
+    margin-left: 30px;
+    margin-right: 30px;
+    top: 100%;
+    margin-top: -55px;
+    height: 34px;
+}
+
+/* Score (Text) */
+.eg-6 {
+    margin: 0;
+    padding: 0;
+    position: absolute;
+    left: 100%;
+    margin-left: -440px;
+    width: 400px;
+    top: 0%;
+    margin-top: 50px;
+    height: 60px;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    font-size: 52px;
+    color: rgba(255, 240, 150, 1);
+    -unity-font-style: bold;
+    -unity-text-align: upper-right;
+    white-space: normal;
+}
+
+/* Action bar (Panel) */
+.eg-7 {
+    margin: 0;
+    padding: 0;
+    position: absolute;
+    left: 50%;
+    margin-left: -290px;
+    width: 580px;
+    top: 100%;
+    margin-top: -170px;
+    height: 140px;
+    background-color: rgba(10, 10, 20, 0.47);
+    border-radius: 20px;
+    border-width: 0;
+    font-size: 32px;
+    color: rgba(20, 20, 30, 1);
+    -unity-font-style: normal;
+    -unity-text-align: middle-center;
+    white-space: normal;
+    padding-left: 16px;
+    padding-right: 16px;
+    padding-top: 16px;
+    padding-bottom: 16px;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Slot 1 (Panel) */
+.eg-8 {
+    margin: 0;
+    padding: 0;
+    position: relative;
+    width: 112px;
+    height: 112px;
+    background-color: rgba(10, 10, 20, 0.59);
+    border-radius: 16px;
+    border-width: 3px;
+    border-color: rgba(255, 255, 255, 0.78);
+    font-size: 22px;
+    color: rgba(255, 255, 255, 0.71);
+    -unity-font-style: normal;
+    -unity-text-align: lower-right;
+    white-space: normal;
+}
+.eg-8-label {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    top: 12px;
+    bottom: 12px;
+    margin: 0;
+    padding: 0;
+}
+
+/* Slot 2 (Panel) */
+.eg-9 {
+    margin: 0;
+    padding: 0;
+    position: relative;
+    width: 112px;
+    height: 112px;
+    margin-left: 16px;
+    background-color: rgba(10, 10, 20, 0.59);
+    border-radius: 16px;
+    border-width: 3px;
+    border-color: rgba(255, 255, 255, 0.78);
+    font-size: 22px;
+    color: rgba(255, 255, 255, 0.71);
+    -unity-font-style: normal;
+    -unity-text-align: lower-right;
+    white-space: normal;
+}
+.eg-9-label {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    top: 12px;
+    bottom: 12px;
+    margin: 0;
+    padding: 0;
+}
+
+/* Slot 3 (Panel) */
+.eg-10 {
+    margin: 0;
+    padding: 0;
+    position: relative;
+    width: 112px;
+    height: 112px;
+    margin-left: 16px;
+    background-color: rgba(10, 10, 20, 0.59);
+    border-radius: 16px;
+    border-width: 3px;
+    border-color: rgba(255, 255, 255, 0.78);
+    font-size: 22px;
+    color: rgba(255, 255, 255, 0.71);
+    -unity-font-style: normal;
+    -unity-text-align: lower-right;
+    white-space: normal;
+}
+.eg-10-label {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    top: 12px;
+    bottom: 12px;
+    margin: 0;
+    padding: 0;
+}
+
+/* Slot 4 (Panel) */
+.eg-11 {
+    margin: 0;
+    padding: 0;
+    position: relative;
+    width: 112px;
+    height: 112px;
+    margin-left: 16px;
+    background-color: rgba(10, 10, 20, 0.59);
+    border-radius: 16px;
+    border-width: 3px;
+    border-color: rgba(255, 255, 255, 0.78);
+    font-size: 22px;
+    color: rgba(255, 255, 255, 0.71);
+    -unity-font-style: normal;
+    -unity-text-align: lower-right;
+    white-space: normal;
+}
+.eg-11-label {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    top: 12px;
+    bottom: 12px;
+    margin: 0;
+    padding: 0;
+}
+
+/* Minimap (Image) */
+.eg-12 {
+    margin: 0;
+    padding: 0;
+    position: absolute;
+    left: 100%;
+    margin-left: -300px;
+    width: 260px;
+    top: 100%;
+    margin-top: -300px;
+    height: 260px;
+    background-color: rgba(20, 40, 30, 0.78);
+    border-radius: 50%;
+    border-width: 4px;
+    border-color: rgba(255, 255, 255, 0.86);
+    overflow: hidden;
+    font-size: 32px;
+    color: rgba(20, 20, 30, 1);
+    -unity-font-style: normal;
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+
+=== Assets/EditorGUI/UI Toolkit/GameHUD.uxml ===
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <!-- Generated by Lienzo UI · Game HUD · 1920x1080 -->
+    <!-- PanelSettings recomendado: Scale Mode = Scale With Screen Size, Reference Resolution = 1920 x 1080, Match = 0.5 -->
+    <Style src="GameHUD.uss" />
+    <ui:VisualElement name="GameHUD" class="eg-root" picking-mode="Ignore">
+        <ui:VisualElement name="Scene (preview)" class="eg-1" picking-mode="Ignore" />
+        <ui:VisualElement name="Top bar" class="eg-2" picking-mode="Ignore">
+            <ui:VisualElement name="Health frame" class="eg-3">
+                <ui:Label name="Health label" class="eg-4" text="HEALTH 72/100" enable-rich-text="false" picking-mode="Ignore" />
+                <ui:Slider name="Health bar" class="eg-5" low-value="0" high-value="1" value="0.72" enabled="false" />
+            </ui:VisualElement>
+            <ui:Label name="Score" class="eg-6" text="12 450" enable-rich-text="false" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="Action bar" class="eg-7">
+            <ui:VisualElement name="Slot 1" class="eg-8">
+                <ui:Label text="1" enable-rich-text="false" class="eg-8-label" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="Slot 2" class="eg-9">
+                <ui:Label text="2" enable-rich-text="false" class="eg-9-label" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="Slot 3" class="eg-10">
+                <ui:Label text="3" enable-rich-text="false" class="eg-10-label" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="Slot 4" class="eg-11">
+                <ui:Label text="4" enable-rich-text="false" class="eg-11-label" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="Minimap" class="eg-12" />
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,57 @@
+=== LienzoUI/Settings/Settings.rbxmx [large text 40728 bytes fnv64=86d36cfa24845db2] ===
+=== LienzoUI/Settings/SettingsView.client.luau ===
+-- SettingsView: your code for the design Settings.
+-- Lienzo UI wrote this file once and never overwrites it: edit it freely.
+-- Roblox Studio: paste it into a LocalScript in StarterPlayer > StarterPlayerScripts.
+-- Rojo: sync it into StarterPlayerScripts (the ScreenGui model goes in StarterGui).
+
+local Players = game:GetService("Players")
+
+local gui = Players.LocalPlayer:WaitForChild("PlayerGui"):WaitForChild("Settings")
+local view = require(gui:WaitForChild("SettingsViewBase")).get(gui)
+
+-- Slider Music volume
+view.SliderMusicVolume:GetAttributeChangedSignal("Value"):Connect(function()
+	local value = view.SliderMusicVolume:GetAttribute("Value")
+	print("SliderMusicVolume changed")
+end)
+
+-- Slider Effects volume
+view.SliderEffectsVolume:GetAttributeChangedSignal("Value"):Connect(function()
+	local value = view.SliderEffectsVolume:GetAttribute("Value")
+	print("SliderEffectsVolume changed")
+end)
+
+-- Slider Brightness
+view.SliderBrightness:GetAttributeChangedSignal("Value"):Connect(function()
+	local value = view.SliderBrightness:GetAttribute("Value")
+	print("SliderBrightness changed")
+end)
+
+-- Fullscreen
+view.Fullscreen:GetAttributeChangedSignal("On"):Connect(function()
+	local on = view.Fullscreen:GetAttribute("On")
+	print("Fullscreen changed")
+end)
+
+-- Quality
+view.Quality:GetAttributeChangedSignal("Selected"):Connect(function()
+	local selected = view.Quality:GetAttribute("Selected")
+	print("Quality changed")
+end)
+
+-- Player name
+view.PlayerName.FocusLost:Connect(function(enterPressed)
+	local text = view.PlayerName.Text
+	print("PlayerName changed")
+end)
+
+-- Back button
+view.BackButton.Activated:Connect(function()
+	-- On click in Lienzo UI:
+	--   message("Back to the menu");
+	print("BackButton changed")
+end)
+
+=== default.project.json ===
+{}

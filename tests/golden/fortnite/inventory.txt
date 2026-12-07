@@ -1,0 +1,37 @@
+=== Island.uefnproject ===
+{}
+=== Island.uproject ===
+{}
+=== Plugins/Island/Content/LienzoUI/Inventory/inventory_device.verse ===
+# Your code for the design Inventory. Lienzo UI wrote this file once and never overwrites it.
+# Build Verse code, then drag inventory_device from the Content Browser into your island.
+using { /Fortnite.com/Devices }
+using { /Fortnite.com/UI }
+using { /UnrealEngine.com/Temporary/UI }
+using { /Verse.org/Simulation }
+using { /UnrealEngine.com/Temporary/Diagnostics }
+
+inventory_view := class(inventory_view_base):
+    Owner : player
+
+    # Connects the widgets of this player's view to your code.
+    Connect():void =
+        Close.OnClick().Subscribe(OnCloseClick)
+
+    # Close
+    OnCloseClick(Message:widget_message):void =
+        # On click in Lienzo UI:
+        #   hide("Inventory");
+        Print("Close clicked")
+
+inventory_device := class(creative_device):
+    OnBegin<override>()<suspends>:void =
+        for (Player : GetPlayspace().GetPlayers()):
+            ShowTo(Player)
+        GetPlayspace().PlayerAddedEvent().Subscribe(ShowTo)
+
+    ShowTo(Player:player):void =
+        View := inventory_view{Owner := Player}
+        View.Connect()
+        View.Show(Player)
+=== Plugins/Island/Content/LienzoUI/Inventory/inventory_view_base.verse [large text 40739 bytes fnv64=bc6bfece55584d2d] ===

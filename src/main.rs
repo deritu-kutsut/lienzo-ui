@@ -33,6 +33,10 @@ mod themes;
 mod updater;
 mod review;
 mod docext;
+mod components;
+mod components_ui;
+mod mcpieces;
+mod mcprofile;
 mod schema;
 mod unity_import;
 #[cfg(test)]
@@ -75,6 +79,7 @@ impl eframe::App for app::EditorApp {
         self.rail(ui);
         self.drawer(ui);
         self.inspector(ui);
+        self.layers_window(ui);
         self.status_bar(ui);
         self.context_bar(ui);
         egui::CentralPanel::default().frame(egui::Frame::new()).show(ui, |ui| {
@@ -251,7 +256,7 @@ fn headless(args: &[String]) -> Option<i32> {
         println!("  --review                           review the design (legibility, contrast, touch size)");
         println!("  --save <file>                      save the design as a project");
         println!("  --export <game project>            export to a Unity, Unreal, Godot, Roblox, UEFN, MV, VNM or RPG in a Box project;");
-        println!("                                     --engine unity|unreal|godot|roblox|fortnite|rpgmaker|vnmaker|rpginabox; --dry-run lists what it would write, without writing)");
+        println!("                                     --engine unity|unreal|godot|roblox|fortnite|rpgmaker|vnmaker|rpginabox|minecraft; --dry-run lists what it would write, without writing)");
         println!("  --import-unity <file>              import a Unity prefab or Designs/*.json");
         println!("  --fix                              apply the safe fixes of the review (with --open and --save)");
         println!("  --import-psd <file.psd>            import the layers of a PSD (Photopea, PhotoCraft...) as a design");
@@ -384,7 +389,7 @@ const VALUE_FLAGS: &[(&str, &str)] = &[
     ("--open", "--open <file.editorgui.json>"),
     ("--save", "--save <file.editorgui.json>"),
     ("--export", "--export <Unity, Unreal Engine, Godot, Roblox or UEFN project folder>"),
-    ("--engine", "--engine unity|unreal|godot|roblox|fortnite|rpgmaker|vnmaker|rpginabox (with --export)"),
+    ("--engine", "--engine unity|unreal|godot|roblox|fortnite|rpgmaker|vnmaker|rpginabox|minecraft (with --export)"),
     ("--import-images", "--import-images <ZIP file or folder of pictures>"),
     ("--import-psd", "--import-psd <file.psd>"),
     ("--template", "--template <number> (see --templates)"),

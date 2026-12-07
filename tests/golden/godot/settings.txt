@@ -1,0 +1,724 @@
+=== lienzo_ui/Settings/Settings.tscn ===
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://lienzo_ui/Settings/SettingsView.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://lienzo_ui/icons/slider_knob_7c5cffff_40.svg" id="2_texture2d"]
+[ext_resource type="Texture2D" path="res://lienzo_ui/icons/slider_knob_7c5cffff_40_disabled.svg" id="3_texture2d"]
+[ext_resource type="Texture2D" path="res://lienzo_ui/icons/toggle_on_7c5cffff_40.svg" id="4_texture2d"]
+[ext_resource type="Texture2D" path="res://lienzo_ui/icons/toggle_off_40.svg" id="5_texture2d"]
+[ext_resource type="Texture2D" path="res://lienzo_ui/icons/toggle_on_7c5cffff_40_disabled.svg" id="6_texture2d"]
+[ext_resource type="Texture2D" path="res://lienzo_ui/icons/toggle_off_40_disabled.svg" id="7_texture2d"]
+[ext_resource type="Texture2D" path="res://lienzo_ui/icons/dropdown_arrow_28_70.svg" id="8_texture2d"]
+
+[sub_resource type="FontVariation" id="FontVariation_1"]
+variation_embolden = 0.6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+shadow_color = Color(0, 0, 0, 0.1569)
+shadow_size = 1
+shadow_offset = Vector2(6, 6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3"]
+content_margin_left = 0
+content_margin_top = 0
+content_margin_right = 0
+content_margin_bottom = 0
+bg_color = Color(1, 1, 1, 0)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4"]
+content_margin_left = 7
+content_margin_top = 0
+content_margin_right = 7
+content_margin_bottom = 0
+bg_color = Color(0, 0, 0, 0.0784)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5"]
+content_margin_left = 7
+content_margin_top = 6
+content_margin_right = 7
+content_margin_bottom = 6
+bg_color = Color(0, 0, 0, 0.302)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="Theme" id="Theme_6"]
+VScrollBar/styles/grabber = SubResource("StyleBoxFlat_5")
+VScrollBar/styles/grabber_highlight = SubResource("StyleBoxFlat_5")
+VScrollBar/styles/grabber_pressed = SubResource("StyleBoxFlat_5")
+VScrollBar/styles/scroll = SubResource("StyleBoxFlat_4")
+VScrollBar/styles/scroll_focus = SubResource("StyleBoxFlat_4")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7"]
+content_margin_left = 0
+content_margin_top = 6.4
+content_margin_right = 0
+content_margin_bottom = 6.4
+bg_color = Color(0.8706, 0.8706, 0.9098, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+expand_margin_left = -20
+expand_margin_right = -20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8"]
+content_margin_left = 0
+content_margin_top = 6.4
+content_margin_right = 0
+content_margin_bottom = 6.4
+bg_color = Color(0.4863, 0.3608, 1, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+expand_margin_left = -20
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_9"]
+content_margin_left = 5
+content_margin_right = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_10"]
+content_margin_left = 18
+content_margin_top = 8
+content_margin_right = 60
+content_margin_bottom = 8
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.7843, 0.7843, 0.8235, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_11"]
+content_margin_left = 18
+content_margin_top = 8
+content_margin_right = 60
+content_margin_bottom = 8
+bg_color = Color(0.9608, 0.9608, 0.9608, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.7843, 0.7843, 0.8235, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_12"]
+content_margin_left = 18
+content_margin_top = 8
+content_margin_right = 60
+content_margin_bottom = 8
+bg_color = Color(0.7804, 0.7804, 0.7804, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.7843, 0.7843, 0.8235, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_13"]
+content_margin_left = 18
+content_margin_top = 8
+content_margin_right = 60
+content_margin_bottom = 8
+bg_color = Color(0.7804, 0.7804, 0.7804, 0.502)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.7843, 0.7843, 0.8235, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_14"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_15"]
+content_margin_left = 18
+content_margin_top = 8
+content_margin_right = 18
+content_margin_bottom = 8
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.7843, 0.7843, 0.8235, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_16"]
+content_margin_left = 18
+content_margin_top = 8
+content_margin_right = 18
+content_margin_bottom = 8
+bg_color = Color(0.7804, 0.7804, 0.7804, 0.502)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.7843, 0.7843, 0.8235, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_17"]
+content_margin_left = 16
+content_margin_top = 12
+content_margin_right = 16
+content_margin_bottom = 12
+bg_color = Color(0.4863, 0.3608, 1, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_18"]
+content_margin_left = 16
+content_margin_top = 12
+content_margin_right = 16
+content_margin_bottom = 12
+bg_color = Color(0.4667, 0.3451, 0.9608, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_19"]
+content_margin_left = 16
+content_margin_top = 12
+content_margin_right = 16
+content_margin_bottom = 12
+bg_color = Color(0.3804, 0.2824, 0.7804, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_20"]
+content_margin_left = 16
+content_margin_top = 12
+content_margin_right = 16
+content_margin_bottom = 12
+bg_color = Color(0.3804, 0.2824, 0.7804, 0.502)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[node name="Settings" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_script")
+metadata/lienzo_design_size = Vector2(1920, 1080)
+metadata/lienzo_canvas_match = 0.5
+
+[node name="__canvas_background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.9255, 0.9333, 0.9608, 1)
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 0
+anchor_bottom = 0
+offset_left = 120
+offset_top = 70
+offset_right = 920
+offset_bottom = 160
+grow_horizontal = 1
+grow_vertical = 1
+mouse_filter = 2
+text = "Settings"
+theme_override_fonts/font = SubResource("FontVariation_1")
+theme_override_font_sizes/font_size = 72
+theme_override_colors/font_color = Color(0.0784, 0.0784, 0.1176, 1)
+horizontal_alignment = 0
+vertical_alignment = 0
+autowrap_mode = 3
+metadata/lienzo_id = 1
+
+[node name="Card" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 120
+offset_top = 190
+offset_right = -120
+offset_bottom = -210
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
+metadata/lienzo_id = 2
+
+[node name="Options" type="ScrollContainer" parent="Card"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 30
+offset_top = 30
+offset_right = -30
+offset_bottom = -30
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_3")
+theme = SubResource("Theme_6")
+horizontal_scroll_mode = 0
+metadata/lienzo_id = 3
+
+[node name="__content" type="Control" parent="Card/Options"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 620)
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="Music volume" type="Label" parent="Card/Options/__content"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 0
+anchor_bottom = 0
+offset_left = 30
+offset_top = 30
+offset_right = 530
+offset_bottom = 80
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "Music volume"
+theme_override_font_sizes/font_size = 34
+theme_override_colors/font_color = Color(0.0784, 0.0784, 0.1176, 1)
+horizontal_alignment = 0
+vertical_alignment = 0
+autowrap_mode = 3
+metadata/lienzo_id = 4
+
+[node name="Slider Music volume" type="HSlider" parent="Card/Options/__content"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = 570
+offset_top = 35
+offset_right = -450
+offset_bottom = 75
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+theme_override_styles/slider = SubResource("StyleBoxFlat_7")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_8")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_8")
+theme_override_icons/grabber = ExtResource("2_texture2d")
+theme_override_icons/grabber_highlight = ExtResource("2_texture2d")
+theme_override_icons/grabber_disabled = ExtResource("3_texture2d")
+max_value = 1.0
+step = 0.0
+value = 0.3
+scrollable = false
+metadata/lienzo_id = 5
+
+[node name="Effects volume" type="Label" parent="Card/Options/__content"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 0
+anchor_bottom = 0
+offset_left = 30
+offset_top = 140
+offset_right = 530
+offset_bottom = 190
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "Effects volume"
+theme_override_font_sizes/font_size = 34
+theme_override_colors/font_color = Color(0.0784, 0.0784, 0.1176, 1)
+horizontal_alignment = 0
+vertical_alignment = 0
+autowrap_mode = 3
+metadata/lienzo_id = 6
+
+[node name="Slider Effects volume" type="HSlider" parent="Card/Options/__content"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = 570
+offset_top = 145
+offset_right = -450
+offset_bottom = 185
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+theme_override_styles/slider = SubResource("StyleBoxFlat_7")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_8")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_8")
+theme_override_icons/grabber = ExtResource("2_texture2d")
+theme_override_icons/grabber_highlight = ExtResource("2_texture2d")
+theme_override_icons/grabber_disabled = ExtResource("3_texture2d")
+max_value = 1.0
+step = 0.0
+value = 0.5
+scrollable = false
+metadata/lienzo_id = 7
+
+[node name="Brightness" type="Label" parent="Card/Options/__content"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 0
+anchor_bottom = 0
+offset_left = 30
+offset_top = 250
+offset_right = 530
+offset_bottom = 300
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "Brightness"
+theme_override_font_sizes/font_size = 34
+theme_override_colors/font_color = Color(0.0784, 0.0784, 0.1176, 1)
+horizontal_alignment = 0
+vertical_alignment = 0
+autowrap_mode = 3
+metadata/lienzo_id = 8
+
+[node name="Slider Brightness" type="HSlider" parent="Card/Options/__content"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = 570
+offset_top = 255
+offset_right = -450
+offset_bottom = 295
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+theme_override_styles/slider = SubResource("StyleBoxFlat_7")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_8")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_8")
+theme_override_icons/grabber = ExtResource("2_texture2d")
+theme_override_icons/grabber_highlight = ExtResource("2_texture2d")
+theme_override_icons/grabber_disabled = ExtResource("3_texture2d")
+max_value = 1.0
+step = 0.0
+value = 0.7
+scrollable = false
+metadata/lienzo_id = 9
+
+[node name="Fullscreen" type="CheckBox" parent="Card/Options/__content"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 0
+anchor_bottom = 0
+offset_left = 30
+offset_top = 370
+offset_right = 530
+offset_bottom = 420
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_9")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_9")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_9")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_9")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_9")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_9")
+theme_override_icons/checked = ExtResource("4_texture2d")
+theme_override_icons/unchecked = ExtResource("5_texture2d")
+theme_override_icons/checked_disabled = ExtResource("6_texture2d")
+theme_override_icons/unchecked_disabled = ExtResource("7_texture2d")
+theme_override_constants/h_separation = 14
+theme_override_font_sizes/font_size = 34
+theme_override_colors/font_color = Color(0.0784, 0.0784, 0.1176, 1)
+theme_override_colors/font_hover_color = Color(0.0784, 0.0784, 0.1176, 1)
+theme_override_colors/font_pressed_color = Color(0.0784, 0.0784, 0.1176, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.0784, 0.0784, 0.1176, 1)
+theme_override_colors/font_focus_color = Color(0.0784, 0.0784, 0.1176, 1)
+theme_override_colors/font_disabled_color = Color(0.0784, 0.0784, 0.1176, 1)
+button_pressed = true
+text = "Fullscreen"
+alignment = 0
+autowrap_mode = 3
+metadata/lienzo_id = 10
+
+[node name="Quality" type="OptionButton" parent="Card/Options/__content"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 0
+anchor_bottom = 0
+offset_left = 570
+offset_top = 360
+offset_right = 990
+offset_bottom = 430
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_10")
+theme_override_styles/hover = SubResource("StyleBoxFlat_11")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_12")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_13")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_14")
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.0784, 0.0784, 0.1176, 1)
+theme_override_colors/font_hover_color = Color(0.0784, 0.0784, 0.1176, 1)
+theme_override_colors/font_pressed_color = Color(0.0784, 0.0784, 0.1176, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.0784, 0.0784, 0.1176, 1)
+theme_override_colors/font_focus_color = Color(0.0784, 0.0784, 0.1176, 1)
+theme_override_colors/font_disabled_color = Color(0.0784, 0.0784, 0.1176, 1)
+alignment = 0
+clip_text = true
+fit_to_longest_item = false
+theme_override_icons/arrow = ExtResource("8_texture2d")
+theme_override_constants/arrow_margin = 18
+theme_override_constants/modulate_arrow = 1
+selected = 2
+item_count = 4
+popup/item_0/text = "Low"
+popup/item_0/id = 0
+popup/item_1/text = "Medium"
+popup/item_1/id = 1
+popup/item_2/text = "High"
+popup/item_2/id = 2
+popup/item_3/text = "Ultra"
+popup/item_3/id = 3
+metadata/lienzo_id = 11
+
+[node name="Player name" type="LineEdit" parent="Card/Options/__content"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 0
+anchor_bottom = 0
+offset_left = 30
+offset_top = 470
+offset_right = 630
+offset_bottom = 546
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_15")
+theme_override_styles/read_only = SubResource("StyleBoxFlat_16")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_14")
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_placeholder_color = Color(0.549, 0.549, 0.5882, 1)
+theme_override_colors/font_color = Color(0.1, 0.1, 0.13, 1)
+theme_override_colors/caret_color = Color(0.1, 0.1, 0.13, 1)
+placeholder_text = "Player name"
+alignment = 0
+metadata/lienzo_id = 12
+
+[node name="Back button" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 1
+anchor_right = 0
+anchor_bottom = 1
+offset_left = 120
+offset_top = -170
+offset_right = 420
+offset_bottom = -86
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+text = "Back"
+theme_override_styles/normal = SubResource("StyleBoxFlat_17")
+theme_override_styles/hover = SubResource("StyleBoxFlat_18")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_19")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_19")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_20")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_14")
+theme_override_fonts/font = SubResource("FontVariation_1")
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 1)
+alignment = 1
+autowrap_mode = 3
+metadata/lienzo_id = 13
+=== lienzo_ui/Settings/SettingsView.gd ===
+# Your logic for "Settings". Lienzo UI creates this file once and never touches it again.
+class_name SettingsView
+extends "SettingsViewBase.gd"
+
+## Override the _on_* methods of SettingsViewBase.gd here (call super() to keep the design's on-click code).
+
+
+func _on_back_button_pressed() -> void:
+	super()
+	print("Click on Back button")
+=== lienzo_ui/Settings/SettingsViewBase.gd ===
+# Generated by Lienzo UI · "Settings". Overwritten on every export: write your code in SettingsView.gd.
+extends Control
+
+## References to the elements of the scene "Settings" and their events.
+## SettingsView.gd (yours, never overwritten) extends this script: override the _on_* methods there. The signals are
+## connected in _notification(NOTIFICATION_READY), so your own _ready() does not need to call super().
+
+@onready var title: Label = get_node_or_null(^"Title") as Label # Title
+@onready var card: Panel = get_node_or_null(^"Card") as Panel # Card
+@onready var options: ScrollContainer = get_node_or_null(^"Card/Options") as ScrollContainer # Options
+@onready var music_volume: Label = get_node_or_null(^"Card/Options/__content/Music volume") as Label # Music volume
+@onready var slider_music_volume: HSlider = get_node_or_null(^"Card/Options/__content/Slider Music volume") as HSlider # Slider Music volume
+@onready var effects_volume: Label = get_node_or_null(^"Card/Options/__content/Effects volume") as Label # Effects volume
+@onready var slider_effects_volume: HSlider = get_node_or_null(^"Card/Options/__content/Slider Effects volume") as HSlider # Slider Effects volume
+@onready var brightness: Label = get_node_or_null(^"Card/Options/__content/Brightness") as Label # Brightness
+@onready var slider_brightness: HSlider = get_node_or_null(^"Card/Options/__content/Slider Brightness") as HSlider # Slider Brightness
+@onready var fullscreen: CheckBox = get_node_or_null(^"Card/Options/__content/Fullscreen") as CheckBox # Fullscreen
+@onready var quality: OptionButton = get_node_or_null(^"Card/Options/__content/Quality") as OptionButton # Quality
+@onready var player_name: LineEdit = get_node_or_null(^"Card/Options/__content/Player name") as LineEdit # Player name
+@onready var back_button: Button = get_node_or_null(^"Back button") as Button # Back button
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_READY:
+		_lienzo_connect()
+
+
+func _lienzo_connect() -> void:
+	_lienzo_link(slider_music_volume, &"value_changed", _on_slider_music_volume_value_changed)
+	_lienzo_link(slider_effects_volume, &"value_changed", _on_slider_effects_volume_value_changed)
+	_lienzo_link(slider_brightness, &"value_changed", _on_slider_brightness_value_changed)
+	_lienzo_link(fullscreen, &"toggled", _on_fullscreen_toggled)
+	_lienzo_link(quality, &"item_selected", _on_quality_item_selected)
+	_lienzo_link(player_name, &"text_submitted", _on_player_name_text_submitted)
+	_lienzo_link(back_button, &"pressed", _on_back_button_pressed)
+
+
+## Slider Music volume (HSlider): value changed.
+func _on_slider_music_volume_value_changed(_value: float) -> void:
+	pass
+
+
+## Slider Effects volume (HSlider): value changed.
+func _on_slider_effects_volume_value_changed(_value: float) -> void:
+	pass
+
+
+## Slider Brightness (HSlider): value changed.
+func _on_slider_brightness_value_changed(_value: float) -> void:
+	pass
+
+
+## Fullscreen (CheckBox): toggled.
+func _on_fullscreen_toggled(_toggled_on: bool) -> void:
+	pass
+
+
+## Quality (OptionButton): item selected.
+func _on_quality_item_selected(_index: int) -> void:
+	pass
+
+
+## Player name (LineEdit): text submitted.
+func _on_player_name_text_submitted(_new_text: String) -> void:
+	pass
+
+
+## Back button (Button): pressed.
+func _on_back_button_pressed() -> void:
+	# Lienzo "on click" code:
+	#   message("Back to the menu");
+	print("Back to the menu")
+
+
+# ---------------------------------------------------------------- helpers of the translated code
+
+
+func _lienzo_link(node: Object, signal_name: StringName, callable: Callable) -> void:
+	if node != null and not node.is_connected(signal_name, callable):
+		node.connect(signal_name, callable)
+=== lienzo_ui/icons/dropdown_arrow_28_70.svg ===
+<!-- Generated by Lienzo UI -->
+<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28"><polygon points="2.8,8.4 25.2,8.4 14,20.72" fill="#ffffff"/></svg>
+=== lienzo_ui/icons/slider_knob_7c5cffff_40.svg ===
+<!-- Generated by Lienzo UI -->
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="#ffffff" stroke="#7c5cff" stroke-width="2" opacity="1"/></svg>
+=== lienzo_ui/icons/slider_knob_7c5cffff_40_disabled.svg ===
+<!-- Generated by Lienzo UI -->
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="#ffffff" stroke="#7c5cff" stroke-width="2" opacity="0.5"/></svg>
+=== lienzo_ui/icons/toggle_off_40.svg ===
+<!-- Generated by Lienzo UI -->
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40"><g opacity="1"><rect x="1" y="1" width="38" height="38" rx="8" fill="#ffffff" stroke="#aaaab4" stroke-width="2"/></g></svg>
+=== lienzo_ui/icons/toggle_off_40_disabled.svg ===
+<!-- Generated by Lienzo UI -->
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40"><g opacity="0.5"><rect x="1" y="1" width="38" height="38" rx="8" fill="#ffffff" stroke="#aaaab4" stroke-width="2"/></g></svg>
+=== lienzo_ui/icons/toggle_on_7c5cffff_40.svg ===
+<!-- Generated by Lienzo UI -->
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40"><g opacity="1"><rect width="40" height="40" rx="8" fill="#7c5cff" fill-opacity="1"/><polyline points="8.8,20 16.8,28 32,12" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+=== lienzo_ui/icons/toggle_on_7c5cffff_40_disabled.svg ===
+<!-- Generated by Lienzo UI -->
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40"><g opacity="0.5"><rect width="40" height="40" rx="8" fill="#7c5cff" fill-opacity="1"/><polyline points="8.8,20 16.8,28 32,12" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+=== project.godot ===
+config_version=5
