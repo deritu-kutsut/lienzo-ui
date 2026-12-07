@@ -126,6 +126,44 @@ fn card() -> Element {
     e
 }
 
+/// A container that places its children itself (uGUI layout group): rows, columns and grids in game pixels.
+fn container(name: &str, w: f32, h: f32, mode: crate::model::LayoutMode, align: u8) -> Element {
+    let mut e = Element::new(0, Kind::Empty);
+    e.name = name.into();
+    e.w = w;
+    e.h = h;
+    e.layout.mode = mode;
+    e.layout.align = align;
+    e.layout.padding = [4.0 * SCALE; 4];
+    e.layout.spacing = [4.0 * SCALE, 4.0 * SCALE];
+    e
+}
+
+fn row() -> Element {
+    container("Row", 160.0 * SCALE, 28.0 * SCALE, crate::model::LayoutMode::Horizontal, 3)
+}
+
+fn column() -> Element {
+    let mut e = container("Column", 100.0 * SCALE, 100.0 * SCALE, crate::model::LayoutMode::Vertical, 1);
+    // children share the width: a column of buttons fills it
+    e.layout.expand_w = true;
+    e
+}
+
+fn grid() -> Element {
+    let mut e = container("Grid", 90.0 * SCALE, 54.0 * SCALE, crate::model::LayoutMode::Grid, 0);
+    e.layout.cell = [16.0 * SCALE, 16.0 * SCALE];
+    e.layout.spacing = [2.0 * SCALE, 2.0 * SCALE];
+    e
+}
+
+fn two_columns() -> Element {
+    let mut e = container("Two columns", 160.0 * SCALE, 80.0 * SCALE, crate::model::LayoutMode::Grid, 0);
+    // 4 + 74 + 4 + 74 + 4 = 160: exactly two cells per row
+    e.layout.cell = [74.0 * SCALE, 16.0 * SCALE];
+    e
+}
+
 static PIECES: &[Piece] = &[
     Piece { id: "button", label: "MC button", build: || button("Button", 100.0 * SCALE, "Button") },
     Piece { id: "wide_button", label: "MC wide button", build: || button("Wide button", 160.0 * SCALE, "Button") },
@@ -141,6 +179,10 @@ static PIECES: &[Piece] = &[
     Piece { id: "divider", label: "MC divider", build: divider },
     Piece { id: "tick_box", label: "MC tick box", build: tick_box },
     Piece { id: "card", label: "MC card", build: card },
+    Piece { id: "row", label: "MC row", build: row },
+    Piece { id: "column", label: "MC column", build: column },
+    Piece { id: "grid", label: "MC grid", build: grid },
+    Piece { id: "two_columns", label: "MC two columns", build: two_columns },
 ];
 
 /// Writes one key of the piece data (`targets.minecraft`), keeping the others.
@@ -243,6 +285,7 @@ pub fn marker(e: &Element) -> Option<&str> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::model::Doc;
 
     #[test]
     fn every_piece_is_a_background_element_with_its_marker() {
@@ -260,6 +303,61 @@ mod tests {
 
     fn piece(id: &str) -> Element {
         palette().into_iter().map(|(_, e)| e).find(|e| marker(e) == Some(id)).unwrap()
+    }
+
+    fn placed_in(kind: &str, kids: usize) -> (Doc, Vec<u64>) {
+        let mut d = Doc::empty(176.0, 166.0);
+        let mut c = piece(kind);
+        c.x = 8.0;
+        c.y = 8.0;
+        let cid = d.add(c);
+        let mut ids = Vec::new();
+        for _ in 0..kids {
+            let mut b = piece("button");
+            b.w = 20.0;
+            b.h = 20.0;
+            b.parent = Some(cid);
+            ids.push(d.add(b));
+        }
+        d.normalize();
+        d.apply_layouts();
+        (d, ids)
+    }
+
+    #[test]
+    fn a_column_stacks_its_children_inside_its_box_without_overlap() {
+        let (d, ids) = placed_in("column", 3);
+        let c = d.get(d.elements[0].id).unwrap().clone();
+        let kids: Vec<_> = ids.iter().map(|i| d.get(*i).unwrap().clone()).collect();
+        assert!(kids.windows(2).all(|w| w[1].y >= w[0].y + w[0].h), "no overlap: {:?}", kids.iter().map(|k| k.y).collect::<Vec<_>>());
+        assert!(kids.iter().all(|k| k.x >= c.x && k.x + k.w <= c.x + c.w + 0.5 && k.y >= c.y && k.y + k.h <= c.y + c.h + 0.5));
+        assert!(kids.iter().all(|k| (k.x - kids[0].x).abs() < 0.01), "same left edge");
+    }
+
+    #[test]
+    fn two_columns_puts_two_children_per_row() {
+        let (d, ids) = placed_in("two_columns", 4);
+        let k: Vec<_> = ids.iter().map(|i| d.get(*i).unwrap().clone()).collect();
+        assert!((k[0].y - k[1].y).abs() < 0.01 && k[1].x > k[0].x + 1.0, "first row has two");
+        assert!((k[2].y - k[3].y).abs() < 0.01 && k[2].y > k[0].y, "second row has two");
+        assert!((k[2].x - k[0].x).abs() < 0.01);
+    }
+
+    #[test]
+    fn a_design_with_pieces_and_a_layout_exports_with_its_background() {
+        let (mut d, _) = placed_in("column", 3);
+        crate::mcprofile::enable(&mut d, 3);
+        d.title = "Menu".into();
+        let built = crate::export::minecraft::build_with(&d, |_| None).unwrap_or_else(|e| panic!("{e:?}"));
+        assert!(built.ir["background"]["sequence"].as_str().is_some_and(|s| !s.is_empty()), "the pieces are baked into the background");
+        assert!(built.files.iter().any(|(f, _)| f.ends_with(".png")), "a picture of the background is written");
+    }
+
+    #[test]
+    fn a_row_puts_children_side_by_side() {
+        let (d, ids) = placed_in("row", 3);
+        let k: Vec<_> = ids.iter().map(|i| d.get(*i).unwrap().clone()).collect();
+        assert!(k.windows(2).all(|w| w[1].x >= w[0].x + w[0].w && (w[1].y - w[0].y).abs() < 0.01));
     }
 
     #[test]
