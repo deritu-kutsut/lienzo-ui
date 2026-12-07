@@ -648,6 +648,16 @@ impl Library {
         Ok(file)
     }
 
+    /// Saves an image pasted from the system clipboard (RGBA pixels) as a PNG in the library. Returns its file name.
+    pub fn add_pasted_image(&mut self, w: u32, h: u32, rgba: &[u8]) -> Result<String, String> {
+        if w == 0 || h == 0 || (w as u64) * (h as u64) > MAX_PASTE_PIXELS || rgba.len() as u64 != (w as u64) * (h as u64) * 4 {
+            return Err("the clipboard picture is empty or too large".into());
+        }
+        let file = self.add_picture("pasted", w, h, rgba)?;
+        self.refresh();
+        Ok(file)
+    }
+
     /// Import every picture of a ZIP file or folder (a ForgeGUI export, an icon pack...) into the library.
     pub fn add_pack(&mut self, src: &Path) -> Result<PackReport, String> {
         let r = import_pack_into(src, &images_dir())?;
@@ -846,6 +856,30 @@ impl Settings {
     }
 }
 
+/// Largest picture accepted from the clipboard (pixels), about 16384 x 4096.
+pub const MAX_PASTE_PIXELS: u64 = 64 * 1024 * 1024;
+
+/// The picture on the system clipboard as (width, height, RGBA), or `None` if it holds no picture.
+pub fn read_clipboard_image() -> Option<(u32, u32, Vec<u8>)> {
+    let mut cb = arboard::Clipboard::new().ok()?;
+    let img = cb.get_image().ok()?;
+    let (w, h) = (u32::try_from(img.width).ok()?, u32::try_from(img.height).ok()?);
+    Some((w, h, img.bytes.into_owned()))
+}
+
+/// True if a text copied from outside looks like the address of an image (a URL or a file path), not a picture.
+pub fn text_looks_like_image_ref(text: &str) -> bool {
+    let t = text.trim();
+    if t.is_empty() || t.contains('\n') || t.len() > 2048 {
+        return false;
+    }
+    let lower = t.to_ascii_lowercase();
+    let path_part = lower.split(['?', '#']).next().unwrap_or("");
+    let has_ext = IMAGE_EXTS.iter().any(|e| path_part.ends_with(&format!(".{e}")));
+    let is_url = lower.starts_with("http://") || lower.starts_with("https://") || lower.starts_with("data:image/") || lower.starts_with("file://");
+    is_url || has_ext && (lower.contains('\\') || lower.contains('/') || lower.chars().nth(1) == Some(':'))
+}
+
 pub fn image_element(file: &str, w: u32, h: u32, max_side: f32) -> Element {
     let mut e = Element::new(0, Kind::Image);
     let s = max_side / (w.max(h).max(1) as f32);
@@ -873,6 +907,16 @@ fn list(dir: &Path) -> Vec<PathBuf> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn clipboard_text_that_names_an_image_is_recognised() {
+        assert!(text_looks_like_image_ref("https://example.com/a/b.png?x=1"));
+        assert!(text_looks_like_image_ref("C:\\fotos\\a.JPG"));
+        assert!(text_looks_like_image_ref("  /home/u/a.webp "));
+        assert!(!text_looks_like_image_ref("hello world"));
+        assert!(!text_looks_like_image_ref("a.png"));
+        assert!(!text_looks_like_image_ref("line1\nhttps://x.com/a.png"));
+    }
 
     #[test]
     fn library_round_trip() {
@@ -932,6 +976,16 @@ mod tests {
         lib.remove(&path);
         assert!(!path.with_extension("portrait").exists());
         let _ = std::fs::remove_dir_all(&dir);
+        // an image pasted from the clipboard is saved as a PNG in the library (same test: they share the env vars)
+        let rgba: Vec<u8> = (0..6 * 3).flat_map(|_| [10u8, 200, 30, 255]).collect();
+        let a = lib.add_pasted_image(6, 3, &rgba).unwrap();
+        let b = lib.add_pasted_image(6, 3, &rgba).unwrap();
+        assert_ne!(a, b);
+        assert!(a.ends_with(".png"));
+        assert!(lib.images.iter().any(|i| i.file == a && (i.w, i.h) == (6, 3)));
+        assert!(resolve_image(&a).is_file());
+        assert!(lib.add_pasted_image(0, 0, &[]).is_err());
+        assert!(lib.add_pasted_image(6, 3, &rgba[..10]).is_err());
     }
 
     static GLOBALS: std::sync::Mutex<()> = std::sync::Mutex::new(());
