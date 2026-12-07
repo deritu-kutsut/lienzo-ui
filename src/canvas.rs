@@ -233,6 +233,9 @@ impl EditorApp {
     }
 
     pub fn canvas_ui(&mut self, ui: &mut egui::Ui) {
+        if crate::mcprofile::of_doc(&self.doc).is_some() && !self.preview {
+            self.page_strip(ui);
+        }
         let (rect, response) = ui.allocate_exact_size(ui.available_size(), Sense::click_and_drag());
         self.canvas_rect = rect;
         let painter = ui.painter_at(rect);
@@ -1257,4 +1260,113 @@ mod hit_tests {
         assert_eq!(a.hit_element([75.0, 50.0], true), Some(locked));
         assert_eq!(a.hit_element([500.0, 500.0], false), None);
     }
+}
+
+/// Pages of a Minecraft design: one tab per page above the canvas (see `mcpages.rs`).
+impl EditorApp {
+    fn page_strip(&mut self, ui: &mut egui::Ui) {
+        use crate::i18n::t;
+        let pages = crate::mcpages::list(&self.doc);
+        let mut go: Option<String> = None;
+        let mut add = false;
+        let mut action: Option<(String, PageAction)> = None;
+        egui::Frame::new().fill(theme::PANEL()).inner_margin(egui::Margin::symmetric(8, 4)).show(ui, |ui| {
+            ui.horizontal_wrapped(|ui| {
+                ui.label(egui::RichText::new(t("Pages")).small().color(theme::MUTED()));
+                for p in &pages {
+                    let r = ui.selectable_label(p.live, &p.name);
+                    if r.clicked() && !p.live {
+                        go = Some(p.id.clone());
+                    }
+                    r.context_menu(|ui| {
+                        let key = egui::Id::new(("page_rename", p.id.clone()));
+                        let mut name: String = ui.data_mut(|d| d.get_temp(key)).unwrap_or_else(|| p.name.clone());
+                        if ui.add(egui::TextEdit::singleline(&mut name).char_limit(crate::docext::MAX_PAGE_NAME).desired_width(160.0)).changed() {
+                            ui.data_mut(|d| d.insert_temp(key, name.clone()));
+                        }
+                        if ui.button(t("Rename")).clicked() {
+                            action = Some((p.id.clone(), PageAction::Rename(name.clone())));
+                            ui.data_mut(|d| d.remove_temp::<String>(key));
+                            ui.close();
+                        }
+                        ui.separator();
+                        if ui.button(t("Duplicate page")).clicked() {
+                            action = Some((p.id.clone(), PageAction::Duplicate));
+                            ui.close();
+                        }
+                        if ui.button(t("Move left")).clicked() {
+                            action = Some((p.id.clone(), PageAction::Move(-1)));
+                            ui.close();
+                        }
+                        if ui.button(t("Move right")).clicked() {
+                            action = Some((p.id.clone(), PageAction::Move(1)));
+                            ui.close();
+                        }
+                        if ui.button(t("Copy open action")).on_hover_text(t("Paste it in the Action of a slot: the player opens this page when clicking it")).clicked() {
+                            action = Some((p.id.clone(), PageAction::CopyAction));
+                            ui.close();
+                        }
+                        ui.separator();
+                        if ui.add_enabled(pages.len() > 1, egui::Button::new(t("Delete page"))).clicked() {
+                            action = Some((p.id.clone(), PageAction::Delete));
+                            ui.close();
+                        }
+                    });
+                }
+                if ui.small_button("+").on_hover_text(t("Add page")).clicked() {
+                    add = true;
+                }
+            });
+        });
+        if add {
+            if let Some(id) = crate::mcpages::add(&mut self.doc, "") {
+                go = Some(id);
+            } else {
+                self.status = t("A design can have at most 32 pages");
+            }
+        }
+        if let Some((id, a)) = action {
+            match a {
+                PageAction::Rename(n) => {
+                    crate::mcpages::rename(&mut self.doc, &id, &n);
+                }
+                PageAction::Duplicate => {
+                    go = crate::mcpages::duplicate(&mut self.doc, &id).or(go);
+                }
+                PageAction::Move(d) => {
+                    crate::mcpages::move_by(&mut self.doc, &id, d);
+                }
+                PageAction::CopyAction => {
+                    let text = crate::mcpages::open_action(&self.doc, &id);
+                    ui.ctx().copy_text(text.clone());
+                    self.status = crate::i18n::tf("Copied: {}", &[&text]);
+                }
+                PageAction::Delete => {
+                    crate::mcpages::remove(&mut self.doc, &id);
+                    self.sel.clear();
+                    self.fit_pending = true;
+                }
+            }
+        }
+        if let Some(id) = go {
+            if crate::mcpages::switch(&mut self.doc, &id) {
+                self.sel.clear();
+                if let Some(p) = crate::mcprofile::of_doc(&self.doc) {
+                    let (w, h) = crate::mcprofile::layout(&self.doc, p).canvas();
+                    if (self.doc.width, self.doc.height) != (w, h) {
+                        self.resize_page(w, h);
+                    }
+                }
+                self.fit_pending = true;
+            }
+        }
+    }
+}
+
+enum PageAction {
+    Rename(String),
+    Duplicate,
+    Move(i32),
+    CopyAction,
+    Delete,
 }

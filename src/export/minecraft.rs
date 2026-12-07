@@ -774,19 +774,43 @@ pub fn build(doc: &Doc) -> Result<Built, Vec<String>> {
 /// project-relative files and what happened to each; nothing is written with `dry_run`.
 pub fn write_minecraft_package_plan(doc: &Doc, project: &Path, dry_run: bool) -> Result<Vec<(String, Change)>, String> {
     let root = find_minecraft_root(project).ok_or("that folder does not look like a Minecraft server (no server.properties)")?;
-    let built = build(doc).map_err(|e| e.join("\n"))?;
-    for w in &built.warnings {
-        eprintln!("[Lienzo UI] {}", w);
+    // every page of the design is an interface of its own
+    let mut files: Vec<(String, Vec<u8>)> = Vec::new();
+    let mut ir_files: Vec<String> = Vec::new();
+    let pages = crate::mcpages::materialize(doc);
+    let ids: Vec<String> = pages.iter().map(|(id, _)| id.clone()).collect();
+    for (i, id) in ids.iter().enumerate() {
+        if ids[..i].contains(id) {
+            return Err(format!("two pages export as the interface '{id}': rename one of them"));
+        }
     }
-    let ir_rel = &built.files[0].0;
-    if let Ok(old) = std::fs::read(root.join(ir_rel)) {
-        let ok = serde_json::from_slice::<Value>(&old).ok().is_some_and(|v| v["format"] == IR_FORMAT);
-        if !ok {
-            return Err(format!("{ir_rel} already exists and is not a DUI-IR document made by Lienzo UI: rename the design or remove that file"));
+    for (id, page_doc) in &pages {
+        let built = build(page_doc).map_err(|e| if pages.len() > 1 { format!("page '{id}':
+{}", e.join("
+")) } else { e.join("
+") })?;
+        for w in &built.warnings {
+            eprintln!("[Lienzo UI] {}: {}", id, w);
+        }
+        ir_files.push(built.files[0].0.clone());
+        for (rel, data) in built.files {
+            match files.iter().find(|(r, _)| *r == rel) {
+                Some((_, old)) if *old == data => {}
+                Some(_) => return Err(format!("two pages write different contents to {rel}")),
+                None => files.push((rel, data)),
+            }
+        }
+    }
+    for ir_rel in &ir_files {
+        if let Ok(old) = std::fs::read(root.join(ir_rel)) {
+            let ok = serde_json::from_slice::<Value>(&old).ok().is_some_and(|v| v["format"] == IR_FORMAT);
+            if !ok {
+                return Err(format!("{ir_rel} already exists and is not a DUI-IR document made by Lienzo UI: rename the design or remove that file"));
+            }
         }
     }
     let mut plan = Vec::new();
-    for (rel, data) in built.files {
+    for (rel, data) in files {
         let p = root.join(&rel);
         let change = match std::fs::read(&p) {
             Ok(o) if o == data => Change::Unchanged,

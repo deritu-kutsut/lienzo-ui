@@ -36,6 +36,7 @@ mod docext;
 mod components;
 mod components_ui;
 mod mcpieces;
+mod mcpages;
 mod mcprofile;
 mod schema;
 mod unity_import;
