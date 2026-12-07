@@ -452,7 +452,8 @@ pub fn validate(doc: &Doc) -> Vec<Finding> {
                     }
                     let ty = get("slot_type").and_then(|v| v.as_str()).unwrap_or("display");
                     // a click on it would do nothing: the server logs it when the interface loads
-                    if get("interactive").and_then(|v| v.as_bool()).unwrap_or(false) && get("action").and_then(|v| v.as_str()).unwrap_or("").trim().is_empty() {
+                    let no_action = ["action", "action_right", "action_shift"].iter().all(|k| get(k).and_then(|v| v.as_str()).unwrap_or("").trim().is_empty());
+                    if get("interactive").and_then(|v| v.as_bool()).unwrap_or(false) && no_action {
                         out.push(el_finding(false, e, "This slot is interactive but has no action: clicking it does nothing", vec![]));
                     }
                     let wants_place = get("allow_place").and_then(|v| v.as_bool()).unwrap_or(false);

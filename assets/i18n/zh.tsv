@@ -1488,3 +1488,17 @@ the value of {} is not closed	{} 的值未关闭
 {}: slot {} does not exist in this screen	{}：此界面没有槽位 {}
 too many elements	元素过多
 {} copy	{} 副本
+ (right click)	（右键点击）
+ (shift click)	（Shift 点击）
+♪ plays the sound '{}'	♪ 播放声音 '{}'
+Sound must be a key such as ui.button.click (lowercase letters, digits, _ . : - /)	声音必须是类似 ui.button.click 的键（小写字母、数字、_ . : - /）
+Right-click action	右键动作
+Action of the right click (same rules as Action). Empty = the right click does nothing	右键点击的动作（规则同“动作”）。留空 = 右键不执行任何操作
+Shift-click action	Shift 点击动作
+Action of shift + left click (same rules as Action). Empty = it does nothing	Shift + 左键点击的动作（规则同“动作”）。留空 = 不执行任何操作
+Click sound	点击声音
+Sound the player hears when the slot reacts, such as ui.button.click or minecraft:block.note_block.pling. Empty = none	槽位响应时玩家听到的声音，例如 ui.button.click 或 minecraft:block.note_block.pling。留空 = 无
+Sound volume (%)	声音音量 (%)
+Volume of the click sound, 100 = normal	点击声音的音量，100 = 正常
+Sound pitch (%)	声音音调 (%)
+Pitch of the click sound, 100 = normal	点击声音的音调，100 = 正常

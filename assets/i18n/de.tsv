@@ -1488,3 +1488,17 @@ the value of {} is not closed	der Wert von {} ist nicht geschlossen
 {}: slot {} does not exist in this screen	{}: Platz {} existiert in diesem Bildschirm nicht
 too many elements	zu viele Elemente
 {} copy	{} Kopie
+ (right click)	 (Rechtsklick)
+ (shift click)	 (Umschalt-Klick)
+♪ plays the sound '{}'	♪ spielt den Ton '{}'
+Sound must be a key such as ui.button.click (lowercase letters, digits, _ . : - /)	Der Ton muss ein Schlüssel wie ui.button.click sein (Kleinbuchstaben, Ziffern, _ . : - /)
+Right-click action	Aktion des Rechtsklicks
+Action of the right click (same rules as Action). Empty = the right click does nothing	Aktion des Rechtsklicks (gleiche Regeln wie Aktion). Leer = der Rechtsklick tut nichts
+Shift-click action	Aktion des Umschalt-Klicks
+Action of shift + left click (same rules as Action). Empty = it does nothing	Aktion von Umschalt + Linksklick (gleiche Regeln wie Aktion). Leer = tut nichts
+Click sound	Klickton
+Sound the player hears when the slot reacts, such as ui.button.click or minecraft:block.note_block.pling. Empty = none	Ton, den der Spieler hört, wenn der Platz reagiert, z. B. ui.button.click oder minecraft:block.note_block.pling. Leer = keiner
+Sound volume (%)	Lautstärke des Tons (%)
+Volume of the click sound, 100 = normal	Lautstärke des Klicktons, 100 = normal
+Sound pitch (%)	Tonhöhe des Tons (%)
+Pitch of the click sound, 100 = normal	Tonhöhe des Klicktons, 100 = normal

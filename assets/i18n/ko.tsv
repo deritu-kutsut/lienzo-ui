@@ -1488,3 +1488,17 @@ the value of {} is not closed	{} 의 값이 닫히지 않았습니다
 {}: slot {} does not exist in this screen	{}: 이 화면에 슬롯 {} 이(가) 없습니다
 too many elements	요소가 너무 많습니다
 {} copy	{} 복사본
+ (right click)	 (오른쪽 클릭)
+ (shift click)	 (Shift 클릭)
+♪ plays the sound '{}'	♪ 소리 '{}' 재생
+Sound must be a key such as ui.button.click (lowercase letters, digits, _ . : - /)	소리는 ui.button.click 같은 키여야 합니다 (소문자, 숫자, _ . : - /)
+Right-click action	오른쪽 클릭 동작
+Action of the right click (same rules as Action). Empty = the right click does nothing	오른쪽 클릭 동작 (동작과 같은 규칙). 비우면 오른쪽 클릭은 아무 일도 하지 않습니다
+Shift-click action	Shift 클릭 동작
+Action of shift + left click (same rules as Action). Empty = it does nothing	Shift + 왼쪽 클릭 동작 (동작과 같은 규칙). 비우면 아무 일도 하지 않습니다
+Click sound	클릭 소리
+Sound the player hears when the slot reacts, such as ui.button.click or minecraft:block.note_block.pling. Empty = none	슬롯이 반응할 때 플레이어가 듣는 소리 (예: ui.button.click, minecraft:block.note_block.pling). 비우면 없음
+Sound volume (%)	소리 볼륨 (%)
+Volume of the click sound, 100 = normal	클릭 소리의 볼륨, 100 = 보통
+Sound pitch (%)	소리 음높이 (%)
+Pitch of the click sound, 100 = normal	클릭 소리의 음높이, 100 = 보통

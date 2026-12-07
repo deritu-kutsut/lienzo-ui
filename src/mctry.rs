@@ -18,8 +18,37 @@ pub struct Tip {
 #[derive(Clone, Debug, PartialEq, Default)]
 pub struct SlotInfo {
     pub tip: Option<Tip>,
-    /// Action of the slot when it reacts to a click.
+    /// Action of the slot when it reacts to a (left) click.
     pub action: Option<String>,
+    /// Action of the right click and of shift + left click.
+    pub action_right: Option<String>,
+    pub action_shift: Option<String>,
+    /// Sound key of the slot (empty = none).
+    pub sound: Option<String>,
+}
+
+/// Which click the person made.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum Kind {
+    Left,
+    Right,
+    ShiftLeft,
+}
+
+impl SlotInfo {
+    /// The action this kind of click runs, if the slot has one.
+    pub fn action_for(&self, kind: Kind) -> Option<&String> {
+        match kind {
+            Kind::Left => self.action.as_ref(),
+            Kind::Right => self.action_right.as_ref(),
+            Kind::ShiftLeft => self.action_shift.as_ref(),
+        }
+    }
+
+    /// Does any click do something here?
+    pub fn reacts(&self) -> bool {
+        self.action.is_some() || self.action_right.is_some() || self.action_shift.is_some()
+    }
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -74,9 +103,13 @@ pub fn slot_info(doc: &Doc, l: &Layout, slot: i64) -> SlotInfo {
             }
             Some("InventorySlot") => {
                 let interactive = comp::get(e, "interactive").and_then(|v| v.as_bool()).unwrap_or(false);
-                let action = comp::get(e, "action").and_then(|v| v.as_str()).unwrap_or("").trim().to_string();
-                if interactive && !action.is_empty() {
-                    info.action = Some(action);
+                let text = |k: &str| comp::get(e, k).and_then(|v| v.as_str()).unwrap_or("").trim().to_string();
+                if interactive {
+                    let some = |s: String| (!s.is_empty()).then_some(s);
+                    info.action = some(text("action"));
+                    info.action_right = some(text("action_right"));
+                    info.action_shift = some(text("action_shift"));
+                    info.sound = some(text("sound"));
                 }
             }
             _ => {}
@@ -86,8 +119,8 @@ pub fn slot_info(doc: &Doc, l: &Layout, slot: i64) -> SlotInfo {
 }
 
 /// What a left click on a slot with this info does.
-pub fn click(doc: &Doc, info: &SlotInfo) -> Click {
-    let Some(a) = &info.action else { return Click::Nothing };
+pub fn click(doc: &Doc, info: &SlotInfo, kind: Kind) -> Click {
+    let Some(a) = info.action_for(kind) else { return Click::Nothing };
     match a.strip_prefix("dui.open:") {
         Some(id) => match crate::mcpages::page_for_interface(doc, id) {
             Some(page) => Click::Page(page),
@@ -143,10 +176,28 @@ mod tests {
         put(&mut d, &l, 1, "InventorySlot", &[("interactive", json!(true)), ("action", json!("shop.buy:sword"))]);
         put(&mut d, &l, 2, "InventorySlot", &[("interactive", json!(false)), ("action", json!("shop.buy:sword"))]);
         put(&mut d, &l, 3, "InventorySlot", &[("interactive", json!(true)), ("action", json!(""))]);
-        assert_eq!(click(&d, &slot_info(&d, &l, 1)), Click::Action("shop.buy:sword".into()));
-        assert_eq!(click(&d, &slot_info(&d, &l, 2)), Click::Nothing);
-        assert_eq!(click(&d, &slot_info(&d, &l, 3)), Click::Nothing);
-        assert_eq!(click(&d, &slot_info(&d, &l, 9)), Click::Nothing);
+        assert_eq!(click(&d, &slot_info(&d, &l, 1), super::Kind::Left), Click::Action("shop.buy:sword".into()));
+        assert_eq!(click(&d, &slot_info(&d, &l, 2), super::Kind::Left), Click::Nothing);
+        assert_eq!(click(&d, &slot_info(&d, &l, 3), super::Kind::Left), Click::Nothing);
+        assert_eq!(click(&d, &slot_info(&d, &l, 9), super::Kind::Left), Click::Nothing);
+    }
+
+    #[test]
+    fn each_kind_of_click_runs_its_own_action_and_the_sound_follows() {
+        use super::Kind::{Left, Right, ShiftLeft};
+        let (mut d, p) = doc();
+        let l = crate::mcprofile::layout(&d, p);
+        put(&mut d, &l, 5, "InventorySlot", &[("interactive", json!(true)), ("action_right", json!("shop.sell:sword")), ("action_shift", json!("shop.info")), ("sound", json!("ui.button.click"))]);
+        let info = slot_info(&d, &l, 5);
+        assert!(info.reacts());
+        assert_eq!(click(&d, &info, Left), Click::Nothing, "no left action: the left click does nothing");
+        assert_eq!(click(&d, &info, Right), Click::Action("shop.sell:sword".into()));
+        assert_eq!(click(&d, &info, ShiftLeft), Click::Action("shop.info".into()));
+        assert_eq!(info.sound.as_deref(), Some("ui.button.click"));
+        // a slot that is not interactive ignores every click and has no sound
+        put(&mut d, &l, 6, "InventorySlot", &[("interactive", json!(false)), ("action_right", json!("x.y")), ("sound", json!("ui.button.click"))]);
+        let off = slot_info(&d, &l, 6);
+        assert!(!off.reacts() && click(&d, &off, Right) == Click::Nothing && off.sound.is_none());
     }
 
     #[test]
@@ -159,9 +210,9 @@ mod tests {
         put(&mut d, &l, 0, "InventorySlot", &[("interactive", json!(true)), ("action", json!(to_crates))]);
         put(&mut d, &l, 1, "InventorySlot", &[("interactive", json!(true)), ("action", json!(to_main))]);
         put(&mut d, &l, 2, "InventorySlot", &[("interactive", json!(true)), ("action", json!("dui.open:nowhere"))]);
-        assert_eq!(click(&d, &slot_info(&d, &l, 0)), Click::Page(crates));
-        assert_eq!(click(&d, &slot_info(&d, &l, 1)), Click::Page("main".into()));
-        assert_eq!(click(&d, &slot_info(&d, &l, 2)), Click::MissingPage("nowhere".into()));
+        assert_eq!(click(&d, &slot_info(&d, &l, 0), super::Kind::Left), Click::Page(crates));
+        assert_eq!(click(&d, &slot_info(&d, &l, 1), super::Kind::Left), Click::Page("main".into()));
+        assert_eq!(click(&d, &slot_info(&d, &l, 2), super::Kind::Left), Click::MissingPage("nowhere".into()));
         let _ = Element::new(0, Kind::Panel);
     }
 
@@ -185,6 +236,23 @@ mod tests {
         let diamond = put(&mut d, &l, 4, "Item", &[("material", json!("DIAMOND")), ("display_name", json!("A diamond"))]);
         put(&mut d, &l, 4, "InventorySlot", &[("item", json!(diamond))]);
         crate::mcpages::switch(&mut d, "main");
+        let plan = crate::export::minecraft::write_minecraft_package_plan(&d, std::path::Path::new(&root), false).unwrap();
+        for (f, c) in plan {
+            println!("{f}: {c:?}");
+        }
+    }
+
+    /// A slot that answers the left, the right and the shift click and plays a sound, written into a server folder:
+    /// `LIENZO_PAGES_ROOT=<server folder> cargo test write_clicks_into_a_server -- --ignored`.
+    #[test]
+    #[ignore]
+    fn write_clicks_into_a_server() {
+        let Some(root) = std::env::var_os("LIENZO_PAGES_ROOT") else { return };
+        let (mut d, p) = doc();
+        d.title = "clicks".into();
+        let l = crate::mcprofile::layout(&d, p);
+        let item = put(&mut d, &l, 13, "Item", &[("material", json!("DIAMOND")), ("display_name", json!("Three clicks"))]);
+        put(&mut d, &l, 13, "InventorySlot", &[("interactive", json!(true)), ("action", json!("shop.next")), ("action_right", json!("shop.prev")), ("action_shift", json!("shop.buy:sword")), ("sound", json!("minecraft:entity.experience_orb.pickup")), ("sound_volume", json!(80)), ("sound_pitch", json!(120)), ("item", json!(item))]);
         let plan = crate::export::minecraft::write_minecraft_package_plan(&d, std::path::Path::new(&root), false).unwrap();
         for (f, c) in plan {
             println!("{f}: {c:?}");

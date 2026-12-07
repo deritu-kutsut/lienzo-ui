@@ -1488,3 +1488,17 @@ the value of {} is not closed	значение {} не закрыто
 {}: slot {} does not exist in this screen	{}: слота {} нет на этом экране
 too many elements	слишком много элементов
 {} copy	{} копия
+ (right click)	 (правый щелчок)
+ (shift click)	 (щелчок с Shift)
+♪ plays the sound '{}'	♪ воспроизводит звук '{}'
+Sound must be a key such as ui.button.click (lowercase letters, digits, _ . : - /)	Звук должен быть ключом вида ui.button.click (строчные буквы, цифры, _ . : - /)
+Right-click action	Действие правого щелчка
+Action of the right click (same rules as Action). Empty = the right click does nothing	Действие правого щелчка (правила те же, что у Действия). Пусто = правый щелчок ничего не делает
+Shift-click action	Действие щелчка с Shift
+Action of shift + left click (same rules as Action). Empty = it does nothing	Действие Shift + левый щелчок (правила те же, что у Действия). Пусто = ничего не делает
+Click sound	Звук щелчка
+Sound the player hears when the slot reacts, such as ui.button.click or minecraft:block.note_block.pling. Empty = none	Звук, который слышит игрок, когда слот реагирует (например ui.button.click или minecraft:block.note_block.pling). Пусто = нет
+Sound volume (%)	Громкость звука (%)
+Volume of the click sound, 100 = normal	Громкость звука щелчка, 100 = обычная
+Sound pitch (%)	Высота звука (%)
+Pitch of the click sound, 100 = normal	Высота звука щелчка, 100 = обычная

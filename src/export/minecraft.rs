@@ -719,17 +719,46 @@ fn finish(doc: &Doc, p: &Profile, screen: &mcprofile::Layout, id: &str, glyph_ch
             let slot = props.get("slot").and_then(|v| v.as_i64()).unwrap_or(0);
             let interactive = props.get("interactive").and_then(|v| v.as_bool()).unwrap_or(false);
             let action = props.get("action").and_then(|v| v.as_str()).unwrap_or("").to_string();
+            let text = |k: &str| props.get(k).and_then(|v| v.as_str()).unwrap_or("").to_string();
+            let (right, shift, sound) = (text("action_right"), text("action_shift"), text("sound"));
             if interactive {
-                caps.insert("click_left");
-                if !action.is_empty() {
-                    actions.insert(action.clone());
+                // a slot with only a right or shift action does not answer to the left click
+                if !action.is_empty() || (right.is_empty() && shift.is_empty()) {
+                    caps.insert("click_left");
+                }
+                for (name, cap) in [(&action, ""), (&right, "click_right"), (&shift, "click_shift")] {
+                    if !name.is_empty() {
+                        actions.insert(name.clone());
+                        if !cap.is_empty() {
+                            caps.insert(cap);
+                        }
+                    }
+                }
+                if !sound.is_empty() {
+                    caps.insert("sound");
                 }
             }
             if props.get("allow_place").and_then(|v| v.as_bool()).unwrap_or(false) {
                 caps.insert("place_items");
                 caps.insert("drag");
             }
-            layout.push((slot, json!({ "slot": slot, "component": component_id(e.id), "type": props.get("slot_type").cloned().unwrap_or(json!("display")), "item": props.get("item").cloned().unwrap_or(Value::Null), "interactive": interactive, "action": if action.is_empty() { Value::Null } else { json!(action) } })));
+            let mut entry = json!({ "slot": slot, "component": component_id(e.id), "type": props.get("slot_type").cloned().unwrap_or(json!("display")), "item": props.get("item").cloned().unwrap_or(Value::Null), "interactive": interactive, "action": if action.is_empty() { Value::Null } else { json!(action) } });
+            // the other clicks and the sound are written only when they are used, so older designs export exactly as before
+            if interactive {
+                if let Some(m) = entry.as_object_mut() {
+                    if !right.is_empty() {
+                        m.insert("action_right".into(), json!(right));
+                    }
+                    if !shift.is_empty() {
+                        m.insert("action_shift".into(), json!(shift));
+                    }
+                    if !sound.is_empty() {
+                        let pct = |k: &str, d: i64| props.get(k).and_then(|v| v.as_i64()).unwrap_or(d) as f64 / 100.0;
+                        m.insert("sound".into(), json!({ "key": sound, "volume": pct("sound_volume", 100), "pitch": pct("sound_pitch", 100) }));
+                    }
+                }
+            }
+            layout.push((slot, entry));
         }
         let parent = doc.parent_of(e.id).filter(|pid| doc.get(*pid).is_some_and(|x| comp::marker(x).is_some())).map(component_id);
         components.push(json!({ "id": component_id(e.id), "type": def.id, "name": e.name, "parent": parent, "props": Value::Object(props) }));

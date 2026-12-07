@@ -50,4 +50,5 @@ The background is a font glyph written at the start of the inventory title (the 
 - Paper 1.20.1 does not show items in the grindstone, loom, stonecutter, cartography table and enchanting table; the background, title and actions still work.
 - Items the game draws only from a model and whose sheet is not loaded (dragon heads, conduits, decorated pots...) show their name. Chests, shulker boxes, heads, beds (seen from above), banners (tinted with the dye) and shields are drawn from their entity sheets.
 - The code view reads only the styles it writes plus the usual CSS for colours, borders and text; other selectors, `@media` and units other than `px` are reported and ignored.
-- Hover, pressed states, sounds and keys are not part of DUI-IR v1.
+- A slot answers the left click, the right click and shift + left click (each with its own action) and can play a sound; the runtime ignores every other click (number keys, drop, double click). Hover and pressed states do not exist in a vanilla inventory (the server never learns that the pointer is over a slot), so they are not part of DUI-IR.
+- The extra clicks and the sound are optional fields of DUI-IR v1 (`action_right`, `action_shift`, `sound`) and the capabilities `click_right`, `click_shift` and `sound`: an older runtime refuses such a design with a clear message instead of ignoring them.

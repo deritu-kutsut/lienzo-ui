@@ -42,11 +42,16 @@
       "parent": null,
       "props": {
         "action": "shop.buy:sword",
+        "action_right": "",
+        "action_shift": "",
         "allow_place": false,
         "interactive": true,
         "item": "c2",
         "slot": 11,
-        "slot_type": "product"
+        "slot_type": "product",
+        "sound": "",
+        "sound_pitch": 100,
+        "sound_volume": 100
       },
       "type": "InventorySlot"
     },
@@ -73,11 +78,16 @@
       "parent": null,
       "props": {
         "action": "shop.buy:apple",
+        "action_right": "",
+        "action_shift": "",
         "allow_place": false,
         "interactive": true,
         "item": "c4",
         "slot": 13,
-        "slot_type": "product"
+        "slot_type": "product",
+        "sound": "",
+        "sound_pitch": 100,
+        "sound_volume": 100
       },
       "type": "InventorySlot"
     },
@@ -104,11 +114,16 @@
       "parent": null,
       "props": {
         "action": "shop.buy:arrows",
+        "action_right": "",
+        "action_shift": "",
         "allow_place": false,
         "interactive": true,
         "item": "c6",
         "slot": 15,
-        "slot_type": "product"
+        "slot_type": "product",
+        "sound": "",
+        "sound_pitch": 100,
+        "sound_volume": 100
       },
       "type": "InventorySlot"
     },
@@ -132,11 +147,16 @@
       "parent": null,
       "props": {
         "action": "shop.prev",
+        "action_right": "",
+        "action_shift": "",
         "allow_place": false,
         "interactive": true,
         "item": "c8",
         "slot": 18,
-        "slot_type": "button"
+        "slot_type": "button",
+        "sound": "",
+        "sound_pitch": 100,
+        "sound_volume": 100
       },
       "type": "InventorySlot"
     },
@@ -160,11 +180,16 @@
       "parent": null,
       "props": {
         "action": "shop.next",
+        "action_right": "",
+        "action_shift": "",
         "allow_place": false,
         "interactive": true,
         "item": "c10",
         "slot": 26,
-        "slot_type": "button"
+        "slot_type": "button",
+        "sound": "",
+        "sound_pitch": 100,
+        "sound_volume": 100
       },
       "type": "InventorySlot"
     }

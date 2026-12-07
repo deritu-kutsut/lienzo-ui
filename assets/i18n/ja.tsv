@@ -1488,3 +1488,17 @@ the value of {} is not closed	{} の値が閉じられていません
 {}: slot {} does not exist in this screen	{}: この画面にスロット {} はありません
 too many elements	要素が多すぎます
 {} copy	{} のコピー
+ (right click)	 (右クリック)
+ (shift click)	 (Shift クリック)
+♪ plays the sound '{}'	♪ サウンド '{}' を再生します
+Sound must be a key such as ui.button.click (lowercase letters, digits, _ . : - /)	サウンドは ui.button.click のようなキーにしてください (小文字・数字・_ . : - /)
+Right-click action	右クリックのアクション
+Action of the right click (same rules as Action). Empty = the right click does nothing	右クリックのアクション (アクションと同じ規則)。空 = 右クリックは何もしません
+Shift-click action	Shift クリックのアクション
+Action of shift + left click (same rules as Action). Empty = it does nothing	Shift + 左クリックのアクション (アクションと同じ規則)。空 = 何もしません
+Click sound	クリック音
+Sound the player hears when the slot reacts, such as ui.button.click or minecraft:block.note_block.pling. Empty = none	スロットが反応したときにプレイヤーに聞こえる音 (例: ui.button.click、minecraft:block.note_block.pling)。空 = なし
+Sound volume (%)	サウンドの音量 (%)
+Volume of the click sound, 100 = normal	クリック音の音量、100 = 通常
+Sound pitch (%)	サウンドのピッチ (%)
+Pitch of the click sound, 100 = normal	クリック音のピッチ、100 = 通常

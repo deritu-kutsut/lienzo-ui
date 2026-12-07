@@ -1585,21 +1585,40 @@ impl EditorApp {
             let sr = Rect::from_min_max(v.to_screen(r[0], r[1]), v.to_screen(r[0] + r[2], r[1] + r[3]));
             painter.rect_filled(sr, 0.0, Color32::from_rgba_unmultiplied(255, 255, 255, 110));
             let info = crate::mctry::slot_info(&self.doc, &l, n);
-            if info.action.is_some() {
+            if info.reacts() {
                 ui.ctx().set_cursor_icon(CursorIcon::PointingHand);
             }
             if let Some(tip) = &info.tip {
                 paint_mc_tooltip(painter, rect, m, tip, zoom);
             }
-            if response.clicked() {
-                match crate::mctry::click(&self.doc, &info) {
+            // the clicks the runtime answers: left, right and shift + left (anything else is ignored, as in the server)
+            let kind = if response.secondary_clicked() {
+                Some(crate::mctry::Kind::Right)
+            } else if response.clicked() {
+                Some(if ui.input(|i| i.modifiers.shift) { crate::mctry::Kind::ShiftLeft } else { crate::mctry::Kind::Left })
+            } else {
+                None
+            };
+            if let Some(kind) = kind {
+                let what = match kind {
+                    crate::mctry::Kind::Left => String::new(),
+                    crate::mctry::Kind::Right => crate::i18n::t(" (right click)"),
+                    crate::mctry::Kind::ShiftLeft => crate::i18n::t(" (shift click)"),
+                };
+                let outcome = crate::mctry::click(&self.doc, &info, kind);
+                match &outcome {
                     crate::mctry::Click::Nothing => {}
                     crate::mctry::Click::Page(id) => {
-                        self.console.push(crate::i18n::tf("→ opens page '{}' (slot {})", &[&id, &n.to_string()]));
-                        go = Some(id);
+                        self.console.push(crate::i18n::tf("→ opens page '{}' (slot {})", &[id, &n.to_string()]) + what.as_str());
+                        go = Some(id.clone());
                     }
-                    crate::mctry::Click::Action(a) => self.console.push(crate::i18n::tf("slot {}: the server runs action '{}'", &[&n.to_string(), &a])),
-                    crate::mctry::Click::MissingPage(id) => self.console.push(crate::i18n::tf("⚠ slot {}: no page exports as '{}'", &[&n.to_string(), &id])),
+                    crate::mctry::Click::Action(a) => self.console.push(crate::i18n::tf("slot {}: the server runs action '{}'", &[&n.to_string(), a]) + what.as_str()),
+                    crate::mctry::Click::MissingPage(id) => self.console.push(crate::i18n::tf("⚠ slot {}: no page exports as '{}'", &[&n.to_string(), id])),
+                }
+                if outcome != crate::mctry::Click::Nothing {
+                    if let Some(sound) = &info.sound {
+                        self.console.push(crate::i18n::tf("♪ plays the sound '{}'", &[sound]));
+                    }
                 }
             }
         }

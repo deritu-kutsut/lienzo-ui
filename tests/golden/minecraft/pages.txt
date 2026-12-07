@@ -25,11 +25,16 @@
       "parent": null,
       "props": {
         "action": "dui.open:menu_crates",
+        "action_right": "",
+        "action_shift": "",
         "allow_place": false,
         "interactive": true,
         "item": "c1",
         "slot": 13,
-        "slot_type": "display"
+        "slot_type": "display",
+        "sound": "",
+        "sound_pitch": 100,
+        "sound_volume": 100
       },
       "type": "InventorySlot"
     }
@@ -104,11 +109,16 @@
       "parent": null,
       "props": {
         "action": "dui.open:menu",
+        "action_right": "",
+        "action_shift": "",
         "allow_place": false,
         "interactive": true,
         "item": "c3",
         "slot": 13,
-        "slot_type": "display"
+        "slot_type": "display",
+        "sound": "",
+        "sound_pitch": 100,
+        "sound_volume": 100
       },
       "type": "InventorySlot"
     }

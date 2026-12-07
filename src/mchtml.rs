@@ -138,6 +138,16 @@ fn element_html(e: &Element, layout: Option<&Layout>) -> String {
             if !get("action").is_empty() {
                 attrs += &format!(" data-action=\"{}\"", esc(&get("action")));
             }
+            for (key, attr) in [("action_right", "data-action-right"), ("action_shift", "data-action-shift"), ("sound", "data-sound")] {
+                if !get(key).is_empty() {
+                    attrs += &format!(" {attr}=\"{}\"", esc(&get(key)));
+                }
+            }
+            for (key, attr) in [("sound_volume", "data-sound-volume"), ("sound_pitch", "data-sound-pitch")] {
+                if !get("sound").is_empty() && comp::get(e, key).and_then(|v| v.as_i64()).is_some_and(|n| n != 100) {
+                    attrs += &format!(" {attr}=\"{}\"", comp::get(e, key).and_then(|v| v.as_i64()).unwrap_or(100));
+                }
+            }
             if num("item") != 0 {
                 attrs += &format!(" data-item=\"{}\"", num("item"));
             }
@@ -680,6 +690,12 @@ fn apply_data(e: &mut Element, bx: &Boxed, layout: Option<&Layout>, old_slot: i6
             }
             comp::set(e, "interactive", json!(a.get("data-interactive").is_some_and(|v| v == "true")));
             comp::set(e, "action", json!(a.get("data-action").cloned().unwrap_or_default()));
+            comp::set(e, "action_right", json!(a.get("data-action-right").cloned().unwrap_or_default()));
+            comp::set(e, "action_shift", json!(a.get("data-action-shift").cloned().unwrap_or_default()));
+            comp::set(e, "sound", json!(a.get("data-sound").cloned().unwrap_or_default()));
+            let pct = |k: &str, lo: i64, hi: i64| a.get(k).and_then(|v| v.trim().parse::<i64>().ok()).unwrap_or(100).clamp(lo, hi);
+            comp::set(e, "sound_volume", json!(pct("data-sound-volume", 0, 200)));
+            comp::set(e, "sound_pitch", json!(pct("data-sound-pitch", 50, 200)));
             comp::set(e, "item", json!(a.get("data-item").and_then(|v| v.trim().parse::<u64>().ok()).unwrap_or(0)));
             comp::set(e, "allow_place", json!(a.get("data-allow-place").is_some_and(|v| v == "true")));
         }
@@ -801,6 +817,9 @@ mod tests {
         comp::set(&mut s, "slot", json!(13));
         comp::set(&mut s, "interactive", json!(true));
         comp::set(&mut s, "action", json!("shop.buy:sword"));
+        comp::set(&mut s, "action_right", json!("shop.info"));
+        comp::set(&mut s, "sound", json!("ui.button.click"));
+        comp::set(&mut s, "sound_pitch", json!(150));
         comp::set(&mut s, "item", json!(item_id));
         d.add(s);
         d

@@ -96,6 +96,11 @@ const SLOT_PROPS: &[PropDef] = &[
     p("item", "Item (element id)", "Id of the Item element shown here. 0 = none", PropType::Int { min: 0, max: 4_503_599_627_370_496 }, Init::Int(0)),
     p("interactive", "Interactive", "The player can click it", PropType::Bool, Init::Bool(false)),
     p("action", "Action", "Name of an action registered in the server (letters, digits, _ . : -). Never code", PropType::Text { max: 64 }, Init::Str("")),
+    p("action_right", "Right-click action", "Action of the right click (same rules as Action). Empty = the right click does nothing", PropType::Text { max: 64 }, Init::Str("")),
+    p("action_shift", "Shift-click action", "Action of shift + left click (same rules as Action). Empty = it does nothing", PropType::Text { max: 64 }, Init::Str("")),
+    p("sound", "Click sound", "Sound the player hears when the slot reacts, such as ui.button.click or minecraft:block.note_block.pling. Empty = none", PropType::Text { max: 80 }, Init::Str("")),
+    p("sound_volume", "Sound volume (%)", "Volume of the click sound, 100 = normal", PropType::Int { min: 0, max: 200 }, Init::Int(100)),
+    p("sound_pitch", "Sound pitch (%)", "Pitch of the click sound, 100 = normal", PropType::Int { min: 50, max: 200 }, Init::Int(100)),
     p("allow_place", "Player may place items", "Only for input slots", PropType::Bool, Init::Bool(false)),
 ];
 
@@ -309,11 +314,20 @@ pub fn validate(e: &Element) -> Vec<Issue> {
         }
         "InventorySlot" => {
             let action = text("action");
-            if !action.is_empty() && !is_id(&action, "_.:-") {
-                out.push(err("action", "Action must be a name (lowercase letters, digits, _ . : -), never code", vec![]));
+            let mut any_action = !action.is_empty();
+            for key in ["action", "action_right", "action_shift"] {
+                let a = text(key);
+                any_action |= !a.is_empty();
+                if !a.is_empty() && !is_id(&a, "_.:-") {
+                    out.push(err(key, "Action must be a name (lowercase letters, digits, _ . : -), never code", vec![]));
+                }
             }
-            if flag("interactive") && action.is_empty() {
+            if flag("interactive") && !any_action {
                 out.push(warn("action", "An interactive slot has no action: clicking it will do nothing", vec![]));
+            }
+            let sound = text("sound");
+            if !sound.is_empty() && !is_id(&sound, "_.:-/") {
+                out.push(err("sound", "Sound must be a key such as ui.button.click (lowercase letters, digits, _ . : - /)", vec![]));
             }
             if flag("allow_place") && text("slot_type") != "input" {
                 out.push(warn("allow_place", "Only input slots can let the player place items", vec![]));

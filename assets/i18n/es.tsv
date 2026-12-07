@@ -1548,3 +1548,17 @@ the value of {} is not closed	el valor de {} no está cerrado
 {}: slot {} does not exist in this screen	{}: la casilla {} no existe en esta pantalla
 too many elements	demasiados elementos
 {} copy	{} copia
+ (right click)	 (clic derecho)
+ (shift click)	 (clic con Mayús)
+♪ plays the sound '{}'	♪ reproduce el sonido '{}'
+Sound must be a key such as ui.button.click (lowercase letters, digits, _ . : - /)	El sonido debe ser una clave como ui.button.click (minúsculas, dígitos, _ . : - /)
+Right-click action	Acción del clic derecho
+Action of the right click (same rules as Action). Empty = the right click does nothing	Acción del clic derecho (mismas reglas que Acción). Vacío = el clic derecho no hace nada
+Shift-click action	Acción del clic con Mayús
+Action of shift + left click (same rules as Action). Empty = it does nothing	Acción de Mayús + clic izquierdo (mismas reglas que Acción). Vacío = no hace nada
+Click sound	Sonido del clic
+Sound the player hears when the slot reacts, such as ui.button.click or minecraft:block.note_block.pling. Empty = none	Sonido que oye el jugador cuando la casilla reacciona, como ui.button.click o minecraft:block.note_block.pling. Vacío = ninguno
+Sound volume (%)	Volumen del sonido (%)
+Volume of the click sound, 100 = normal	Volumen del sonido del clic, 100 = normal
+Sound pitch (%)	Tono del sonido (%)
+Pitch of the click sound, 100 = normal	Tono del sonido del clic, 100 = normal
