@@ -11,6 +11,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versio
 - **Inventory editor for Minecraft:** slot grid on the canvas, snapping of slots and items to cells, Item picker and *Snap to slot cell* in the inspector, and *Minecraft > Insert shop example*.
 - **Minecraft export (`--engine minecraft`):** writes the DUI-IR document (`plugins/DalytriaUI/interfaces/<id>.dui.json`) and, for Glyphs, a reproducible resource pack and zip. It validates against the `minecraft.inventory` profile and refuses designs that exceed it.
 - **Minecraft pieces:** 14 ready-made pieces with the look of the game (buttons, title, label, panel, well, progress bar, divider, tick box, card) with raised or sunken relief and a bar with its own value. They are plain panels and texts, so the exporter bakes them into the background picture.
+- **Pages (Minecraft):** a design can hold up to 32 pages, shown as tabs above the canvas (add, rename, duplicate, reorder, delete, copy the action that opens a page). Each page keeps its own elements and screen; the export writes one interface per page and a slot opens another with `dui.open:<id>`. Single-page files are unchanged.
 - Tests: golden files of every exporter (`tests/golden/`) and round-trip tests of old design files.
 
 ## [1.12.0] - 2026-12-04

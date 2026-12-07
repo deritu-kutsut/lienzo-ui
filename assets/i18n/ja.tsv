@@ -1422,3 +1422,13 @@ MC divider	MC 区切り線
 MC tick box	MC チェックボックス
 MC card	MC カード
 Bar value	バーの値
+Pages	ページ
+Duplicate page	ページを複製
+Move left	左へ移動
+Move right	右へ移動
+Copy open action	開くアクションをコピー
+Paste it in the Action of a slot: the player opens this page when clicking it	スロットのアクションに貼り付けると、クリックでこのページが開きます
+Delete page	ページを削除
+Add page	ページを追加
+A design can have at most 32 pages	デザインのページは最大32です
+Copied: {}	コピーしました: {}

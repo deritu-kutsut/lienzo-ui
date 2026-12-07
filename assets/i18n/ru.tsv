@@ -1422,3 +1422,13 @@ MC divider	Разделитель MC
 MC tick box	Флажок MC
 MC card	Карточка MC
 Bar value	Значение полосы
+Pages	Страницы
+Duplicate page	Дублировать страницу
+Move left	Влево
+Move right	Вправо
+Copy open action	Копировать действие открытия
+Paste it in the Action of a slot: the player opens this page when clicking it	Вставьте в действие слота: игрок откроет эту страницу щелчком
+Delete page	Удалить страницу
+Add page	Добавить страницу
+A design can have at most 32 pages	В дизайне не больше 32 страниц
+Copied: {}	Скопировано: {}

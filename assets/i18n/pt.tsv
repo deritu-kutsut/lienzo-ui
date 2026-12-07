@@ -1422,3 +1422,13 @@ MC divider	Divisor MC
 MC tick box	Caixa de seleção MC
 MC card	Cartão MC
 Bar value	Valor da barra
+Pages	Páginas
+Duplicate page	Duplicar página
+Move left	Mover para a esquerda
+Move right	Mover para a direita
+Copy open action	Copiar ação de abrir
+Paste it in the Action of a slot: the player opens this page when clicking it	Cole na Ação de um slot: o jogador abre esta página ao clicar
+Delete page	Excluir página
+Add page	Adicionar página
+A design can have at most 32 pages	Um design pode ter no máximo 32 páginas
+Copied: {}	Copiado: {}

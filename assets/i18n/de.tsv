@@ -1422,3 +1422,13 @@ MC divider	MC-Trennlinie
 MC tick box	MC-Kontrollkästchen
 MC card	MC-Karte
 Bar value	Wert der Leiste
+Pages	Seiten
+Duplicate page	Seite duplizieren
+Move left	Nach links
+Move right	Nach rechts
+Copy open action	Öffnen-Aktion kopieren
+Paste it in the Action of a slot: the player opens this page when clicking it	In die Aktion eines Platzes einfügen: Der Spieler öffnet diese Seite beim Klicken
+Delete page	Seite löschen
+Add page	Seite hinzufügen
+A design can have at most 32 pages	Ein Entwurf kann höchstens 32 Seiten haben
+Copied: {}	Kopiert: {}

@@ -1422,3 +1422,13 @@ MC divider	MC 分隔线
 MC tick box	MC 复选框
 MC card	MC 卡片
 Bar value	进度条数值
+Pages	页面
+Duplicate page	复制页面
+Move left	左移
+Move right	右移
+Copy open action	复制打开动作
+Paste it in the Action of a slot: the player opens this page when clicking it	粘贴到槽位的动作中：玩家点击后会打开此页面
+Delete page	删除页面
+Add page	添加页面
+A design can have at most 32 pages	一个设计最多有 32 个页面
+Copied: {}	已复制：{}

@@ -1422,3 +1422,13 @@ MC divider	MC 구분선
 MC tick box	MC 체크박스
 MC card	MC 카드
 Bar value	막대 값
+Pages	페이지
+Duplicate page	페이지 복제
+Move left	왼쪽으로 이동
+Move right	오른쪽으로 이동
+Copy open action	열기 동작 복사
+Paste it in the Action of a slot: the player opens this page when clicking it	슬롯의 동작에 붙여 넣으면 클릭 시 이 페이지가 열립니다
+Delete page	페이지 삭제
+Add page	페이지 추가
+A design can have at most 32 pages	디자인은 최대 32페이지까지 가능합니다
+Copied: {}	복사됨: {}
