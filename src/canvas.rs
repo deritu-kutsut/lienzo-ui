@@ -361,6 +361,7 @@ impl EditorApp {
         }
 
         if crate::mcdialogdoc::is_dialog(&self.doc) {
+            self.paint_dialog_widgets(&painter.with_clip_rect(page.intersect(rect)), &v, &dlg_values(&self.doc));
             // the title is part of the screen, not an element
             let title = crate::mcdialogdoc::setting(&self.doc, "title");
             painter.with_clip_rect(page.intersect(rect)).text(v.to_screen(self.doc.width / 2.0, 14.0), egui::Align2::CENTER_CENTER, title, egui::FontId::proportional(9.0 * v.zoom), Color32::WHITE);
@@ -1561,6 +1562,50 @@ impl EditorApp {
 
     /// "Try it" of a Minecraft design: the container over the world, as the player sees it. Hovering a slot shows the
     /// tooltip of its item; a click runs what the runtime would (a page opens, another action is reported).
+    /// What tells the inputs of a dialog apart: the handle of a slider, the box of a toggle, the arrows of the options
+    /// and the picture of an item (only with the textures the user loaded from their own game).
+    fn paint_dialog_widgets(&self, painter: &egui::Painter, v: &View, values: &crate::mcdialogdoc::Values) {
+        use crate::mcdialogdoc as dlg;
+        for e in self.doc.elements.iter().filter(|e| e.visible) {
+            let r = Rect::from_min_max(v.to_screen(e.x, e.y), v.to_screen(e.x + e.w, e.y + e.h));
+            let px = v.zoom;
+            match dlg::piece_of(e) {
+                Some("slider") => {
+                    let x = r.left() + (r.width() - 8.0 * px) * dlg::fraction(e, values);
+                    let handle = Rect::from_min_size(Pos2::new(x, r.top()), Vec2::new(8.0 * px, r.height()));
+                    painter.rect_filled(handle, 0.0, Color32::from_rgba_unmultiplied(200, 200, 200, 150));
+                    painter.rect_stroke(handle, 0.0, Stroke::new(px, Color32::BLACK), StrokeKind::Inside);
+                }
+                Some("toggle") => {
+                    let on = crate::components::get(e, "key").and_then(|k| k.as_str()).and_then(|k| values.get(k)).is_some_and(|x| x == "true");
+                    let b = Rect::from_center_size(Pos2::new(r.left() + 11.0 * px, r.center().y), Vec2::splat(12.0 * px));
+                    painter.rect_stroke(b, 0.0, Stroke::new(px, Color32::WHITE), StrokeKind::Inside);
+                    if on {
+                        painter.rect_filled(b.shrink(3.0 * px), 0.0, Color32::from_rgb(85, 255, 85));
+                    }
+                }
+                Some("options") => {
+                    let font = FontId::proportional(8.0 * px);
+                    painter.text(Pos2::new(r.left() + 8.0 * px, r.center().y), Align2::CENTER_CENTER, "<", font.clone(), Color32::WHITE);
+                    painter.text(Pos2::new(r.right() - 8.0 * px, r.center().y), Align2::CENTER_CENTER, ">", font, Color32::WHITE);
+                }
+                Some("item") => {
+                    let cell = Rect::from_center_size(Pos2::new(r.left() + 11.0 * px, r.center().y), Vec2::splat(16.0 * px));
+                    let material = crate::components::get(e, "item").and_then(|m| m.as_str()).unwrap_or("");
+                    match crate::mcicons::texture(painter.ctx(), material) {
+                        Some(tex) => {
+                            painter.image(tex.id(), cell, Rect::from_min_max(Pos2::ZERO, Pos2::new(1.0, 1.0)), Color32::WHITE);
+                        }
+                        None => {
+                            painter.rect_stroke(cell, 0.0, Stroke::new(px, Color32::from_gray(140)), StrokeKind::Inside);
+                        }
+                    }
+                }
+                _ => {}
+            }
+        }
+    }
+
     fn mc_try_it_console(&self, painter: &egui::Painter, rect: Rect) {
         let lines: Vec<&String> = self.console.iter().rev().take(6).collect();
         if lines.is_empty() {
@@ -1591,6 +1636,7 @@ impl EditorApp {
             }
         }
         paint_doc_range(painter, &shown, &v, rect, None, 0..shown.elements.len());
+        self.paint_dialog_widgets(painter, &v, &self.mc_dialog_values);
         painter.text(v.to_screen(cw / 2.0, 14.0), Align2::CENTER_CENTER, dlg::setting(&self.doc, "title"), FontId::proportional(9.0 * zoom), Color32::WHITE);
 
         let pointer = ui.input(|i| i.pointer.hover_pos());
@@ -1761,4 +1807,9 @@ enum PageAction {
     Move(i32),
     CopyAction,
     Delete,
+}
+
+/// The values a dialog opens with (the editor draws its inputs that way).
+fn dlg_values(doc: &Doc) -> crate::mcdialogdoc::Values {
+    crate::mcdialogdoc::initial_values(doc)
 }

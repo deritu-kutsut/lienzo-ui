@@ -75,6 +75,11 @@ pub fn new_element(id: &str) -> Option<Element> {
     e.stroke_w = 1.0;
     e.stroke = [0, 0, 0, 255];
     e.fill = if id == "button" { [111, 111, 111, 255] } else { [40, 40, 40, 255] };
+    if id == "text" {
+        // a text has no box in the game
+        e.fill = [0, 0, 0, 0];
+        e.stroke_w = 0.0;
+    }
     let data = match id {
         "item" => json!({ "item": "diamond" }),
         "input_text" => json!({ "key": "name", "max_length": 32 }),
@@ -241,6 +246,18 @@ pub fn shown_text(e: &Element, values: &Values) -> String {
 
 fn option_text(e: &Element, id: &str) -> String {
     options_of(e).iter().find(|o| o["id"] == json!(id)).and_then(|o| o["text"].as_str()).unwrap_or(id).to_string()
+}
+
+/// Where the handle of a slider is: 0 = minimum, 1 = maximum.
+pub fn fraction(e: &Element, values: &Values) -> f32 {
+    let num = |k: &str| prop(e, k).and_then(Value::as_f64);
+    let (lo, hi) = (num("min").unwrap_or(0.0), num("max").unwrap_or(1.0));
+    let now = values.get(&text_prop(e, "key")).and_then(|v| v.parse::<f64>().ok()).unwrap_or(lo);
+    if hi > lo {
+        ((now - lo) / (hi - lo)).clamp(0.0, 1.0) as f32
+    } else {
+        0.0
+    }
 }
 
 /// A click on an input: a toggle flips, options go to the next one, a slider jumps to `at` (0 = left end, 1 = right).
@@ -555,6 +572,9 @@ mod tests {
         interact(&d.elements[1], &mut v, 0.0);
         assert_eq!(v["choice"], "diamond");
         assert_eq!(shown_text(&d.elements[2], &v), "Confirm: ON");
+        assert_eq!(fraction(&d.elements[0], &v), 1.0);
+        v.insert("amount".into(), "not a number".into());
+        assert_eq!(fraction(&d.elements[0], &v), 0.0);
     }
 
     #[test]
