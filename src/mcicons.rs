@@ -129,6 +129,13 @@ pub fn load_from_jar(jar: &Path, version: &str) -> Result<usize, String> {
         let Ok(name) = f.name().map(|n| n.to_string()) else { continue };
         let Some(rest) = name.strip_prefix("assets/minecraft/textures/") else { continue };
         let Some((kind, file)) = rest.split_once('/') else { continue };
+        if kind == "entity" {
+            // the items that are drawn from an entity model: chests, shulker boxes and heads
+            if entity_wanted(file) && f.size() <= MAX_FILE_BYTES && wanted.len() < MAX_FILES {
+                wanted.push((i, format!("entity/{}", file.replace('/', "__"))));
+            }
+            continue;
+        }
         let ok_name = file.ends_with(".png") && !file.contains('/') && file.len() <= 80 && file.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || matches!(c, '_' | '.' | '-'));
         if (kind == "item" || kind == "block") && ok_name && f.size() <= MAX_FILE_BYTES && wanted.len() < MAX_FILES {
             wanted.push((i, format!("{kind}/{file}")));
@@ -140,7 +147,7 @@ pub fn load_from_jar(jar: &Path, version: &str) -> Result<usize, String> {
     let root = cache_dir();
     let tmp = root.join(format!("{version}.loading"));
     let _ = std::fs::remove_dir_all(&tmp);
-    for kind in ["item", "block"] {
+    for kind in ["item", "block", "entity"] {
         std::fs::create_dir_all(tmp.join(kind)).map_err(|e| format!("{}: {e}", tmp.display()))?;
     }
     for (i, rel) in &wanted {
@@ -155,6 +162,12 @@ pub fn load_from_jar(jar: &Path, version: &str) -> Result<usize, String> {
     std::fs::write(root.join("active.txt"), version).map_err(|e| e.to_string())?;
     GENERATION.fetch_add(1, Ordering::Relaxed);
     Ok(wanted.len())
+}
+
+/// The entity textures that are kept: those of the items that have no flat picture because the game draws them from a model.
+fn entity_wanted(file: &str) -> bool {
+    matches!(file, "chest/normal.png" | "chest/trapped.png" | "chest/ender.png" | "steve.png" | "player/wide/steve.png" | "skeleton/skeleton.png" | "skeleton/wither_skeleton.png" | "zombie/zombie.png" | "creeper/creeper.png")
+        || (file.starts_with("shulker/shulker") && file.ends_with(".png") && file.matches('/').count() == 1 && file.len() <= 40)
 }
 
 /// Deletes every texture that was loaded.
@@ -191,7 +204,92 @@ pub fn names() -> Vec<String> {
             }
         }
     }
+    // chests, shulker boxes and heads, from the entity textures that were kept
+    for e in std::fs::read_dir(cache_dir().join(&v).join("entity")).into_iter().flatten().flatten() {
+        let file = e.file_name().to_string_lossy().to_string();
+        let Some(stem) = file.strip_suffix(".png") else { continue };
+        let name = match stem {
+            "chest__normal" => Some("CHEST".to_string()),
+            "chest__trapped" => Some("TRAPPED_CHEST".to_string()),
+            "chest__ender" => Some("ENDER_CHEST".to_string()),
+            "steve" | "player__wide__steve" => Some("PLAYER_HEAD".to_string()),
+            "skeleton__skeleton" => Some("SKELETON_SKULL".to_string()),
+            "skeleton__wither_skeleton" => Some("WITHER_SKELETON_SKULL".to_string()),
+            "zombie__zombie" => Some("ZOMBIE_HEAD".to_string()),
+            "creeper__creeper" => Some("CREEPER_HEAD".to_string()),
+            "shulker__shulker" => Some("SHULKER_BOX".to_string()),
+            _ => stem.strip_prefix("shulker__shulker_").map(|c| format!("{}_SHULKER_BOX", c.to_uppercase())),
+        };
+        set.extend(name);
+    }
     set.into_iter().collect()
+}
+
+fn sub(img: &image::RgbaImage, x: u32, y: u32, w: u32, h: u32) -> image::RgbaImage {
+    let (w, h) = (w.min(img.width().saturating_sub(x)).max(1), h.min(img.height().saturating_sub(y)).max(1));
+    image::imageops::crop_imm(img, x.min(img.width() - 1), y.min(img.height() - 1), w, h).to_image()
+}
+
+fn stack(top: &image::RgbaImage, bottom: &image::RgbaImage) -> image::RgbaImage {
+    let mut out = image::RgbaImage::new(top.width().max(bottom.width()), top.height() + bottom.height());
+    image::imageops::replace(&mut out, top, 0, 0);
+    image::imageops::replace(&mut out, bottom, 0, top.height() as i64);
+    out
+}
+
+/// The cube of an item the game draws from an entity model (a chest, a shulker box, a head), from the faces of its
+/// texture sheet. `None` when the item is not one of those or its texture was not loaded.
+fn entity_cube(dir: &Path, key: &str) -> Option<image::RgbaImage> {
+    let load = |file: &str| -> Option<image::RgbaImage> { image::load_from_memory(&std::fs::read(dir.join("entity").join(file)).ok()?).ok().map(|i| i.to_rgba8()) };
+    match key {
+        "chest" | "trapped_chest" | "ender_chest" => {
+            let sheet = load(match key {
+                "chest" => "chest__normal.png",
+                "trapped_chest" => "chest__trapped.png",
+                _ => "chest__ender.png",
+            })?;
+            if sheet.width() < 64 || sheet.height() < 64 {
+                return None;
+            }
+            // lid 14 x 5 x 14 at (0, 0), body 14 x 10 x 14 at (0, 19), latch 2 x 4 x 1 at (0, 0)
+            let mut front = stack(&sub(&sheet, 14, 14, 14, 5), &sub(&sheet, 14, 33, 14, 10));
+            image::imageops::overlay(&mut front, &sub(&sheet, 1, 1, 2, 4), 6, 3);
+            let side = stack(&sub(&sheet, 0, 14, 14, 5), &sub(&sheet, 0, 33, 14, 10));
+            Some(cube(&sub(&sheet, 14, 0, 14, 14), &front, &side))
+        }
+        k if k.ends_with("shulker_box") => {
+            let color = k.strip_suffix("shulker_box")?.trim_end_matches('_');
+            let sheet = load(&if color.is_empty() { "shulker__shulker.png".to_string() } else { format!("shulker__shulker_{color}.png") })?;
+            if sheet.width() < 64 || sheet.height() < 64 {
+                return None;
+            }
+            // lid 16 x 12 x 16 at (0, 0), base 16 x 8 x 16 at (0, 28)
+            let front = stack(&sub(&sheet, 16, 16, 16, 12), &sub(&sheet, 16, 44, 16, 8));
+            let side = stack(&sub(&sheet, 0, 16, 16, 12), &sub(&sheet, 0, 44, 16, 8));
+            Some(cube(&sub(&sheet, 16, 0, 16, 16), &front, &side))
+        }
+        "player_head" | "skeleton_skull" | "wither_skeleton_skull" | "zombie_head" | "creeper_head" => {
+            let sheet = load(match key {
+                "player_head" => {
+                    if dir.join("entity/player__wide__steve.png").is_file() {
+                        "player__wide__steve.png"
+                    } else {
+                        "steve.png"
+                    }
+                }
+                "skeleton_skull" => "skeleton__skeleton.png",
+                "wither_skeleton_skull" => "skeleton__wither_skeleton.png",
+                "zombie_head" => "zombie__zombie.png",
+                _ => "creeper__creeper.png",
+            })?;
+            if sheet.width() < 32 || sheet.height() < 16 {
+                return None;
+            }
+            // head 8 x 8 x 8 at (0, 0): top (8, 0), front (8, 8), side (16, 8)
+            Some(cube(&sub(&sheet, 8, 0, 8, 8), &sub(&sheet, 8, 8, 8, 8), &sub(&sheet, 16, 8, 8, 8)))
+        }
+        _ => None,
+    }
 }
 
 /// Takes the first frame of an animated texture (a strip of square frames) and decodes it to RGBA.
@@ -235,8 +333,12 @@ pub fn rgba(material: &str) -> Option<(u32, u32, Vec<u8>)> {
             return Some((w, h, px));
         }
         let face = |name: &str| face_files(&key, name).into_iter().find_map(&load);
-        let (top, left, right) = (face("top")?, face("left")?, face("right")?);
-        let c = cube(&top, &left, &right);
+        if let (Some(top), Some(left), Some(right)) = (face("top"), face("left"), face("right")) {
+            let c = cube(&top, &left, &right);
+            return Some((c.width(), c.height(), c.into_raw()));
+        }
+        // chests, shulker boxes and heads: the game draws them from a model
+        let c = entity_cube(&dir, &key)?;
         Some((c.width(), c.height(), c.into_raw()))
     });
     map.insert(key, found.clone());
@@ -284,13 +386,67 @@ mod tests {
         path
     }
 
+    fn fake_entity_jar(dir: &Path) -> PathBuf {
+        use std::io::Write;
+        let path = dir.join("1.98.jar");
+        let mut z = zip::ZipWriter::new(std::fs::File::create(&path).unwrap());
+        let opts = zip::write::SimpleFileOptions::default();
+        let sheet = |w: u32, h: u32, c: [u8; 4]| {
+            let mut png = Vec::new();
+            image::RgbaImage::from_pixel(w, h, image::Rgba(c)).write_to(&mut std::io::Cursor::new(&mut png), image::ImageFormat::Png).unwrap();
+            png
+        };
+        for (name, png) in [
+            ("assets/minecraft/textures/item/diamond.png", sheet(16, 16, [1, 2, 3, 255])),
+            ("assets/minecraft/textures/entity/chest/normal.png", sheet(64, 64, [150, 100, 40, 255])),
+            ("assets/minecraft/textures/entity/shulker/shulker_red.png", sheet(64, 64, [200, 20, 20, 255])),
+            ("assets/minecraft/textures/entity/shulker/shulker.png", sheet(64, 64, [150, 100, 150, 255])),
+            ("assets/minecraft/textures/entity/zombie/zombie.png", sheet(64, 64, [60, 120, 60, 255])),
+            ("assets/minecraft/textures/entity/zombie/other.png", sheet(64, 64, [0, 0, 0, 255])),
+            ("assets/minecraft/textures/entity/player/wide/steve.png", sheet(64, 64, [180, 130, 100, 255])),
+            ("assets/minecraft/textures/entity/player/slim/alex.png", sheet(64, 64, [0, 0, 0, 255])),
+            ("assets/minecraft/textures/entity/pig/pig.png", sheet(64, 32, [0, 0, 0, 255])),
+        ] {
+            z.start_file(name, opts).unwrap();
+            z.write_all(&png).unwrap();
+        }
+        z.finish().unwrap();
+        path
+    }
+
+    #[test]
+    fn chests_shulker_boxes_and_heads_are_drawn_from_their_entity_textures() {
+        let dir = std::env::temp_dir().join(format!("lienzo-mcicons-entity-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        // SAFETY: this test and the other one that sets the variable run one after the other (they share the lock below)
+        let _g = ENV_LOCK.lock().unwrap();
+        unsafe { std::env::set_var("LIENZO_MC_CACHE", dir.join("cache")) };
+        let jar = fake_entity_jar(&dir);
+        assert_eq!(load_from_jar(&jar, "1.98").unwrap(), 6, "item + only the wanted entity textures");
+        assert_eq!(names(), vec!["CHEST", "DIAMOND", "PLAYER_HEAD", "RED_SHULKER_BOX", "SHULKER_BOX", "ZOMBIE_HEAD"]);
+        let chest = rgba("CHEST").unwrap();
+        assert_eq!((chest.0, chest.1), (32, 32));
+        assert_eq!(chest.2[(16 * 32 + 16) * 4 + 3], 255, "solid in the middle");
+        assert_eq!(chest.2[3], 0, "transparent corner");
+        assert!(rgba("minecraft:red_shulker_box").is_some() && rgba("SHULKER_BOX").is_some() && rgba("zombie_head").is_some() && rgba("player_head").is_some());
+        assert!(rgba("TRAPPED_CHEST").is_none(), "its texture was not in the jar");
+        assert!(rgba("PIG").is_none());
+        clear().unwrap();
+        unsafe { std::env::remove_var("LIENZO_MC_CACHE") };
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    static ENV_LOCK: Mutex<()> = Mutex::new(());
+
     // one test: the textures folder is chosen by an environment variable (shared by the whole process)
     #[test]
     fn textures_are_loaded_by_hand_from_a_jar_and_can_be_removed() {
         let dir = std::env::temp_dir().join(format!("lienzo-mcicons-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
-        // SAFETY: the only test that reads or writes this variable, and no other thread of it runs meanwhile
+        // SAFETY: the tests that set this variable take the lock, so they never run at the same time
+        let _g = ENV_LOCK.lock().unwrap();
         unsafe { std::env::set_var("LIENZO_MC_CACHE", dir.join("cache")) };
         // nothing is read until a person loads a version
         assert!(active().is_none() && rgba("DIAMOND_SWORD").is_none() && names().is_empty());

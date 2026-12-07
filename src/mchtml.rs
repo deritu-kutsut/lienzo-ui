@@ -104,6 +104,12 @@ fn style_of(e: &Element) -> String {
         if e.bold {
             s += "font-weight:bold;";
         }
+        if e.italic {
+            s += "font-style:italic;";
+        }
+        if e.underline {
+            s += "text-decoration:underline;";
+        }
     }
     if e.opacity < 1.0 {
         s += &format!("opacity:{:.2};", e.opacity);
@@ -200,12 +206,86 @@ pub struct Boxed {
     pub text: String,
 }
 
-/// Reads the boxes (`<div>` with their attributes) of the text; the `mc-screen` frame itself is skipped. Tolerant with
-/// whitespace, comments and quote styles; strict about size and about unclosed tags.
-pub fn parse(html: &str) -> Result<Vec<Boxed>, String> {
+/// Properties the editor reads back from a box (inline or from a class rule of the `<style>` block).
+const APPLIED: [&str; 16] = [
+    "left", "top", "width", "height", "background", "background-color", "border", "border-width", "border-color", "border-style", "border-radius", "color", "font-size", "text-align", "font-weight", "opacity",
+];
+/// Also read: font-style and text-decoration (italic, underline).
+const APPLIED_TEXT: [&str; 2] = ["font-style", "text-decoration"];
+/// Properties of the generated `<style>` and of ordinary pages that have no meaning for a Minecraft inventory: ignored without a warning.
+const NEUTRAL: [&str; 20] = [
+    "position", "box-sizing", "overflow", "display", "align-items", "justify-content", "outline", "cursor", "font-family", "image-rendering", "background-size", "line-height", "margin", "padding", "z-index", "text-shadow", "font-variant", "letter-spacing", "white-space", "pointer-events",
+];
+
+fn is_applied(prop: &str) -> bool {
+    APPLIED.contains(&prop) || APPLIED_TEXT.contains(&prop)
+}
+
+/// The class rules of the `<style>` blocks of the text: `.name { declarations }` (several selectors with commas are fine;
+/// later rules win). Other selectors are not applied: they are reported when they carry a property that would matter.
+fn read_css(html: &str, warnings: &mut Vec<String>) -> HashMap<String, HashMap<String, String>> {
+    let mut rules: HashMap<String, HashMap<String, String>> = HashMap::new();
+    let lower = html.to_ascii_lowercase();
+    let mut at = 0;
+    while let Some(rel) = lower[at..].find("<style") {
+        let open = at + rel;
+        let Some(gt) = lower[open..].find('>').map(|g| open + g + 1) else { break };
+        let Some(end) = lower[gt..].find("</style>").map(|e| gt + e) else { break };
+        let mut css = html[gt..end].to_string();
+        while let Some(a) = css.find("/*") {
+            match css[a..].find("*/") {
+                Some(b) => css.replace_range(a..a + b + 2, " "),
+                None => css.truncate(a),
+            }
+        }
+        let mut rest = css.as_str();
+        while let Some(brace) = rest.find('{') {
+            let selectors = rest[..brace].trim().to_string();
+            // the matching close brace (at-rules such as @media nest one level)
+            let mut depth = 1;
+            let mut k = brace + 1;
+            let b = rest.as_bytes();
+            while k < b.len() && depth > 0 {
+                match b[k] {
+                    b'{' => depth += 1,
+                    b'}' => depth -= 1,
+                    _ => {}
+                }
+                k += 1;
+            }
+            let body = &rest[brace + 1..k.saturating_sub(1).max(brace + 1)];
+            rest = &rest[k.min(rest.len())..];
+            if selectors.starts_with('@') {
+                warnings.push(format!("CSS: '{}' is not supported and was ignored", selectors.split_whitespace().next().unwrap_or("@")));
+                continue;
+            }
+            let decls = parse_style(body);
+            for sel in selectors.split(',').map(|x| x.trim()).filter(|x| !x.is_empty()) {
+                let simple = sel.strip_prefix('.').filter(|n| !n.is_empty() && n.chars().all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_'));
+                match simple {
+                    Some(name) => rules.entry(name.to_string()).or_default().extend(decls.iter().map(|(k, v)| (k.clone(), v.clone()))),
+                    None => {
+                        if decls.keys().any(|k| is_applied(k)) {
+                            warnings.push(format!("CSS: the selector '{sel}' is not supported (only .class selectors are applied); its rules were ignored"));
+                        }
+                    }
+                }
+            }
+        }
+        at = end + 8;
+    }
+    rules
+}
+
+/// Reads the boxes (`<div>` with their attributes) of the text and the warnings of the reading; the `mc-screen` frame itself
+/// is skipped. The style of a box is the rules of its classes in the `<style>` block with its own `style` over them.
+/// Tolerant with whitespace, comments and quote styles; strict about size and about unclosed tags.
+pub fn read(html: &str) -> Result<(Vec<Boxed>, Vec<String>), String> {
     if html.len() > MAX_HTML_BYTES {
         return Err("the text is too large".into());
     }
+    let mut warnings = Vec::new();
+    let rules = read_css(html, &mut warnings);
     let mut out = Vec::new();
     let mut i = 0;
     let b = html.as_bytes();
@@ -213,6 +293,13 @@ pub fn parse(html: &str) -> Result<Vec<Boxed>, String> {
         let start = i + rel;
         if html[start..].starts_with("<!--") {
             i = html[start..].find("-->").map(|e| start + e + 3).ok_or("a comment is not closed")?;
+            continue;
+        }
+        // the <style> and <script> blocks are not boxes (the style was read above)
+        let lower4 = html.get(start..start + 6).map(|t| t.to_ascii_lowercase()).unwrap_or_default();
+        if lower4.starts_with("<style") || lower4 == "<scrip" {
+            let tag = if lower4.starts_with("<style") { "</style>" } else { "</script>" };
+            i = html[start..].to_ascii_lowercase().find(tag).map(|e| start + e + tag.len()).unwrap_or(html.len());
             continue;
         }
         let is_div = html.get(start..start + 4).is_some_and(|t| t.eq_ignore_ascii_case("<div")) && html[start + 4..].starts_with(|c: char| c.is_whitespace() || c == '>');
@@ -246,14 +333,29 @@ pub fn parse(html: &str) -> Result<Vec<Boxed>, String> {
         if inner.contains('<') {
             return Err("a box has tags inside it: only text is supported".into());
         }
-        let style = attrs.get("style").map(|s| parse_style(s)).unwrap_or_default();
+        // the cascade: class rules first, the inline style over them
+        let mut style: HashMap<String, String> = HashMap::new();
+        for token in class.split_whitespace() {
+            if let Some(r) = rules.get(token) {
+                style.extend(r.iter().map(|(k, v)| (k.clone(), v.clone())));
+            }
+        }
+        if let Some(inline) = attrs.get("style") {
+            style.extend(parse_style(inline));
+        }
         out.push(Boxed { class, style, attrs, text: unesc(inner) });
         if out.len() > MAX_BOXES {
             return Err(format!("more than {MAX_BOXES} boxes"));
         }
         i = close + 6;
     }
-    Ok(out)
+    Ok((out, warnings))
+}
+
+/// The boxes of the text (see [`read`]).
+#[cfg(test)]
+pub fn parse(html: &str) -> Result<Vec<Boxed>, String> {
+    read(html).map(|r| r.0)
 }
 
 fn parse_attrs(s: &str) -> Result<HashMap<String, String>, String> {
@@ -310,15 +412,65 @@ fn parse_style(s: &str) -> HashMap<String, String> {
     s.split(';').filter_map(|d| d.split_once(':')).map(|(k, v)| (k.trim().to_ascii_lowercase(), v.trim().to_string())).filter(|(k, _)| !k.is_empty()).collect()
 }
 
+/// A length in pixels. `None` when it is not a number; a unit that is not `px` is reported by `length`.
 fn num(v: &str) -> Option<f32> {
     let n: f32 = v.trim().trim_end_matches("px").trim().parse().ok()?;
     n.is_finite().then_some(n)
 }
 
+/// A length of the property `prop` of a box, in pixels; reports (once) units and values that cannot be applied.
+fn length(prop: &str, v: &str, name: &str, report: &mut Report) -> Option<f32> {
+    let t = v.trim();
+    if let Some(n) = num(t) {
+        return Some(n);
+    }
+    warn(report, format!("{name}: {prop}: {t} is not supported (use a number of px)"));
+    None
+}
+
+fn warn(report: &mut Report, msg: String) {
+    if !report.warnings.contains(&msg) {
+        report.warnings.push(msg);
+    }
+}
+
+/// The colour names of CSS that are worth using in a menu, and `transparent`.
+fn named_color(v: &str) -> Option<[u8; 4]> {
+    Some(match v {
+        "transparent" => [0, 0, 0, 0],
+        "black" => [0, 0, 0, 255],
+        "white" => [255, 255, 255, 255],
+        "red" => [255, 0, 0, 255],
+        "green" => [0, 128, 0, 255],
+        "lime" => [0, 255, 0, 255],
+        "blue" => [0, 0, 255, 255],
+        "yellow" => [255, 255, 0, 255],
+        "orange" => [255, 165, 0, 255],
+        "purple" => [128, 0, 128, 255],
+        "gray" | "grey" => [128, 128, 128, 255],
+        "silver" => [192, 192, 192, 255],
+        "maroon" => [128, 0, 0, 255],
+        "navy" => [0, 0, 128, 255],
+        "teal" => [0, 128, 128, 255],
+        "aqua" | "cyan" => [0, 255, 255, 255],
+        "fuchsia" | "magenta" => [255, 0, 255, 255],
+        "pink" => [255, 192, 203, 255],
+        "brown" => [165, 42, 42, 255],
+        "gold" => [255, 215, 0, 255],
+        _ => return None,
+    })
+}
+
 fn color(v: &str) -> Option<[u8; 4]> {
     let v = v.trim().to_ascii_lowercase();
+    if let Some(c) = named_color(&v) {
+        return Some(c);
+    }
     if let Some(h) = v.strip_prefix('#') {
         let hex = |s: &str| u8::from_str_radix(s, 16).ok();
+        if !h.is_ascii() {
+            return None;
+        }
         return match h.len() {
             6 => Some([hex(&h[0..2])?, hex(&h[2..4])?, hex(&h[4..6])?, 255]),
             8 => Some([hex(&h[0..2])?, hex(&h[2..4])?, hex(&h[4..6])?, hex(&h[6..8])?]),
@@ -361,19 +513,25 @@ fn set_f(slot: &mut f32, v: f32) -> bool {
 fn apply_box(e: &mut Element, bx: &Boxed, report: &mut Report) -> bool {
     let mut changed = false;
     let st = &bx.style;
-    let coord = |k: &str| st.get(k).and_then(|v| num(v)).map(|v| v.clamp(-COORD_LIMIT, COORD_LIMIT));
-    let size = |k: &str| st.get(k).and_then(|v| num(v)).map(|v| v.clamp(0.0, COORD_LIMIT));
-    if let Some(v) = coord("left") {
-        changed |= set_f(&mut e.x, v);
+    let name = e.name.clone();
+    // properties that are neither read nor known to be harmless
+    for k in st.keys() {
+        if !is_applied(k) && !NEUTRAL.contains(&k.as_str()) && !k.starts_with("--") {
+            warn(report, format!("{name}: the property '{k}' is not supported and was ignored"));
+        }
     }
-    if let Some(v) = coord("top") {
-        changed |= set_f(&mut e.y, v);
+    let len = |k: &str, report: &mut Report| st.get(k).and_then(|v| length(k, v, &name, report));
+    if let Some(v) = len("left", report) {
+        changed |= set_f(&mut e.x, v.clamp(-COORD_LIMIT, COORD_LIMIT));
     }
-    if let Some(v) = size("width") {
-        changed |= set_f(&mut e.w, v);
+    if let Some(v) = len("top", report) {
+        changed |= set_f(&mut e.y, v.clamp(-COORD_LIMIT, COORD_LIMIT));
     }
-    if let Some(v) = size("height") {
-        changed |= set_f(&mut e.h, v);
+    if let Some(v) = len("width", report) {
+        changed |= set_f(&mut e.w, v.clamp(0.0, COORD_LIMIT));
+    }
+    if let Some(v) = len("height", report) {
+        changed |= set_f(&mut e.h, v.clamp(0.0, COORD_LIMIT));
     }
     if e.kind != Kind::Text {
         let bg = st.get("background").or_else(|| st.get("background-color"));
@@ -384,7 +542,7 @@ fn apply_box(e: &mut Element, bx: &Boxed, report: &mut Report) -> bool {
                     changed = true;
                 }
             }
-            Some((v, None)) => report.warnings.push(format!("{}: the background '{v}' is not a colour and was ignored", e.name)),
+            Some((v, None)) => warn(report, format!("{name}: the background '{v}' is not a colour and was ignored")),
             None => {
                 if e.fill[3] > 0 {
                     e.fill[3] = 0;
@@ -392,31 +550,55 @@ fn apply_box(e: &mut Element, bx: &Boxed, report: &mut Report) -> bool {
                 }
             }
         }
-        match st.get("border") {
-            Some(b) => {
-                let w = b.split_whitespace().find(|p| p.ends_with("px")).and_then(num);
-                let c = b.split_whitespace().skip(2).collect::<Vec<_>>().join(" ");
-                let c = color(&c).or_else(|| b.split_whitespace().last().and_then(color));
-                match (w, c) {
-                    (Some(w), Some(c)) => {
-                        changed |= set_f(&mut e.stroke_w, w.clamp(0.0, 1000.0));
-                        if e.stroke != c {
-                            e.stroke = c;
-                            changed = true;
-                        }
-                    }
-                    _ => report.warnings.push(format!("{}: the border '{b}' was not understood (use '1px solid #000000')", e.name)),
-                }
-            }
-            None => {
-                if e.stroke_w > 0.0 {
-                    e.stroke_w = 0.0;
-                    changed = true;
+        // the border: the `border` shorthand (any order of width, style and colour, or none) and the longhands over it
+        let mut width: Option<f32> = None;
+        let mut colour: Option<[u8; 4]> = None;
+        let mut has_border = false;
+        if let Some(b) = st.get("border") {
+            has_border = true;
+            let t = b.trim().to_ascii_lowercase();
+            if t == "none" || t == "0" || t == "0px" {
+                width = Some(0.0);
+            } else {
+                let toks: Vec<&str> = t.split_whitespace().collect();
+                width = toks.iter().find(|p| p.ends_with("px") || p.parse::<f32>().is_ok()).and_then(|p| num(p));
+                let non_len: Vec<&str> = toks.iter().copied().filter(|p| !(p.ends_with("px") || p.parse::<f32>().is_ok()) && !["solid", "dashed", "dotted", "double", "groove", "ridge", "inset", "outset", "none", "hidden"].contains(p)).collect();
+                colour = color(&non_len.join(" "));
+                if width.is_none() || (colour.is_none() && !non_len.is_empty()) {
+                    warn(report, format!("{name}: the border '{b}' was not understood (use '1px solid #000000')"));
+                    width = None;
+                    colour = None;
                 }
             }
         }
+        if let Some(w) = st.get("border-width") {
+            has_border = true;
+            width = length("border-width", w, &name, report).or(width);
+        }
+        if let Some(c) = st.get("border-color") {
+            has_border = true;
+            colour = color(c).or(colour);
+        }
+        if st.get("border-style").is_some_and(|s| s.trim() == "none") {
+            has_border = true;
+            width = Some(0.0);
+        }
+        if has_border {
+            if let Some(w) = width {
+                changed |= set_f(&mut e.stroke_w, w.clamp(0.0, 1000.0));
+            }
+            if let Some(c) = colour {
+                if e.stroke != c {
+                    e.stroke = c;
+                    changed = true;
+                }
+            }
+        } else if e.stroke_w > 0.0 {
+            e.stroke_w = 0.0;
+            changed = true;
+        }
     }
-    match st.get("border-radius").and_then(|v| num(v)) {
+    match len("border-radius", report) {
         Some(r) => changed |= set_f(&mut e.radius, r.clamp(0.0, 10_000.0)),
         None => {
             if e.radius > 0.0 && !st.contains_key("border-radius") {
@@ -430,24 +612,46 @@ fn apply_box(e: &mut Element, bx: &Boxed, report: &mut Report) -> bool {
             e.text = bx.text.clone();
             changed = true;
         }
-        if let Some(c) = st.get("color").and_then(|v| color(v)) {
-            if e.text_color != c {
-                e.text_color = c;
-                changed = true;
+        if let Some(v) = st.get("color") {
+            match color(v) {
+                Some(c) if e.text_color != c => {
+                    e.text_color = c;
+                    changed = true;
+                }
+                Some(_) => {}
+                None => warn(report, format!("{name}: the colour '{v}' was not understood and was ignored")),
             }
         }
-        if let Some(v) = st.get("font-size").and_then(|v| num(v)) {
+        if let Some(v) = len("font-size", report) {
             changed |= set_f(&mut e.font_size, v.clamp(1.0, 1000.0));
         }
-        if let Some(a) = st.get("text-align").and_then(|v| ["left", "center", "right"].iter().position(|x| *x == v.as_str())) {
-            if e.align != a as u8 {
-                e.align = a as u8;
-                changed = true;
+        if let Some(v) = st.get("text-align") {
+            // start and end are left and right for a left-to-right text
+            let v = match v.as_str() {
+                "start" => "left",
+                "end" => "right",
+                o => o,
+            };
+            if let Some(a) = ["left", "center", "right"].iter().position(|x| *x == v) {
+                if e.align != a as u8 {
+                    e.align = a as u8;
+                    changed = true;
+                }
             }
         }
-        let bold = st.get("font-weight").is_some_and(|v| v == "bold" || v.parse::<u32>().is_ok_and(|n| n >= 600));
+        let bold = st.get("font-weight").is_some_and(|v| v == "bold" || v == "bolder" || v.parse::<u32>().is_ok_and(|n| n >= 600));
         if e.bold != bold {
             e.bold = bold;
+            changed = true;
+        }
+        let italic = st.get("font-style").is_some_and(|v| v == "italic" || v == "oblique");
+        if e.italic != italic {
+            e.italic = italic;
+            changed = true;
+        }
+        let underline = st.get("text-decoration").is_some_and(|v| v.split_whitespace().any(|x| x == "underline"));
+        if e.underline != underline {
+            e.underline = underline;
             changed = true;
         }
     }
@@ -499,9 +703,9 @@ fn apply_data(e: &mut Element, bx: &Boxed, layout: Option<&Layout>, old_slot: i6
 /// new elements, and the elements that were listed but have no box any more are deleted. Elements that are not listed
 /// (containers, hidden ones) are never touched. On a text that cannot be read, nothing changes.
 pub fn apply(doc: &mut Doc, html: &str) -> Result<Report, String> {
-    let boxes = parse(html)?;
+    let (boxes, css_warnings) = read(html)?;
     let layout = crate::mcprofile::of_doc(doc).map(|p| crate::mcprofile::layout(doc, p));
-    let mut report = Report::default();
+    let mut report = Report { warnings: css_warnings, ..Default::default() };
     let listed_ids: HashSet<u64> = doc.elements.iter().filter(|e| listed(doc, e)).map(|e| e.id).collect();
     let mut seen: HashSet<u64> = HashSet::new();
     let mut new_boxes = Vec::new();
@@ -723,12 +927,68 @@ mod tests {
         assert!(b.x <= COORD_LIMIT && b.font_size >= 1.0);
     }
 
+    fn first_style(d: &mut Doc, html: &str) -> Report {
+        apply(d, html).unwrap()
+    }
+
+    #[test]
+    fn the_style_block_applies_to_every_box_of_a_class_and_the_inline_style_wins() {
+        let mut d = design();
+        let extra = "    <div class=\"mc-button\" style=\"left:1px;top:60px;width:50px;height:12px;\" data-name=\"Second\">x</div>\n  </div>\n</body>";
+        let html = to_html(&d).replace("  </div>\n</body>", extra).replace("</style>", "  .mc-button { color: red; border-radius: 3px; font-style: italic }\n  .mc-button { text-decoration: underline }\n</style>");
+        let r = first_style(&mut d, &html);
+        assert_eq!(r.added, 1);
+        for name in ["Button", "Second"] {
+            let b = named(&d, name);
+            assert_eq!((b.radius, b.italic, b.underline), (3.0, true, true), "{name}");
+        }
+        // the inline colour of the first button wins over the rule; the new one has no inline colour and takes the rule's
+        assert_eq!(named(&d, "Button").text_color, [255, 255, 255, 255]);
+        assert_eq!(named(&d, "Second").text_color, [255, 0, 0, 255]);
+        // nothing else was changed by the rule
+        assert_eq!(named(&d, "Button").fill, [112, 112, 112, 255]);
+    }
+
+    #[test]
+    fn unsupported_css_is_reported_not_silently_dropped() {
+        let mut d = design();
+        let html = to_html(&d).replace("</style>", "  .mc-button > span { color: red }\n  @media (max-width: 1px) { .a { color: red } }\n  .mc-button { transform: rotate(3deg); border-radius: 50% }\n</style>");
+        let r = first_style(&mut d, &html);
+        let all = r.warnings.join(" | ");
+        assert!(all.contains("selector '.mc-button > span'"), "{all}");
+        assert!(all.contains("@media"), "{all}");
+        assert!(all.contains("'transform'"), "{all}");
+        assert!(all.contains("border-radius: 50%"), "{all}");
+        // the generated style block alone is silent
+        let mut d = design();
+        let html = to_html(&d);
+        assert!(first_style(&mut d, &html).warnings.is_empty());
+    }
+
+    #[test]
+    fn border_shorthand_in_any_order_and_the_longhands_are_understood() {
+        let mut d = design();
+        let html = to_html(&d).replace("border:1px solid #000000", "border:solid red 3px");
+        first_style(&mut d, &html);
+        let b = named(&d, "Button");
+        assert_eq!((b.stroke_w, b.stroke), (3.0, [255, 0, 0, 255]));
+        let html = to_html(&d).replace("border:3px solid #ff0000", "border-width:2px;border-color:#00ff00");
+        first_style(&mut d, &html);
+        let b = named(&d, "Button");
+        assert_eq!((b.stroke_w, b.stroke), (2.0, [0, 255, 0, 255]));
+        let html = to_html(&d).replace("border:2px solid #00ff00", "border:none").replace("border-width:2px;border-color:#00ff00", "border:none");
+        first_style(&mut d, &html);
+        assert_eq!(named(&d, "Button").stroke_w, 0.0);
+    }
+
     #[test]
     fn colours_entities_and_attributes_are_read_like_html() {
         assert_eq!(color("#f00"), Some([255, 0, 0, 255]));
         assert_eq!(color("#ff000080"), Some([255, 0, 0, 128]));
         assert_eq!(color("rgb(1, 2, 3)"), Some([1, 2, 3, 255]));
-        assert_eq!(color("red"), None);
+        assert_eq!(color("red"), Some([255, 0, 0, 255]));
+        assert_eq!(color("transparent"), Some([0, 0, 0, 0]));
+        assert_eq!(color("notacolour"), None);
         assert_eq!(unesc("a &amp;&lt;&#65;&#x42;&bogus; &"), "a &<AB&bogus; &");
         let b = parse("<div class='mc-box' STYLE=\"left : 4px ; top:5px\" data-x=y>t</div>").unwrap();
         assert_eq!(b[0].style["left"], "4px");
