@@ -1465,3 +1465,9 @@ Discard edits	Отменить правки
 Updated {}, added {}, removed {}	Обновлено {}, добавлено {}, удалено {}
 Could not apply the text: {}	Не удалось применить текст: {}
 Shows the page on screen as HTML and CSS. Edit it and press Apply to change the design	Показывает страницу как HTML и CSS. Измените и нажмите «Применить», чтобы изменить дизайн
+→ opens page '{}' (slot {})	→ открывает страницу '{}' (слот {})
+slot {}: the server runs action '{}'	слот {}: сервер выполняет действие '{}'
+⚠ slot {}: no page exports as '{}'	⚠ слот {}: ни одна страница не экспортируется как '{}'
+TRY IT · page '{}' · click the slots with an action · Esc or F5 to go back to editing	ПРОБА · страница '{}' · нажимайте слоты с действием · Esc или F5 — вернуться к редактированию
+TRY IT · click the slots with an action · Esc or F5 to go back to editing	ПРОБА · нажимайте слоты с действием · Esc или F5 — вернуться к редактированию
+▶ Try it: hover the slots to see their tooltips, click the ones with an action.	▶ Проба: наведите курсор на слоты, чтобы увидеть подсказки, и нажимайте слоты с действием.

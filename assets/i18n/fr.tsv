@@ -1465,3 +1465,9 @@ Discard edits	Annuler les modifications
 Updated {}, added {}, removed {}	{} mis à jour, {} ajoutés, {} supprimés
 Could not apply the text: {}	Impossible d'appliquer le texte : {}
 Shows the page on screen as HTML and CSS. Edit it and press Apply to change the design	Affiche la page en HTML et CSS. Modifiez-la et appuyez sur Appliquer pour changer le design
+→ opens page '{}' (slot {})	→ ouvre la page '{}' (emplacement {})
+slot {}: the server runs action '{}'	emplacement {} : le serveur exécute l'action '{}'
+⚠ slot {}: no page exports as '{}'	⚠ emplacement {} : aucune page n'est exportée sous '{}'
+TRY IT · page '{}' · click the slots with an action · Esc or F5 to go back to editing	ESSAI · page '{}' · cliquez les emplacements avec action · Échap ou F5 pour revenir à l'édition
+TRY IT · click the slots with an action · Esc or F5 to go back to editing	ESSAI · cliquez les emplacements avec action · Échap ou F5 pour revenir à l'édition
+▶ Try it: hover the slots to see their tooltips, click the ones with an action.	▶ Essai : survolez les emplacements pour voir leurs infobulles, cliquez ceux qui ont une action.

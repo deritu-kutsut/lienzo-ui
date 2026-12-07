@@ -20,6 +20,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versio
 - **Blocks as cubes:** a block without a flat item picture (stone, a furnace, a log…) is drawn as the game does in inventories: a cube with a light top and darker sides, built from its block textures.
 - **Code view reads CSS:** the `<style>` block now applies: `.class { ... }` rules reach every box of that class and the box's own `style` wins. Also read: `border` in any order or `none`, `border-width/color/style`, `font-style: italic`, `text-decoration: underline`, colour names (`red`, `transparent`...), `start`/`end` alignment. What cannot be applied (other selectors, `@media`, `%`/`em` lengths, unknown properties) is reported in the window, not dropped silently.
 - **Chests, shulker boxes and heads:** the textures loaded by hand now also include the entity sheets of chests (normal, trapped, ender), the 17 shulker boxes and the heads (player, skeleton, wither skeleton, zombie, creeper); those items are drawn as cubes built from their model faces.
+- **Docs and tests (Minecraft):** [docs/MINECRAFT.md](docs/MINECRAFT.md) explains the editor and the export; golden files for the pieces and for a two-page design; the Try it messages are translated; `tools/check_i18n.py` lists interface texts without a Spanish translation.
 - **Fix:** the Minecraft pieces were drawn four times too large; the canvas of an inventory is in game pixels.
 - Tests: golden files of every exporter (`tests/golden/`) and round-trip tests of old design files.
 

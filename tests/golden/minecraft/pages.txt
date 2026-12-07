@@ -1,0 +1,160 @@
+=== plugins/DalytriaUI/interfaces/menu.dui.json ===
+{
+  "actions": [
+    "dui.open:menu_crates"
+  ],
+  "background": null,
+  "components": [
+    {
+      "id": "c1",
+      "name": "Minecraft item",
+      "parent": null,
+      "props": {
+        "amount": 1,
+        "custom_model_data": 0,
+        "display_name": "",
+        "glint": false,
+        "lore": [],
+        "material": "CHEST"
+      },
+      "type": "Item"
+    },
+    {
+      "id": "c2",
+      "name": "Inventory slot",
+      "parent": null,
+      "props": {
+        "action": "dui.open:menu_crates",
+        "allow_place": false,
+        "interactive": true,
+        "item": "c1",
+        "slot": 13,
+        "slot_type": "display"
+      },
+      "type": "InventorySlot"
+    }
+  ],
+  "format": "dui-ir",
+  "generator": "Lienzo UI <VERSION>",
+  "id": "menu",
+  "inventory": {
+    "rows": 3,
+    "slots": 27,
+    "type": "chest"
+  },
+  "layout": [
+    {
+      "action": "dui.open:menu_crates",
+      "component": "c2",
+      "interactive": true,
+      "item": "c1",
+      "slot": 13,
+      "type": "display"
+    }
+  ],
+  "profile": {
+    "client": "vanilla",
+    "id": "minecraft.inventory",
+    "renderer": "inventory",
+    "server": "paper",
+    "version": "1.20.1"
+  },
+  "requires": {
+    "capabilities": [
+      "click_left"
+    ],
+    "components": [
+      "InventorySlot",
+      "Item"
+    ],
+    "resource_pack": false
+  },
+  "resources": {
+    "fonts": [],
+    "glyphs": [],
+    "pack": null
+  },
+  "title": "",
+  "version": 1
+}
+=== plugins/DalytriaUI/interfaces/menu_crates.dui.json ===
+{
+  "actions": [
+    "dui.open:menu"
+  ],
+  "background": null,
+  "components": [
+    {
+      "id": "c3",
+      "name": "Minecraft item",
+      "parent": null,
+      "props": {
+        "amount": 1,
+        "custom_model_data": 0,
+        "display_name": "",
+        "glint": false,
+        "lore": [],
+        "material": "ARROW"
+      },
+      "type": "Item"
+    },
+    {
+      "id": "c4",
+      "name": "Inventory slot",
+      "parent": null,
+      "props": {
+        "action": "dui.open:menu",
+        "allow_place": false,
+        "interactive": true,
+        "item": "c3",
+        "slot": 13,
+        "slot_type": "display"
+      },
+      "type": "InventorySlot"
+    }
+  ],
+  "format": "dui-ir",
+  "generator": "Lienzo UI <VERSION>",
+  "id": "menu_crates",
+  "inventory": {
+    "rows": 3,
+    "slots": 27,
+    "type": "chest"
+  },
+  "layout": [
+    {
+      "action": "dui.open:menu",
+      "component": "c4",
+      "interactive": true,
+      "item": "c3",
+      "slot": 13,
+      "type": "display"
+    }
+  ],
+  "profile": {
+    "client": "vanilla",
+    "id": "minecraft.inventory",
+    "renderer": "inventory",
+    "server": "paper",
+    "version": "1.20.1"
+  },
+  "requires": {
+    "capabilities": [
+      "click_left"
+    ],
+    "components": [
+      "InventorySlot",
+      "Item"
+    ],
+    "resource_pack": false
+  },
+  "resources": {
+    "fonts": [],
+    "glyphs": [],
+    "pack": null
+  },
+  "title": "Crates",
+  "version": 1
+}
+=== server.properties ===
+motd=test

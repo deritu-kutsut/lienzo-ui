@@ -1550,7 +1550,7 @@ impl EditorApp {
             self.drag = None;
             self.fit_pending = true;
             if crate::mcprofile::of_doc(&self.doc).is_some() {
-                self.console.push("▶ Try it: hover the slots to see their tooltips, click the ones with an action.".into());
+                self.console.push(crate::i18n::t("▶ Try it: hover the slots to see their tooltips, click the ones with an action."));
             } else {
                 self.console.push("▶ Test mode: click the elements with ⚡ to run their code.".into());
             }

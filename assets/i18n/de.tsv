@@ -1465,3 +1465,9 @@ Discard edits	Änderungen verwerfen
 Updated {}, added {}, removed {}	{} aktualisiert, {} hinzugefügt, {} entfernt
 Could not apply the text: {}	Der Text konnte nicht angewendet werden: {}
 Shows the page on screen as HTML and CSS. Edit it and press Apply to change the design	Zeigt die Seite als HTML und CSS. Bearbeite sie und drücke Anwenden, um den Entwurf zu ändern
+→ opens page '{}' (slot {})	→ öffnet Seite '{}' (Platz {})
+slot {}: the server runs action '{}'	Platz {}: Der Server führt die Aktion '{}' aus
+⚠ slot {}: no page exports as '{}'	⚠ Platz {}: Keine Seite wird als '{}' exportiert
+TRY IT · page '{}' · click the slots with an action · Esc or F5 to go back to editing	AUSPROBIEREN · Seite '{}' · Klicke Plätze mit Aktion · Esc oder F5 zurück zum Bearbeiten
+TRY IT · click the slots with an action · Esc or F5 to go back to editing	AUSPROBIEREN · Klicke Plätze mit Aktion · Esc oder F5 zurück zum Bearbeiten
+▶ Try it: hover the slots to see their tooltips, click the ones with an action.	▶ Ausprobieren: Fahre über die Plätze für Tooltips und klicke die mit Aktion.

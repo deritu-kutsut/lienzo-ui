@@ -1465,3 +1465,9 @@ Discard edits	편집 취소
 Updated {}, added {}, removed {}	업데이트 {}, 추가 {}, 삭제 {}
 Could not apply the text: {}	텍스트를 적용하지 못했습니다: {}
 Shows the page on screen as HTML and CSS. Edit it and press Apply to change the design	현재 페이지를 HTML과 CSS로 표시합니다. 편집한 뒤 적용을 누르면 디자인이 바뀝니다
+→ opens page '{}' (slot {})	→ 페이지 '{}' 열기 (슬롯 {})
+slot {}: the server runs action '{}'	슬롯 {}: 서버가 동작 '{}' 을 실행합니다
+⚠ slot {}: no page exports as '{}'	⚠ 슬롯 {}: '{}' (으)로 내보내는 페이지가 없습니다
+TRY IT · page '{}' · click the slots with an action · Esc or F5 to go back to editing	체험 · 페이지 '{}' · 동작이 있는 슬롯을 클릭 · Esc 또는 F5로 편집으로 돌아가기
+TRY IT · click the slots with an action · Esc or F5 to go back to editing	체험 · 동작이 있는 슬롯을 클릭 · Esc 또는 F5로 편집으로 돌아가기
+▶ Try it: hover the slots to see their tooltips, click the ones with an action.	▶ 체험: 슬롯에 마우스를 올려 툴팁을 보고 동작이 있는 슬롯을 클릭하세요.

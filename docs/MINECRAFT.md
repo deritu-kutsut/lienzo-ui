@@ -1,0 +1,49 @@
+# Minecraft inventories
+
+Lienzo UI designs inventory interfaces for **Minecraft Java 1.20.1 on Paper** (vanilla client) and exports them to a server folder. The format (`DUI-IR` v1, provisional name) is plain JSON; a runtime plugin reads it and opens the interface. The editor and the runtime share only that format.
+
+```
+Lienzo UI  ->  <id>.dui.json  +  resource pack  ->  runtime on the server  ->  player
+```
+
+## Start
+
+Menu **Minecraft** turns the profile on: pick a chest of 1 to 6 rows or any of the other screens (barrel, shulker box, ender chest, dispenser, dropper, hopper, crafting table, anvil, grindstone, loom, cartography table, stonecutter, smithing table, furnaces, brewing stand, enchanting table). The canvas is in **game pixels** (a chest is 176 wide, a slot is 16 × 16) and shows the cells of the screen and the player's inventory as a guide. *Insert shop example* adds a small working shop.
+
+## What you can place
+
+| | |
+|---|---|
+| **Components** | *Item* (material, name, lore, amount, glint, model), *Inventory slot* (slot, type, item, action), *Glyph* (your picture as a character). |
+| **Pieces** | Ready-made vanilla look: buttons, title, label, shadowed text, hint, panel, well, progress bar (with its own value), divider, tick box and card, with raised or sunken relief. |
+| **Layout containers** | *MC row*, *column*, *grid* and *two columns* place their children themselves. |
+| **Anything else** | Panels, shapes, pictures, buttons and texts are baked into **one background picture**: the title of the inventory draws it, and it may reach outside the container. Stacking order is respected: the cells sit just before the first Item or slot. |
+
+A resource pack cannot make a drawn button clickable: a click is always a slot with an **action**, a name such as `shop.buy:sword` that a plugin registered. Documents never carry code.
+
+## Pages
+
+Tabs above the canvas hold several pages in one design. Each page has its own elements, screen and title. Right click a tab to rename, duplicate, move, delete or **copy the action that opens it**; paste it in the *Action* of a slot (`dui.open:<id>`). The export writes one interface per page: the first is `<design>` and the others `<design>_<page>`.
+
+## Try it, Code and textures
+
+- **Try it (F5):** the container over a dimmed world. Hover a slot for the tooltip of its item; click a slot with an action to see what the server would run, and `dui.open` goes to that page.
+- **World behind the container:** shows the world behind the design in the normal editor too.
+- **Code view (HTML and CSS):** the page as boxes in game pixels. Edit it and press *Apply to design*: position, size, colours, border, text, and the `data-*` of slots and items are read back; a box without `data-id` is new, a deleted box deletes its element. `.class { ... }` rules of the `<style>` block apply under each box's own style. What cannot be applied is reported.
+- **Item textures:** Minecraft's pictures belong to Mojang and Lienzo UI does not include or share them. *Minecraft > Item textures…* loads, by hand, the item and block textures of the game version you choose from **your own copy** (a client `.jar`; also `--minecraft-textures <version|jar>`). They stay in a folder of your computer, never go into a design, an export or a resource pack, and can be removed. With them the editor shows item pictures (blocks as cubes, chests, shulker boxes and heads from their models) and the material field gets a searchable list.
+
+## Export
+
+*Export to the game project* with the server folder (it has `server.properties`) writes `plugins/DalytriaUI/interfaces/<id>.dui.json` and, when the design needs one, a reproducible resource pack (`resourcepacks/<id>.zip`). Same design, same bytes. `--export <server> --engine minecraft` does it from the command line (`--dry-run` lists the files). The review checks rows, slots, actions and components before writing; an interactive slot without an action is a warning.
+
+## How the background is drawn
+
+The background is a font glyph written at the start of the inventory title (the title is not clipped). A glyph texture cannot be larger than 256 × 256, so the picture is cut into tiles, each with its own `ascent`, and negative spaces move the cursor. The title origin depends on the screen (8 on a chest, 60 on an anvil); furnaces and brewing stands centre it, which is computed with the width of the vanilla font (ASCII only).
+
+## Limits
+
+- Only the `minecraft.inventory` profile (chest and the other container screens), Paper 1.20.1, left click.
+- Paper 1.20.1 does not show items in the grindstone, loom, stonecutter, cartography table and enchanting table; the background, title and actions still work.
+- Pictures of beds, banners, shields, signs and dragon heads are not drawn in the editor (they are models); they show their name.
+- The code view reads only the styles it writes plus the usual CSS for colours, borders and text; other selectors, `@media` and units other than `px` are reported and ignored.
+- Hover, pressed states, sounds and keys are not part of DUI-IR v1.

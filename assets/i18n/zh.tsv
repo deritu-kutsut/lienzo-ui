@@ -1465,3 +1465,9 @@ Discard edits	放弃编辑
 Updated {}, added {}, removed {}	已更新 {}，已添加 {}，已删除 {}
 Could not apply the text: {}	无法应用文本：{}
 Shows the page on screen as HTML and CSS. Edit it and press Apply to change the design	将当前页面显示为 HTML 和 CSS。编辑后按“应用”即可修改设计
+→ opens page '{}' (slot {})	→ 打开页面 '{}' (槽位 {})
+slot {}: the server runs action '{}'	槽位 {}：服务器执行动作 '{}'
+⚠ slot {}: no page exports as '{}'	⚠ 槽位 {}：没有页面导出为 '{}'
+TRY IT · page '{}' · click the slots with an action · Esc or F5 to go back to editing	试用 · 页面 '{}' · 点击带动作的槽位 · 按 Esc 或 F5 返回编辑
+TRY IT · click the slots with an action · Esc or F5 to go back to editing	试用 · 点击带动作的槽位 · 按 Esc 或 F5 返回编辑
+▶ Try it: hover the slots to see their tooltips, click the ones with an action.	▶ 试用：将鼠标悬停在槽位上查看提示，点击带动作的槽位。

@@ -1,0 +1,93 @@
+=== plugins/DalytriaUI/interfaces/pieces.dui.json ===
+{
+  "actions": [],
+  "background": {
+    "font": "dalytria:bg_pieces",
+    "height": 324,
+    "origin": [
+      0,
+      0
+    ],
+    "sequence": "",
+    "texts": 10,
+    "width": 176
+  },
+  "components": [],
+  "format": "dui-ir",
+  "generator": "Lienzo UI <VERSION>",
+  "id": "pieces",
+  "inventory": {
+    "rows": 3,
+    "slots": 27,
+    "type": "chest"
+  },
+  "layout": [],
+  "profile": {
+    "client": "vanilla",
+    "id": "minecraft.inventory",
+    "renderer": "inventory",
+    "server": "paper",
+    "version": "1.20.1"
+  },
+  "requires": {
+    "capabilities": [],
+    "components": [],
+    "resource_pack": true
+  },
+  "resources": {
+    "fonts": [
+      "dalytria:bg_pieces"
+    ],
+    "glyphs": [],
+    "pack": {
+      "file": "pieces.zip",
+      "pack_format": 15,
+      "sha256": "c3d8f9ea63a97569d8771991c7b518f7d5e6b06fb2d54dce83ace3ae43a2a215"
+    }
+  },
+  "title": "",
+  "version": 1
+}
+=== plugins/DalytriaUI/resourcepacks/pieces/assets/dalytria/font/bg_pieces.json ===
+{
+  "providers": [
+    {
+      "ascent": 13,
+      "chars": [
+        ""
+      ],
+      "file": "dalytria:ui/bg_pieces_0_0.png",
+      "height": 256,
+      "type": "bitmap"
+    },
+    {
+      "ascent": -243,
+      "chars": [
+        ""
+      ],
+      "file": "dalytria:ui/bg_pieces_1_0.png",
+      "height": 68,
+      "type": "bitmap"
+    },
+    {
+      "advances": {
+        "": -8,
+        "": -177,
+        "": -169
+      },
+      "type": "space"
+    }
+  ]
+}
+=== plugins/DalytriaUI/resourcepacks/pieces/assets/dalytria/textures/ui/bg_pieces_0_0.png [binary 7246 bytes fnv64=b73e712593a6ef91] ===
+=== plugins/DalytriaUI/resourcepacks/pieces/assets/dalytria/textures/ui/bg_pieces_1_0.png [binary 566 bytes fnv64=285d8d72058a6ad5] ===
+=== plugins/DalytriaUI/resourcepacks/pieces/pack.mcmeta ===
+{
+  "pack": {
+    "description": "Dalytria UI - pieces",
+    "pack_format": 15
+  }
+}
+=== plugins/DalytriaUI/resourcepacks/pieces.zip [binary 4546 bytes fnv64=3b905384b6645959] ===
+=== server.properties ===
+motd=test

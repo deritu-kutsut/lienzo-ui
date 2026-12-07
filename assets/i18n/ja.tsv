@@ -1465,3 +1465,9 @@ Discard edits	編集を破棄
 Updated {}, added {}, removed {}	更新 {}、追加 {}、削除 {}
 Could not apply the text: {}	テキストを適用できませんでした: {}
 Shows the page on screen as HTML and CSS. Edit it and press Apply to change the design	表示中のページを HTML と CSS で表示します。編集して「適用」を押すとデザインが変わります
+→ opens page '{}' (slot {})	→ ページ '{}' を開きます (スロット {})
+slot {}: the server runs action '{}'	スロット {}: サーバーがアクション '{}' を実行します
+⚠ slot {}: no page exports as '{}'	⚠ スロット {}: '{}' としてエクスポートされるページがありません
+TRY IT · page '{}' · click the slots with an action · Esc or F5 to go back to editing	試用 · ページ '{}' · アクションのあるスロットをクリック · Esc か F5 で編集に戻る
+TRY IT · click the slots with an action · Esc or F5 to go back to editing	試用 · アクションのあるスロットをクリック · Esc か F5 で編集に戻る
+▶ Try it: hover the slots to see their tooltips, click the ones with an action.	▶ 試用: スロットにカーソルを合わせてツールチップを表示し、アクションのあるスロットをクリックします。

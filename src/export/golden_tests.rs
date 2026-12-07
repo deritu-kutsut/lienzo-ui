@@ -322,6 +322,70 @@ fn golden_minecraft_shop() {
     check("minecraft/shop.txt", &export_snapshot(Engine::Minecraft, &shop, "shop"));
 }
 
+/// Every ready-made piece and a column that places its children: the background picture is part of the snapshot.
+#[test]
+fn golden_minecraft_pieces() {
+    use crate::mcpieces::{marker, palette};
+    let mut d = Doc::empty(176.0, 166.0);
+    d.title = "Pieces".into();
+    crate::mcprofile::enable(&mut d, 3);
+    let (mut x, mut y) = (4.0, 4.0);
+    for (_, mut e) in palette().into_iter().filter(|(_, e)| !matches!(marker(e), Some("row") | Some("column") | Some("grid") | Some("two_columns"))) {
+        if x + e.w > 172.0 {
+            x = 4.0;
+            y += 24.0;
+        }
+        e.x = x;
+        e.y = y;
+        x += e.w + 4.0;
+        d.add(e);
+    }
+    let mut col = palette().into_iter().map(|(_, e)| e).find(|e| marker(e) == Some("column")).unwrap();
+    (col.x, col.y, col.w, col.h) = (100.0, 60.0, 70.0, 70.0);
+    let cid = d.add(col);
+    for _ in 0..3 {
+        let mut b = palette().into_iter().map(|(_, e)| e).find(|e| marker(e) == Some("small_button")).unwrap();
+        b.h = 14.0;
+        b.parent = Some(cid);
+        d.add(b);
+    }
+    d.normalize();
+    d.apply_layouts();
+    check("minecraft/pieces.txt", &export_snapshot(Engine::Minecraft, &d, "pieces"));
+}
+
+/// Two pages that open one another: one interface file per page.
+#[test]
+fn golden_minecraft_pages() {
+    use crate::components as comp;
+    use serde_json::json;
+    let mut d = Doc::empty(176.0, 166.0);
+    d.title = "Menu".into();
+    crate::mcprofile::enable(&mut d, 3);
+    let l = crate::mcprofile::layout(&d, &crate::mcprofile::INVENTORY);
+    let crates = crate::mcpages::add(&mut d, "Crates").unwrap();
+    let to_crates = crate::mcpages::open_action(&d, &crates);
+    let to_main = crate::mcpages::open_action(&d, "main");
+    let mut slot = |d: &mut Doc, n: i64, material: &str, action: &str| {
+        let mut item = comp::new_element(comp::find("Item").unwrap());
+        crate::mcprofile::place_in_slot(&mut item, &l, n);
+        comp::set(&mut item, "material", json!(material));
+        let item_id = d.add(item);
+        let mut s = comp::new_element(comp::find("InventorySlot").unwrap());
+        crate::mcprofile::place_in_slot(&mut s, &l, n);
+        comp::set(&mut s, "slot", json!(n));
+        comp::set(&mut s, "interactive", json!(true));
+        comp::set(&mut s, "action", json!(action));
+        comp::set(&mut s, "item", json!(item_id));
+        d.add(s);
+    };
+    slot(&mut d, 13, "CHEST", &to_crates);
+    crate::mcpages::switch(&mut d, &crates);
+    slot(&mut d, 13, "ARROW", &to_main);
+    crate::mcpages::switch(&mut d, "main");
+    check("minecraft/pages.txt", &export_snapshot(Engine::Minecraft, &d, "pages"));
+}
+
 #[test]
 fn golden_minecraft_glyphs() {
     let dir = std::env::temp_dir().join(format!("lienzo_golden_mcglyph_{}", std::process::id()));

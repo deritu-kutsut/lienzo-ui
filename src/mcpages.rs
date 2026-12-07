@@ -31,10 +31,6 @@ pub fn list(doc: &Doc) -> Vec<Info> {
     doc.pages.iter().map(|p| Info { id: p.id.clone(), name: p.name.clone(), live: p.id == doc.page }).collect()
 }
 
-pub fn count(doc: &Doc) -> usize {
-    doc.pages.len().max(1)
-}
-
 /// Turns a single-page design into a design with one page, `main`, on screen.
 pub fn ensure(doc: &mut Doc) {
     if doc.pages.is_empty() {

@@ -1465,3 +1465,9 @@ Discard edits	Scarta le modifiche
 Updated {}, added {}, removed {}	{} aggiornati, {} aggiunti, {} rimossi
 Could not apply the text: {}	Impossibile applicare il testo: {}
 Shows the page on screen as HTML and CSS. Edit it and press Apply to change the design	Mostra la pagina come HTML e CSS. Modificala e premi Applica per cambiare il design
+→ opens page '{}' (slot {})	→ apre la pagina '{}' (slot {})
+slot {}: the server runs action '{}'	slot {}: il server esegue l'azione '{}'
+⚠ slot {}: no page exports as '{}'	⚠ slot {}: nessuna pagina viene esportata come '{}'
+TRY IT · page '{}' · click the slots with an action · Esc or F5 to go back to editing	PROVA · pagina '{}' · clicca gli slot con azione · Esc o F5 per tornare alla modifica
+TRY IT · click the slots with an action · Esc or F5 to go back to editing	PROVA · clicca gli slot con azione · Esc o F5 per tornare alla modifica
+▶ Try it: hover the slots to see their tooltips, click the ones with an action.	▶ Prova: passa sopra gli slot per vedere i tooltip e clicca quelli con azione.

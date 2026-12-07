@@ -29,6 +29,7 @@
 - **Export to Roblox and Fortnite:** Roblox gets a ScreenGui (`.rbxmx`) with its Luau view, see [docs/ROBLOX.md](docs/ROBLOX.md); Fortnite (UEFN) gets Verse UI code (experimental, not yet compiled in UEFN), see [docs/FORTNITE.md](docs/FORTNITE.md).
 - **PSD and editing tools:** layered PSD in and out (Photopea, PhotoCraft), style copy, eyedropper, history panel and picture adjustments, see [docs/PSD_AND_TOOLS.md](docs/PSD_AND_TOOLS.md).
 - **Export to RPG in a Box:** your design as a widget, see [docs/RPGINABOX.md](docs/RPGINABOX.md).
+- **Minecraft inventories (Paper 1.20.1):** chests and 19 container screens with vanilla slots, ready-made pieces, pages that open one another, Try it with item tooltips, an editable HTML/CSS view and item pictures loaded from your own game; see [docs/MINECRAFT.md](docs/MINECRAFT.md).
 - **Export to Visual Novel Maker:** menus and HUDs as game scripts, see [docs/VNMAKER.md](docs/VNMAKER.md).
 - **Export to RPG Maker MV:** menus and HUDs through one plugin, bound to switches, variables and common events, see [docs/RPGMAKER.md](docs/RPGMAKER.md).
 - **ForgeGUI and icon packs:** import a ZIP or folder of generated art in one step and write the Roblox asset ids from your AI client, see [docs/FORGEGUI.md](docs/FORGEGUI.md).

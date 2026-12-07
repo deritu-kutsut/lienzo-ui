@@ -1566,11 +1566,11 @@ impl EditorApp {
                 match crate::mctry::click(&self.doc, &info) {
                     crate::mctry::Click::Nothing => {}
                     crate::mctry::Click::Page(id) => {
-                        self.console.push(format!("→ opens page '{id}' (slot {n})"));
+                        self.console.push(crate::i18n::tf("→ opens page '{}' (slot {})", &[&id, &n.to_string()]));
                         go = Some(id);
                     }
-                    crate::mctry::Click::Action(a) => self.console.push(format!("slot {n}: the server runs action '{a}'")),
-                    crate::mctry::Click::MissingPage(id) => self.console.push(format!("⚠ slot {n}: no page exports as '{id}'")),
+                    crate::mctry::Click::Action(a) => self.console.push(crate::i18n::tf("slot {}: the server runs action '{}'", &[&n.to_string(), &a])),
+                    crate::mctry::Click::MissingPage(id) => self.console.push(crate::i18n::tf("⚠ slot {}: no page exports as '{}'", &[&n.to_string(), &id])),
                 }
             }
         }
@@ -1580,7 +1580,7 @@ impl EditorApp {
         // banner
         let pages = crate::mcpages::list(&self.doc);
         let here = pages.iter().find(|x| x.live).map(|x| x.name.clone()).unwrap_or_default();
-        let banner = if pages.len() > 1 { format!("TRY IT · page '{here}' · click the slots with an action · Esc or F5 to go back to editing") } else { "TRY IT · click the slots with an action · Esc or F5 to go back to editing".to_string() };
+        let banner = if pages.len() > 1 { crate::i18n::tf("TRY IT · page '{}' · click the slots with an action · Esc or F5 to go back to editing", &[&here]) } else { crate::i18n::t("TRY IT · click the slots with an action · Esc or F5 to go back to editing") };
         let galley = painter.layout_no_wrap(banner, FontId::proportional(13.0), Color32::WHITE);
         let r = Rect::from_center_size(Pos2::new(rect.center().x, rect.top() + 20.0), galley.size() + Vec2::new(24.0, 10.0));
         painter.rect_filled(r, 14.0, theme::OK().gamma_multiply(0.9));
