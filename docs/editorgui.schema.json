@@ -163,9 +163,46 @@
     },
     "targets": {
       "$ref": "#/$defs/TargetData"
+    },
+    "pages": {
+      "type": "array",
+      "maxItems": 32,
+      "items": {
+        "$ref": "#/$defs/Page"
+      },
+      "description": "Pages of a multi-page design. The page on screen keeps its elements and targets in the design itself and an empty entry here; the others keep theirs here. Absent = one page."
+    },
+    "page": {
+      "type": "string",
+      "description": "Id of the page on screen (required when `pages` is not empty; repaired to the first page when it does not exist)."
     }
   },
   "$defs": {
+    "Page": {
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_-]{1,32}$"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "targets": {
+          "$ref": "#/$defs/TargetData"
+        },
+        "elements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Element"
+          }
+        }
+      }
+    },
     "Rgba": {
       "type": "array",
       "items": {

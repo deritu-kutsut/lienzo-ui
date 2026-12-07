@@ -669,6 +669,14 @@ pub struct Doc {
     /// opened by a version that does not know a target saves it back unchanged. Exporters ignore it.
     #[serde(skip_serializing_if = "crate::docext::no_targets")]
     pub targets: crate::docext::TargetData,
+    /// Pages of a multi-page design (Minecraft interfaces that open one another). Empty = a single page, as before.
+    /// The page on screen is the one named by `page`: its elements are `elements` and its settings `targets` (its entry
+    /// here is empty). The other pages keep theirs in their entry. See `mcpages.rs`.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub pages: Vec<crate::docext::Page>,
+    /// Id of the page on screen (`pages` is empty: empty).
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub page: String,
 }
 
 impl Default for Doc {
@@ -688,6 +696,8 @@ impl Default for Doc {
             portrait: None,
             schema_version: None,
             targets: Default::default(),
+            pages: Vec::new(),
+            page: String::new(),
         }
     }
 }

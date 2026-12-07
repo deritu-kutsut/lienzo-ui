@@ -46,6 +46,8 @@ No `next_id` (becomes 3), no `canvas_match` (0.5); `fill`, `font_size`... take t
 | `portrait` | PortraitLayout or null | null | Second layout for portrait screens. |
 | `schema_version` | integer >= 1 or absent | absent | Format version of the file. Absent means 1 and the program never adds it on its own. A version newer than the program knows (current: 1) still opens; see [Targets and format version](#targets-and-format-version). |
 | `targets` | object | absent | Data of other game targets by name (`"minecraft"`), kept as it came. Omitted when empty. |
+| `pages` | array of Page | absent | Pages of a multi-page design (up to 32). Absent = one page. See [Pages](#pages). |
+| `page` | string | absent | Id of the page on screen. Present only with `pages`. |
 
 ### CanvasSettings (`canvas`)
 
@@ -260,3 +262,19 @@ Files are sanitized on load (and the same rules apply to community content), so 
 - `unity.scripts_dir` must stay under `Assets` and cannot contain `< > " | ? *`, trailing dots or spaces, or Windows reserved device names. Font names (`font`, `unity.default_font`, `unity.fallback_fonts`) cannot contain `/`, `\`, `:` or `..`.
 - `targets`: at most 16 per design or element, name up to 48 characters, 64 KiB per target and 8 MiB in total; entries beyond that are dropped.
 - `unity.generate.imgui` is always written when the `unity` block exists; a file without a `unity` block keeps the legacy behavior (IMGUI script generated).
+
+## Pages
+
+A design can hold several pages (Minecraft interfaces that open one another). The page on screen **is** the design: its elements are `elements` and its settings (`screen`, `rows`, `title` of `targets.minecraft`) are in `targets`; its entry in `pages` is empty. Every other page keeps its own `elements` and `targets` in its entry:
+
+```json
+{ "title": "Shop", "page": "main", "elements": [ ... ],
+  "pages": [ { "id": "main", "name": "Main" },
+             { "id": "crates", "name": "Crates", "targets": { "minecraft": { "screen": "hopper", "title": "Crates" } }, "elements": [ ... ] } ] }
+```
+
+- A `Page` has `id` (`[a-z0-9_-]`, up to 32 characters, unique), `name` (up to 64), optional `targets` and `elements`.
+- A design without `pages` is exactly as before: the program does not add the fields on its own.
+- Limits applied on load: at most 32 pages, ids unique and valid, the total number of elements of all pages within the usual limit; if `page` names no page, the elements on screen get their own entry so no page loses data.
+- Element ids are unique across the pages of one design.
+- Minecraft exports every page as its own interface: the first page as `<design>` and each other as `<design>_<page id>` (`-` becomes `_`). A slot opens another page with the action `dui.open:<interface id>`.

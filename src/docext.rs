@@ -31,6 +31,30 @@ pub const MAX_TARGET_BYTES: usize = 64 * 1024;
 /// Largest total of all target data of a design (bytes): a hostile file cannot make the program hold gigabytes.
 pub const MAX_TARGETS_TOTAL_BYTES: usize = 8 * 1024 * 1024;
 
+/// One page of a multi-page design. The page on screen keeps its content in the design itself (`Doc::elements`,
+/// `Doc::targets`) and an empty entry here; the other pages keep theirs here.
+#[derive(Clone, Debug, PartialEq, Default, Serialize, Deserialize)]
+pub struct Page {
+    /// Stable id: lowercase letters, digits, `_` and `-`, up to `MAX_PAGE_ID` characters.
+    pub id: String,
+    pub name: String,
+    /// Settings of this page of the target (`"minecraft": {"screen", "rows", "title"}`), kept as they came.
+    #[serde(default, skip_serializing_if = "no_targets")]
+    pub targets: TargetData,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub elements: Vec<crate::model::Element>,
+}
+
+/// Most pages a design may have.
+pub const MAX_PAGES: usize = 32;
+/// Longest page id and page name.
+pub const MAX_PAGE_ID: usize = 32;
+pub const MAX_PAGE_NAME: usize = 64;
+
+pub fn valid_page_id(s: &str) -> bool {
+    !s.is_empty() && s.chars().count() <= MAX_PAGE_ID && s.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_' || c == '-')
+}
+
 pub fn no_targets(t: &TargetData) -> bool {
     t.is_empty()
 }
@@ -653,6 +677,53 @@ impl Doc {
                 o.sanitize();
             }
         }
+        self.sanitize_pages(&mut budget);
         self.prune_overrides();
+    }
+
+    /// Keeps the pages valid: bounded count, unique valid ids, the page on screen exists, stashed elements cleaned and
+    /// within the limits. A hostile or damaged file never leaves the design without a page on screen.
+    fn sanitize_pages(&mut self, budget: &mut usize) {
+        if self.pages.len() > MAX_PAGES {
+            self.pages.truncate(MAX_PAGES);
+        }
+        let mut seen = std::collections::HashSet::new();
+        self.pages.retain(|p| valid_page_id(&p.id) && seen.insert(p.id.clone()));
+        let mut total = self.elements.len();
+        for p in self.pages.iter_mut() {
+            p.name = p.name.chars().filter(|c| !c.is_control()).take(MAX_PAGE_NAME).collect();
+            if p.name.trim().is_empty() {
+                p.name = p.id.clone();
+            }
+            sanitize_targets(&mut p.targets, budget);
+            let room = crate::model::MAX_ELEMENTS.saturating_sub(total);
+            p.elements.truncate(room);
+            total += p.elements.len();
+            for e in p.elements.iter_mut() {
+                e.sanitize_ext();
+                sanitize_targets(&mut e.targets, budget);
+            }
+        }
+        if self.pages.is_empty() {
+            self.page.clear();
+        } else if !self.pages.iter().any(|p| p.id == self.page) {
+            // the elements on screen belong to a page that is not listed: it gets its own entry, so no stashed page loses its data
+            let id = if valid_page_id(&self.page) { self.page.clone() } else { "main".to_string() };
+            let mut id = id;
+            let mut n = 2;
+            while self.pages.iter().any(|p| p.id == id) {
+                id = format!("main-{n}");
+                n += 1;
+            }
+            self.pages.insert(0, Page { id: id.clone(), name: id.clone(), ..Default::default() });
+            self.pages.truncate(MAX_PAGES);
+            self.page = id;
+        }
+        // the entry of the page on screen is empty by contract
+        let live = self.page.clone();
+        for p in self.pages.iter_mut().filter(|p| p.id == live) {
+            p.elements.clear();
+            p.targets.clear();
+        }
     }
 }
