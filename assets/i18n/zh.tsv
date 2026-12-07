@@ -1459,3 +1459,9 @@ Loaded {} textures from {}	已加载 {} 个纹理，来自 {}
 Could not load the textures: {}	无法加载纹理：{}
 The textures were removed	纹理已移除
 Search an item…	搜索物品…
+Edit the boxes and press Apply: position, size, colours, border, text and the data of slots and items are read back into the design	编辑方框并按“应用”：位置、大小、颜色、边框、文字以及槽位和物品的数据会读回设计中
+Apply to design	应用到设计
+Discard edits	放弃编辑
+Updated {}, added {}, removed {}	已更新 {}，已添加 {}，已删除 {}
+Could not apply the text: {}	无法应用文本：{}
+Shows the page on screen as HTML and CSS. Edit it and press Apply to change the design	将当前页面显示为 HTML 和 CSS。编辑后按“应用”即可修改设计

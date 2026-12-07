@@ -1442,20 +1442,63 @@ impl EditorApp {
         self.mc_tex_open = open;
     }
 
-    /// Window with the page on screen as HTML and CSS (see `mchtml.rs`). Read only: editing the text changes nothing.
+    /// Window with the page on screen as HTML and CSS (see `mchtml.rs`). It can be edited: *Apply* reads the text back into
+    /// the design (position, size, colours, text and the data of slots and items; boxes can be added and deleted).
     fn code_window(&mut self, ctx: &egui::Context) {
+        use crate::i18n::{t, tf};
         if !self.mc_code_open {
             return;
         }
+        // while there are no edits, the text follows the design
+        if !self.mc_code_dirty {
+            self.mc_code_text = crate::mchtml::to_html(&self.doc);
+        }
         let mut open = true;
-        let mut html = crate::mchtml::to_html(&self.doc);
-        egui::Window::new(crate::i18n::t("Code view (HTML and CSS)")).open(&mut open).default_pos([540.0, 160.0]).default_size([560.0, 460.0]).vscroll(true).show(ctx, |ui| {
-            ui.label(egui::RichText::new(crate::i18n::t("Read only: it is derived from the design")).small().color(theme::MUTED()));
-            if ui.button(crate::i18n::t("Copy to clipboard")).clicked() {
-                ctx.copy_text(html.clone());
+        let mut apply = false;
+        let mut revert = false;
+        egui::Window::new(t("Code view (HTML and CSS)")).open(&mut open).default_pos([540.0, 160.0]).default_size([560.0, 460.0]).vscroll(true).show(ctx, |ui| {
+            ui.label(egui::RichText::new(t("Edit the boxes and press Apply: position, size, colours, border, text and the data of slots and items are read back into the design")).small().color(theme::MUTED()));
+            ui.horizontal(|ui| {
+                if ui.add_enabled(self.mc_code_dirty, egui::Button::new(t("Apply to design"))).clicked() {
+                    apply = true;
+                }
+                if ui.add_enabled(self.mc_code_dirty, egui::Button::new(t("Discard edits"))).clicked() {
+                    revert = true;
+                }
+                if ui.button(t("Copy to clipboard")).clicked() {
+                    ctx.copy_text(self.mc_code_text.clone());
+                }
+            });
+            if !self.mc_code_msg.is_empty() {
+                ui.label(&self.mc_code_msg);
             }
-            ui.add(egui::TextEdit::multiline(&mut html).code_editor().desired_width(f32::INFINITY).desired_rows(24).interactive(true));
+            if ui.add(egui::TextEdit::multiline(&mut self.mc_code_text).code_editor().desired_width(f32::INFINITY).desired_rows(24)).changed() {
+                self.mc_code_dirty = true;
+            }
         });
+        if apply {
+            let mut doc = self.doc.clone();
+            self.mc_code_msg = match crate::mchtml::apply(&mut doc, &self.mc_code_text) {
+                Ok(r) => {
+                    self.doc = doc;
+                    self.mc_code_dirty = false;
+                    self.sel.clear();
+                    let mut m = tf("Updated {}, added {}, removed {}", &[&r.updated.to_string(), &r.added.to_string(), &r.removed.to_string()]);
+                    if !r.warnings.is_empty() {
+                        m += &format!("\n⚠ {}", r.warnings.join("\n⚠ "));
+                    }
+                    m
+                }
+                Err(e) => tf("Could not apply the text: {}", &[&e]),
+            };
+        }
+        if revert {
+            self.mc_code_dirty = false;
+            self.mc_code_msg.clear();
+        }
+        if !open {
+            self.mc_code_dirty = false;
+        }
         self.mc_code_open = open;
     }
 

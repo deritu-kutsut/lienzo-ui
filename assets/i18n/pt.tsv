@@ -1459,3 +1459,9 @@ Loaded {} textures from {}	{} texturas carregadas de {}
 Could not load the textures: {}	Não foi possível carregar as texturas: {}
 The textures were removed	As texturas foram removidas
 Search an item…	Buscar um item…
+Edit the boxes and press Apply: position, size, colours, border, text and the data of slots and items are read back into the design	Edite as caixas e pressione Aplicar: posição, tamanho, cores, borda, texto e dados de slots e itens são lidos de volta no design
+Apply to design	Aplicar ao design
+Discard edits	Descartar edições
+Updated {}, added {}, removed {}	{} atualizados, {} adicionados, {} removidos
+Could not apply the text: {}	Não foi possível aplicar o texto: {}
+Shows the page on screen as HTML and CSS. Edit it and press Apply to change the design	Mostra a página em HTML e CSS. Edite e pressione Aplicar para mudar o design

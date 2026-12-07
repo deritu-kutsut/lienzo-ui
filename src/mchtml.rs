@@ -1,12 +1,58 @@
-//! Read-only view of a Minecraft design as HTML and CSS (the "Code" tab). It shows what is on the page: every element as
-//! an absolutely positioned box in game pixels, the pieces with their class, and the slots with the data the runtime
-//! reads (`data-slot`, `data-action`, the item). It is derived from the design and cannot be edited back.
+//! The "Code" view of a Minecraft design: the page on screen as HTML and CSS, and the way back. Every element is an
+//! absolutely positioned box in game pixels; the pieces carry their class; the slots and items carry the data the runtime
+//! reads (`data-slot`, `data-action`, `data-material`...). Each box has `data-id`, the id of its element, so that
+//! [`apply`] can read the edited text back into the design.
+//!
+//! What can be edited: position, size, colours, border, radius, text, font size, alignment, bold, opacity and the
+//! `data-*` of slots and items. A box without `data-id` is a new element, a missing box deletes its element. The `<style>`
+//! block and anything else are only for reading: they are ignored when applying.
 
 use crate::components as comp;
-use crate::model::{Doc, Element, Kind};
+use crate::mcprofile::Layout;
+use crate::model::{Doc, Element, Kind, COORD_LIMIT};
+use serde_json::json;
+use std::collections::{HashMap, HashSet};
+
+const MAX_HTML_BYTES: usize = 2 * 1024 * 1024;
+const MAX_BOXES: usize = 5_000;
 
 fn esc(s: &str) -> String {
-    s.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;").replace('"', "&quot;")
+    s.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;").replace('"', "&quot;").replace('\n', "&#10;")
+}
+
+fn unesc(s: &str) -> String {
+    let mut out = String::new();
+    let mut rest = s;
+    while let Some(i) = rest.find('&') {
+        out.push_str(&rest[..i]);
+        rest = &rest[i..];
+        let Some(end) = rest.find(';').filter(|e| *e <= 10) else {
+            out.push('&');
+            rest = &rest[1..];
+            continue;
+        };
+        let ent = &rest[1..end];
+        let ch = match ent {
+            "amp" => Some('&'),
+            "lt" => Some('<'),
+            "gt" => Some('>'),
+            "quot" => Some('"'),
+            "apos" => Some('\''),
+            _ => ent.strip_prefix('#').and_then(|n| if let Some(h) = n.strip_prefix(['x', 'X']) { u32::from_str_radix(h, 16).ok() } else { n.parse().ok() }).and_then(char::from_u32),
+        };
+        match ch {
+            Some(c) => {
+                out.push(c);
+                rest = &rest[end + 1..];
+            }
+            None => {
+                out.push('&');
+                rest = &rest[1..];
+            }
+        }
+    }
+    out.push_str(rest);
+    out
 }
 
 fn rgba(c: [u8; 4]) -> String {
@@ -65,33 +111,54 @@ fn style_of(e: &Element) -> String {
     s
 }
 
-fn element_html(e: &Element, layout: Option<&crate::mcprofile::Layout>) -> String {
-    let class = class_of(e);
-    let mut attrs = format!("class=\"{}\" style=\"{}\"", class, esc(&style_of(e)));
-    if comp::marker(e) == Some("InventorySlot") {
-        let get = |k: &str| comp::get(e, k).and_then(|v| v.as_str()).unwrap_or("").to_string();
-        // the slot is where the element sits on the grid (the same rule as the exporter and Try it)
-        let slot = layout.and_then(|l| crate::mcprofile::slot_under(e, l)).or_else(|| comp::get(e, "slot").and_then(|v| v.as_i64())).unwrap_or(0);
-        attrs += &format!(" data-slot=\"{slot}\"");
-        if comp::get(e, "interactive").and_then(|v| v.as_bool()).unwrap_or(false) {
-            let action = get("action");
-            if !action.is_empty() {
-                attrs += &format!(" data-action=\"{}\"", esc(&action));
+/// Does the element appear in the code view? (Containers and hidden elements do not.)
+fn listed(doc: &Doc, e: &Element) -> bool {
+    doc.shown(e.id) && e.kind != Kind::Empty
+}
+
+fn slot_of(e: &Element, layout: Option<&Layout>) -> i64 {
+    layout.and_then(|l| crate::mcprofile::slot_under(e, l)).or_else(|| comp::get(e, "slot").and_then(|v| v.as_i64())).unwrap_or(0)
+}
+
+fn element_html(e: &Element, layout: Option<&Layout>) -> String {
+    let get = |k: &str| comp::get(e, k).and_then(|v| v.as_str()).unwrap_or("").to_string();
+    let flag = |k: &str| comp::get(e, k).and_then(|v| v.as_bool()).unwrap_or(false);
+    let num = |k: &str| comp::get(e, k).and_then(|v| v.as_i64()).unwrap_or(0);
+    let mut attrs = format!("class=\"{}\" style=\"{}\" data-id=\"{}\" data-name=\"{}\"", class_of(e), esc(&style_of(e)), e.id, esc(&e.name));
+    match comp::marker(e) {
+        Some("InventorySlot") => {
+            // the slot is where the element sits on the grid (the same rule as the exporter and Try it)
+            attrs += &format!(" data-slot=\"{}\" data-type=\"{}\" data-interactive=\"{}\"", slot_of(e, layout), esc(&get("slot_type")), flag("interactive"));
+            if !get("action").is_empty() {
+                attrs += &format!(" data-action=\"{}\"", esc(&get("action")));
+            }
+            if num("item") != 0 {
+                attrs += &format!(" data-item=\"{}\"", num("item"));
+            }
+            if flag("allow_place") {
+                attrs += " data-allow-place=\"true\"";
             }
         }
-        attrs += &format!(" data-type=\"{}\"", esc(&get("slot_type")));
-    }
-    if comp::marker(e) == Some("Item") {
-        let get = |k: &str| comp::get(e, k).and_then(|v| v.as_str()).unwrap_or("").to_string();
-        attrs += &format!(" data-material=\"{}\"", esc(&get("material")));
-        let name = get("display_name");
-        if !name.is_empty() {
-            attrs += &format!(" title=\"{}\"", esc(&crate::mctry::plain(&name)));
+        Some("Item") => {
+            attrs += &format!(" data-material=\"{}\"", esc(&get("material")));
+            if !get("display_name").is_empty() {
+                attrs += &format!(" data-display-name=\"{}\" title=\"{}\"", esc(&get("display_name")), esc(&crate::mctry::plain(&get("display_name"))));
+            }
+            let lore: Vec<&str> = comp::get(e, "lore").and_then(|v| v.as_array()).map(|a| a.iter().filter_map(|x| x.as_str()).collect()).unwrap_or_default();
+            if !lore.is_empty() {
+                attrs += &format!(" data-lore=\"{}\"", esc(&lore.join("\n")));
+            }
+            attrs += &format!(" data-amount=\"{}\"", num("amount").max(1));
+            if flag("glint") {
+                attrs += " data-glint=\"true\"";
+            }
+            if num("custom_model_data") != 0 {
+                attrs += &format!(" data-model=\"{}\"", num("custom_model_data"));
+            }
         }
+        _ => {}
     }
-    let name = esc(&e.name);
-    let inner = if e.text.is_empty() { String::new() } else { esc(&e.text) };
-    format!("    <div {attrs}>{inner}</div> <!-- {name} -->\n")
+    format!("    <div {attrs}>{}</div>\n", esc(&e.text))
 }
 
 const CSS: &str = "  .mc-screen { position: relative; font-family: 'Minecraft', monospace; image-rendering: pixelated; }
@@ -108,25 +175,400 @@ pub fn to_html(doc: &Doc) -> String {
     let (w, h) = layout.as_ref().map(|l| l.canvas()).unwrap_or((doc.width, doc.height));
     let mut out = String::new();
     out += "<!doctype html>\n<html>\n<head>\n<meta charset=\"utf-8\">\n";
-    out += &format!("<title>{}</title>\n<!-- Lienzo UI: read-only view of the page on screen. Sizes are game pixels. -->\n<style>\n", esc(&doc.title));
+    out += &format!("<title>{}</title>\n<!-- Lienzo UI. Edit the boxes and press Apply: position, size, colours, border, text and the data-* of slots and items are read back. A box without data-id is new; deleting a box deletes its element. -->\n<style>\n", esc(&doc.title));
     out += CSS;
     out += &format!("  .mc-screen {{ width: {}; height: {}; }}\n</style>\n</head>\n<body>\n", px(w), px(h));
     let screen = crate::mcprofile::screen_id(doc);
     out += &format!("  <div class=\"mc-screen\" data-screen=\"{}\">\n", esc(&screen));
-    for e in doc.elements.iter().filter(|e| doc.shown(e.id) && e.kind != Kind::Empty) {
+    for e in doc.elements.iter().filter(|e| listed(doc, e)) {
         out += &element_html(e, layout.as_ref());
     }
     out += "  </div>\n</body>\n</html>\n";
     out
 }
 
+// ---------------------------------------------------------------------------------------------------------------------
+// Reading the text back
+// ---------------------------------------------------------------------------------------------------------------------
+
+/// One box of the edited text.
+#[derive(Clone, Debug, PartialEq, Default)]
+pub struct Boxed {
+    pub class: String,
+    pub style: HashMap<String, String>,
+    pub attrs: HashMap<String, String>,
+    pub text: String,
+}
+
+/// Reads the boxes (`<div>` with their attributes) of the text; the `mc-screen` frame itself is skipped. Tolerant with
+/// whitespace, comments and quote styles; strict about size and about unclosed tags.
+pub fn parse(html: &str) -> Result<Vec<Boxed>, String> {
+    if html.len() > MAX_HTML_BYTES {
+        return Err("the text is too large".into());
+    }
+    let mut out = Vec::new();
+    let mut i = 0;
+    let b = html.as_bytes();
+    while let Some(rel) = html[i..].find('<') {
+        let start = i + rel;
+        if html[start..].starts_with("<!--") {
+            i = html[start..].find("-->").map(|e| start + e + 3).ok_or("a comment is not closed")?;
+            continue;
+        }
+        let is_div = html.get(start..start + 4).is_some_and(|t| t.eq_ignore_ascii_case("<div")) && html[start + 4..].starts_with(|c: char| c.is_whitespace() || c == '>');
+        if !is_div {
+            i = start + 1;
+            continue;
+        }
+        // the end of the opening tag, skipping quoted values
+        let mut j = start + 4;
+        let mut quote: Option<u8> = None;
+        while j < b.len() {
+            match (quote, b[j]) {
+                (None, b'>') => break,
+                (None, q @ (b'"' | b'\'')) => quote = Some(q),
+                (Some(q), c) if c == q => quote = None,
+                _ => {}
+            }
+            j += 1;
+        }
+        if j >= b.len() {
+            return Err("a <div> tag is not closed".into());
+        }
+        let attrs = parse_attrs(&html[start + 4..j])?;
+        let class = attrs.get("class").cloned().unwrap_or_default();
+        if class.split_whitespace().any(|c| c == "mc-screen") {
+            i = j + 1;
+            continue;
+        }
+        let close = html[j + 1..].find("</div>").map(|e| j + 1 + e).ok_or("a <div> has no </div>")?;
+        let inner = &html[j + 1..close];
+        if inner.contains('<') {
+            return Err("a box has tags inside it: only text is supported".into());
+        }
+        let style = attrs.get("style").map(|s| parse_style(s)).unwrap_or_default();
+        out.push(Boxed { class, style, attrs, text: unesc(inner) });
+        if out.len() > MAX_BOXES {
+            return Err(format!("more than {MAX_BOXES} boxes"));
+        }
+        i = close + 6;
+    }
+    Ok(out)
+}
+
+fn parse_attrs(s: &str) -> Result<HashMap<String, String>, String> {
+    let mut map = HashMap::new();
+    let c: Vec<char> = s.chars().collect();
+    let mut i = 0;
+    while i < c.len() {
+        while i < c.len() && (c[i].is_whitespace() || c[i] == '/') {
+            i += 1;
+        }
+        let ns = i;
+        while i < c.len() && !c[i].is_whitespace() && c[i] != '=' && c[i] != '/' {
+            i += 1;
+        }
+        if ns == i {
+            break;
+        }
+        let name: String = c[ns..i].iter().collect::<String>().to_ascii_lowercase();
+        while i < c.len() && c[i].is_whitespace() {
+            i += 1;
+        }
+        let mut val = String::new();
+        if i < c.len() && c[i] == '=' {
+            i += 1;
+            while i < c.len() && c[i].is_whitespace() {
+                i += 1;
+            }
+            if i < c.len() && (c[i] == '"' || c[i] == '\'') {
+                let q = c[i];
+                i += 1;
+                let vs = i;
+                while i < c.len() && c[i] != q {
+                    i += 1;
+                }
+                if i >= c.len() {
+                    return Err(format!("the value of {name} is not closed"));
+                }
+                val = c[vs..i].iter().collect();
+                i += 1;
+            } else {
+                let vs = i;
+                while i < c.len() && !c[i].is_whitespace() {
+                    i += 1;
+                }
+                val = c[vs..i].iter().collect();
+            }
+        }
+        map.insert(name, unesc(&val));
+    }
+    Ok(map)
+}
+
+fn parse_style(s: &str) -> HashMap<String, String> {
+    s.split(';').filter_map(|d| d.split_once(':')).map(|(k, v)| (k.trim().to_ascii_lowercase(), v.trim().to_string())).filter(|(k, _)| !k.is_empty()).collect()
+}
+
+fn num(v: &str) -> Option<f32> {
+    let n: f32 = v.trim().trim_end_matches("px").trim().parse().ok()?;
+    n.is_finite().then_some(n)
+}
+
+fn color(v: &str) -> Option<[u8; 4]> {
+    let v = v.trim().to_ascii_lowercase();
+    if let Some(h) = v.strip_prefix('#') {
+        let hex = |s: &str| u8::from_str_radix(s, 16).ok();
+        return match h.len() {
+            6 => Some([hex(&h[0..2])?, hex(&h[2..4])?, hex(&h[4..6])?, 255]),
+            8 => Some([hex(&h[0..2])?, hex(&h[2..4])?, hex(&h[4..6])?, hex(&h[6..8])?]),
+            3 => Some([hex(&h[0..1])? * 17, hex(&h[1..2])? * 17, hex(&h[2..3])? * 17, 255]),
+            _ => None,
+        };
+    }
+    let inner = v.strip_prefix("rgba(").or_else(|| v.strip_prefix("rgb("))?.strip_suffix(')')?;
+    let p: Vec<&str> = inner.split(',').map(|x| x.trim()).collect();
+    if p.len() < 3 {
+        return None;
+    }
+    let ch = |s: &str| s.parse::<f32>().ok().map(|n| n.clamp(0.0, 255.0).round() as u8);
+    let a = match p.get(3) {
+        Some(a) => (a.parse::<f32>().ok()?.clamp(0.0, 1.0) * 255.0).round() as u8,
+        None => 255,
+    };
+    Some([ch(p[0])?, ch(p[1])?, ch(p[2])?, a])
+}
+
+/// What [`apply`] did.
+#[derive(Clone, Debug, PartialEq, Default)]
+pub struct Report {
+    pub updated: usize,
+    pub added: usize,
+    pub removed: usize,
+    pub warnings: Vec<String>,
+}
+
+fn set_f(slot: &mut f32, v: f32) -> bool {
+    if (*slot - v).abs() > 0.011 {
+        *slot = v;
+        true
+    } else {
+        false
+    }
+}
+
+/// Applies the style of one box to its element. Returns true when something changed.
+fn apply_box(e: &mut Element, bx: &Boxed, report: &mut Report) -> bool {
+    let mut changed = false;
+    let st = &bx.style;
+    let coord = |k: &str| st.get(k).and_then(|v| num(v)).map(|v| v.clamp(-COORD_LIMIT, COORD_LIMIT));
+    let size = |k: &str| st.get(k).and_then(|v| num(v)).map(|v| v.clamp(0.0, COORD_LIMIT));
+    if let Some(v) = coord("left") {
+        changed |= set_f(&mut e.x, v);
+    }
+    if let Some(v) = coord("top") {
+        changed |= set_f(&mut e.y, v);
+    }
+    if let Some(v) = size("width") {
+        changed |= set_f(&mut e.w, v);
+    }
+    if let Some(v) = size("height") {
+        changed |= set_f(&mut e.h, v);
+    }
+    if e.kind != Kind::Text {
+        let bg = st.get("background").or_else(|| st.get("background-color"));
+        match bg.map(|v| (v, color(v))) {
+            Some((_, Some(c))) => {
+                if e.fill != c {
+                    e.fill = c;
+                    changed = true;
+                }
+            }
+            Some((v, None)) => report.warnings.push(format!("{}: the background '{v}' is not a colour and was ignored", e.name)),
+            None => {
+                if e.fill[3] > 0 {
+                    e.fill[3] = 0;
+                    changed = true;
+                }
+            }
+        }
+        match st.get("border") {
+            Some(b) => {
+                let w = b.split_whitespace().find(|p| p.ends_with("px")).and_then(num);
+                let c = b.split_whitespace().skip(2).collect::<Vec<_>>().join(" ");
+                let c = color(&c).or_else(|| b.split_whitespace().last().and_then(color));
+                match (w, c) {
+                    (Some(w), Some(c)) => {
+                        changed |= set_f(&mut e.stroke_w, w.clamp(0.0, 1000.0));
+                        if e.stroke != c {
+                            e.stroke = c;
+                            changed = true;
+                        }
+                    }
+                    _ => report.warnings.push(format!("{}: the border '{b}' was not understood (use '1px solid #000000')", e.name)),
+                }
+            }
+            None => {
+                if e.stroke_w > 0.0 {
+                    e.stroke_w = 0.0;
+                    changed = true;
+                }
+            }
+        }
+    }
+    match st.get("border-radius").and_then(|v| num(v)) {
+        Some(r) => changed |= set_f(&mut e.radius, r.clamp(0.0, 10_000.0)),
+        None => {
+            if e.radius > 0.0 && !st.contains_key("border-radius") {
+                e.radius = 0.0;
+                changed = true;
+            }
+        }
+    }
+    if !bx.text.is_empty() || !e.text.is_empty() {
+        if e.text != bx.text {
+            e.text = bx.text.clone();
+            changed = true;
+        }
+        if let Some(c) = st.get("color").and_then(|v| color(v)) {
+            if e.text_color != c {
+                e.text_color = c;
+                changed = true;
+            }
+        }
+        if let Some(v) = st.get("font-size").and_then(|v| num(v)) {
+            changed |= set_f(&mut e.font_size, v.clamp(1.0, 1000.0));
+        }
+        if let Some(a) = st.get("text-align").and_then(|v| ["left", "center", "right"].iter().position(|x| *x == v.as_str())) {
+            if e.align != a as u8 {
+                e.align = a as u8;
+                changed = true;
+            }
+        }
+        let bold = st.get("font-weight").is_some_and(|v| v == "bold" || v.parse::<u32>().is_ok_and(|n| n >= 600));
+        if e.bold != bold {
+            e.bold = bold;
+            changed = true;
+        }
+    }
+    let op = st.get("opacity").and_then(|v| num(v)).map(|v| v.clamp(0.0, 1.0)).unwrap_or(1.0);
+    changed |= set_f(&mut e.opacity, op);
+    changed
+}
+
+fn apply_data(e: &mut Element, bx: &Boxed, layout: Option<&Layout>, old_slot: i64, report: &mut Report) -> bool {
+    let before = e.targets.clone();
+    let a = &bx.attrs;
+    match comp::marker(e) {
+        Some("InventorySlot") => {
+            if let Some(n) = a.get("data-slot").and_then(|v| v.trim().parse::<i64>().ok()) {
+                // an edited slot number moves the element onto that cell; an unchanged one leaves the position as it was edited
+                if n != old_slot {
+                    match layout {
+                        Some(l) if (0..l.slot_count()).contains(&n) => crate::mcprofile::place_in_slot(e, l, n),
+                        _ => report.warnings.push(format!("{}: slot {n} does not exist in this screen", e.name)),
+                    }
+                }
+                comp::set(e, "slot", json!(layout.and_then(|l| crate::mcprofile::slot_under(e, l)).unwrap_or(n)));
+            }
+            if let Some(v) = a.get("data-type") {
+                comp::set(e, "slot_type", json!(v));
+            }
+            comp::set(e, "interactive", json!(a.get("data-interactive").is_some_and(|v| v == "true")));
+            comp::set(e, "action", json!(a.get("data-action").cloned().unwrap_or_default()));
+            comp::set(e, "item", json!(a.get("data-item").and_then(|v| v.trim().parse::<u64>().ok()).unwrap_or(0)));
+            comp::set(e, "allow_place", json!(a.get("data-allow-place").is_some_and(|v| v == "true")));
+        }
+        Some("Item") => {
+            if let Some(v) = a.get("data-material") {
+                comp::set(e, "material", json!(v));
+            }
+            comp::set(e, "display_name", json!(a.get("data-display-name").cloned().unwrap_or_default()));
+            let lore: Vec<String> = a.get("data-lore").map(|v| v.split('\n').map(|s| s.to_string()).collect()).unwrap_or_default();
+            comp::set(e, "lore", json!(lore));
+            comp::set(e, "amount", json!(a.get("data-amount").and_then(|v| v.trim().parse::<i64>().ok()).unwrap_or(1).clamp(1, 64)));
+            comp::set(e, "glint", json!(a.get("data-glint").is_some_and(|v| v == "true")));
+            comp::set(e, "custom_model_data", json!(a.get("data-model").and_then(|v| v.trim().parse::<i64>().ok()).unwrap_or(0).max(0)));
+        }
+        _ => {}
+    }
+    e.targets != before
+}
+
+/// Reads the edited text back into the design: boxes with a known `data-id` update their element, boxes without one are
+/// new elements, and the elements that were listed but have no box any more are deleted. Elements that are not listed
+/// (containers, hidden ones) are never touched. On a text that cannot be read, nothing changes.
+pub fn apply(doc: &mut Doc, html: &str) -> Result<Report, String> {
+    let boxes = parse(html)?;
+    let layout = crate::mcprofile::of_doc(doc).map(|p| crate::mcprofile::layout(doc, p));
+    let mut report = Report::default();
+    let listed_ids: HashSet<u64> = doc.elements.iter().filter(|e| listed(doc, e)).map(|e| e.id).collect();
+    let mut seen: HashSet<u64> = HashSet::new();
+    let mut new_boxes = Vec::new();
+    let mut work: Vec<(u64, Boxed)> = Vec::new();
+    for bx in boxes {
+        match bx.attrs.get("data-id").and_then(|v| v.trim().parse::<u64>().ok()) {
+            Some(id) if listed_ids.contains(&id) && seen.insert(id) => work.push((id, bx)),
+            _ => new_boxes.push(bx),
+        }
+    }
+    if doc.elements.len() + new_boxes.len() > crate::model::MAX_ELEMENTS {
+        return Err("too many elements".into());
+    }
+    for (id, bx) in &work {
+        let Some(e) = doc.get_mut(*id) else { continue };
+        let old_slot = slot_of(e, layout.as_ref());
+        let mut changed = apply_box(e, bx, &mut report);
+        if let Some(n) = bx.attrs.get("data-name") {
+            if e.name != *n && !n.is_empty() {
+                e.name = n.clone();
+                changed = true;
+            }
+        }
+        changed |= apply_data(e, bx, layout.as_ref(), old_slot, &mut report);
+        if changed {
+            report.updated += 1;
+        }
+    }
+    let removed: Vec<u64> = listed_ids.iter().copied().filter(|id| !seen.contains(id)).collect();
+    if !removed.is_empty() {
+        doc.remove_subtrees(&removed);
+        report.removed = removed.len();
+    }
+    for bx in new_boxes {
+        let class = bx.class.to_ascii_lowercase();
+        let has = |c: &str| class.split_whitespace().any(|x| x == c);
+        let mut e = if has("mc-item") {
+            comp::new_element(comp::find("Item").unwrap())
+        } else if has("mc-inventoryslot") {
+            comp::new_element(comp::find("InventorySlot").unwrap())
+        } else if has("mc-text") {
+            let mut t = Element::new(0, Kind::Text);
+            t.name = "Text".into();
+            t
+        } else {
+            let mut p = Element::new(0, Kind::Panel);
+            p.name = "Box".into();
+            p.fill = [0, 0, 0, 0];
+            p
+        };
+        if let Some(n) = bx.attrs.get("data-name").filter(|n| !n.is_empty()) {
+            e.name = n.clone();
+        }
+        apply_box(&mut e, &bx, &mut report);
+        let slot = slot_of(&e, layout.as_ref());
+        apply_data(&mut e, &bx, layout.as_ref(), slot, &mut report);
+        doc.add(e);
+        report.added += 1;
+    }
+    Ok(report)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
-    use serde_json::json;
 
-    #[test]
-    fn the_page_becomes_positioned_boxes_with_slot_data() {
+    fn design() -> Doc {
         let mut d = Doc::empty(176.0, 166.0);
         d.title = "Shop <1>".into();
         crate::mcprofile::enable(&mut d, 3);
@@ -134,32 +576,162 @@ mod tests {
         let mut b = crate::mcpieces::palette().into_iter().map(|(_, e)| e).find(|e| crate::mcpieces::marker(e) == Some("button")).unwrap();
         b.x = 10.0;
         b.y = 20.0;
-        b.text = "A & B".into();
+        b.text = "A & B\nline 2".into();
         d.add(b);
+        let mut item = comp::new_element(comp::find("Item").unwrap());
+        crate::mcprofile::place_in_slot(&mut item, &l, 13);
+        comp::set(&mut item, "material", json!("DIAMOND_SWORD"));
+        comp::set(&mut item, "display_name", json!("&6Sword \"x\""));
+        comp::set(&mut item, "lore", json!(["&7Sharp", "Price: 5"]));
+        comp::set(&mut item, "amount", json!(3));
+        let item_id = d.add(item);
         let mut s = comp::new_element(comp::find("InventorySlot").unwrap());
         crate::mcprofile::place_in_slot(&mut s, &l, 13);
+        comp::set(&mut s, "slot", json!(13));
         comp::set(&mut s, "interactive", json!(true));
         comp::set(&mut s, "action", json!("shop.buy:sword"));
+        comp::set(&mut s, "item", json!(item_id));
         d.add(s);
-        let html = to_html(&d);
-        assert!(html.contains("<title>Shop &lt;1&gt;</title>"));
-        let (cw, ch) = l.canvas();
-        assert!(html.contains(&format!("width: {}px; height: {}px", cw as i64, ch as i64)), "{html}");
-        assert!(html.contains("class=\"mc-button\""), "{html}");
-        assert!(html.contains("left:10px;top:20px;"));
-        assert!(html.contains(">A &amp; B</div>"));
-        assert!(html.contains("data-slot=\"13\"") && html.contains("data-action=\"shop.buy:sword\""), "{html}");
+        d
+    }
+
+    fn named(d: &Doc, name: &str) -> Element {
+        d.elements.iter().find(|e| e.name == name).cloned().unwrap_or_else(|| panic!("no element {name}"))
     }
 
     #[test]
-    fn hidden_elements_and_unsafe_text_do_not_break_the_markup() {
+    fn the_page_becomes_boxes_with_ids_and_slot_data() {
+        let d = design();
+        let html = to_html(&d);
+        assert!(html.contains("<title>Shop &lt;1&gt;</title>"));
+        assert!(html.contains("class=\"mc-button\"") && html.contains("left:10px;top:20px;"));
+        assert!(html.contains(">A &amp; B&#10;line 2</div>"));
+        assert!(html.contains("data-slot=\"13\"") && html.contains("data-action=\"shop.buy:sword\"") && html.contains("data-interactive=\"true\""));
+        assert!(html.contains("data-material=\"DIAMOND_SWORD\"") && html.contains("data-amount=\"3\""));
+        assert!(html.contains("data-id=\""));
+    }
+
+    #[test]
+    fn unsafe_text_does_not_break_the_markup() {
         let mut d = Doc::empty(176.0, 166.0);
         let mut e = Element::new(0, Kind::Text);
         e.text = "<script>alert(1)</script>".into();
         e.name = "x\" onload=\"y".into();
         d.add(e);
         let html = to_html(&d);
-        assert!(!html.contains("<script>"));
-        assert!(!html.contains("onload=\"y"));
+        assert!(!html.contains("<script>") && !html.contains("onload=\"y"));
+        // and it comes back as it was
+        let r = apply(&mut d, &html).unwrap();
+        assert_eq!(r, Report::default());
+        assert_eq!(d.elements[0].text, "<script>alert(1)</script>");
+        assert_eq!(d.elements[0].name, "x\" onload=\"y");
+    }
+
+    #[test]
+    fn applying_the_text_as_it_is_changes_nothing() {
+        let mut d = design();
+        let before = d.clone();
+        let html = to_html(&d);
+        let r = apply(&mut d, &html).unwrap();
+        assert_eq!(r, Report::default(), "nothing updated, added or removed");
+        assert_eq!(d, before, "the design is exactly as it was");
+    }
+
+    #[test]
+    fn editing_styles_text_and_data_updates_the_elements() {
+        let mut d = design();
+        let html = to_html(&d)
+            .replace("left:10px;top:20px;", "left:30px;top:44.5px;")
+            .replace("A &amp; B&#10;line 2", "Buy it")
+            .replace("background:#707070", "background:rgba(10, 20, 30, 0.50)")
+            .replace("data-amount=\"3\"", "data-amount=\"5\"")
+            .replace("&#10;Price: 5", "&#10;Price: 9")
+            .replace("shop.buy:sword", "shop.buy:axe");
+        let r = apply(&mut d, &html).unwrap();
+        assert_eq!((r.updated, r.added, r.removed), (3, 0, 0), "{r:?}");
+        let b = named(&d, "Button");
+        assert_eq!((b.x, b.y, b.text.as_str(), b.fill), (30.0, 44.5, "Buy it", [10, 20, 30, 128]));
+        let item = d.elements.iter().find(|e| comp::marker(e) == Some("Item")).unwrap();
+        assert_eq!(comp::get(item, "amount").unwrap(), &json!(5));
+        assert_eq!(comp::get(item, "lore").unwrap(), &json!(["&7Sharp", "Price: 9"]));
+        let slot = d.elements.iter().find(|e| comp::marker(e) == Some("InventorySlot")).unwrap();
+        assert_eq!(comp::get(slot, "action").unwrap(), &json!("shop.buy:axe"));
+    }
+
+    #[test]
+    fn changing_the_slot_number_moves_the_element_to_that_cell() {
+        let mut d = design();
+        let html = to_html(&d).replace("data-slot=\"13\"", "data-slot=\"4\"");
+        apply(&mut d, &html).unwrap();
+        let l = crate::mcprofile::layout(&d, &crate::mcprofile::INVENTORY);
+        let slot = d.elements.iter().find(|e| comp::marker(e) == Some("InventorySlot")).unwrap();
+        assert_eq!(crate::mcprofile::slot_under(slot, &l), Some(4));
+        assert_eq!(comp::get(slot, "slot").unwrap(), &json!(4));
+        // a slot that does not exist is reported and nothing moves
+        let html = to_html(&d).replace("data-slot=\"4\"", "data-slot=\"99\"");
+        let r = apply(&mut d, &html).unwrap();
+        assert!(r.warnings.iter().any(|w| w.contains("slot 99")));
+    }
+
+    #[test]
+    fn a_new_box_is_a_new_element_and_a_missing_box_deletes_its_element() {
+        let mut d = design();
+        let n = d.elements.len();
+        let extra = "    <div class=\"mc-text\" style=\"left:5px;top:6px;width:80px;height:12px;color:#ff0000;font-size:8px;\" data-name=\"Hello\">Hi</div>\n    <div class=\"mc-item\" style=\"left:1px;top:2px;width:16px;height:16px;\" data-material=\"STONE\"></div>\n  </div>\n</body>";
+        let html = to_html(&d).replace("  </div>\n</body>", extra);
+        let r = apply(&mut d, &html).unwrap();
+        assert_eq!((r.added, r.removed), (2, 0));
+        assert_eq!(d.elements.len(), n + 2);
+        let t = named(&d, "Hello");
+        assert_eq!((t.kind, t.text.as_str(), t.text_color), (Kind::Text, "Hi", [255, 0, 0, 255]));
+        assert!(d.elements.iter().any(|e| comp::marker(e) == Some("Item") && comp::get(e, "material") == Some(&json!("STONE"))));
+        // delete the button: remove its line
+        let html: String = to_html(&d).lines().filter(|l| !l.contains("class=\"mc-button\"")).collect::<Vec<_>>().join("\n");
+        let r = apply(&mut d, &html).unwrap();
+        assert_eq!(r.removed, 1);
+        assert!(d.elements.iter().all(|e| e.name != "Button"));
+    }
+
+    #[test]
+    fn elements_that_are_not_listed_are_never_touched() {
+        let mut d = design();
+        let mut hidden = Element::new(0, Kind::Panel);
+        hidden.name = "hidden".into();
+        hidden.visible = false;
+        d.add(hidden);
+        let mut group = Element::new(0, Kind::Empty);
+        group.name = "group".into();
+        d.add(group);
+        let html = to_html(&d);
+        let r = apply(&mut d, &html).unwrap();
+        assert_eq!(r, Report::default());
+        assert!(d.elements.iter().any(|e| e.name == "hidden") && d.elements.iter().any(|e| e.name == "group"));
+    }
+
+    #[test]
+    fn a_text_that_cannot_be_read_changes_nothing() {
+        let mut d = design();
+        let before = d.clone();
+        for bad in ["<div class=\"mc-box\" style=\"left:1px", "<div class=\"a\">no end", "<div class=\"a\"><b>tags</b></div>", "<!-- open"] {
+            assert!(apply(&mut d, bad).is_err(), "{bad}");
+            assert_eq!(d, before);
+        }
+        // hostile values are clamped, not trusted
+        let html = to_html(&d).replace("left:10px;", "left:99999999px;").replace("font-size:8px", "font-size:-5px");
+        apply(&mut d, &html).unwrap();
+        let b = named(&d, "Button");
+        assert!(b.x <= COORD_LIMIT && b.font_size >= 1.0);
+    }
+
+    #[test]
+    fn colours_entities_and_attributes_are_read_like_html() {
+        assert_eq!(color("#f00"), Some([255, 0, 0, 255]));
+        assert_eq!(color("#ff000080"), Some([255, 0, 0, 128]));
+        assert_eq!(color("rgb(1, 2, 3)"), Some([1, 2, 3, 255]));
+        assert_eq!(color("red"), None);
+        assert_eq!(unesc("a &amp;&lt;&#65;&#x42;&bogus; &"), "a &<AB&bogus; &");
+        let b = parse("<div class='mc-box' STYLE=\"left : 4px ; top:5px\" data-x=y>t</div>").unwrap();
+        assert_eq!(b[0].style["left"], "4px");
+        assert_eq!(b[0].attrs["data-x"], "y");
     }
 }

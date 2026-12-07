@@ -154,6 +154,10 @@ pub struct EditorApp {
     pub mc_world: bool,
     /// Minecraft designs: the window with the page as HTML and CSS (read-only) is open.
     pub mc_code_open: bool,
+    /// The text being edited in the code window, whether it has edits not applied yet, and the result of the last Apply.
+    pub mc_code_text: String,
+    pub mc_code_dirty: bool,
+    pub mc_code_msg: String,
     /// Screenshots only (`--minecraft-view try:<slot>`): Try it behaves as if the pointer were over this slot.
     pub mc_hover_slot: Option<i64>,
     /// Window to load the item textures from the user's own Minecraft (see `mcicons.rs`), the version chosen in it and its last message.
@@ -297,6 +301,9 @@ impl EditorApp {
             preview: false,
             mc_world: false,
             mc_code_open: false,
+            mc_code_text: String::new(),
+            mc_code_dirty: false,
+            mc_code_msg: String::new(),
             mc_hover_slot: None,
             mc_tex_open: false,
             mc_tex_sel: None,

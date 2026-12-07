@@ -1459,3 +1459,9 @@ Loaded {} textures from {}	{} Texturen aus {} geladen
 Could not load the textures: {}	Texturen konnten nicht geladen werden: {}
 The textures were removed	Die Texturen wurden entfernt
 Search an item…	Item suchen…
+Edit the boxes and press Apply: position, size, colours, border, text and the data of slots and items are read back into the design	Bearbeite die Boxen und drücke Anwenden: Position, Größe, Farben, Rand, Text und die Daten von Plätzen und Items werden in den Entwurf übernommen
+Apply to design	Auf Entwurf anwenden
+Discard edits	Änderungen verwerfen
+Updated {}, added {}, removed {}	{} aktualisiert, {} hinzugefügt, {} entfernt
+Could not apply the text: {}	Der Text konnte nicht angewendet werden: {}
+Shows the page on screen as HTML and CSS. Edit it and press Apply to change the design	Zeigt die Seite als HTML und CSS. Bearbeite sie und drücke Anwenden, um den Entwurf zu ändern

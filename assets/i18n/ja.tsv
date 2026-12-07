@@ -1459,3 +1459,9 @@ Loaded {} textures from {}	{} 個のテクスチャを {} から読み込みま�
 Could not load the textures: {}	テクスチャを読み込めませんでした: {}
 The textures were removed	テクスチャを削除しました
 Search an item…	アイテムを検索…
+Edit the boxes and press Apply: position, size, colours, border, text and the data of slots and items are read back into the design	ボックスを編集して「適用」を押すと、位置・サイズ・色・枠・テキスト・スロットとアイテムのデータがデザインに反映されます
+Apply to design	デザインに適用
+Discard edits	編集を破棄
+Updated {}, added {}, removed {}	更新 {}、追加 {}、削除 {}
+Could not apply the text: {}	テキストを適用できませんでした: {}
+Shows the page on screen as HTML and CSS. Edit it and press Apply to change the design	表示中のページを HTML と CSS で表示します。編集して「適用」を押すとデザインが変わります

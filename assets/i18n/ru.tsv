@@ -1459,3 +1459,9 @@ Loaded {} textures from {}	Загружено текстур: {} из {}
 Could not load the textures: {}	Не удалось загрузить текстуры: {}
 The textures were removed	Текстуры удалены
 Search an item…	Найти предмет…
+Edit the boxes and press Apply: position, size, colours, border, text and the data of slots and items are read back into the design	Измените блоки и нажмите «Применить»: положение, размер, цвета, рамка, текст и данные слотов и предметов будут прочитаны обратно в дизайн
+Apply to design	Применить к дизайну
+Discard edits	Отменить правки
+Updated {}, added {}, removed {}	Обновлено {}, добавлено {}, удалено {}
+Could not apply the text: {}	Не удалось применить текст: {}
+Shows the page on screen as HTML and CSS. Edit it and press Apply to change the design	Показывает страницу как HTML и CSS. Измените и нажмите «Применить», чтобы изменить дизайн

@@ -1459,3 +1459,9 @@ Loaded {} textures from {}	텍스처 {}개를 {} 에서 불러왔습니다
 Could not load the textures: {}	텍스처를 불러오지 못했습니다: {}
 The textures were removed	텍스처를 삭제했습니다
 Search an item…	아이템 검색…
+Edit the boxes and press Apply: position, size, colours, border, text and the data of slots and items are read back into the design	박스를 편집하고 적용을 누르면 위치, 크기, 색, 테두리, 텍스트, 슬롯과 아이템 데이터가 디자인에 반영됩니다
+Apply to design	디자인에 적용
+Discard edits	편집 취소
+Updated {}, added {}, removed {}	업데이트 {}, 추가 {}, 삭제 {}
+Could not apply the text: {}	텍스트를 적용하지 못했습니다: {}
+Shows the page on screen as HTML and CSS. Edit it and press Apply to change the design	현재 페이지를 HTML과 CSS로 표시합니다. 편집한 뒤 적용을 누르면 디자인이 바뀝니다
