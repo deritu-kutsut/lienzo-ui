@@ -160,6 +160,8 @@ pub struct EditorApp {
     pub mc_tex_open: bool,
     pub mc_tex_sel: Option<(String, std::path::PathBuf)>,
     pub mc_tex_msg: String,
+    /// Screenshots only (`--minecraft-view picker[:text]`): the list of the item picker in a window, with this search typed.
+    pub mc_picker_demo: Option<String>,
     pub preview_backup: Option<Doc>,
     /// Screen simulated in test mode (None = the reference resolution).
     pub preview_screen: Option<[f32; 2]>,
@@ -299,6 +301,7 @@ impl EditorApp {
             mc_tex_open: false,
             mc_tex_sel: None,
             mc_tex_msg: String::new(),
+            mc_picker_demo: None,
             preview_backup: None,
             preview_screen: None,
             console: Vec::new(),

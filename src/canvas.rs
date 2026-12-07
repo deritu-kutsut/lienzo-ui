@@ -247,6 +247,13 @@ impl EditorApp {
 
     pub fn canvas_ui(&mut self, ui: &mut egui::Ui) {
         self.textures_window(ui.ctx());
+        if let Some(mut filter) = self.mc_picker_demo.take() {
+            let names = crate::mcicons::names();
+            egui::Window::new("Item picker").default_pos([540.0, 160.0]).show(ui.ctx(), |ui| {
+                crate::components_ui::item_picker(ui, &names, &mut filter);
+            });
+            self.mc_picker_demo = Some(filter);
+        }
         if crate::mcprofile::of_doc(&self.doc).is_some() && !self.preview {
             self.page_strip(ui);
             self.code_window(ui.ctx());

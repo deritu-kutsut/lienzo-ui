@@ -17,6 +17,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versio
 - **Automatic layout for Minecraft:** MC row, column, grid and two columns containers (game pixels) place their children themselves; the pieces inside are baked as usual.
 - **Code view (Minecraft):** menu *Minecraft > Code view (HTML and CSS)* shows the page on screen as HTML and CSS (boxes in game pixels, `data-slot` / `data-action` on the slots) with a copy button. Read only: it is derived from the design.
 - **Item pictures and names (Minecraft):** *Minecraft > Item textures…* loads, by hand, the item and block textures of the game version you choose from your own copy (a client `.jar`; also `--minecraft-textures <version|jar>`). They show in the editor and in Try it, and the material field gets a searchable list of every item. Lienzo UI does not include or share Minecraft content: the textures stay in a folder of your computer, are never written into a design, an export or a resource pack, and *Remove textures* deletes them.
+- **Blocks as cubes:** a block without a flat item picture (stone, a furnace, a log…) is drawn as the game does in inventories: a cube with a light top and darker sides, built from its block textures.
 - **Fix:** the Minecraft pieces were drawn four times too large; the canvas of an inventory is in game pixels.
 - Tests: golden files of every exporter (`tests/golden/`) and round-trip tests of old design files.
 

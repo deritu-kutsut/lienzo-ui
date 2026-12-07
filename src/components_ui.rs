@@ -35,6 +35,31 @@ pub fn piece_inspector(ui: &mut egui::Ui, e: &mut Element) {
     });
 }
 
+/// The items whose name has all the words of `query` (any case, spaces or underscores), at most `limit`.
+pub fn filter_names<'a>(names: &'a [String], query: &str, limit: usize) -> Vec<&'a String> {
+    let words: Vec<String> = query.split_whitespace().map(|w| w.to_uppercase().replace(' ', "_")).collect();
+    names.iter().filter(|n| words.iter().all(|w| n.contains(w.as_str()))).take(limit).collect()
+}
+
+/// Search box and list of the loaded items, each with its picture. Returns the one the person clicked.
+pub fn item_picker(ui: &mut egui::Ui, names: &[String], filter: &mut String) -> Option<String> {
+    ui.add(egui::TextEdit::singleline(filter).hint_text(t("Search an item…")).desired_width(220.0));
+    let mut picked = None;
+    egui::ScrollArea::vertical().max_height(260.0).show(ui, |ui| {
+        for n in filter_names(names, filter, 300) {
+            ui.horizontal(|ui| {
+                if let Some(tex) = crate::mcicons::texture(ui.ctx(), n) {
+                    ui.add(egui::Image::new((tex.id(), egui::Vec2::splat(18.0))));
+                }
+                if ui.selectable_label(false, n).clicked() {
+                    picked = Some(n.clone());
+                }
+            });
+        }
+    });
+    picked
+}
+
 /// Draws the block when `e` has a registered component. Edits go into `e.targets` like any other inspector field.
 pub fn inspector(ui: &mut egui::Ui, e: &mut Element, ctx: &Ctx) {
     let Some(def) = comp::of(e) else { return };
@@ -78,23 +103,13 @@ pub fn inspector(ui: &mut egui::Ui, e: &mut Element, ctx: &Ctx) {
                                             ui.data_mut(|d| d.insert_temp(key, names.clone()));
                                             let fkey = egui::Id::new("mc_item_filter");
                                             let mut filter: String = ui.data_mut(|d| d.get_temp(fkey)).unwrap_or_default();
-                                            ui.add(egui::TextEdit::singleline(&mut filter).hint_text(t("Search an item…")).desired_width(220.0));
-                                            ui.data_mut(|d| d.insert_temp(fkey, filter.clone()));
-                                            let f = filter.trim().to_uppercase().replace(' ', "_");
-                                            egui::ScrollArea::vertical().max_height(260.0).show(ui, |ui| {
-                                                for n in names.iter().filter(|n| f.is_empty() || n.contains(&f)).take(300) {
-                                                    ui.horizontal(|ui| {
-                                                        if let Some(tex) = crate::mcicons::texture(ui.ctx(), n) {
-                                                            ui.add(egui::Image::new((tex.id(), egui::Vec2::splat(18.0))));
-                                                        }
-                                                        if ui.selectable_label(false, n).clicked() {
-                                                            s = n.clone();
-                                                            changed = true;
-                                                            ui.close();
-                                                        }
-                                                    });
-                                                }
-                                            });
+                                            let picked = item_picker(ui, &names, &mut filter);
+                                            ui.data_mut(|d| d.insert_temp(fkey, filter));
+                                            if let Some(n) = picked {
+                                                s = n;
+                                                changed = true;
+                                                ui.close();
+                                            }
                                         });
                                     }
                                     changed
@@ -160,4 +175,20 @@ pub fn inspector(ui: &mut egui::Ui, e: &mut Element, ctx: &Ctx) {
             }
         });
     });
+}
+
+#[cfg(test)]
+mod tests {
+    use super::filter_names;
+
+    #[test]
+    fn the_search_matches_every_word_in_any_case() {
+        let names: Vec<String> = ["DIAMOND_SWORD", "DIAMOND_PICKAXE", "GOLDEN_SWORD", "STONE"].iter().map(|s| s.to_string()).collect();
+        let found = |q: &str| filter_names(&names, q, 10).into_iter().cloned().collect::<Vec<_>>();
+        assert_eq!(found("sword"), vec!["DIAMOND_SWORD", "GOLDEN_SWORD"]);
+        assert_eq!(found("diamond sword"), vec!["DIAMOND_SWORD"]);
+        assert_eq!(found("  "), names, "an empty search lists everything");
+        assert!(found("zzz").is_empty());
+        assert_eq!(filter_names(&names, "", 2).len(), 2, "the list is limited");
+    }
 }

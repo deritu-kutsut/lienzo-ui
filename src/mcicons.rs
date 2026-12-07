@@ -53,17 +53,60 @@ pub fn normalize(material: &str) -> String {
 }
 
 /// Files (relative to the textures folder of a version) where the picture of an item may be, most likely first: items
-/// have their own picture; blocks are shown with a face of their block texture.
+/// have their own flat picture; a block that has none is drawn as a cube from its block textures (see `cube`).
 pub fn candidates(material: &str) -> Vec<String> {
     let n = normalize(material);
     if n.is_empty() {
         return Vec::new();
     }
-    let mut v = vec![format!("item/{n}.png"), format!("block/{n}.png")];
-    for suffix in ["front", "side", "top", "bottom", "0"] {
-        v.push(format!("block/{n}_{suffix}.png"));
+    vec![format!("item/{n}.png")]
+}
+
+/// Block textures to try for one face of the cube of block `n`, most likely first.
+fn face_files(n: &str, face: &str) -> Vec<String> {
+    let order: &[&str] = match face {
+        "top" => &["_top", "", "_side", "_front"],
+        "left" => &["_front", "_side", "", "_top"],
+        _ => &["_side", "_front", "", "_top"],
+    };
+    order.iter().map(|s| format!("block/{n}{s}.png")).collect()
+}
+
+/// Draws a block as the game does in inventories: a cube seen from above, its top face light and its two sides darker.
+/// 32 x 32 pixels, transparent outside the cube. Each face samples its texture without smoothing.
+pub fn cube(top: &image::RgbaImage, left: &image::RgbaImage, right: &image::RgbaImage) -> image::RgbaImage {
+    let mut out = image::RgbaImage::new(32, 32);
+    let sample = |img: &image::RgbaImage, s: f32, t: f32, shade: f32| {
+        let x = ((s * img.width() as f32) as u32).min(img.width() - 1);
+        let y = ((t * img.height() as f32) as u32).min(img.height() - 1);
+        let p = img.get_pixel(x, y).0;
+        image::Rgba([(p[0] as f32 * shade) as u8, (p[1] as f32 * shade) as u8, (p[2] as f32 * shade) as u8, p[3]])
+    };
+    for py in 0..32u32 {
+        for px in 0..32u32 {
+            let (x, y) = (px as f32 + 0.5, py as f32 + 0.5);
+            // top face: (16, 0) + s * (16, 8) + t * (-16, 8)
+            let (s, t) = (((x - 16.0) / 16.0 + y / 8.0) / 2.0, (y / 8.0 - (x - 16.0) / 16.0) / 2.0);
+            if (0.0..1.0).contains(&s) && (0.0..1.0).contains(&t) {
+                out.put_pixel(px, py, sample(top, s, t, 1.0));
+                continue;
+            }
+            // left face: (0, 8) + s * (16, 8) + t * (0, 16)
+            let s = x / 16.0;
+            let t = (y - 8.0 - 8.0 * s) / 16.0;
+            if x < 16.0 && (0.0..1.0).contains(&t) {
+                out.put_pixel(px, py, sample(left, s, t, 0.8));
+                continue;
+            }
+            // right face: (16, 16) + s * (16, -8) + t * (0, 16)
+            let s = (x - 16.0) / 16.0;
+            let t = (y - 16.0 + 8.0 * s) / 16.0;
+            if x >= 16.0 && (0.0..1.0).contains(&t) {
+                out.put_pixel(px, py, sample(right, s, t, 0.6));
+            }
+        }
     }
-    v
+    out
 }
 
 /// The loaded version, if any.
@@ -135,6 +178,10 @@ pub fn names() -> Vec<String> {
         for e in std::fs::read_dir(cache_dir().join(&v).join(kind)).into_iter().flatten().flatten() {
             let file = e.file_name().to_string_lossy().to_string();
             let Some(stem) = file.strip_suffix(".png") else { continue };
+            // the pictures of empty armor and tool slots of the interface are not items
+            if stem.starts_with("empty_") {
+                continue;
+            }
             let face = NOT_ITEMS.iter().any(|s| stem.ends_with(s)) || stem.chars().last().is_some_and(|c| c.is_ascii_digit()) || stem.contains("_stage");
             if kind == "item" || !face {
                 set.insert(stem.to_uppercase());
@@ -179,7 +226,18 @@ pub fn rgba(material: &str) -> Option<(u32, u32, Vec<u8>)> {
     }
     let found = active().and_then(|v| {
         let dir = cache_dir().join(v);
-        candidates(&key).into_iter().find_map(|rel| decode(&std::fs::read(dir.join(rel)).ok()?))
+        let load = |rel: String| -> Option<image::RgbaImage> {
+            let (w, h, px) = decode(&std::fs::read(dir.join(rel)).ok()?)?;
+            image::RgbaImage::from_raw(w, h, px)
+        };
+        // a flat item picture, else the block as a cube
+        if let Some((w, h, px)) = candidates(&key).into_iter().find_map(|rel| decode(&std::fs::read(dir.join(rel)).ok()?)) {
+            return Some((w, h, px));
+        }
+        let face = |name: &str| face_files(&key, name).into_iter().find_map(&load);
+        let (top, left, right) = (face("top")?, face("left")?, face("right")?);
+        let c = cube(&top, &left, &right);
+        Some((c.width(), c.height(), c.into_raw()))
     });
     map.insert(key, found.clone());
     found
@@ -243,7 +301,11 @@ mod tests {
         assert_eq!(active().as_deref(), Some("1.99"));
         let (w, h, px) = rgba("DIAMOND_SWORD").unwrap();
         assert_eq!((w, h, &px[..4]), (16, 16, &[200u8, 10, 10, 255][..]));
-        assert!(rgba("minecraft:furnace").is_some(), "a block shown with its front face");
+        let furnace = rgba("minecraft:furnace").unwrap();
+        assert_eq!((furnace.0, furnace.1), (32, 32), "a block without a flat picture is drawn as a cube");
+        let stone = rgba("STONE").unwrap();
+        assert_eq!(stone.2[(16 * 32 + 16) * 4 + 3], 255, "the middle of the cube is solid");
+        assert_eq!(stone.2[3], 0, "the corner is transparent");
         assert!(rgba("zombie").is_none());
         assert_eq!(names(), vec!["DIAMOND_SWORD", "FURNACE", "STONE"], "a block known only by its faces is listed once");
         assert!(!dir.join("cache/1.99/item/evil.png").exists());
@@ -258,11 +320,22 @@ mod tests {
         assert_eq!(normalize("DIAMOND_SWORD"), "diamond_sword");
         assert_eq!(normalize("minecraft:Stone "), "stone");
         assert_eq!(normalize("../../etc"), "etc", "no path characters survive");
-        let c = candidates("TRIPWIRE_HOOK");
-        assert_eq!(c[0], "item/tripwire_hook.png");
-        assert_eq!(c[1], "block/tripwire_hook.png");
-        assert!(c.contains(&"block/tripwire_hook_front.png".to_string()));
+        assert_eq!(candidates("TRIPWIRE_HOOK"), vec!["item/tripwire_hook.png"]);
+        assert_eq!(face_files("furnace", "left")[0], "block/furnace_front.png");
+        assert_eq!(face_files("oak_log", "top")[0], "block/oak_log_top.png");
+        assert_eq!(face_files("oak_log", "right")[1], "block/oak_log_front.png");
         assert!(candidates("").is_empty());
+    }
+
+    #[test]
+    fn a_cube_has_a_light_top_and_darker_sides_and_transparent_corners() {
+        let face = |c: [u8; 4]| image::RgbaImage::from_pixel(16, 16, image::Rgba(c));
+        let c = cube(&face([200, 100, 50, 255]), &face([200, 100, 50, 255]), &face([200, 100, 50, 255]));
+        let px = |x: u32, y: u32| c.get_pixel(x, y).0;
+        assert_eq!(px(16, 4), [200, 100, 50, 255], "top");
+        assert_eq!(px(6, 20)[0], 160, "left side at 80 %");
+        assert_eq!(px(26, 20)[0], 120, "right side at 60 %");
+        assert_eq!((px(0, 0)[3], px(31, 0)[3], px(0, 31)[3], px(31, 31)[3]), (0, 0, 0, 0));
     }
 
     #[test]

@@ -721,6 +721,20 @@ fn main() -> eframe::Result<()> {
                 for part in spec.split(',') {
                     match part.split_once(':').unwrap_or((part, "")) {
                         ("world", _) => app.mc_world = true,
+                        ("textures", version) => {
+                            app.mc_tex_open = true;
+                            // as if the person chose the version and pressed Load
+                            if let Some((v, jar)) = crate::mcicons::detected_versions().into_iter().find(|(v, _)| version.is_empty() || v == version) {
+                                app.mc_tex_sel = Some((v.clone(), jar.clone()));
+                                if !version.is_empty() {
+                                    app.mc_tex_msg = match crate::mcicons::load_from_jar(&jar, &v) {
+                                        Ok(n) => i18n::tf("Loaded {} textures from {}", &[&n.to_string(), &v]),
+                                        Err(e) => i18n::tf("Could not load the textures: {}", &[&e]),
+                                    };
+                                }
+                            }
+                        }
+                        ("picker", text) => app.mc_picker_demo = Some(text.to_string()),
                         ("code", _) => app.mc_code_open = true,
                         ("page", id) => {
                             app.go_to_page(id);
