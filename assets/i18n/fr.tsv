@@ -1432,3 +1432,9 @@ Delete page	Supprimer la page
 Add page	Ajouter une page
 A design can have at most 32 pages	Un design peut avoir au plus 32 pages
 Copied: {}	Copié : {}
+World behind the container	Monde derrière le conteneur
+Shows the game world behind the design, as the player sees it	Affiche le monde du jeu derrière le design, comme le voit le joueur
+MC row	Ligne MC
+MC column	Colonne MC
+MC grid	Grille MC
+MC two columns	Deux colonnes MC

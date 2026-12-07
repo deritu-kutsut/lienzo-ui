@@ -240,6 +240,9 @@ impl EditorApp {
         self.canvas_rect = rect;
         let painter = ui.painter_at(rect);
         painter.rect_filled(rect, 0.0, theme::BACKDROP());
+        if self.mc_world && !self.preview && crate::mcprofile::of_doc(&self.doc).is_some() {
+            paint_world(&painter, rect, 70);
+        }
 
         if self.preview {
             self.preview_ui(ui, rect, &response, &painter);
@@ -1384,21 +1387,8 @@ impl EditorApp {
         let origin = rect.center() - size / 2.0 + Vec2::new(0.0, 14.0);
         let v = View { origin, zoom };
         let page = Rect::from_min_size(origin, size);
-        // the world behind the screen: sky, grass and earth, dimmed like a menu in game
-        let bands = 40;
-        let stops: [(f32, [f32; 3]); 4] = [(0.0, [120.0, 167.0, 255.0]), (0.45, [168.0, 205.0, 255.0]), (0.55, [110.0, 168.0, 85.0]), (1.0, [92.0, 70.0, 50.0])];
-        let colour_at = |t: f32| {
-            let i = (1..stops.len()).find(|i| t <= stops[*i].0).unwrap_or(stops.len() - 1);
-            let (a, b) = (stops[i - 1], stops[i]);
-            let k = ((t - a.0) / (b.0 - a.0).max(1e-4)).clamp(0.0, 1.0);
-            Color32::from_rgb((a.1[0] + (b.1[0] - a.1[0]) * k) as u8, (a.1[1] + (b.1[1] - a.1[1]) * k) as u8, (a.1[2] + (b.1[2] - a.1[2]) * k) as u8)
-        };
-        for i in 0..bands {
-            let (t0, t1) = (i as f32 / bands as f32, (i + 1) as f32 / bands as f32);
-            let band = Rect::from_min_max(Pos2::new(rect.left(), rect.top() + rect.height() * t0), Pos2::new(rect.right(), rect.top() + rect.height() * t1 + 1.0));
-            painter.rect_filled(band, 0.0, colour_at((t0 + t1) / 2.0));
-        }
-        painter.rect_filled(rect, 0.0, Color32::from_rgba_unmultiplied(0, 0, 0, 100));
+        // the world behind the screen, dimmed like a menu in game
+        paint_world(painter, rect, 100);
         // the container: the design in its stacking order, the cells where the first slot component is
         let level = crate::mcprofile::cells_level(&self.doc);
         paint_doc_range(painter, &self.doc, &v, rect, None, 0..level);
@@ -1460,6 +1450,24 @@ impl EditorApp {
             }
         }
     }
+}
+
+/// The world behind a menu: sky, grass and earth in soft bands, dimmed by `dim` (0 to 255) like the game does.
+fn paint_world(painter: &egui::Painter, rect: Rect, dim: u8) {
+    let bands = 40;
+    let stops: [(f32, [f32; 3]); 4] = [(0.0, [120.0, 167.0, 255.0]), (0.45, [168.0, 205.0, 255.0]), (0.55, [110.0, 168.0, 85.0]), (1.0, [92.0, 70.0, 50.0])];
+    let colour_at = |t: f32| {
+        let i = (1..stops.len()).find(|i| t <= stops[*i].0).unwrap_or(stops.len() - 1);
+        let (a, b) = (stops[i - 1], stops[i]);
+        let k = ((t - a.0) / (b.0 - a.0).max(1e-4)).clamp(0.0, 1.0);
+        Color32::from_rgb((a.1[0] + (b.1[0] - a.1[0]) * k) as u8, (a.1[1] + (b.1[1] - a.1[1]) * k) as u8, (a.1[2] + (b.1[2] - a.1[2]) * k) as u8)
+    };
+    for i in 0..bands {
+        let (t0, t1) = (i as f32 / bands as f32, (i + 1) as f32 / bands as f32);
+        let band = Rect::from_min_max(Pos2::new(rect.left(), rect.top() + rect.height() * t0), Pos2::new(rect.right(), rect.top() + rect.height() * t1 + 1.0));
+        painter.rect_filled(band, 0.0, colour_at((t0 + t1) / 2.0));
+    }
+    painter.rect_filled(rect, 0.0, Color32::from_rgba_unmultiplied(0, 0, 0, dim));
 }
 
 /// The tooltip of the game: dark violet box with a violet rim, the name in white and the lore in violet.

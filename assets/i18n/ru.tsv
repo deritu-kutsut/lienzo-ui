@@ -1432,3 +1432,9 @@ Delete page	Удалить страницу
 Add page	Добавить страницу
 A design can have at most 32 pages	В дизайне не больше 32 страниц
 Copied: {}	Скопировано: {}
+World behind the container	Мир за контейнером
+Shows the game world behind the design, as the player sees it	Показывает игровой мир за дизайном, как его видит игрок
+MC row	Строка MC
+MC column	Столбец MC
+MC grid	Сетка MC
+MC two columns	Два столбца MC

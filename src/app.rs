@@ -150,6 +150,8 @@ pub struct EditorApp {
     pub grid: GridSettings,
     pub rulers: bool,
     pub preview: bool,
+    /// Minecraft designs: the editor canvas shows the world behind the container (menu Minecraft).
+    pub mc_world: bool,
     pub preview_backup: Option<Doc>,
     /// Screen simulated in test mode (None = the reference resolution).
     pub preview_screen: Option<[f32; 2]>,
@@ -283,6 +285,7 @@ impl EditorApp {
             grid: GridSettings { show: false, snap: false, w: 60.0, h: 60.0, color: [0, 170, 255, 70] },
             rulers: true,
             preview: false,
+            mc_world: false,
             preview_backup: None,
             preview_screen: None,
             console: Vec::new(),

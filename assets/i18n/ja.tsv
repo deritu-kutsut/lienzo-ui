@@ -1432,3 +1432,9 @@ Delete page	ページを削除
 Add page	ページを追加
 A design can have at most 32 pages	デザインのページは最大32です
 Copied: {}	コピーしました: {}
+World behind the container	コンテナの背後にワールドを表示
+Shows the game world behind the design, as the player sees it	プレイヤーが見るように、デザインの背後にゲームのワールドを表示します
+MC row	MC 行
+MC column	MC 列
+MC grid	MC グリッド
+MC two columns	MC 2列

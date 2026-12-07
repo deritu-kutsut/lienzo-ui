@@ -13,6 +13,8 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versio
 - **Minecraft pieces:** 14 ready-made pieces with the look of the game (buttons, title, label, panel, well, progress bar, divider, tick box, card) with raised or sunken relief and a bar with its own value. They are plain panels and texts, so the exporter bakes them into the background picture.
 - **Pages (Minecraft):** a design can hold up to 32 pages, shown as tabs above the canvas (add, rename, duplicate, reorder, delete, copy the action that opens a page). Each page keeps its own elements and screen; the export writes one interface per page and a slot opens another with `dui.open:<id>`. Single-page files are unchanged.
 - **Try it (Minecraft):** F5 shows the container over a dimmed world as the player sees it. Hovering a slot shows the tooltip of its item (name and lore), a click on a slot with an action reports what the server would run and `dui.open:<id>` goes to that page of the design.
+- **World behind the container:** menu *Minecraft > World behind the container* shows the game world behind the design in the editor, not only in Try it.
+- **Automatic layout for Minecraft:** MC row, column, grid and two columns containers (game pixels) place their children themselves; the pieces inside are baked as usual.
 - **Fix:** the Minecraft pieces were drawn four times too large; the canvas of an inventory is in game pixels.
 - Tests: golden files of every exporter (`tests/golden/`) and round-trip tests of old design files.
 

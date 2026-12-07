@@ -1432,3 +1432,9 @@ Delete page	删除页面
 Add page	添加页面
 A design can have at most 32 pages	一个设计最多有 32 个页面
 Copied: {}	已复制：{}
+World behind the container	容器后显示世界
+Shows the game world behind the design, as the player sees it	像玩家看到的那样，在设计后显示游戏世界
+MC row	MC 行
+MC column	MC 列
+MC grid	MC 网格
+MC two columns	MC 两列

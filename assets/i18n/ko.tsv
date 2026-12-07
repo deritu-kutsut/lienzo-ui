@@ -1432,3 +1432,9 @@ Delete page	페이지 삭제
 Add page	페이지 추가
 A design can have at most 32 pages	디자인은 최대 32페이지까지 가능합니다
 Copied: {}	복사됨: {}
+World behind the container	컨테이너 뒤에 월드 표시
+Shows the game world behind the design, as the player sees it	플레이어가 보는 것처럼 디자인 뒤에 게임 월드를 표시합니다
+MC row	MC 행
+MC column	MC 열
+MC grid	MC 격자
+MC two columns	MC 두 열
