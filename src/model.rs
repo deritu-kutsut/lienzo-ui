@@ -279,6 +279,9 @@ pub struct Element {
     pub image_mode: Option<crate::docext::ImageMode>,
     #[serde(skip_serializing_if = "crate::docext::is_false")]
     pub preserve_aspect: bool,
+    /// Per-target data of this element (see `Doc::targets`): kept as it came, ignored by the exporters.
+    #[serde(skip_serializing_if = "crate::docext::no_targets")]
+    pub targets: crate::docext::TargetData,
 }
 
 impl Default for Element {
@@ -394,6 +397,7 @@ impl Element {
             sprite: None,
             image_mode: None,
             preserve_aspect: false,
+            targets: Default::default(),
         }
     }
 
@@ -658,6 +662,13 @@ pub struct Doc {
     /// Second layout for portrait screens.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub portrait: Option<crate::docext::PortraitLayout>,
+    /// Format version of the file. Absent = 1; the program never writes it on its own (see `docext::CURRENT_SCHEMA_VERSION`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub schema_version: Option<u32>,
+    /// Data of other game targets (`"minecraft": {...}`), kept as it came: the program does not interpret it, so a file
+    /// opened by a version that does not know a target saves it back unchanged. Exporters ignore it.
+    #[serde(skip_serializing_if = "crate::docext::no_targets")]
+    pub targets: crate::docext::TargetData,
 }
 
 impl Default for Doc {
@@ -675,6 +686,8 @@ impl Default for Doc {
             canvas: Default::default(),
             unity: Default::default(),
             portrait: None,
+            schema_version: None,
+            targets: Default::default(),
         }
     }
 }

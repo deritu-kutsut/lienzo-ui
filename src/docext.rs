@@ -12,6 +12,48 @@ pub fn is_false(b: &bool) -> bool {
     !*b
 }
 
+// ---------------------------------------------------------------------------
+// Format version and per-target data
+// ---------------------------------------------------------------------------
+
+/// Version of the file format this program writes and understands. A file without `schema_version` is version 1.
+pub const CURRENT_SCHEMA_VERSION: u32 = 1;
+
+/// Data of other game targets, by target name (`"minecraft"`). Opaque on purpose: the program keeps it, it does not read it.
+pub type TargetData = std::collections::BTreeMap<String, serde_json::Value>;
+
+/// Most targets one design or element may carry.
+pub const MAX_TARGETS: usize = 16;
+/// Longest target name.
+pub const MAX_TARGET_NAME: usize = 48;
+/// Largest data of one target (serialized JSON, bytes).
+pub const MAX_TARGET_BYTES: usize = 64 * 1024;
+/// Largest total of all target data of a design (bytes): a hostile file cannot make the program hold gigabytes.
+pub const MAX_TARGETS_TOTAL_BYTES: usize = 8 * 1024 * 1024;
+
+pub fn no_targets(t: &TargetData) -> bool {
+    t.is_empty()
+}
+
+/// Drops the entries that cannot be valid target data (bad name, too big, too many) and adds the bytes kept to `budget`
+/// (entries beyond the remaining budget are dropped). Valid data is never changed or reordered.
+pub fn sanitize_targets(t: &mut TargetData, budget: &mut usize) {
+    let valid_name = |k: &str| !k.is_empty() && k.chars().count() <= MAX_TARGET_NAME && !k.chars().any(|c| c.is_control());
+    let mut kept = 0usize;
+    t.retain(|k, v| {
+        if kept >= MAX_TARGETS || !valid_name(k) {
+            return false;
+        }
+        let n = serde_json::to_vec(v).map(|b| b.len()).unwrap_or(usize::MAX);
+        if n > MAX_TARGET_BYTES || n > *budget {
+            return false;
+        }
+        *budget -= n;
+        kept += 1;
+        true
+    });
+}
+
 fn yes() -> bool {
     true
 }
@@ -436,11 +478,25 @@ impl Doc {
     pub fn from_json_str(text: &str) -> Result<Doc, String> {
         let t = text.strip_prefix('\u{feff}').unwrap_or(text);
         let mut d: Doc = serde_json::from_str(t).map_err(|e| e.to_string())?;
+        if d.schema_version == Some(0) {
+            return Err("schema_version must be 1 or higher".into());
+        }
         if d.elements.len() > crate::model::MAX_ELEMENTS {
             return Err(format!("the design has {} elements (the limit is {})", d.elements.len(), crate::model::MAX_ELEMENTS));
         }
         d.migrate_groups();
         Ok(d)
+    }
+
+    /// A message when the file was saved by a newer format version than this program knows. The file still opens and
+    /// everything the program does not understand is kept when it saves; the editor / CLI may show the message.
+    pub fn schema_warning(&self) -> Option<String> {
+        match self.schema_version {
+            Some(v) if v > CURRENT_SCHEMA_VERSION => Some(format!(
+                "This design uses format version {v}, newer than the version {CURRENT_SCHEMA_VERSION} this program knows. It opens, and what the program does not understand is kept when you save."
+            )),
+            _ => None,
+        }
     }
 
     pub fn override_of(&self, id: u64) -> Option<&ElementOverride> {
@@ -582,8 +638,12 @@ impl Doc {
     pub fn sanitize_ext(&mut self) {
         self.canvas.sanitize();
         self.unity.sanitize();
+        self.schema_version = self.schema_version.filter(|v| *v >= 1);
+        let mut budget = MAX_TARGETS_TOTAL_BYTES;
+        sanitize_targets(&mut self.targets, &mut budget);
         for e in self.elements.iter_mut() {
             e.sanitize_ext();
+            sanitize_targets(&mut e.targets, &mut budget);
         }
         if let Some(p) = self.portrait.as_mut() {
             let fix = |v: f32, d: f32| if v.is_finite() && v >= 1.0 { v.min(16_384.0) } else { d };

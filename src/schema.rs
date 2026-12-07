@@ -111,6 +111,22 @@ fn check(root: &Value, schema: &Value, v: &Value, path: &str, out: &mut Vec<Stri
             }
         }
     }
+    if let Some(o) = v.as_object() {
+        if let Some(max) = schema.get("maxProperties").and_then(|m| m.as_u64()) {
+            if o.len() as u64 > max {
+                out.push(format!("{}: allows at most {} entries, found {}", path, max, o.len()));
+            }
+        }
+        // `additionalProperties` as a schema: the values of the keys that `properties` does not name (used by `targets`).
+        if let Some(extra) = schema.get("additionalProperties").filter(|s| s.is_object()) {
+            let named = schema.get("properties").and_then(|p| p.as_object());
+            for (k, x) in o {
+                if named.is_none_or(|p| !p.contains_key(k)) {
+                    check(root, extra, x, &format!("{}.{}", path, k), out, depth + 1);
+                }
+            }
+        }
+    }
     if let (Some(o), Some(props)) = (v.as_object(), schema.get("properties").and_then(|p| p.as_object())) {
         for (k, sub) in props {
             if let Some(x) = o.get(k) {
@@ -239,7 +255,10 @@ mod tests {
     #[test]
     fn schema_is_valid_json_and_lists_every_field() {
         let s: Value = serde_json::from_str(SCHEMA).expect("schema parses");
-        let doc = serde_json::to_value(crate::model::Doc::empty(100.0, 100.0)).unwrap();
+        let mut full = crate::model::Doc::empty(100.0, 100.0);
+        full.schema_version = Some(1);
+        full.targets.insert("minecraft".into(), json!({"profile": "inventory"}));
+        let doc = serde_json::to_value(full).unwrap();
         for k in doc.as_object().unwrap().keys() {
             assert!(s["properties"].get(k).is_some(), "Doc field {} missing from the schema", k);
         }
@@ -250,6 +269,7 @@ mod tests {
         e.sprite = Some("s".into());
         e.image_mode = Some(crate::docext::ImageMode::Tiled);
         e.preserve_aspect = true;
+        e.targets.insert("minecraft".into(), json!({"slot": 4}));
         let ev = serde_json::to_value(&e).unwrap();
         for k in ev.as_object().unwrap().keys() {
             assert!(s["$defs"]["Element"]["properties"].get(k).is_some(), "Element field {} missing from the schema", k);

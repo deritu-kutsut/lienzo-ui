@@ -44,6 +44,8 @@ No `next_id` (becomes 3), no `canvas_match` (0.5); `fill`, `font_size`... take t
 | `canvas` | CanvasSettings | defaults | See below. Omitted when default. |
 | `unity` | UnitySettings | absent | See below. Omitted when default. |
 | `portrait` | PortraitLayout or null | null | Second layout for portrait screens. |
+| `schema_version` | integer >= 1 or absent | absent | Format version of the file. Absent means 1 and the program never adds it on its own. A version newer than the program knows (current: 1) still opens; see [Targets and format version](#targets-and-format-version). |
+| `targets` | object | absent | Data of other game targets by name (`"minecraft"`), kept as it came. Omitted when empty. |
 
 ### CanvasSettings (`canvas`)
 
@@ -132,6 +134,7 @@ are computed relative to the parent's box on export.
 | `sprite` | string or null | null | Sub-sprite name inside a multi-sprite texture / atlas. |
 | `image_mode` | `"Simple"` \| `"Sliced"` \| `"Tiled"` \| `"Filled"` or null | null | `Image.type`. |
 | `preserve_aspect` | bool | false | `Image.preserveAspect`. |
+| `targets` | object | absent | Per-target data of this element (see below). Omitted when empty. |
 
 ### Shadow (`shadow`)
 `on` (false), `color` (RGBA, default `[0,0,0,110]`), `offset` (`[x,y]`, default `[6,-6]`, Unity convention: x right, y up).
@@ -150,6 +153,57 @@ Applied by the editor to the visible direct children (like Unity does) and expor
 
 ### `on_click` scripts
 A short rhai snippet run in the editor's test mode when the element is clicked (move / show / hide elements, change values). It cannot do I/O. It is exported as data (`onClick`).
+
+## Targets and format version
+
+`targets` (in the design and in each element) holds data that belongs to one game target, by target name:
+
+```json
+{
+  "schema_version": 1,
+  "targets": { "minecraft": { "profile": "inventory", "version": "1.20.1" } },
+  "elements": [
+    { "id": 1, "kind": "Panel", "x": 0, "y": 0, "w": 64, "h": 64,
+      "targets": { "minecraft": { "slot": 12, "material": "DIAMOND" } } }
+  ]
+}
+```
+
+- The program does **not interpret** `targets`: it loads it and saves it back unchanged (the keys of each object are kept, written in alphabetical order). A version that does not know a target never deletes its data. Copies of an element and the portrait view keep it.
+- **Every exporter ignores `targets`.** A design with and without it exports the same files for every engine (tested).
+- Each value should be an object: `--validate` reports anything else, but the program keeps it anyway so no data is lost. Limits applied on load: at most 16 targets per design or element, names up to 48 characters without control characters, each target's data up to 64 KiB and all `targets` data of a design up to 8 MiB; an entry that breaks a limit is dropped.
+- Unknown properties **outside** `targets` are still ignored and not kept.
+- `schema_version`: absent means 1. `0`, negative or non-integer values are rejected. A larger value than the program knows opens with a warning (`Doc::schema_warning`) and everything unknown is kept when saving. The program never changes a file's version without a defined migration; there is none yet.
+- `--validate` and `docs/editorgui.schema.json` describe both fields.
+
+### Minecraft components (`targets.minecraft`)
+
+The editor registers three components (menu: *Minecraft components*, inspector block of the selected element). A component is an ordinary element with a base kind plus a marker and its properties in `targets.minecraft`; the other engines export the base element unchanged and the review warns about it.
+
+| `component` | Base kind | Properties |
+|---|---|---|
+| `Item` | Image | `material`, `amount` (1-64), `display_name`, `lore` (lines), `glint`, `custom_model_data` |
+| `Glyph` | Image | `namespace`, `key`, `texture` (relative .png), `font`, `unicode` (`U+E000`), `ascent` (<= `height`), `height` |
+| `InventorySlot` | Panel | `slot` (0-53), `slot_type` (`display`, `button`, `product`, `input`, `locked`), `item` (id of an Item element), `interactive`, `action` (a registered name, never code), `allow_place` |
+
+Unknown components and unknown properties are kept as they came.
+
+### Profile `minecraft.inventory` (`targets.minecraft` of the design)
+
+```json
+"targets": { "minecraft": { "profile": "inventory", "version": "1.20.1", "server": "paper", "rows": 3, "title": "Shop" } }
+```
+
+Menu *Minecraft* turns it on (1-6 rows) and sets the canvas to the vanilla chest screen (176 x 114+18*rows). While it is on, the palette shows the Minecraft components and the review checks the design against the profile (`src/mcprofile.rs`, the single source of the rules): Paper 1.20.1 only, 1-6 rows of 9 slots, title up to 64 characters, `slot` below rows x 9, only the profile's components, placing items only on `input` slots; plain elements and resource pack needs are reported as warnings. Editing: the canvas draws the numbered slot cells; moving a slot or an Item drops it on the cell under it (and updates `slot`); the inspector offers the Item elements of the design for a slot and a *Snap to slot cell* button; *Minecraft > Insert shop example* adds a small shop (background, title, products with prices in the lore, buy and page actions). Not part of this profile: World UI, HUD, overlays, display entities, ActionBar/BossBar/Scoreboard, client mods.
+
+### Minecraft export and DUI-IR (`--engine minecraft`)
+
+Export (Ctrl+E, or `--export <server folder> --engine minecraft [--dry-run]`) needs the `minecraft.inventory` profile and a Paper server folder (one with `server.properties`). Every problem against the profile is listed and nothing is written until there are none. It writes:
+
+- `plugins/DalytriaUI/interfaces/<id>.dui.json`: the **DUI-IR** document, the only file the Java runtime reads. Working name and format version 1 (both pending approval): `format`, `version`, `generator`, `id`, `title`, `profile` (id, Minecraft version, server, client, renderer), `requires` (component types, capabilities, whether a resource pack is needed), `inventory` (`chest`, rows, slots), `resources` (fonts, glyphs with their assigned character, pack file and SHA-256), `components` (id `c<N>`, type, name, parent, props), `layout` (one entry per slot, sorted) and `actions` (every action name the runtime must have registered). It carries no Lienzo UI internals (colours, frames, targets).
+- When the design has Glyphs: `plugins/DalytriaUI/resourcepacks/<id>/` (`pack.mcmeta` with `pack_format` 15, one bitmap font per font id, the textures) and `<id>.zip`. Glyphs without a character get one from U+E000 up, in document order. The picture of the Glyph element is its texture (converted to PNG). The zip is reproducible: sorted entries and fixed timestamps.
+
+Exports are reproducible; a file at the IR path that is not a DUI-IR document is never overwritten.
 
 ## Export JSON (`Designs/*.json`, read by the Unity importer)
 
@@ -204,4 +258,5 @@ Files are sanitized on load (and the same rules apply to community content), so 
 - `anchor_min`, `anchor_max` and `pivot` (also in portrait overrides) are clamped to ±10 000; `canvas_match` to 0..1; `x`, `y`, `w`, `h` and `value` to ±1 000 000.
 - `unity_name` must not equal a name Lienzo UI generates (`__border`, `__text`, `__tick`, `__safe_area`, `__canvas_background`).
 - `unity.scripts_dir` must stay under `Assets` and cannot contain `< > " | ? *`, trailing dots or spaces, or Windows reserved device names. Font names (`font`, `unity.default_font`, `unity.fallback_fonts`) cannot contain `/`, `\`, `:` or `..`.
+- `targets`: at most 16 per design or element, name up to 48 characters, 64 KiB per target and 8 MiB in total; entries beyond that are dropped.
 - `unity.generate.imgui` is always written when the `unity` block exists; a file without a `unity` block keeps the legacy behavior (IMGUI script generated).

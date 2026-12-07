@@ -4,8 +4,8 @@ use crate::docext::*;
 use crate::model::{Doc, Element, Kind, template};
 use std::collections::HashSet;
 
-const NEW_DOC_KEYS: [&str; 3] = ["canvas", "unity", "portrait"];
-const NEW_EL_KEYS: [&str; 6] = ["unity_name", "slice", "ppu", "sprite", "image_mode", "preserve_aspect"];
+const NEW_DOC_KEYS: [&str; 5] = ["canvas", "unity", "portrait", "schema_version", "targets"];
+const NEW_EL_KEYS: [&str; 7] = ["unity_name", "slice", "ppu", "sprite", "image_mode", "preserve_aspect", "targets"];
 
 #[test]
 fn minimal_hand_written_files_load() {
@@ -387,4 +387,184 @@ fn export_json_carries_new_fields_only_when_used() {
     assert_eq!(v["portrait"]["width"], 1080.0);
     assert_eq!(v["portrait"]["overrides"][0]["x"], 3.0);
     assert_eq!(v["portrait"]["overrides"][0]["visible"], false);
+}
+
+// ---------------------------------------------------------------------------
+// Format version and per-target data (`schema_version`, `targets`)
+// ---------------------------------------------------------------------------
+
+const WITH_TARGETS: &str = r#"{
+  "title": "Targets",
+  "schema_version": 1,
+  "targets": {
+    "minecraft": { "profile": "inventory", "version": "1.20.1", "nested": { "a": [1, 2, {"b": null}], "z": "last" } },
+    "some_future_engine": { "anything": [true, 1.5, "x"] }
+  },
+  "elements": [
+    { "id": 1, "name": "Slot", "kind": "Panel", "x": 0.0, "y": 0.0, "w": 64.0, "h": 64.0,
+      "targets": { "minecraft": { "slot": 12, "material": "DIAMOND", "lore": ["a", "b"] }, "other": { "k": 1 } } },
+    { "id": 2, "name": "Plain", "kind": "Text", "x": 0.0, "y": 70.0, "w": 64.0, "h": 20.0 }
+  ]
+}"#;
+
+fn saved(d: &Doc) -> serde_json::Value {
+    serde_json::from_str(&serde_json::to_string_pretty(d).unwrap()).unwrap()
+}
+
+#[test]
+fn targets_and_version_survive_a_load_and_save() {
+    let orig: serde_json::Value = serde_json::from_str(WITH_TARGETS).unwrap();
+    let d = Doc::from_json_str(WITH_TARGETS).unwrap();
+    assert_eq!(d.schema_version, Some(1));
+    let out = saved(&d);
+    assert_eq!(out["schema_version"], orig["schema_version"]);
+    assert_eq!(out["targets"], orig["targets"], "the document targets changed");
+    assert_eq!(out["elements"][0]["targets"], orig["elements"][0]["targets"], "the element targets changed");
+    assert!(out["elements"][1].get("targets").is_none(), "an element without targets gained the key");
+    // unknown targets are not interpreted: a second round is the same, byte for byte
+    let again = serde_json::to_string_pretty(&Doc::from_json_str(&serde_json::to_string_pretty(&d).unwrap()).unwrap()).unwrap();
+    assert_eq!(serde_json::to_string_pretty(&d).unwrap(), again);
+}
+
+#[test]
+fn targets_survive_sanitize_and_editing_operations() {
+    let mut d = Doc::from_json_str(WITH_TARGETS).unwrap();
+    d.sanitize();
+    assert_eq!(d.targets.len(), 2);
+    assert_eq!(d.elements[0].targets.len(), 2);
+    // copies (duplicate / paste) carry the data
+    let copy = d.elements[0].clone();
+    assert_eq!(copy.targets, d.elements[0].targets);
+    // the portrait view of a design keeps the targets
+    assert_eq!(d.resolved_for(Orientation::Portrait).targets, d.targets);
+}
+
+#[test]
+fn files_without_the_new_fields_are_unchanged() {
+    let d = Doc::from_json_str(r#"{"title":"Old","elements":[{"id":1,"kind":"Panel","x":0,"y":0,"w":10,"h":10}]}"#).unwrap();
+    assert_eq!(d.schema_version, None);
+    assert!(d.targets.is_empty() && d.elements[0].targets.is_empty());
+    let v = saved(&d);
+    for k in NEW_DOC_KEYS.iter().filter(|k| **k == "schema_version" || **k == "targets") {
+        assert!(v.get(*k).is_none(), "{k} appeared in a file that did not have it");
+    }
+    assert!(d.schema_warning().is_none());
+    assert!(Element::new(1, Kind::Panel).targets.is_empty());
+}
+
+#[test]
+fn schema_version_is_checked() {
+    assert!(Doc::from_json_str(r#"{"schema_version":0,"elements":[]}"#).is_err(), "version 0 is not valid");
+    assert!(Doc::from_json_str(r#"{"schema_version":-1,"elements":[]}"#).is_err());
+    assert!(Doc::from_json_str(r#"{"schema_version":"1","elements":[]}"#).is_err());
+    let ok = Doc::from_json_str(r#"{"schema_version":1,"elements":[]}"#).unwrap();
+    assert!(ok.schema_warning().is_none());
+    // a newer version opens, warns and keeps its data
+    let newer = Doc::from_json_str(r#"{"schema_version":7,"targets":{"x":{"k":1}},"elements":[]}"#).unwrap();
+    assert!(newer.schema_warning().unwrap().contains('7'));
+    assert_eq!(saved(&newer)["schema_version"], 7);
+    assert_eq!(saved(&newer)["targets"]["x"]["k"], 1);
+    // sanitising never lowers or invents a version
+    let mut d = Doc::empty(10.0, 10.0);
+    d.sanitize();
+    assert_eq!(d.schema_version, None);
+}
+
+#[test]
+fn targets_have_limits() {
+    let mut d = Doc::empty(10.0, 10.0);
+    for i in 0..40 {
+        d.targets.insert(format!("t{i:02}"), serde_json::json!({"k": i}));
+    }
+    d.targets.insert(String::new(), serde_json::json!({}));
+    d.targets.insert("x".repeat(MAX_TARGET_NAME + 1), serde_json::json!({}));
+    d.targets.insert("bad\u{7}name".into(), serde_json::json!({}));
+    d.targets.insert("zz_big".into(), serde_json::json!({"blob": "x".repeat(MAX_TARGET_BYTES)}));
+    d.sanitize();
+    assert!(d.targets.len() <= MAX_TARGETS);
+    assert!(d.targets.keys().all(|k| !k.is_empty() && k.chars().count() <= MAX_TARGET_NAME && !k.chars().any(|c| c.is_control())));
+    assert!(!d.targets.contains_key("zz_big"));
+    // valid entries that fit are kept untouched
+    assert_eq!(d.targets.get("t00"), Some(&serde_json::json!({"k": 0})));
+
+    // the total of a design is bounded: many elements cannot make the program hold gigabytes
+    let mut d = Doc::empty(10.0, 10.0);
+    let chunk = "y".repeat(MAX_TARGET_BYTES - 100);
+    for _ in 0..200 {
+        let mut e = Element::new(0, Kind::Panel);
+        e.targets.insert("minecraft".into(), serde_json::json!({ "blob": chunk }));
+        d.add(e);
+    }
+    d.sanitize();
+    let total: usize = d.elements.iter().map(|e| e.targets.values().map(|v| serde_json::to_vec(v).unwrap().len()).sum::<usize>()).sum();
+    assert!(total <= MAX_TARGETS_TOTAL_BYTES, "kept {total} bytes");
+    assert!(d.elements.iter().any(|e| !e.targets.is_empty()), "everything was dropped");
+}
+
+#[test]
+fn the_json_schema_accepts_targets_and_rejects_bad_ones() {
+    let v: serde_json::Value = serde_json::from_str(WITH_TARGETS).unwrap();
+    assert_eq!(crate::schema::validate_value(&v), Vec::<String>::new());
+    let mut bad = v.clone();
+    bad["targets"]["minecraft"] = serde_json::json!(5);
+    let errs = crate::schema::validate_value(&bad);
+    assert!(errs.iter().any(|e| e.contains("targets.minecraft")), "{errs:?}");
+    let mut bad = v.clone();
+    bad["schema_version"] = serde_json::json!(0);
+    assert!(!crate::schema::validate_value(&bad).is_empty());
+    let mut bad = v;
+    bad["elements"][0]["targets"] = serde_json::json!([1]);
+    assert!(!crate::schema::validate_value(&bad).is_empty());
+}
+
+/// Exporters do not read `targets`: the same design with and without them exports to the same files in every engine.
+#[test]
+fn exporters_ignore_targets() {
+    use crate::export::engine::{write_package_plan, Engine};
+    let plain = Doc::from_json_str(&std::fs::read_to_string("designs/shop.editorgui.json").unwrap()).unwrap();
+    let mut with = plain.clone();
+    with.schema_version = Some(1);
+    with.targets.insert("minecraft".into(), serde_json::json!({"profile": "inventory"}));
+    for e in with.elements.iter_mut() {
+        e.targets.insert("minecraft".into(), serde_json::json!({"slot": 3}));
+    }
+    // the direct text generators
+    assert_eq!(crate::export::ugui::json(&plain, true), crate::export::ugui::json(&with, true));
+    assert_eq!(crate::export::uitk::uxml(&plain), crate::export::uitk::uxml(&with));
+    assert_eq!(crate::export::godot::tscn(&plain), crate::export::godot::tscn(&with));
+    assert_eq!(crate::export::roblox::rbxmx(&plain), crate::export::roblox::rbxmx(&with));
+    assert_eq!(crate::export::fortnite::verse(&plain), crate::export::fortnite::verse(&with));
+    // and the full packages of every engine
+    let make = |tag: &str, engine: Engine| {
+        let d = std::env::temp_dir().join(format!("lienzo_tgt_{}_{}_{}", engine.key(), tag, std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        std::fs::create_dir_all(&d).unwrap();
+        match engine {
+            Engine::Unity => { std::fs::create_dir_all(d.join("Assets")).unwrap(); std::fs::create_dir_all(d.join("ProjectSettings")).unwrap(); }
+            Engine::Unreal => std::fs::write(d.join("Game.uproject"), "{}").unwrap(),
+            Engine::Godot => std::fs::write(d.join("project.godot"), "config_version=5\n").unwrap(),
+            Engine::Roblox => std::fs::write(d.join("default.project.json"), "{}").unwrap(),
+            Engine::Fortnite => { std::fs::write(d.join("Island.uefnproject"), "{}").unwrap(); std::fs::write(d.join("Island.uproject"), "{}").unwrap(); std::fs::create_dir_all(d.join("Plugins/Island/Content")).unwrap(); }
+            Engine::RpgMakerMv => std::fs::write(d.join("Game.rpgproject"), "RPGMV 1.6.2").unwrap(),
+            Engine::VisualNovelMaker => { std::fs::write(d.join("Game.vnproject"), "{}").unwrap(); std::fs::create_dir_all(d.join("data")).unwrap(); std::fs::write(d.join("data/SUMMARIES.json"), "{\"items\":{}}").unwrap(); }
+            Engine::RpgInABox => { std::fs::write(d.join("game.config"), "{}").unwrap(); std::fs::create_dir_all(d.join("maps")).unwrap(); }
+            Engine::Minecraft => std::fs::write(d.join("server.properties"), "").unwrap(),
+        }
+        d
+    };
+    // Minecraft needs the inventory profile: its own test (`minecraft::tests`) checks that extra targets change nothing
+    for engine in Engine::ALL.into_iter().filter(|e| *e != Engine::Minecraft) {
+        let (a, b) = (make("plain", engine), make("with", engine));
+        let pa = write_package_plan(&plain, &a, Some(engine), false).unwrap().2;
+        let pb = write_package_plan(&with, &b, Some(engine), false).unwrap().2;
+        let names = |p: &Vec<(String, crate::export::Change)>| p.iter().map(|(n, _)| n.clone()).collect::<Vec<_>>();
+        assert!(!pa.is_empty(), "{} wrote nothing", engine.key());
+        assert_eq!(names(&pa), names(&pb), "{} writes different files when targets are present", engine.key());
+        for (name, _) in &pa {
+            let (fa, fb) = (a.join(name), b.join(name));
+            assert_eq!(std::fs::read(&fa).ok(), std::fs::read(&fb).ok(), "{}: {} differs when targets are present", engine.key(), name);
+        }
+        let _ = std::fs::remove_dir_all(a);
+        let _ = std::fs::remove_dir_all(b);
+    }
 }
