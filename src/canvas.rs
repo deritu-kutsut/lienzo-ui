@@ -1306,15 +1306,14 @@ impl EditorApp {
                     if r.clicked() && !p.live {
                         go = Some(p.id.clone());
                     }
+                    // a double click renames too
+                    if r.double_clicked() {
+                        action = Some((p.id.clone(), PageAction::AskRename(p.name.clone())));
+                    }
                     r.context_menu(|ui| {
-                        let key = egui::Id::new(("page_rename", p.id.clone()));
-                        let mut name: String = ui.data_mut(|d| d.get_temp(key)).unwrap_or_else(|| p.name.clone());
-                        if ui.add(egui::TextEdit::singleline(&mut name).char_limit(crate::docext::MAX_PAGE_NAME).desired_width(160.0)).changed() {
-                            ui.data_mut(|d| d.insert_temp(key, name.clone()));
-                        }
+                        // a text box inside a context menu closes it when clicked, so the name is typed in a small window
                         if ui.button(t("Rename")).clicked() {
-                            action = Some((p.id.clone(), PageAction::Rename(name.clone())));
-                            ui.data_mut(|d| d.remove_temp::<String>(key));
+                            action = Some((p.id.clone(), PageAction::AskRename(p.name.clone())));
                             ui.close();
                         }
                         ui.separator();
@@ -1355,8 +1354,8 @@ impl EditorApp {
         }
         if let Some((id, a)) = action {
             match a {
-                PageAction::Rename(n) => {
-                    crate::mcpages::rename(&mut self.doc, &id, &n);
+                PageAction::AskRename(n) => {
+                    self.mc_page_rename = Some((id, n));
                 }
                 PageAction::Duplicate => {
                     go = crate::mcpages::duplicate(&mut self.doc, &id).or(go);
@@ -1376,8 +1375,38 @@ impl EditorApp {
                 }
             }
         }
+        self.rename_window(ui.ctx());
         if let Some(id) = go {
             self.go_to_page(&id);
+        }
+    }
+
+    /// Small window to type the new name of a page (opened by *Rename* or a double click on its tab).
+    fn rename_window(&mut self, ctx: &egui::Context) {
+        use crate::i18n::t;
+        let Some((id, mut name)) = self.mc_page_rename.take() else { return };
+        let mut done = false;
+        let mut cancel = false;
+        let mut open = true;
+        egui::Window::new(t("Rename")).open(&mut open).collapsible(false).resizable(false).anchor(egui::Align2::CENTER_CENTER, [0.0, 0.0]).show(ctx, |ui| {
+            let r = ui.add(egui::TextEdit::singleline(&mut name).char_limit(crate::docext::MAX_PAGE_NAME).desired_width(220.0));
+            if !r.has_focus() && !r.lost_focus() {
+                r.request_focus();
+            }
+            let enter = r.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
+            ui.horizontal(|ui| {
+                if ui.button(t("Rename")).clicked() || enter {
+                    done = true;
+                }
+                if ui.button(t("Cancel")).clicked() {
+                    cancel = true;
+                }
+            });
+        });
+        if done {
+            crate::mcpages::rename(&mut self.doc, &id, &name);
+        } else if !cancel && open {
+            self.mc_page_rename = Some((id, name));
         }
     }
 
@@ -1643,7 +1672,7 @@ fn paint_mc_tooltip(painter: &egui::Painter, bounds: Rect, at: Pos2, tip: &crate
 }
 
 enum PageAction {
-    Rename(String),
+    AskRename(String),
     Duplicate,
     Move(i32),
     CopyAction,

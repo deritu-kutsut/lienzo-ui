@@ -22,6 +22,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versio
 - **Chests, shulker boxes, heads, beds, banners and shields:** the textures loaded by hand now also include the entity sheets of chests (normal, trapped, ender), the 17 shulker boxes, the heads (player, skeleton, wither skeleton, zombie, creeper), the 16 beds (seen from above), the 16 banners (the base cloth tinted with the dye) and the shield. Chests, shulker boxes and heads are drawn as cubes built from their model faces.
 - **Docs and tests (Minecraft):** [docs/MINECRAFT.md](docs/MINECRAFT.md) explains the editor and the export; golden files for the pieces and for a two-page design; the Try it messages are translated; `tools/check_i18n.py` lists interface texts without a Spanish translation.
 - **Fix:** the item picker of the inspector no longer closes when you click its search box; the warnings and errors of the code view are translated.
+- **Fix:** renaming a page works: the name is typed in a small window (also opened by double-clicking the tab), because a text box inside a context menu closed it when clicked. The title, label and hint pieces are visible in the palette.
 - **Fix:** the Minecraft pieces were drawn four times too large; the canvas of an inventory is in game pixels.
 - Tests: golden files of every exporter (`tests/golden/`) and round-trip tests of old design files.
 

@@ -962,6 +962,10 @@ impl EditorApp {
                                 p.rect_filled(b, 2.0, ACCENT_SOFT());
                             }
                         } else {
+                            // dark words (the Minecraft title, label and hint pieces) would vanish on the dark tile
+                            if proto.kind == Kind::Text && (proto.text_color[0] as u16 + proto.text_color[1] as u16 + proto.text_color[2] as u16) / 3 < 110 {
+                                p.rect_filled(r.shrink(2.0), 3.0, Color32::from_gray(198));
+                            }
                             render::paint_element_thumb(p, &proto, r)
                         }
                     });
