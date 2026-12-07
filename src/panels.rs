@@ -2257,6 +2257,8 @@ impl EditorApp {
 
         // RectTransform
         let mut preset_click: Option<([f32; 2], [f32; 2], bool, bool)> = None;
+        // the value of a progress bar of the Minecraft palette, at the top where it is found
+        crate::components_ui::piece_inspector(ui, &mut e);
         component(ui, "rt", &crate::i18n::t("Rect Transform"), true, |ui| {
             if driven {
                 egui::Frame::new().fill(ACCENT_SOFT()).corner_radius(4.0).inner_margin(Margin::same(5)).show(ui, |ui| {
@@ -2539,7 +2541,6 @@ impl EditorApp {
         // Mask + Shadow
         let component_ctx = crate::components_ui::Ctx::of(&self.doc);
         crate::components_ui::inspector(ui, &mut e, &component_ctx);
-        crate::components_ui::piece_inspector(ui, &mut e);
         component(ui, "effects", &crate::i18n::t("Mask and effects"), e.mask || e.shadow.on, |ui| {
             if e.kind != Kind::ScrollView {
                 ui.checkbox(&mut e.mask, crate::i18n::t("Rect Mask 2D (clips children)"));

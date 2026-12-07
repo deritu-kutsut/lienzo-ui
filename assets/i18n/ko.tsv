@@ -1487,3 +1487,4 @@ the value of {} is not closed	{} 의 값이 닫히지 않았습니다
 {}: the colour '{}' was not understood and was ignored	{}: 색 '{}' 을(를) 이해하지 못해 무시했습니다
 {}: slot {} does not exist in this screen	{}: 이 화면에 슬롯 {} 이(가) 없습니다
 too many elements	요소가 너무 많습니다
+{} copy	{} 복사본

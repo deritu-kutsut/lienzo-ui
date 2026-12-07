@@ -1487,3 +1487,4 @@ the value of {} is not closed	{} 的值未关闭
 {}: the colour '{}' was not understood and was ignored	{}：无法理解颜色 '{}'，已忽略
 {}: slot {} does not exist in this screen	{}：此界面没有槽位 {}
 too many elements	元素过多
+{} copy	{} 副本

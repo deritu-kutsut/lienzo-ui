@@ -1487,3 +1487,4 @@ the value of {} is not closed	{} の値が閉じられていません
 {}: the colour '{}' was not understood and was ignored	{}: 色 '{}' を解釈できず無視しました
 {}: slot {} does not exist in this screen	{}: この画面にスロット {} はありません
 too many elements	要素が多すぎます
+{} copy	{} のコピー

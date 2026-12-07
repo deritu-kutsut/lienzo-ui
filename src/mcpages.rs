@@ -141,7 +141,7 @@ pub fn duplicate(doc: &mut Doc, id: &str) -> Option<String> {
         copy.elements = doc.elements.clone();
         copy.targets = live_settings(doc);
     }
-    let name = format!("{} copy", copy.name);
+    let name = crate::i18n::tf("{} copy", &[&copy.name]);
     copy.name = clean_name(&name);
     copy.id = unique_id(doc, &copy.name);
     let new_id = copy.id.clone();
@@ -341,6 +341,8 @@ mod tests {
 
     #[test]
     fn duplicate_copies_the_live_page_content() {
+        let _l = crate::i18n::test_lock();
+        crate::i18n::set("en");
         let mut d = doc();
         ensure(&mut d);
         let c = duplicate(&mut d, "main").unwrap();

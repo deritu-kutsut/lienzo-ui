@@ -716,11 +716,16 @@ fn main() -> eframe::Result<()> {
             if args.iter().any(|a| a == "--portrait") {
                 app.set_orientation(crate::docext::Orientation::Portrait);
             }
-            // --minecraft-view world|code|try[:<slot>][,page:<id>]: opens a Minecraft design in that view (screenshots).
+            // --minecraft-view world|code|select:<name>|try[:<slot>][,page:<id>]: opens a Minecraft design in that view (screenshots).
             if let Some(spec) = args.iter().position(|a| a == "--minecraft-view").and_then(|i| args.get(i + 1)) {
                 for part in spec.split(',') {
                     match part.split_once(':').unwrap_or((part, "")) {
                         ("world", _) => app.mc_world = true,
+                        ("select", name) => {
+                            if let Some(id) = app.doc.elements.iter().find(|e| e.name == name).map(|e| e.id) {
+                                app.select_only(id);
+                            }
+                        }
                         ("textures", version) => {
                             app.mc_tex_open = true;
                             // as if the person chose the version and pressed Load
