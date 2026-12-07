@@ -159,6 +159,8 @@ pub struct EditorApp {
     pub mc_code_msg: String,
     /// Screenshots only (`--minecraft-view try:<slot>`): Try it behaves as if the pointer were over this slot.
     pub mc_hover_slot: Option<i64>,
+    /// What was chosen in the inputs while trying a Minecraft dialog.
+    pub mc_dialog_values: crate::mcdialogdoc::Values,
     /// Window to load the item textures from the user's own Minecraft (see `mcicons.rs`), the version chosen in it and its last message.
     pub mc_tex_open: bool,
     pub mc_tex_sel: Option<(String, std::path::PathBuf)>,
@@ -305,6 +307,7 @@ impl EditorApp {
             mc_code_dirty: false,
             mc_code_msg: String::new(),
             mc_hover_slot: None,
+            mc_dialog_values: Default::default(),
             mc_tex_open: false,
             mc_tex_sel: None,
             mc_tex_msg: String::new(),
@@ -1551,7 +1554,10 @@ impl EditorApp {
             self.editing = None;
             self.drag = None;
             self.fit_pending = true;
-            if crate::mcprofile::of_doc(&self.doc).is_some() {
+            if crate::mcdialogdoc::is_dialog(&self.doc) {
+                self.mc_dialog_values = crate::mcdialogdoc::initial_values(&self.doc);
+                self.console.push(crate::i18n::t("▶ Try it: change the inputs and press the buttons. Nothing is run."));
+            } else if crate::mcprofile::of_doc(&self.doc).is_some() {
                 self.console.push(crate::i18n::t("▶ Try it: hover the slots to see their tooltips, click the ones with an action."));
             } else {
                 self.console.push("▶ Test mode: click the elements with ⚡ to run their code.".into());

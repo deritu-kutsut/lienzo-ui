@@ -57,7 +57,7 @@ const init = await request("initialize", { protocolVersion: "2025-06-18", capabi
 ok("initialize", init.result?.serverInfo?.name === "lienzo-ui");
 ok("initialize instructions warn that export_unity writes directly and say to dry-run first", /writes straight/.test(init.result?.instructions ?? "") && /dry_run: true/.test(init.result?.instructions ?? ""));
 const listed = (await request("tools/list", {})).result?.tools ?? [];
-ok("tools/list: 23 tools", listed.length === 23);
+ok("tools/list: 24 tools", listed.length === 24);
 ok("tools/list: every tool has annotations", listed.every((t) => t.annotations && typeof t.annotations.readOnlyHint === "boolean" && t.title));
 ok("tools/list: read-only and destructive hints", listed.find((t) => t.name === "read_design").annotations.readOnlyHint && listed.find((t) => t.name === "export_project").annotations.destructiveHint && !listed.find((t) => t.name === "export_project").annotations.readOnlyHint);
 ok("tools/list: English names only", listed.every((t) => /^[a-z_]+$/.test(t.name)) && ["lienzo_info", "list_templates", "create_design", "adjust_design", "review_design", "list_designs", "read_design", "modify_element", "add_element", "duplicate_element", "delete_element", "screenshot", "export_unity"].every((n) => listed.some((t) => t.name === n)));
@@ -393,6 +393,15 @@ if (process.argv[2]) {
   ok("minecraft_settings refuses a design without the Minecraft profile", isError(x) && /Minecraft profile/.test(text(x)), text(x).slice(0, 160));
   x = await call("minecraft_settings", { file: "McTest", world: "yes" });
   ok("minecraft_settings refuses a world that is not a boolean", isError(x));
+  const model = { namespace: "mcp", id: "ask", title: "Ask", body: ["Sure?"], buttons: [{ label: "Yes", actions: ["[close]"] }] };
+  x = await call("minecraft_dialog", { file: "Ask", model });
+  ok("minecraft_dialog creates a design from a model", !isError(x) && JSON.parse(text(x)).path === "plugins/DialogEngine/dialogs/mcp/ask.yml", text(x).slice(0, 200));
+  x = await call("minecraft_dialog", { file: "Ask" });
+  ok("minecraft_dialog reads it back with its YAML", !isError(x) && /label: "Yes"/.test(JSON.parse(text(x)).yaml), text(x).slice(0, 200));
+  x = await call("minecraft_dialog", { file: "Ask", model: { ...model, lists: {} } });
+  ok("minecraft_dialog refuses what the editor cannot keep", isError(x) && /lists/.test(text(x)), text(x).slice(0, 200));
+  x = await call("minecraft_dialog", { file: "McTest", model });
+  ok("minecraft_dialog does not replace a design that is not a dialog", isError(x) && /not a dialog/.test(text(x)), text(x).slice(0, 200));
   // views: the real app takes the pictures
   const bad = await call("minecraft_screenshot", { file: "McTest", views: ["world;rm"] });
   ok("minecraft_screenshot refuses an invalid view", isError(bad), text(bad).slice(0, 160));

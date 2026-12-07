@@ -1531,3 +1531,6 @@ Permission	Permesso
 Actions (one per line)	Azioni (una per riga)
 Width	Larghezza
 Command	Comando
+▶ Try it: change the inputs and press the buttons. Nothing is run.	▶ Prova: cambia i campi e premi i pulsanti. Non viene eseguito nulla.
+button '{}':	pulsante '{}':
+TRY IT · change the inputs and press the buttons · Esc or F5 to go back to editing	PROVA · cambia i campi e premi i pulsanti · Esc o F5 per tornare a modificare

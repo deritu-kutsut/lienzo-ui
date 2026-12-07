@@ -32,9 +32,18 @@ Tabs above the canvas hold several pages in one design. Each page has its own el
 - **Code view (HTML and CSS):** the page as boxes in game pixels. Edit it and press *Apply to design*: position, size, colours, border, text, and the `data-*` of slots and items are read back; a box without `data-id` is new, a deleted box deletes its element. `.class { ... }` rules of the `<style>` block apply under each box's own style. What cannot be applied is reported.
 - **Item textures:** Minecraft's pictures belong to Mojang and Lienzo UI does not include or share them. *Minecraft > Item textures…* loads, by hand, the item and block textures of the game version you choose from **your own copy** (a client `.jar`; also `--minecraft-textures <version|jar>`). They stay in a folder of your computer, never go into a design, an export or a resource pack, and can be removed. With them the editor shows item pictures (blocks as cubes; chests, shulker boxes, heads, beds, banners and shields from their model sheets) and the material field gets a searchable list.
 
+## Dialogs
+
+*Minecraft > Dialog* designs the native dialog screens of **Minecraft 1.21.6+**, opened on the server by the plugin [Dialog Engine](https://resourcepack.ai/docs/dialog-engine). The pieces are text, item, text input, options, toggle, slider and button. A dialog has no free positions: **the order of the layers is the order on screen**, and the editor arranges it. *Dialog settings* holds the title, namespace, id, command, button columns and confirmation, and shows what the checks find.
+
+- **Try it (F5):** change the inputs and press a button to read what the server would run, with `{key}` and `{key.label}` filled in. Nothing is executed.
+- **Export:** to the server folder, `plugins/DialogEngine/dialogs/<namespace>/<id>.yml`. A file that Lienzo UI did not write is never replaced.
+- **From an AI:** `minecraft_dialog` creates a design from a JSON model or reads it back with its problems and YAML (also `--minecraft-dialog <show|model.json>`). A model with fields the editor cannot keep (`if`, `lists`, `defaults`...) is refused.
+- **Limits:** the preview is approximate (inputs are boxes with their label, items have no picture); one design is one dialog (no pages).
+
 ## From an AI (MCP)
 
-The MCP server (see [MCP.md](MCP.md)) has three tools for Minecraft designs. `minecraft_settings` reads and changes the settings of the menu Minecraft (the *World behind the container* checkbox). `minecraft_pages` lists, adds, duplicates, moves, removes, renames and switches pages and gives the `dui.open:<id>` action that opens each one. `minecraft_screenshot` takes a picture of the design in a chosen view (the world behind the container, the code window, Try it with the tooltip of a slot, a page, a selected element) so an assistant can check the result without driving the mouse. Item textures are never loaded by a tool: that is always done by hand in the editor.
+The MCP server (see [MCP.md](MCP.md)) has tools for Minecraft designs. `minecraft_settings` reads and changes the settings of the menu Minecraft (the *World behind the container* checkbox). `minecraft_pages` lists, adds, duplicates, moves, removes, renames and switches pages and gives the `dui.open:<id>` action that opens each one. `minecraft_screenshot` takes a picture of the design in a chosen view (the world behind the container, the code window, Try it with the tooltip of a slot, a page, a selected element) so an assistant can check the result without driving the mouse. Item textures are never loaded by a tool: that is always done by hand in the editor.
 
 ## Export
 
@@ -46,7 +55,7 @@ The background is a font glyph written at the start of the inventory title (the 
 
 ## Limits
 
-- Only the `minecraft.inventory` profile (chest and the other container screens), Paper 1.20.1, left click.
+- Inventories: the `minecraft.inventory` profile (chest and the other container screens), Paper 1.20.1. Dialogs have their own section above.
 - Paper 1.20.1 does not show items in the grindstone, loom, stonecutter, cartography table and enchanting table; the background, title and actions still work.
 - Items the game draws only from a model and whose sheet is not loaded (dragon heads, conduits, decorated pots...) show their name. Chests, shulker boxes, heads, beds (seen from above), banners (tinted with the dye) and shields are drawn from their entity sheets.
 - The code view reads only the styles it writes plus the usual CSS for colours, borders and text; other selectors, `@media` and units other than `px` are reported and ignored.

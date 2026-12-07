@@ -1531,3 +1531,6 @@ Permission	Разрешение
 Actions (one per line)	Действия (по одному в строке)
 Width	Ширина
 Command	Команда
+▶ Try it: change the inputs and press the buttons. Nothing is run.	▶ Проверка: меняйте поля и нажимайте кнопки. Ничего не выполняется.
+button '{}':	кнопка '{}':
+TRY IT · change the inputs and press the buttons · Esc or F5 to go back to editing	ПРОВЕРКА · меняйте поля и нажимайте кнопки · Esc или F5 — вернуться к редактированию

@@ -1531,3 +1531,6 @@ Permission	권한
 Actions (one per line)	동작 (한 줄에 하나)
 Width	너비
 Command	명령어
+▶ Try it: change the inputs and press the buttons. Nothing is run.	▶ 시험: 입력을 바꾸고 버튼을 누르세요. 아무것도 실행되지 않습니다.
+button '{}':	버튼 '{}':
+TRY IT · change the inputs and press the buttons · Esc or F5 to go back to editing	시험 · 입력을 바꾸고 버튼 누르기 · Esc 또는 F5로 편집으로 돌아가기

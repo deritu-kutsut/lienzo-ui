@@ -118,7 +118,8 @@ pub fn validate(model: &Value) -> Vec<Issue> {
         return c.issues;
     };
     let get_str = |k: &str| m.get(k).and_then(str_of);
-    if !id_ok(get_str("namespace").unwrap_or("")) {
+    // the namespace is a folder of the server: "." and ".." would write somewhere else
+    if !id_ok(get_str("namespace").unwrap_or("")) || get_str("namespace").is_some_and(|n| n.starts_with('.')) {
         c.err("namespace", "namespace", "namespace in lowercase (a-z 0-9 _ . -)");
     }
     if !id_ok(get_str("id").unwrap_or("")) {
@@ -644,6 +645,9 @@ mod tests {
         let c = codes(&errs);
         assert!(c.contains(&"namespace") && c.contains(&"title") && c.contains(&"action-tag"), "{c:?}");
         assert!(compile(&json!(5)).is_err());
+        let mut up = shop();
+        up["namespace"] = json!("..");
+        assert!(codes(&compile(&up).unwrap_err()).contains(&"namespace"));
     }
 
     #[test]

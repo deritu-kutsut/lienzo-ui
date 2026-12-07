@@ -1531,3 +1531,6 @@ Permission	権限
 Actions (one per line)	アクション (1 行に 1 つ)
 Width	幅
 Command	コマンド
+▶ Try it: change the inputs and press the buttons. Nothing is run.	▶ お試し: 入力を変えてボタンを押してください。何も実行されません。
+button '{}':	ボタン '{}':
+TRY IT · change the inputs and press the buttons · Esc or F5 to go back to editing	お試し · 入力を変えてボタンを押す · Esc または F5 で編集に戻る

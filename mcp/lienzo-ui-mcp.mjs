@@ -655,6 +655,43 @@ const TOOLS = [
     },
   },
   {
+    name: "minecraft_dialog",
+    description: "Minecraft dialogs (the native screens of 1.21.6+, opened by the plugin Dialog Engine). With 'model' it creates or replaces the design <file> from a JSON model: { namespace, id, title, columns (1-4), type ('confirmation' needs confirm and cancel), command, body: [text | { item, name, description }], inputs: [{ type: text|options|toggle|slider, key, label, ... slider: min, max, step, initial; options: [{ id, text, initial }] }], buttons: [{ label, tooltip, permission, actions: ['[message] ...', '[close]'] }], exit }. A model with errors or with fields the editor cannot keep is refused. Without 'model' it reads the design. Answers with the model, the problems found and the YAML. Export it with export_project into a server folder.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        file: { type: "string" },
+        model: { type: "object", description: "The dialog model. Leave out to read the design." },
+      },
+      required: ["file"],
+    },
+    run: async ({ file, model }) => {
+      let args;
+      let tmp;
+      if (model === undefined) {
+        args = ["--open", load(file).abs, "--minecraft-dialog", "show"];
+      } else {
+        if (!model || typeof model !== "object" || Array.isArray(model)) throw new Error("'model' must be an object.");
+        tmp = fs.mkdtempSync(path.join(os.tmpdir(), "lienzo-dialog-"));
+        const json = path.join(tmp, "model.json");
+        fs.writeFileSync(json, JSON.stringify(model));
+        const abs = notLinked(designPath(file));
+        // only a dialog design can be replaced: any other design would be lost
+        if (fs.existsSync(abs) && load(file).doc?.targets?.minecraft?.profile !== "dialog") throw new Error(`${path.basename(abs)} already exists and is not a dialog: use another name.`);
+        fs.mkdirSync(DESIGNS, { recursive: true });
+        args = ["--minecraft-dialog", json, "--save", abs];
+      }
+      try {
+        const r = await runApp(args, 60_000);
+        if (r.timedOut) throw new Error("The app did not answer in time.");
+        if (r.code !== 0) throw new Error(r.err || "Could not read the dialog.");
+        return r.out;
+      } finally {
+        if (tmp) fs.rmSync(tmp, { recursive: true, force: true });
+      }
+    },
+  },
+  {
     name: "minecraft_settings",
     description: "Reads or changes the Minecraft settings of a design that the editor menu Minecraft has: 'world' is the checkbox World behind the container (the editor shows the game world behind the container; it is saved with the design). Without 'world' it only reads. Answers with the settings as JSON: profile (is the Minecraft profile on), screen, rows, title and world. It edits the design file on disk, so close it in the editor first or reopen it afterwards. The design must use the Minecraft profile.",
     inputSchema: {

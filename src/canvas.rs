@@ -822,6 +822,9 @@ impl EditorApp {
         if let Some(p) = crate::mcprofile::of_doc(&self.doc) {
             return self.mc_try_it(ui, rect, response, painter, p);
         }
+        if crate::mcdialogdoc::is_dialog(&self.doc) {
+            return self.mc_dialog_try(ui, rect, response, painter);
+        }
         let (sim, scale) = match self.preview_screen {
             Some(s) => self.doc.simulate_screen(s),
             None => (self.doc.clone(), 1.0),
@@ -1558,6 +1561,70 @@ impl EditorApp {
 
     /// "Try it" of a Minecraft design: the container over the world, as the player sees it. Hovering a slot shows the
     /// tooltip of its item; a click runs what the runtime would (a page opens, another action is reported).
+    fn mc_try_it_console(&self, painter: &egui::Painter, rect: Rect) {
+        let lines: Vec<&String> = self.console.iter().rev().take(6).collect();
+        if lines.is_empty() {
+            return;
+        }
+        let w = (rect.width() - 40.0).min(640.0);
+        let h = 22.0 + lines.len() as f32 * 17.0;
+        let r = Rect::from_min_size(Pos2::new(rect.left() + 20.0, rect.bottom() - h - 16.0), Vec2::new(w, h));
+        painter.rect_filled(r, 8.0, Color32::from_rgba_unmultiplied(14, 15, 20, 235));
+        painter.text(r.min + Vec2::new(10.0, 6.0), Align2::LEFT_TOP, "Consola", FontId::proportional(11.0), theme::MUTED());
+        for (i, l) in lines.iter().rev().enumerate() {
+            let c = if l.starts_with('⚠') { Color32::from_rgb(255, 140, 120) } else { Color32::from_rgb(220, 240, 220) };
+            painter.text(r.min + Vec2::new(10.0, 22.0 + i as f32 * 17.0), Align2::LEFT_TOP, l.as_str(), FontId::monospace(12.0), c);
+        }
+    }
+
+    /// Try it for a dialog: the inputs change and a button says what the server would run.
+    fn mc_dialog_try(&mut self, ui: &mut egui::Ui, rect: Rect, response: &egui::Response, painter: &egui::Painter) {
+        use crate::mcdialogdoc as dlg;
+        let (cw, ch) = (self.doc.width, self.doc.height);
+        let zoom = ((rect.width() - 80.0) / cw).min((rect.height() - 180.0) / ch).clamp(0.2, 4.0);
+        let v = View { origin: rect.center() - Vec2::new(cw, ch) * zoom / 2.0 - Vec2::new(0.0, 30.0), zoom };
+        paint_world(painter, rect, 100);
+        let mut shown = self.doc.clone();
+        for e in &mut shown.elements {
+            if dlg::piece_of(e).is_some() {
+                e.text = if dlg::piece_of(e) == Some("input_text") { String::new() } else { dlg::shown_text(e, &self.mc_dialog_values) };
+            }
+        }
+        paint_doc_range(painter, &shown, &v, rect, None, 0..shown.elements.len());
+        painter.text(v.to_screen(cw / 2.0, 14.0), Align2::CENTER_CENTER, dlg::setting(&self.doc, "title"), FontId::proportional(9.0 * zoom), Color32::WHITE);
+
+        let pointer = ui.input(|i| i.pointer.hover_pos());
+        let mut pressed = None;
+        for e in self.doc.elements.iter().filter(|e| e.visible) {
+            let Some(piece) = dlg::piece_of(e) else { continue };
+            let r = Rect::from_min_max(v.to_screen(e.x, e.y), v.to_screen(e.x + e.w, e.y + e.h));
+            if piece == "input_text" {
+                let key = crate::components::get(e, "key").and_then(|k| k.as_str()).unwrap_or("").to_string();
+                let value = self.mc_dialog_values.entry(key).or_default();
+                ui.put(r, egui::TextEdit::singleline(value).hint_text(e.text.as_str()));
+            } else if !matches!(piece, "text" | "item") && pointer.is_some_and(|p| r.contains(p)) {
+                ui.ctx().set_cursor_icon(CursorIcon::PointingHand);
+                painter.rect_stroke(r, 0.0, Stroke::new(1.0, Color32::WHITE), StrokeKind::Inside);
+                if response.clicked() {
+                    pressed = Some((e.clone(), pointer.map_or(0.0, |p| (p.x - r.left()) / r.width().max(1.0))));
+                }
+            }
+        }
+        if let Some((e, at)) = pressed {
+            if dlg::piece_of(&e) == Some("button") {
+                self.console.push(crate::i18n::tf("button '{}':", &[&e.text]));
+                self.console.extend(dlg::button_actions(&self.doc, &e, &self.mc_dialog_values).into_iter().map(|l| format!("  {l}")));
+            } else {
+                dlg::interact(&e, &mut self.mc_dialog_values, at);
+            }
+        }
+        let galley = painter.layout_no_wrap(crate::i18n::t("TRY IT · change the inputs and press the buttons · Esc or F5 to go back to editing"), FontId::proportional(13.0), Color32::WHITE);
+        let r = Rect::from_center_size(Pos2::new(rect.center().x, rect.top() + 20.0), galley.size() + Vec2::new(24.0, 10.0));
+        painter.rect_filled(r, 14.0, theme::OK().gamma_multiply(0.9));
+        painter.galley(r.min + Vec2::new(12.0, 5.0), galley, Color32::WHITE);
+        self.mc_try_it_console(painter, rect);
+    }
+
     fn mc_try_it(&mut self, ui: &mut egui::Ui, rect: Rect, response: &egui::Response, painter: &egui::Painter, p: &crate::mcprofile::Profile) {
         let l = crate::mcprofile::layout(&self.doc, p);
         let (cw, ch) = l.canvas();
@@ -1643,18 +1710,7 @@ impl EditorApp {
         painter.rect_filled(r, 14.0, theme::OK().gamma_multiply(0.9));
         painter.galley(r.min + Vec2::new(12.0, 5.0), galley, Color32::WHITE);
         let _ = page;
-        let lines: Vec<&String> = self.console.iter().rev().take(6).collect();
-        if !lines.is_empty() {
-            let w = (rect.width() - 40.0).min(640.0);
-            let h = 22.0 + lines.len() as f32 * 17.0;
-            let r = Rect::from_min_size(Pos2::new(rect.left() + 20.0, rect.bottom() - h - 16.0), Vec2::new(w, h));
-            painter.rect_filled(r, 8.0, Color32::from_rgba_unmultiplied(14, 15, 20, 235));
-            painter.text(r.min + Vec2::new(10.0, 6.0), Align2::LEFT_TOP, "Consola", FontId::proportional(11.0), theme::MUTED());
-            for (i, l) in lines.iter().rev().enumerate() {
-                let c = if l.starts_with('⚠') { Color32::from_rgb(255, 140, 120) } else { Color32::from_rgb(220, 240, 220) };
-                painter.text(r.min + Vec2::new(10.0, 22.0 + i as f32 * 17.0), Align2::LEFT_TOP, l.as_str(), FontId::monospace(12.0), c);
-            }
-        }
+        self.mc_try_it_console(painter, rect);
     }
 }
 

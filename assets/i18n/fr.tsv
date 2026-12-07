@@ -1531,3 +1531,6 @@ Permission	Permission
 Actions (one per line)	Actions (une par ligne)
 Width	Largeur
 Command	Commande
+▶ Try it: change the inputs and press the buttons. Nothing is run.	▶ Essai : modifiez les champs et appuyez sur les boutons. Rien n’est exécuté.
+button '{}':	bouton '{}' :
+TRY IT · change the inputs and press the buttons · Esc or F5 to go back to editing	ESSAI · modifiez les champs et appuyez sur les boutons · Échap ou F5 pour revenir à l’édition

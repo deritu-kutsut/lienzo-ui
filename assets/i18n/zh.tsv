@@ -1531,3 +1531,6 @@ Permission	权限
 Actions (one per line)	动作（每行一个）
 Width	宽度
 Command	命令
+▶ Try it: change the inputs and press the buttons. Nothing is run.	▶ 试用：修改输入并按下按钮。不会执行任何操作。
+button '{}':	按钮 '{}'：
+TRY IT · change the inputs and press the buttons · Esc or F5 to go back to editing	试用 · 修改输入并按下按钮 · 按 Esc 或 F5 返回编辑

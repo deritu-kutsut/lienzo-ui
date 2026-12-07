@@ -366,6 +366,35 @@ fn headless(args: &[String]) -> Option<i32> {
     }
     let export = arg_after(args, "--export");
     let save = arg_after(args, "--save");
+    // --minecraft-dialog show|<model.json>: prints the dialog of a design (model, problems, YAML) or makes a design from a
+    // model and saves it with --save.
+    if let Some(spec) = arg_after(args, "--minecraft-dialog") {
+        let doc = if spec == "show" {
+            match doc_from_args(args) {
+                Ok(Some(d)) if mcdialogdoc::is_dialog(&d) => Ok(d),
+                Ok(Some(_)) => Err("the design does not use the Minecraft dialog profile".to_string()),
+                Ok(None) => Err("specify the design with --open <file>".to_string()),
+                Err(e) => Err(e.to_string()),
+            }
+        } else {
+            std::fs::read(spec).map_err(|e| e.to_string()).and_then(|b| serde_json::from_slice(&b).map_err(|e| e.to_string())).and_then(|m| mcdialogdoc::from_model(&m).map_err(|e| e.join("\n"))).and_then(|d| {
+                let file = save.ok_or("specify where to save the design with --save <file>")?;
+                let text = serde_json::to_string_pretty(&d).map_err(|e| e.to_string())?;
+                library::write_atomic(std::path::Path::new(file), text.as_bytes()).map_err(|e| e.to_string())?;
+                Ok(d)
+            })
+        };
+        return Some(match doc {
+            Ok(d) => {
+                println!("{}", mcdialogdoc::report(&d));
+                0
+            }
+            Err(e) => {
+                eprintln!("{}", e);
+                1
+            }
+        });
+    }
     // --minecraft-set <key=value|show>: reads or changes a Minecraft setting of the design (world=true|false: the world behind the
     // container in the editor); prints the settings as JSON and, when the design changed, saves it with --save.
     if let Some(spec) = arg_after(args, "--minecraft-set") {
@@ -500,6 +529,7 @@ const VALUE_FLAGS: &[(&str, &str)] = &[
     ("--template", "--template <number> (see --templates)"),
     ("--minecraft-textures", "--minecraft-textures <game version, like 1.20.1, or a client .jar>"),
     ("--minecraft-set", "--minecraft-set <show|world=true|world=false>"),
+    ("--minecraft-dialog", "--minecraft-dialog <show|model.json>"),
     ("--minecraft-pages", "--minecraft-pages <list|add:<name>|duplicate:<id>|move:<id>:<step>|remove:<id>|rename:<id>:<name>|switch:<id>|open-action:<id>>"),
 ];
 
@@ -536,7 +566,7 @@ fn cli_usage_error(args: &[String]) -> Option<String> {
 /// True when the command line asks for a windowless mode that prints to the console.
 fn wants_console(args: &[String]) -> bool {
     const FLAGS: &[&str] = &[
-        "--help", "-h", "--version", "-V", "--templates", "--validate", "--review", "--export", "--save", "--import-unity", "--import-unity-project", "--import-images", "--import-psd", "--fix", "--minecraft-pages", "--minecraft-set", "--community-upload",
+        "--help", "-h", "--version", "-V", "--templates", "--validate", "--review", "--export", "--save", "--import-unity", "--import-unity-project", "--import-images", "--import-psd", "--fix", "--minecraft-pages", "--minecraft-set", "--minecraft-dialog", "--community-upload",
         "--community-heart", "--community-follow", "--community-me", "--community-review", "--community-retry",
     ];
     args.iter().any(|a| FLAGS.contains(&a.as_str()))

@@ -1531,3 +1531,6 @@ Permission	Permissão
 Actions (one per line)	Ações (uma por linha)
 Width	Largura
 Command	Comando
+▶ Try it: change the inputs and press the buttons. Nothing is run.	▶ Testar: altere as entradas e pressione os botões. Nada é executado.
+button '{}':	botão '{}':
+TRY IT · change the inputs and press the buttons · Esc or F5 to go back to editing	TESTAR · altere as entradas e pressione os botões · Esc ou F5 para voltar a editar
