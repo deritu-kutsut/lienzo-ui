@@ -105,6 +105,8 @@ pub struct EditorApp {
     pub tab: Tab,
     pub drawer_open: bool,
     pub inspector_open: bool,
+    /// Floating «Layers» panel (flat list of the top-level layers, front first).
+    pub layers_open: bool,
     pub clipboard: Vec<Element>,
     /// Portrait overrides of the copied elements (landscape view: pasting carries them along).
     pub clipboard_ov: Vec<ElementOverride>,
@@ -249,6 +251,7 @@ impl EditorApp {
             tab: Tab::Layers,
             drawer_open: true,
             inspector_open: true,
+            layers_open: false,
             clipboard: Vec::new(),
             clipboard_ov: Vec::new(),
             portrait_src: Default::default(),
@@ -1286,6 +1289,34 @@ impl EditorApp {
         self.insert(e, at);
     }
 
+    /// Puts a picture (RGBA) from the clipboard into the library and uses it: it replaces the sprite of the selected
+    /// Image element, or becomes a new Image element.
+    pub fn paste_image_data(&mut self, w: u32, h: u32, rgba: &[u8]) {
+        let file = match self.library.add_pasted_image(w, h, rgba) {
+            Ok(f) => f,
+            Err(e) => {
+                self.status = crate::i18n::tf("Could not paste the image: {}", &[&crate::i18n::t(&e)]);
+                return;
+            }
+        };
+        let target = (self.sel.len() == 1).then(|| self.sel[0]).filter(|i| self.doc.get(*i).is_some_and(|e| e.kind == Kind::Image && !e.locked));
+        if let Some(el) = target.and_then(|i| self.doc.get_mut(i)) {
+            el.image = file;
+            self.status = crate::i18n::t("Image pasted into the selected element and saved in your library");
+        } else {
+            self.insert_library_image(&file, None);
+            self.status = crate::i18n::t("Image pasted and saved in your library");
+        }
+    }
+
+    /// Reads the picture on the system clipboard and uses it (button «Paste image» and Ctrl+V).
+    pub fn paste_image_from_clipboard(&mut self) {
+        match crate::library::read_clipboard_image() {
+            Some((w, h, rgba)) => self.paste_image_data(w, h, &rgba),
+            None => self.status = crate::i18n::t("The clipboard has no image. Copy an image first (for example «Copy image» in your browser)"),
+        }
+    }
+
     /// Insert a saved library element (one or more elements, with their hierarchy).
     #[allow(dead_code)]
     pub fn insert_items(&mut self, items: &[Element], at: Option<[f32; 2]>) {
@@ -1590,6 +1621,10 @@ impl EditorApp {
                         "Exported to RPG in a Box ({} files) in {} · reopen the project and show the widget with the Show Widget function",
                         &[&n, &folder],
                     ),
+                    Engine::Minecraft => crate::i18n::tf(
+                        "Exported to Minecraft ({} files) in {} · the Dalytria UI plugin reads the interface and its resource pack from this folder",
+                        &[&n, &folder],
+                    ),
                     Engine::Fortnite => crate::i18n::tf(
                         "Exported to Fortnite ({} files) in {} · in UEFN, build Verse code and drag the new device from the Content Browser into your island",
                         &[&n, &folder],
@@ -1658,7 +1693,23 @@ impl EditorApp {
                     self.copy();
                     self.delete_selection();
                 }
-                Event::Paste(_) => self.paste(),
+                Event::Paste(text) => {
+                    // A text that names an image: the picture itself may be on the clipboard too; if not, explain.
+                    if crate::library::text_looks_like_image_ref(text) {
+                        if let Some((w, h, rgba)) = crate::library::read_clipboard_image() {
+                            self.paste_image_data(w, h, &rgba);
+                        } else {
+                            self.status = crate::i18n::t("The clipboard has the address of an image, not the image. Right-click it in the browser and choose «Copy image»");
+                        }
+                    } else {
+                        self.paste();
+                    }
+                }
+                Event::PasteImage(img) => {
+                    let [w, h] = img.size;
+                    let rgba: Vec<u8> = img.pixels.iter().flat_map(|c| c.to_srgba_unmultiplied()).collect();
+                    self.paste_image_data(w as u32, h as u32, &rgba);
+                }
                 _ => {}
             }
         }

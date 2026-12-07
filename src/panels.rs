@@ -402,6 +402,50 @@ impl EditorApp {
                             }
                         }
                     });
+                    ui.menu_button(crate::i18n::t("Minecraft"), |ui| {
+                        let on = crate::mcprofile::of_doc(&self.doc).is_some();
+                        let current_rows = crate::mcprofile::of_doc(&self.doc).map(|p| crate::mcprofile::rows(&self.doc, p));
+                        let current_screen = crate::mcprofile::screen_id(&self.doc);
+                        ui.label(RichText::new(crate::i18n::t("Inventory profile (Paper 1.20.1, vanilla client)")).small().color(MUTED()));
+                        if ui.selectable_label(!on, crate::i18n::t("Off")).clicked() {
+                            crate::mcprofile::disable(&mut self.doc);
+                            ui.close();
+                        }
+                        let p = &crate::mcprofile::INVENTORY;
+                        for rows in p.min_rows..=p.max_rows {
+                            let label = crate::i18n::tf("{} rows ({} slots)", &[&rows.to_string(), &p.chest(rows).slot_count().to_string()]);
+                            if ui.selectable_label(on && current_screen == "chest" && current_rows == Some(rows), label).clicked() {
+                                crate::mcprofile::enable(&mut self.doc, rows);
+                                crate::mcprofile::set_screen(&mut self.doc, "chest");
+                                let (w, h) = p.chest(rows).canvas();
+                                self.resize_page(w, h);
+                                ui.close();
+                            }
+                        }
+                        ui.separator();
+                        ui.label(RichText::new(crate::i18n::t("Other screens")).small().color(MUTED()));
+                        for s in crate::mcprofile::SCREENS.iter().filter(|s| !s.chest_rows) {
+                            let label = crate::i18n::tf("{} ({} slots)", &[&crate::i18n::t(s.label), &s.slots.len().to_string()]);
+                            if ui.selectable_label(on && current_screen == s.id, label).clicked() {
+                                crate::mcprofile::enable(&mut self.doc, current_rows.unwrap_or(p.default_rows));
+                                crate::mcprofile::set_screen(&mut self.doc, s.id);
+                                self.resize_page(s.width, s.height);
+                                ui.close();
+                            }
+                        }
+                        ui.separator();
+                        if ui.button(crate::i18n::t("Insert shop example")).on_hover_text(crate::i18n::t("Adds a small shop: background, title, products with prices and buy actions, and page buttons")).clicked() {
+                            crate::mcprofile::add_shop_example(&mut self.doc);
+                            let (w, h) = p.chest(3).canvas();
+                            self.resize_page(w, h);
+                            ui.close();
+                        }
+                    });
+                    ui.menu_button(crate::i18n::t("Window"), |ui| {
+                        ui.checkbox(&mut self.inspector_open, crate::i18n::t("Inspector"));
+                        ui.checkbox(&mut self.drawer_open, crate::i18n::t("Library panel"));
+                        ui.checkbox(&mut self.layers_open, crate::i18n::t("Layers"));
+                    });
                     ui.add_space(4.0);
                     // Landscape / Portrait: which layout is on screen (edits in portrait are stored as overrides)
                     let portrait = self.orientation() == Orientation::Portrait;
@@ -886,7 +930,8 @@ impl EditorApp {
                 ("Slot", slot),
             ]
         };
-        for (title, items) in [("UI controls (uGUI)", controls), ("Ready-made components", presets), ("Containers and Layout Groups", containers), ("Shapes", shapes)] {
+        let minecraft_on = crate::mcprofile::of_doc(&self.doc).is_some();
+        for (title, items) in [("UI controls (uGUI)", controls), ("Ready-made components", presets), ("Containers and Layout Groups", containers), ("Shapes", shapes), ("Minecraft components", crate::components::palette()), ("Minecraft pieces", crate::mcpieces::palette())].into_iter().filter(|(t, _)| !t.starts_with("Minecraft ") || minecraft_on) {
             section(ui, title);
             ui.horizontal_wrapped(|ui| {
                 ui.spacing_mut().item_spacing = Vec2::new(8.0, 8.0);
@@ -1131,6 +1176,9 @@ impl EditorApp {
         let up = crate::icons::btn_tint("plus", RichText::new(crate::i18n::t("Upload images")).color(Color32::WHITE).strong(), Color32::WHITE).fill(ACCENT()).corner_radius(6.0).min_size(Vec2::new(ui.available_width(), 36.0));
         if ui.add(up).on_hover_text(crate::i18n::t("PNG, JPG, BMP, GIF or WEBP — exported as Sprites")).clicked() {
             self.upload_images();
+        }
+        if ui.add(egui::Button::new(crate::i18n::t("Paste image")).min_size(Vec2::new(ui.available_width(), 28.0))).on_hover_text(crate::i18n::t("Pastes the image you copied (Ctrl+V works too) and saves it in your library")).clicked() {
+            self.paste_image_from_clipboard();
         }
         ui.horizontal(|ui| {
             let tip = crate::i18n::t("Every picture of a ForgeGUI export (or any icon pack) goes into your library");
@@ -1651,6 +1699,99 @@ impl EditorApp {
                 ($($f:ident),*) => { $( if old.$f != new.$f { e.$f = new.$f.clone(); } )* };
             }
             sync!(fill, fill2, stroke, stroke_w, radius, opacity, font_size, text_color, bold, italic, underline, align, valign, font, value);
+        }
+    }
+
+    // ------------------------------------------------------------- layers
+    /// Floating «Layers» panel: the top-level layers of the design, front first (like Photoshop / Figma), with
+    /// thumbnail, eye, lock and forward / backward buttons. Children travel with their layer.
+    pub fn layers_window(&mut self, ui: &mut egui::Ui) {
+        if !self.layers_open || self.preview {
+            return;
+        }
+        let mut open = true;
+        let mut select: Option<(u64, bool)> = None;
+        let mut to_toggle: Vec<(u64, bool)> = Vec::new(); // (id, true = eye / false = lock)
+        let mut mv: Option<(u64, i32)> = None; // (id, +1 forward / -1 backward)
+        let tops: Vec<u64> = self.doc.children(None).into_iter().rev().collect();
+        egui::Window::new(crate::i18n::t("Layers"))
+            .open(&mut open)
+            .default_size([250.0, 360.0])
+            .default_pos(Pos2::new(self.canvas_rect.left() + 16.0, self.canvas_rect.top() + 40.0))
+            .resizable(true)
+            .show(ui.ctx(), |ui| {
+                hint(ui, &crate::i18n::t("Front layer first. Click to select, Ctrl+click to add, arrows to move forward or backward."));
+                ui.add_space(2.0);
+                egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
+                    if tops.is_empty() {
+                        ui.label(RichText::new(crate::i18n::t("No layers yet")).color(MUTED()));
+                    }
+                    for (n, id) in tops.iter().enumerate() {
+                        let Some(e) = self.doc.get(*id) else { continue };
+                        let (r, resp) = ui.allocate_exact_size(Vec2::new(ui.available_width(), 34.0), Sense::click());
+                        let p = ui.painter();
+                        if self.is_selected(*id) {
+                            p.rect_filled(r, 4.0, ACCENT_SOFT());
+                        } else if resp.hovered() {
+                            p.rect_filled(r, 4.0, HOVER());
+                        }
+                        let thumb = Rect::from_min_size(Pos2::new(r.left() + 4.0, r.center().y - 12.0), Vec2::new(34.0, 24.0));
+                        p.rect_filled(thumb, 3.0, FIELD());
+                        render::paint_element_thumb(&p.with_clip_rect(thumb), e, thumb.shrink(2.0));
+                        let dim = !e.visible;
+                        let col = if dim { MUTED().gamma_multiply(0.7) } else { TEXT() };
+                        let btn = |k: f32| Rect::from_center_size(Pos2::new(r.right() - 11.0 - k * 22.0, r.center().y), Vec2::splat(18.0));
+                        let (lock, eye, down, up) = (btn(0.0), btn(1.0), btn(2.0), btn(3.0));
+                        let name_rect = Rect::from_min_max(Pos2::new(thumb.right() + 6.0, r.top()), Pos2::new(up.left() - 2.0, r.bottom()));
+                        let galley = p.layout_no_wrap(e.name.clone(), FontId::proportional(12.5), col);
+                        p.with_clip_rect(name_rect).galley(Pos2::new(name_rect.left(), r.center().y - galley.size().y / 2.0), galley, col);
+                        let id = *id;
+                        let mut hit = |rect: Rect, key: &str| ui.interact(rect, ui.scope_id().with((key, id)), Sense::click());
+                        let (lock_r, eye_r, down_r, up_r) = (hit(lock, "l_lock"), hit(eye, "l_eye"), hit(down, "l_dn"), hit(up, "l_up"));
+                        let p = ui.painter();
+                        crate::icons::paint_or(ui, if e.visible { "eye" } else { "eye_off" }, eye.shrink(2.0), if e.visible { MUTED() } else { theme::WARN() }, "o");
+                        crate::icons::paint_or(ui, if e.locked { "lock" } else { "unlock" }, lock.shrink(2.0), if e.locked { theme::WARN() } else { MUTED() }, "L");
+                        let arrow_col = |on: bool| if on { MUTED() } else { MUTED().gamma_multiply(0.3) };
+                        let (c_up, c_dn) = (up.center(), down.center());
+                        p.add(egui::Shape::convex_polygon(vec![c_up + Vec2::new(-4.0, 2.5), c_up + Vec2::new(4.0, 2.5), c_up + Vec2::new(0.0, -3.5)], arrow_col(n > 0), Stroke::NONE));
+                        p.add(egui::Shape::convex_polygon(vec![c_dn + Vec2::new(-4.0, -2.5), c_dn + Vec2::new(4.0, -2.5), c_dn + Vec2::new(0.0, 3.5)], arrow_col(n + 1 < tops.len()), Stroke::NONE));
+                        if lock_r.on_hover_text(crate::i18n::t("Lock in editor")).clicked() {
+                            to_toggle.push((id, false));
+                        } else if eye_r.on_hover_text(crate::i18n::t("Active / inactive (SetActive in Unity)")).clicked() {
+                            to_toggle.push((id, true));
+                        } else if up_r.on_hover_text(crate::i18n::t("Bring forward")).clicked() {
+                            mv = Some((id, 1));
+                        } else if down_r.on_hover_text(crate::i18n::t("Send backward")).clicked() {
+                            mv = Some((id, -1));
+                        } else if resp.clicked() {
+                            select = Some((id, ui.input(|i| i.modifiers.command || i.modifiers.shift)));
+                        }
+                    }
+                });
+            });
+        if !open {
+            self.layers_open = false;
+        }
+        for (id, eye) in to_toggle {
+            if let Some(el) = self.doc.get_mut(id) {
+                if eye {
+                    el.visible = !el.visible;
+                } else {
+                    el.locked = !el.locked;
+                }
+            }
+        }
+        if let Some((id, step)) = mv {
+            let keep = std::mem::replace(&mut self.sel, vec![id]);
+            self.reorder(None, step);
+            self.sel = keep;
+        }
+        if let Some((id, add)) = select {
+            if add {
+                self.toggle_select(id);
+            } else {
+                self.sel = vec![id];
+            }
         }
     }
 
@@ -2213,6 +2354,7 @@ impl EditorApp {
 
         // Image
         let mut pick_image = false;
+        let mut paste_image = false;
         let mut adjust_image = false;
         if e.kind.has_fill() && !matches!(e.kind, Kind::Toggle | Kind::Slider) {
             component(ui, "img", &crate::i18n::t("Image"), true, |ui| {
@@ -2230,6 +2372,9 @@ impl EditorApp {
                         ui.horizontal(|ui| {
                             if ui.button(crate::i18n::t(if e.image.is_empty() { "Choose image…" } else { "Change…" })).clicked() {
                                 pick_image = true;
+                            }
+                            if ui.small_button(crate::i18n::t("Paste image")).on_hover_text(crate::i18n::t("Pastes the image you copied (Ctrl+V works too) and saves it in your library")).clicked() {
+                                paste_image = true;
                             }
                             if !e.image.is_empty() && ui.small_button(crate::i18n::t("Adjust picture…")).clicked() {
                                 adjust_image = true;
@@ -2382,6 +2527,9 @@ impl EditorApp {
         }
 
         // Mask + Shadow
+        let component_ctx = crate::components_ui::Ctx::of(&self.doc);
+        crate::components_ui::inspector(ui, &mut e, &component_ctx);
+        crate::components_ui::piece_inspector(ui, &mut e);
         component(ui, "effects", &crate::i18n::t("Mask and effects"), e.mask || e.shadow.on, |ui| {
             if e.kind != Kind::ScrollView {
                 ui.checkbox(&mut e.mask, crate::i18n::t("Rect Mask 2D (clips children)"));
@@ -2518,6 +2666,9 @@ impl EditorApp {
         }
         if adjust_image {
             self.open_adjust();
+        }
+        if paste_image {
+            self.paste_image_from_clipboard();
         }
         if pick_image {
             let file = rfd::FileDialog::new().set_title("Choose image").add_filter("Images", crate::library::IMAGE_EXTS).pick_file();
@@ -2789,6 +2940,10 @@ impl EditorApp {
                     Some(crate::export::engine::Engine::VisualNovelMaker) => crate::i18n::tf(
                         "Adds game scripts to the project (close it in the editor first): the design {}, its events script and the LienzoUI runtime. Call LienzoUI.open(\"{}\") from a Script command.",
                         &[&cls, &cls],
+                    ),
+                    Some(crate::export::engine::Engine::Minecraft) => crate::i18n::tf(
+                        "Writes plugins/DalytriaUI/interfaces/{}.dui.json (the DUI-IR document) and, if the design has Glyphs, its resource pack. It needs the Minecraft inventory profile (menu Minecraft).",
+                        &[&crate::export::minecraft::interface_id(&self.doc)],
                     ),
                     Some(crate::export::engine::Engine::RpgInABox) => crate::i18n::tf(
                         "Writes the widget widgets/{}.scn (close the project first). Show it in a script with show_widget(\"{}\").",
