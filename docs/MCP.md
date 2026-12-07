@@ -33,6 +33,7 @@
 | `export_psd` | Saves the design as a layered PSD. Parameter: `file`. |
 | `screenshot` | PNG of the design open in the editor. |
 | `minecraft_pages` | Pages of a Minecraft design: `list`, `add`, `duplicate`, `move`, `remove`, `rename`, `switch` and `open_action` (the `dui.open:<id>` action that opens a page). Edits the file on disk and always answers with the pages as JSON. |
+| `minecraft_settings` | Reads or changes the Minecraft settings of a design: `world` is the checkbox *World behind the container* of the editor menu Minecraft (saved with the design). Answers with profile, screen, rows, title and world. |
 | `minecraft_screenshot` | PNG of a Minecraft design in the views you choose: `world`, `code`, `try` / `try:<slot>` (the container as the player sees it, with the tooltip of a slot), `page:<id>`, `select:<element>` and `picker[:text]`, with an optional window size. |
 | `export_project` | Exports to a Unity, Unreal Engine, Godot, Roblox, Fortnite (UEFN), RPG Maker MV, Visual Novel Maker or RPG in a Box project; the engine is detected from the folder (`engine` forces it). With `dry_run: true` it only lists what it would write. |
 | `export_unity` | Exports to a Unity project (writes to `Assets/EditorGUI`). Kept for older clients; same as `export_project` with `engine: "unity"`. |

@@ -364,6 +364,40 @@ fn headless(args: &[String]) -> Option<i32> {
     }
     let export = arg_after(args, "--export");
     let save = arg_after(args, "--save");
+    // --minecraft-set <key=value|show>: reads or changes a Minecraft setting of the design (world=true|false: the world behind the
+    // container in the editor); prints the settings as JSON and, when the design changed, saves it with --save.
+    if let Some(spec) = arg_after(args, "--minecraft-set") {
+        let mut doc = match doc_from_args(args) {
+            Ok(Some(d)) => d,
+            Ok(None) => {
+                eprintln!("Specify the design with --open <file>");
+                return Some(2);
+            }
+            Err(e) => {
+                eprintln!("Could not load the design: {}", e);
+                return Some(1);
+            }
+        };
+        return Some(match mcprofile::apply_setting(&mut doc, spec) {
+            Ok(changed) => {
+                println!("{}", mcprofile::settings_json(&doc));
+                match (changed, save) {
+                    (true, Some(file)) => match serde_json::to_string_pretty(&doc).map_err(|e| e.to_string()).and_then(|s| library::write_atomic(std::path::Path::new(file), s.as_bytes()).map_err(|e| e.to_string())) {
+                        Ok(()) => 0,
+                        Err(e) => {
+                            eprintln!("Could not save {}: {}", file, e);
+                            1
+                        }
+                    },
+                    _ => 0,
+                }
+            }
+            Err(e) => {
+                eprintln!("{}", e);
+                1
+            }
+        });
+    }
     // --minecraft-pages <op>: list, add:<name>, duplicate:<id>, move:<id>:<step>, remove:<id>, rename:<id>:<name>, switch:<id> or
     // open-action:<id> on the pages of the design; prints the pages as JSON and, when the design changed, saves it with --save.
     if let Some(spec) = arg_after(args, "--minecraft-pages") {
@@ -463,6 +497,7 @@ const VALUE_FLAGS: &[(&str, &str)] = &[
     ("--import-psd", "--import-psd <file.psd>"),
     ("--template", "--template <number> (see --templates)"),
     ("--minecraft-textures", "--minecraft-textures <game version, like 1.20.1, or a client .jar>"),
+    ("--minecraft-set", "--minecraft-set <show|world=true|world=false>"),
     ("--minecraft-pages", "--minecraft-pages <list|add:<name>|duplicate:<id>|move:<id>:<step>|remove:<id>|rename:<id>:<name>|switch:<id>|open-action:<id>>"),
 ];
 
@@ -499,7 +534,7 @@ fn cli_usage_error(args: &[String]) -> Option<String> {
 /// True when the command line asks for a windowless mode that prints to the console.
 fn wants_console(args: &[String]) -> bool {
     const FLAGS: &[&str] = &[
-        "--help", "-h", "--version", "-V", "--templates", "--validate", "--review", "--export", "--save", "--import-unity", "--import-unity-project", "--import-images", "--import-psd", "--fix", "--minecraft-pages", "--community-upload",
+        "--help", "-h", "--version", "-V", "--templates", "--validate", "--review", "--export", "--save", "--import-unity", "--import-unity-project", "--import-images", "--import-psd", "--fix", "--minecraft-pages", "--minecraft-set", "--community-upload",
         "--community-heart", "--community-follow", "--community-me", "--community-review", "--community-retry",
     ];
     args.iter().any(|a| FLAGS.contains(&a.as_str()))
@@ -755,7 +790,7 @@ fn main() -> eframe::Result<()> {
             if let Some(spec) = args.iter().position(|a| a == "--minecraft-view").and_then(|i| args.get(i + 1)) {
                 for part in spec.split(',') {
                     match part.split_once(':').unwrap_or((part, "")) {
-                        ("world", _) => app.mc_world = true,
+                        ("world", _) => crate::mcprofile::set_world(&mut app.doc, true),
                         ("select", name) => {
                             if let Some(id) = app.doc.elements.iter().find(|e| e.name == name).map(|e| e.id) {
                                 app.select_only(id);

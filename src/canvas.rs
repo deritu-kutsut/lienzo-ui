@@ -262,7 +262,7 @@ impl EditorApp {
         self.canvas_rect = rect;
         let painter = ui.painter_at(rect);
         painter.rect_filled(rect, 0.0, theme::BACKDROP());
-        if self.mc_world && !self.preview && crate::mcprofile::of_doc(&self.doc).is_some() {
+        if crate::mcprofile::world(&self.doc) && !self.preview && crate::mcprofile::of_doc(&self.doc).is_some() {
             paint_world(&painter, rect, 70);
         }
 

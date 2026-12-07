@@ -57,7 +57,7 @@ const init = await request("initialize", { protocolVersion: "2025-06-18", capabi
 ok("initialize", init.result?.serverInfo?.name === "lienzo-ui");
 ok("initialize instructions warn that export_unity writes directly and say to dry-run first", /writes straight/.test(init.result?.instructions ?? "") && /dry_run: true/.test(init.result?.instructions ?? ""));
 const listed = (await request("tools/list", {})).result?.tools ?? [];
-ok("tools/list: 22 tools", listed.length === 22);
+ok("tools/list: 23 tools", listed.length === 23);
 ok("tools/list: every tool has annotations", listed.every((t) => t.annotations && typeof t.annotations.readOnlyHint === "boolean" && t.title));
 ok("tools/list: read-only and destructive hints", listed.find((t) => t.name === "read_design").annotations.readOnlyHint && listed.find((t) => t.name === "export_project").annotations.destructiveHint && !listed.find((t) => t.name === "export_project").annotations.readOnlyHint);
 ok("tools/list: English names only", listed.every((t) => /^[a-z_]+$/.test(t.name)) && ["lienzo_info", "list_templates", "create_design", "adjust_design", "review_design", "list_designs", "read_design", "modify_element", "add_element", "duplicate_element", "delete_element", "screenshot", "export_unity"].every((n) => listed.some((t) => t.name === n)));
@@ -372,6 +372,27 @@ if (process.argv[2]) {
   x = await pages({ op: "remove", id: "main" });
   x = await pages({ op: "remove", id: "crates" });
   ok("minecraft_pages: the last page cannot be removed", isError(x.r) && /last page/.test(text(x.r)), text(x.r).slice(0, 160));
+  // the checkbox World behind the container of the menu, as a setting of the design
+  x = await call("minecraft_settings", { file: "McTest" });
+  let st = isError(x) ? null : JSON.parse(text(x));
+  ok("minecraft_settings reads the settings", st?.profile === true && st.world === false && st.screen === "chest" && st.rows === 3, text(x).slice(0, 200));
+  const plain = await call("minecraft_screenshot", { file: "McTest" });
+  const plainPath = text(plain).match(/saved to (.+)$/)?.[1];
+  const plainSize = plainPath && fs.existsSync(plainPath) ? fs.statSync(plainPath).size : 0;
+  x = await call("minecraft_settings", { file: "McTest", world: true });
+  st = isError(x) ? null : JSON.parse(text(x));
+  ok("minecraft_settings turns the world on and saves it in the design", st?.world === true && onDisk().targets.minecraft.world === true, text(x).slice(0, 200));
+  const withWorld = await call("minecraft_screenshot", { file: "McTest" });
+  const worldSize = fs.statSync(text(withWorld).match(/saved to (.+)$/)[1]).size;
+  ok("the editor shows the world when the design setting is on (the picture changes)", plainSize > 5000 && worldSize !== plainSize, `${plainSize} vs ${worldSize}`);
+  x = await call("minecraft_settings", { file: "McTest", world: false });
+  ok("minecraft_settings turns the world off and leaves the file as it was", JSON.parse(text(x)).world === false && onDisk().targets.minecraft.world === undefined);
+  const noProfile = { title: "Plain", width: 100, height: 100, background: [255, 255, 255, 255], elements: [], next_id: 1 };
+  fs.writeFileSync(path.join(DESIGNS, "Plain.editorgui.json"), JSON.stringify(noProfile));
+  x = await call("minecraft_settings", { file: "Plain", world: true });
+  ok("minecraft_settings refuses a design without the Minecraft profile", isError(x) && /Minecraft profile/.test(text(x)), text(x).slice(0, 160));
+  x = await call("minecraft_settings", { file: "McTest", world: "yes" });
+  ok("minecraft_settings refuses a world that is not a boolean", isError(x));
   // views: the real app takes the pictures
   const bad = await call("minecraft_screenshot", { file: "McTest", views: ["world;rm"] });
   ok("minecraft_screenshot refuses an invalid view", isError(bad), text(bad).slice(0, 160));

@@ -309,6 +309,67 @@ pub fn enable(doc: &mut Doc, rows: i64) {
     m.insert("rows".into(), json!(rows.clamp(p.min_rows, p.max_rows)));
 }
 
+/// Does the editor show the game world behind the container? (menu Minecraft > World behind the container). It is a setting
+/// of the design (`targets.minecraft.world`), so it is saved with the file and an assistant can change it through the MCP.
+pub fn world(doc: &Doc) -> bool {
+    settings(doc).and_then(|s| s.get("world")).and_then(|v| v.as_bool()).unwrap_or(false)
+}
+
+/// Turns the world behind the container on or off. Off removes the key, so a design that never used it stays as it was.
+pub fn set_world(doc: &mut Doc, on: bool) {
+    if on {
+        let entry = doc.targets.entry(TARGET.into()).or_insert_with(|| Value::Object(Map::new()));
+        if !entry.is_object() {
+            *entry = Value::Object(Map::new());
+        }
+        if let Some(m) = entry.as_object_mut() {
+            m.insert("world".into(), json!(true));
+        }
+    } else if let Some(m) = doc.targets.get_mut(TARGET).and_then(|v| v.as_object_mut()) {
+        m.remove("world");
+        if m.is_empty() {
+            doc.targets.remove(TARGET);
+        }
+    }
+}
+
+/// The settings of the design the assistants and the command line can read: profile on or off, screen, rows, title and world.
+pub fn settings_json(doc: &Doc) -> Value {
+    let on = of_doc(doc);
+    json!({
+        "profile": on.is_some(),
+        "screen": screen_id(doc),
+        "rows": on.map(|p| rows(doc, p)),
+        "title": title(doc),
+        "world": world(doc),
+    })
+}
+
+/// Applies one `key=value` setting written as text (`world=true`); `show` only reads. Returns whether the design changed.
+pub fn apply_setting(doc: &mut Doc, spec: &str) -> Result<bool, String> {
+    let spec = spec.trim();
+    if spec == "show" {
+        return Ok(false);
+    }
+    let (key, value) = spec.split_once('=').ok_or_else(|| format!("'{spec}' is not key=value (for example world=true) or show"))?;
+    match key.trim() {
+        "world" => {
+            let on = match value.trim().to_ascii_lowercase().as_str() {
+                "true" | "on" | "1" | "yes" => true,
+                "false" | "off" | "0" | "no" => false,
+                other => return Err(format!("world must be true or false, not '{other}'")),
+            };
+            if of_doc(doc).is_none() {
+                return Err("the design does not use the Minecraft profile (menu Minecraft)".into());
+            }
+            let changed = world(doc) != on;
+            set_world(doc, on);
+            Ok(changed)
+        }
+        other => Err(format!("unknown setting '{other}': use world")),
+    }
+}
+
 /// Turns the profile off; other keys stay.
 pub fn disable(doc: &mut Doc) {
     if let Some(m) = doc.targets.get_mut(TARGET).and_then(|v| v.as_object_mut()) {
@@ -632,6 +693,29 @@ mod tests {
         assert!(!found[0].0, "a warning, not an error: the design still exports");
         crate::components::set(&mut d.elements[0], "action", json!("shop.buy:x"));
         assert!(msgs(&d).iter().all(|(_, t)| !t.contains("interactive but has no action")));
+    }
+
+    #[test]
+    fn the_world_behind_the_container_is_a_setting_of_the_design() {
+        let mut d = doc(3);
+        assert!(!world(&d));
+        assert_eq!(apply_setting(&mut d, "world=true"), Ok(true));
+        assert!(world(&d) && settings_json(&d)["world"] == true);
+        assert_eq!(apply_setting(&mut d, "world=on"), Ok(false), "already on: nothing changed");
+        assert_eq!(apply_setting(&mut d, "show"), Ok(false));
+        // it does not disturb the profile or the validation
+        assert!(of_doc(&d).is_some() && msgs(&d).iter().all(|(e, _)| !*e));
+        assert_eq!(apply_setting(&mut d, "world=false"), Ok(true));
+        assert!(!world(&d) && !d.targets[TARGET].as_object().unwrap().contains_key("world"), "off removes the key");
+        for bad in ["world", "world=maybe", "colour=red", ""] {
+            assert!(apply_setting(&mut d, bad).is_err(), "{bad}");
+        }
+        let mut plain = Doc::empty(10.0, 10.0);
+        assert!(apply_setting(&mut plain, "world=true").is_err(), "needs the profile");
+        assert!(plain.targets.is_empty());
+        // a design that never used it saves exactly as before
+        let json = serde_json::to_string(&doc(3)).unwrap();
+        assert!(!json.contains("world"));
     }
 
     #[test]

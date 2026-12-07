@@ -439,7 +439,11 @@ impl EditorApp {
                             ui.close();
                         }
                         ui.checkbox(&mut self.mc_code_open, crate::i18n::t("Code view (HTML and CSS)")).on_hover_text(crate::i18n::t("Shows the page on screen as HTML and CSS. Edit it and press Apply to change the design"));
-                        ui.checkbox(&mut self.mc_world, crate::i18n::t("World behind the container")).on_hover_text(crate::i18n::t("Shows the game world behind the design, as the player sees it"));
+                        // a setting of the design (saved with the file, readable and changeable through the MCP)
+                        let mut world = crate::mcprofile::world(&self.doc);
+                        if ui.checkbox(&mut world, crate::i18n::t("World behind the container")).on_hover_text(crate::i18n::t("Shows the game world behind the design, as the player sees it")).changed() {
+                            crate::mcprofile::set_world(&mut self.doc, world);
+                        }
                         if ui.button(crate::i18n::t("Insert shop example")).on_hover_text(crate::i18n::t("Adds a small shop: background, title, products with prices and buy actions, and page buttons")).clicked() {
                             crate::mcprofile::add_shop_example(&mut self.doc);
                             let (w, h) = p.chest(3).canvas();

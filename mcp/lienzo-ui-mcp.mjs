@@ -655,8 +655,28 @@ const TOOLS = [
     },
   },
   {
+    name: "minecraft_settings",
+    description: "Reads or changes the Minecraft settings of a design that the editor menu Minecraft has: 'world' is the checkbox World behind the container (the editor shows the game world behind the container; it is saved with the design). Without 'world' it only reads. Answers with the settings as JSON: profile (is the Minecraft profile on), screen, rows, title and world. It edits the design file on disk, so close it in the editor first or reopen it afterwards. The design must use the Minecraft profile.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        file: { type: "string" },
+        world: { type: "boolean", description: "true shows the world behind the container, false hides it." },
+      },
+      required: ["file"],
+    },
+    run: async ({ file, world }) => {
+      const { abs } = load(file);
+      if (world !== undefined && typeof world !== "boolean") throw new Error("'world' must be true or false.");
+      const r = await runApp(["--open", abs, "--minecraft-set", world === undefined ? "show" : `world=${world}`, ...(world === undefined ? [] : ["--save", abs])], 60_000);
+      if (r.timedOut) throw new Error("The app did not answer in time: nothing was changed.");
+      if (r.code !== 0) throw new Error(r.err || "Could not change the setting.");
+      return r.out;
+    },
+  },
+  {
     name: "minecraft_screenshot",
-    description: "PNG of a Minecraft design in a chosen view, saved in the designs folder (screenshots/<file>_minecraft.png). 'views' is a list: world (the game world behind the container, the menu Minecraft > World behind the container), code (the window with the page as HTML and CSS), try (Try it: the container over the world; try:<slot> acts as if the pointer were over that slot and shows its tooltip), page:<id> (brings that page on screen first; combine with try), select:<element name> (selects an element, so the inspector shows it) and picker or picker:<text> (the list of the item picker, with that search typed; needs item textures loaded by the person). 'window' sets the size of the window (for example 1500x2600 shows a long inspector).",
+    description: "PNG of a Minecraft design in a chosen view, saved in the designs folder (screenshots/<file>_minecraft.png). 'views' is a list: world (the game world behind the container, the same as the checkbox World behind the container of the menu Minecraft; the design setting set with minecraft_settings shows it too), code (the window with the page as HTML and CSS), try (Try it: the container over the world; try:<slot> acts as if the pointer were over that slot and shows its tooltip), page:<id> (brings that page on screen first; combine with try), select:<element name> (selects an element, so the inspector shows it) and picker or picker:<text> (the list of the item picker, with that search typed; needs item textures loaded by the person). 'window' sets the size of the window (for example 1500x2600 shows a long inspector).",
     inputSchema: {
       type: "object",
       properties: {
@@ -746,7 +766,7 @@ const TITLES = {
   review_design: "Review design", fix_design: "Fix design", list_designs: "List designs", read_design: "Read design",
   modify_element: "Modify element", add_element: "Add element", duplicate_element: "Duplicate element", delete_element: "Delete element",
   export_image: "Export image or PSD", import_images: "Import image pack", set_roblox_image_ids: "Set Roblox image ids",
-  import_psd: "Import PSD", export_psd: "Export PSD", screenshot: "Screenshot", minecraft_pages: "Minecraft pages", minecraft_screenshot: "Minecraft screenshot", export_project: "Export to game project", export_unity: "Export to Unity",
+  import_psd: "Import PSD", export_psd: "Export PSD", screenshot: "Screenshot", minecraft_pages: "Minecraft pages", minecraft_settings: "Minecraft settings", minecraft_screenshot: "Minecraft screenshot", export_project: "Export to game project", export_unity: "Export to Unity",
 };
 function annotations(name) {
   return {

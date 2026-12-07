@@ -151,7 +151,6 @@ pub struct EditorApp {
     pub rulers: bool,
     pub preview: bool,
     /// Minecraft designs: the editor canvas shows the world behind the container (menu Minecraft).
-    pub mc_world: bool,
     /// Minecraft designs: the window with the page as HTML and CSS (read-only) is open.
     pub mc_code_open: bool,
     /// The text being edited in the code window, whether it has edits not applied yet, and the result of the last Apply.
@@ -301,7 +300,6 @@ impl EditorApp {
             grid: GridSettings { show: false, snap: false, w: 60.0, h: 60.0, color: [0, 170, 255, 70] },
             rulers: true,
             preview: false,
-            mc_world: false,
             mc_code_open: false,
             mc_code_text: String::new(),
             mc_code_dirty: false,
