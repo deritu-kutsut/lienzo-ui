@@ -6,15 +6,15 @@
 //! interface and nothing in DUI-IR changes. A piece that must react to a click is an `InventorySlot` component, see
 //! `components.rs`: a resource pack cannot make a drawn button clickable by itself.
 //!
-//! The editor draws one game pixel as 4 design pixels (a slot is 18 px = 72), so sizes here are multiples of 4.
+//! The canvas of an inventory is in game pixels (slots are 16 x 16, a chest is 176 wide), so one game pixel is one design pixel.
 
 use crate::model::{Element, Kind};
 use serde_json::{json, Map, Value};
 
 /// Key of the piece id inside `targets.minecraft`.
 const MARKER: &str = "piece";
-/// Design pixels per game pixel.
-pub const SCALE: f32 = 4.0;
+/// Design pixels per game pixel: the canvas of an inventory is in game pixels (a chest is 176 wide, a slot 16).
+pub const SCALE: f32 = 1.0;
 
 const BLACK: [u8; 4] = [0, 0, 0, 255];
 const WHITE: [u8; 4] = [255, 255, 255, 255];
