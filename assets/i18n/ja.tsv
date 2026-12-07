@@ -1502,3 +1502,32 @@ Sound volume (%)	サウンドの音量 (%)
 Volume of the click sound, 100 = normal	クリック音の音量、100 = 通常
 Sound pitch (%)	サウンドのピッチ (%)
 Pitch of the click sound, 100 = normal	クリック音のピッチ、100 = 通常
+Dialog (1.21.6+, Dialog Engine)	ダイアログ (1.21.6+, Dialog Engine)
+Minecraft dialog	Minecraft ダイアログ
+Dialog text	ダイアログのテキスト
+Dialog item	ダイアログのアイテム
+Dialog text input	テキスト入力
+Dialog options	選択肢
+Dialog toggle	トグル
+Dialog slider	スライダー
+Dialog button	ダイアログのボタン
+Writes plugins/DialogEngine/dialogs/{}/{}.yml. The server needs Minecraft 1.21.6 or newer and the Dialog Engine plugin.	plugins/DialogEngine/dialogs/{}/{}.yml を書き出します。サーバーには Minecraft 1.21.6 以降と Dialog Engine プラグインが必要です。
+Exported the dialog ({} files) in {} · reload Dialog Engine on the server	ダイアログを書き出しました ({} ファイル) {} · サーバーで Dialog Engine を再読み込みしてください
+Dialog settings	ダイアログの設定
+Button columns	ボタンの列数
+Confirmation (confirm and cancel)	確認 (確定とキャンセル)
+The order of the layers is the order of the dialog	レイヤーの順序がダイアログの順序になります
+Item id	アイテム ID
+Description	説明
+Key	キー
+Initial value	初期値
+Maximum length	最大文字数
+Options (id=Text, one per line)	選択肢 (id=テキスト、1 行に 1 つ)
+Minimum	最小
+Maximum	最大
+Step	刻み
+Role	役割
+Permission	権限
+Actions (one per line)	アクション (1 行に 1 つ)
+Width	幅
+Command	コマンド

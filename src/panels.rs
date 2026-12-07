@@ -407,7 +407,8 @@ impl EditorApp {
                         let current_rows = crate::mcprofile::of_doc(&self.doc).map(|p| crate::mcprofile::rows(&self.doc, p));
                         let current_screen = crate::mcprofile::screen_id(&self.doc);
                         ui.label(RichText::new(crate::i18n::t("Inventory profile (Paper 1.20.1, vanilla client)")).small().color(MUTED()));
-                        if ui.selectable_label(!on, crate::i18n::t("Off")).clicked() {
+                        let dialog = crate::mcdialogdoc::is_dialog(&self.doc);
+                        if ui.selectable_label(!on && !dialog, crate::i18n::t("Off")).clicked() {
                             crate::mcprofile::disable(&mut self.doc);
                             ui.close();
                         }
@@ -432,6 +433,13 @@ impl EditorApp {
                                 self.resize_page(s.width, s.height);
                                 ui.close();
                             }
+                        }
+                        ui.separator();
+                        if ui.selectable_label(dialog, crate::i18n::t("Dialog (1.21.6+, Dialog Engine)")).clicked() {
+                            crate::mcdialogdoc::enable(&mut self.doc);
+                            crate::mcdialogdoc::sync(&mut self.doc);
+                            self.fit_pending = true;
+                            ui.close();
                         }
                         ui.separator();
                         if ui.button(crate::i18n::t("Item textures…")).on_hover_text(crate::i18n::t("Load the pictures and names of the items from your own copy of Minecraft")).clicked() {
@@ -941,7 +949,11 @@ impl EditorApp {
             ]
         };
         let minecraft_on = crate::mcprofile::of_doc(&self.doc).is_some();
-        for (title, items) in [("UI controls (uGUI)", controls), ("Ready-made components", presets), ("Containers and Layout Groups", containers), ("Shapes", shapes), ("Minecraft components", crate::components::palette()), ("Minecraft pieces", crate::mcpieces::palette())].into_iter().filter(|(t, _)| !t.starts_with("Minecraft ") || minecraft_on) {
+        let dialog_on = crate::mcdialogdoc::is_dialog(&self.doc);
+        for (title, items) in [("UI controls (uGUI)", controls), ("Ready-made components", presets), ("Containers and Layout Groups", containers), ("Shapes", shapes), ("Minecraft components", crate::components::palette()), ("Minecraft pieces", crate::mcpieces::palette()), ("Minecraft dialog", crate::mcdialogdoc::palette())].into_iter().filter(|(t, _)| match *t {
+            "Minecraft dialog" => dialog_on,
+            t => !t.starts_with("Minecraft ") || minecraft_on,
+        }) {
             section(ui, title);
             ui.horizontal_wrapped(|ui| {
                 ui.spacing_mut().item_spacing = Vec2::new(8.0, 8.0);
@@ -2955,6 +2967,10 @@ impl EditorApp {
                     Some(crate::export::engine::Engine::VisualNovelMaker) => crate::i18n::tf(
                         "Adds game scripts to the project (close it in the editor first): the design {}, its events script and the LienzoUI runtime. Call LienzoUI.open(\"{}\") from a Script command.",
                         &[&cls, &cls],
+                    ),
+                    Some(crate::export::engine::Engine::Minecraft) if crate::mcdialogdoc::is_dialog(&self.doc) => crate::i18n::tf(
+                        "Writes plugins/DialogEngine/dialogs/{}/{}.yml. The server needs Minecraft 1.21.6 or newer and the Dialog Engine plugin.",
+                        &[&crate::mcdialogdoc::setting(&self.doc, "namespace"), &crate::mcdialogdoc::setting(&self.doc, "id")],
                     ),
                     Some(crate::export::engine::Engine::Minecraft) => crate::i18n::tf(
                         "Writes plugins/DalytriaUI/interfaces/{}.dui.json (the DUI-IR document) and, if the design has Glyphs, its resource pack. It needs the Minecraft inventory profile (menu Minecraft).",

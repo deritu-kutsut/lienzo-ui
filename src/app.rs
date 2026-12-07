@@ -422,6 +422,7 @@ impl EditorApp {
     pub fn commit(&mut self, ctx: &egui::Context) {
         layout_texts(ctx, &mut self.doc);
         self.doc.apply_layouts();
+        crate::mcdialogdoc::sync(&mut self.doc);
         let pointer = ctx.input(|i| i.pointer.any_down()) || self.drag.is_some();
         let focused = ctx.memory(|m| m.focused().is_some());
         if self.preview {
@@ -1652,6 +1653,7 @@ impl EditorApp {
                         "Exported to RPG in a Box ({} files) in {} · reopen the project and show the widget with the Show Widget function",
                         &[&n, &folder],
                     ),
+                    Engine::Minecraft if crate::mcdialogdoc::is_dialog(&self.doc) => crate::i18n::tf("Exported the dialog ({} files) in {} · reload Dialog Engine on the server", &[&n, &folder]),
                     Engine::Minecraft => crate::i18n::tf(
                         "Exported to Minecraft ({} files) in {} · the Dalytria UI plugin reads the interface and its resource pack from this folder",
                         &[&n, &folder],

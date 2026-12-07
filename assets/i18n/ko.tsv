@@ -1502,3 +1502,32 @@ Sound volume (%)	소리 볼륨 (%)
 Volume of the click sound, 100 = normal	클릭 소리의 볼륨, 100 = 보통
 Sound pitch (%)	소리 음높이 (%)
 Pitch of the click sound, 100 = normal	클릭 소리의 음높이, 100 = 보통
+Dialog (1.21.6+, Dialog Engine)	대화 상자 (1.21.6+, Dialog Engine)
+Minecraft dialog	Minecraft 대화 상자
+Dialog text	대화 상자 텍스트
+Dialog item	대화 상자 아이템
+Dialog text input	텍스트 입력
+Dialog options	선택 항목
+Dialog toggle	토글
+Dialog slider	슬라이더
+Dialog button	대화 상자 버튼
+Writes plugins/DialogEngine/dialogs/{}/{}.yml. The server needs Minecraft 1.21.6 or newer and the Dialog Engine plugin.	plugins/DialogEngine/dialogs/{}/{}.yml 파일을 씁니다. 서버에는 Minecraft 1.21.6 이상과 Dialog Engine 플러그인이 필요합니다.
+Exported the dialog ({} files) in {} · reload Dialog Engine on the server	대화 상자를 내보냈습니다(파일 {}개) {} · 서버에서 Dialog Engine을 다시 불러오세요
+Dialog settings	대화 상자 설정
+Button columns	버튼 열 수
+Confirmation (confirm and cancel)	확인 창 (확인과 취소)
+The order of the layers is the order of the dialog	레이어 순서가 대화 상자의 순서입니다
+Item id	아이템 ID
+Description	설명
+Key	키
+Initial value	초깃값
+Maximum length	최대 길이
+Options (id=Text, one per line)	선택 항목 (id=텍스트, 한 줄에 하나)
+Minimum	최소
+Maximum	최대
+Step	단계
+Role	역할
+Permission	권한
+Actions (one per line)	동작 (한 줄에 하나)
+Width	너비
+Command	명령어

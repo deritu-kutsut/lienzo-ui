@@ -1502,3 +1502,32 @@ Sound volume (%)	Громкость звука (%)
 Volume of the click sound, 100 = normal	Громкость звука щелчка, 100 = обычная
 Sound pitch (%)	Высота звука (%)
 Pitch of the click sound, 100 = normal	Высота звука щелчка, 100 = обычная
+Dialog (1.21.6+, Dialog Engine)	Диалог (1.21.6+, Dialog Engine)
+Minecraft dialog	Диалог Minecraft
+Dialog text	Текст диалога
+Dialog item	Предмет диалога
+Dialog text input	Поле ввода
+Dialog options	Варианты
+Dialog toggle	Переключатель
+Dialog slider	Ползунок
+Dialog button	Кнопка диалога
+Writes plugins/DialogEngine/dialogs/{}/{}.yml. The server needs Minecraft 1.21.6 or newer and the Dialog Engine plugin.	Записывает plugins/DialogEngine/dialogs/{}/{}.yml. Серверу нужны Minecraft 1.21.6 или новее и плагин Dialog Engine.
+Exported the dialog ({} files) in {} · reload Dialog Engine on the server	Диалог экспортирован (файлов: {}) в {} · перезагрузите Dialog Engine на сервере
+Dialog settings	Настройки диалога
+Button columns	Столбцы кнопок
+Confirmation (confirm and cancel)	Подтверждение (подтвердить и отменить)
+The order of the layers is the order of the dialog	Порядок слоёв — это порядок в диалоге
+Item id	Id предмета
+Description	Описание
+Key	Ключ
+Initial value	Начальное значение
+Maximum length	Максимальная длина
+Options (id=Text, one per line)	Варианты (id=Текст, по одному в строке)
+Minimum	Минимум
+Maximum	Максимум
+Step	Шаг
+Role	Роль
+Permission	Разрешение
+Actions (one per line)	Действия (по одному в строке)
+Width	Ширина
+Command	Команда

@@ -1562,3 +1562,32 @@ Sound volume (%)	Volumen del sonido (%)
 Volume of the click sound, 100 = normal	Volumen del sonido del clic, 100 = normal
 Sound pitch (%)	Tono del sonido (%)
 Pitch of the click sound, 100 = normal	Tono del sonido del clic, 100 = normal
+Dialog (1.21.6+, Dialog Engine)	Diálogo (1.21.6+, Dialog Engine)
+Minecraft dialog	Diálogo de Minecraft
+Dialog text	Texto de diálogo
+Dialog item	Ítem de diálogo
+Dialog text input	Entrada de texto
+Dialog options	Opciones de diálogo
+Dialog toggle	Interruptor
+Dialog slider	Deslizador
+Dialog button	Botón de diálogo
+Writes plugins/DialogEngine/dialogs/{}/{}.yml. The server needs Minecraft 1.21.6 or newer and the Dialog Engine plugin.	Escribe plugins/DialogEngine/dialogs/{}/{}.yml. El servidor necesita Minecraft 1.21.6 o más nuevo y el plugin Dialog Engine.
+Exported the dialog ({} files) in {} · reload Dialog Engine on the server	Diálogo exportado ({} archivos) en {} · recarga Dialog Engine en el servidor
+Dialog settings	Ajustes del diálogo
+Button columns	Columnas de botones
+Confirmation (confirm and cancel)	Confirmación (confirmar y cancelar)
+The order of the layers is the order of the dialog	El orden de las capas es el orden del diálogo
+Item id	Id del ítem
+Description	Descripción
+Key	Clave
+Initial value	Valor inicial
+Maximum length	Longitud máxima
+Options (id=Text, one per line)	Opciones (id=Texto, una por línea)
+Minimum	Mínimo
+Maximum	Máximo
+Step	Paso
+Role	Función
+Permission	Permiso
+Actions (one per line)	Acciones (una por línea)
+Width	Ancho
+Command	Comando

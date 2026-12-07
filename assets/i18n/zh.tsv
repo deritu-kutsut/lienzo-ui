@@ -1502,3 +1502,32 @@ Sound volume (%)	声音音量 (%)
 Volume of the click sound, 100 = normal	点击声音的音量，100 = 正常
 Sound pitch (%)	声音音调 (%)
 Pitch of the click sound, 100 = normal	点击声音的音调，100 = 正常
+Dialog (1.21.6+, Dialog Engine)	对话框 (1.21.6+, Dialog Engine)
+Minecraft dialog	Minecraft 对话框
+Dialog text	对话框文本
+Dialog item	对话框物品
+Dialog text input	文本输入框
+Dialog options	对话框选项
+Dialog toggle	开关
+Dialog slider	滑块
+Dialog button	对话框按钮
+Writes plugins/DialogEngine/dialogs/{}/{}.yml. The server needs Minecraft 1.21.6 or newer and the Dialog Engine plugin.	写入 plugins/DialogEngine/dialogs/{}/{}.yml。服务器需要 Minecraft 1.21.6 或更高版本以及 Dialog Engine 插件。
+Exported the dialog ({} files) in {} · reload Dialog Engine on the server	已导出对话框（{} 个文件）到 {} · 请在服务器上重新加载 Dialog Engine
+Dialog settings	对话框设置
+Button columns	按钮列数
+Confirmation (confirm and cancel)	确认（确定与取消）
+The order of the layers is the order of the dialog	图层顺序就是对话框中的顺序
+Item id	物品 ID
+Description	描述
+Key	键
+Initial value	初始值
+Maximum length	最大长度
+Options (id=Text, one per line)	选项（id=文本，每行一个）
+Minimum	最小值
+Maximum	最大值
+Step	步长
+Role	角色
+Permission	权限
+Actions (one per line)	动作（每行一个）
+Width	宽度
+Command	命令

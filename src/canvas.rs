@@ -258,6 +258,9 @@ impl EditorApp {
             self.page_strip(ui);
             self.code_window(ui.ctx());
         }
+        if crate::mcdialogdoc::is_dialog(&self.doc) && !self.preview {
+            crate::components_ui::dialog_window(ui.ctx(), &mut self.doc);
+        }
         let (rect, response) = ui.allocate_exact_size(ui.available_size(), Sense::click_and_drag());
         self.canvas_rect = rect;
         let painter = ui.painter_at(rect);
@@ -355,6 +358,12 @@ impl EditorApp {
                     y += g.h;
                 }
             }
+        }
+
+        if crate::mcdialogdoc::is_dialog(&self.doc) {
+            // the title is part of the screen, not an element
+            let title = crate::mcdialogdoc::setting(&self.doc, "title");
+            painter.with_clip_rect(page.intersect(rect)).text(v.to_screen(self.doc.width / 2.0, 14.0), egui::Align2::CENTER_CENTER, title, egui::FontId::proportional(9.0 * v.zoom), Color32::WHITE);
         }
 
         // inventory profile: numbers, item names and the vanilla texts, as references on top

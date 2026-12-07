@@ -25,12 +25,94 @@ impl Ctx {
 
 /// Inspector row of the pieces of the Minecraft palette that have a value (the filled part of a progress bar).
 pub fn piece_inspector(ui: &mut egui::Ui, e: &mut Element) {
+    dialog_inspector(ui, e);
     let Some(mut pct) = crate::mcpieces::bar_value(e) else { return };
     ui.add_space(4.0);
     ui.horizontal(|ui| {
         ui.label(RichText::new(t("Bar value")).size(11.5).color(MUTED()));
         if ui.add(egui::Slider::new(&mut pct, 0..=100).suffix(" %")).changed() {
             crate::mcpieces::set_progress(e, pct);
+        }
+    });
+}
+
+/// Properties of a dialog piece. Its text (label) is edited with the usual text field of the element.
+fn dialog_inspector(ui: &mut egui::Ui, e: &mut Element) {
+    let Some(piece) = crate::mcdialogdoc::piece_of(e).map(str::to_string) else { return };
+    let fields: &[(&str, &str)] = match piece.as_str() {
+        "item" => &[("item", "Item id"), ("description", "Description")],
+        "input_text" => &[("key", "Key"), ("initial", "Initial value"), ("max_length", "Maximum length")],
+        "options" => &[("key", "Key"), ("options", "Options (id=Text, one per line)"), ("initial", "Initial value")],
+        "toggle" => &[("key", "Key"), ("initial", "Initial value")],
+        "slider" => &[("key", "Key"), ("min", "Minimum"), ("max", "Maximum"), ("step", "Step"), ("initial", "Initial value")],
+        "button" => &[("role", "Role"), ("tooltip", "Tooltip"), ("permission", "Permission"), ("actions", "Actions (one per line)")],
+        _ => &[],
+    };
+    ui.add_space(4.0);
+    for &(key, label) in fields.iter().chain(&[("width", "Width")]) {
+        ui.label(RichText::new(t(label)).size(11.5).color(MUTED()));
+        let old = comp::get(e, key).cloned();
+        let new = match (key, piece.as_str()) {
+            ("options" | "actions", _) => {
+                let mut s = old.as_ref().and_then(Value::as_array).map(|a| a.iter().filter_map(Value::as_str).collect::<Vec<_>>().join("\n")).unwrap_or_default();
+                ui.add(egui::TextEdit::multiline(&mut s).desired_rows(3).desired_width(f32::INFINITY)).changed().then(|| json!(s.split('\n').collect::<Vec<_>>()))
+            }
+            ("role", _) => {
+                let mut s = old.as_ref().and_then(Value::as_str).unwrap_or("button").to_string();
+                let before = s.clone();
+                egui::ComboBox::from_id_salt("dialog_role").selected_text(s.clone()).show_ui(ui, |ui| {
+                    for r in ["button", "confirm", "cancel", "exit"] {
+                        ui.selectable_value(&mut s, r.to_string(), r);
+                    }
+                });
+                (s != before).then(|| json!(s))
+            }
+            ("initial", "toggle") => {
+                let mut b = old.as_ref().and_then(Value::as_bool).unwrap_or(false);
+                ui.checkbox(&mut b, "").changed().then(|| json!(b))
+            }
+            ("min" | "max" | "step" | "max_length" | "width", _) | ("initial", "slider") => {
+                // 0 in the width or the maximum length means "not set"
+                let mut n = old.as_ref().and_then(Value::as_i64).unwrap_or(0);
+                let unset = matches!(key, "width" | "max_length");
+                ui.add(egui::DragValue::new(&mut n)).changed().then(|| if unset && n <= 0 { Value::Null } else { json!(n) })
+            }
+            _ => {
+                let mut s = old.as_ref().and_then(Value::as_str).unwrap_or("").to_string();
+                ui.add(egui::TextEdit::singleline(&mut s).desired_width(f32::INFINITY)).changed().then(|| json!(s))
+            }
+        };
+        if let Some(v) = new {
+            comp::set(e, key, v);
+        }
+    }
+    ui.add_space(4.0);
+}
+
+/// The settings of a dialog design and what its checks say.
+pub fn dialog_window(ctx: &egui::Context, doc: &mut Doc) {
+    use crate::mcdialogdoc as dlg;
+    egui::Window::new(t("Dialog settings")).id(egui::Id::new("mc_dialog")).default_pos([(ctx.content_rect().right() - 620.0).max(300.0), 140.0]).default_width(230.0).resizable(false).show(ctx, |ui| {
+        for (key, label) in [("title", "Title"), ("namespace", "Namespace"), ("id", "Identifier"), ("command", "Command")] {
+            let mut s = dlg::setting(doc, key);
+            ui.label(RichText::new(t(label)).size(11.5).color(MUTED()));
+            if ui.text_edit_singleline(&mut s).changed() {
+                dlg::set_setting(doc, key, json!(s));
+            }
+        }
+        let mut columns = dlg::columns(doc);
+        if ui.add(egui::Slider::new(&mut columns, 1..=4).text(t("Button columns"))).changed() {
+            dlg::set_setting(doc, "columns", json!(columns));
+        }
+        let mut confirmation = dlg::setting(doc, "type") == "confirmation";
+        if ui.checkbox(&mut confirmation, t("Confirmation (confirm and cancel)")).changed() {
+            dlg::set_setting(doc, "type", json!(if confirmation { "confirmation" } else { "" }));
+        }
+        ui.label(RichText::new(t("The order of the layers is the order of the dialog")).small().color(MUTED()));
+        let issues = crate::mcdialog::validate(&dlg::model(doc));
+        for i in issues.iter().take(6) {
+            let colour = if i.error { Color32::from_rgb(255, 110, 110) } else { crate::theme::WARN() };
+            ui.label(RichText::new(format!("{}: {}", i.path, i.message)).small().color(colour));
         }
     });
 }
