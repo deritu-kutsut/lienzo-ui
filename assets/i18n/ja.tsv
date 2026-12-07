@@ -1441,3 +1441,4 @@ MC two columns	MC 2列
 Code view (HTML and CSS)	コード表示 (HTML と CSS)
 Shows the page on screen as HTML and CSS. Read only: it is derived from the design	表示中のページを HTML と CSS で表示します。読み取り専用: デザインから生成されます
 Read only: it is derived from the design	読み取り専用: デザインから生成されます
+This slot is interactive but has no action: clicking it does nothing	このスロットはインタラクティブですがアクションがありません: クリックしても何も起きません

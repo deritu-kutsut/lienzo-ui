@@ -1441,3 +1441,4 @@ MC two columns	MC 两列
 Code view (HTML and CSS)	代码视图 (HTML 和 CSS)
 Shows the page on screen as HTML and CSS. Read only: it is derived from the design	将当前页面显示为 HTML 和 CSS。只读：由设计生成
 Read only: it is derived from the design	只读：由设计生成
+This slot is interactive but has no action: clicking it does nothing	此槽位可交互但没有动作：点击不会有任何效果

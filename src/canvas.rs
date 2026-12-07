@@ -1367,7 +1367,7 @@ impl EditorApp {
         }
         let mut open = true;
         let mut html = crate::mchtml::to_html(&self.doc);
-        egui::Window::new(crate::i18n::t("Code view (HTML and CSS)")).open(&mut open).default_size([560.0, 460.0]).vscroll(true).show(ctx, |ui| {
+        egui::Window::new(crate::i18n::t("Code view (HTML and CSS)")).open(&mut open).default_pos([540.0, 160.0]).default_size([560.0, 460.0]).vscroll(true).show(ctx, |ui| {
             ui.label(egui::RichText::new(crate::i18n::t("Read only: it is derived from the design")).small().color(theme::MUTED()));
             if ui.button(crate::i18n::t("Copy to clipboard")).clicked() {
                 ctx.copy_text(html.clone());
@@ -1418,6 +1418,12 @@ impl EditorApp {
         let hovered = pointer.and_then(|m| {
             let q = v.to_page(m);
             l.slot_at(q[0], q[1]).map(|n| (n, m))
+        });
+        // screenshots (`--minecraft-view try:<slot>`): as if the pointer were over that slot
+        let hovered = hovered.or_else(|| {
+            let n = self.mc_hover_slot?;
+            let r = l.slot_rect(n);
+            Some((n, v.to_screen(r[0] + r[2] * 0.6, r[1] + r[3] * 0.6)))
         });
         let mut go: Option<String> = None;
         if let Some((n, m)) = hovered {

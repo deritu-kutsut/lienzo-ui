@@ -683,6 +683,23 @@ fn main() -> eframe::Result<()> {
             if args.iter().any(|a| a == "--portrait") {
                 app.set_orientation(crate::docext::Orientation::Portrait);
             }
+            // --minecraft-view world|code|try[:<slot>][,page:<id>]: opens a Minecraft design in that view (screenshots).
+            if let Some(spec) = args.iter().position(|a| a == "--minecraft-view").and_then(|i| args.get(i + 1)) {
+                for part in spec.split(',') {
+                    match part.split_once(':').unwrap_or((part, "")) {
+                        ("world", _) => app.mc_world = true,
+                        ("code", _) => app.mc_code_open = true,
+                        ("page", id) => {
+                            app.go_to_page(id);
+                        }
+                        ("try", slot) => {
+                            app.mc_hover_slot = slot.parse().ok();
+                            app.set_preview(true);
+                        }
+                        _ => {}
+                    }
+                }
+            }
             let cli_project = arg_after(&args, "--open").cloned();
             app.recovery_startup(cli_project.as_deref());
             Ok(Box::new(app))

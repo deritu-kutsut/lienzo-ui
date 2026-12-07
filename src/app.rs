@@ -154,6 +154,8 @@ pub struct EditorApp {
     pub mc_world: bool,
     /// Minecraft designs: the window with the page as HTML and CSS (read-only) is open.
     pub mc_code_open: bool,
+    /// Screenshots only (`--minecraft-view try:<slot>`): Try it behaves as if the pointer were over this slot.
+    pub mc_hover_slot: Option<i64>,
     pub preview_backup: Option<Doc>,
     /// Screen simulated in test mode (None = the reference resolution).
     pub preview_screen: Option<[f32; 2]>,
@@ -289,6 +291,7 @@ impl EditorApp {
             preview: false,
             mc_world: false,
             mc_code_open: false,
+            mc_hover_slot: None,
             preview_backup: None,
             preview_screen: None,
             console: Vec::new(),
@@ -1529,7 +1532,11 @@ impl EditorApp {
             self.editing = None;
             self.drag = None;
             self.fit_pending = true;
-            self.console.push("▶ Test mode: click the elements with ⚡ to run their code.".into());
+            if crate::mcprofile::of_doc(&self.doc).is_some() {
+                self.console.push("▶ Try it: hover the slots to see their tooltips, click the ones with an action.".into());
+            } else {
+                self.console.push("▶ Test mode: click the elements with ⚡ to run their code.".into());
+            }
             self.status = crate::i18n::t("Test mode on · Esc to go back to editing");
         } else if !on && self.preview {
             if let Some(d) = self.preview_backup.take() {

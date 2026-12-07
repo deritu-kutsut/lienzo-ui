@@ -1441,3 +1441,4 @@ MC two columns	Due colonne MC
 Code view (HTML and CSS)	Vista del codice (HTML e CSS)
 Shows the page on screen as HTML and CSS. Read only: it is derived from the design	Mostra la pagina come HTML e CSS. Sola lettura: derivata dal design
 Read only: it is derived from the design	Sola lettura: derivata dal design
+This slot is interactive but has no action: clicking it does nothing	Questo slot è interattivo ma non ha azione: cliccarlo non fa nulla

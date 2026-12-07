@@ -1441,3 +1441,4 @@ MC two columns	Два столбца MC
 Code view (HTML and CSS)	Просмотр кода (HTML и CSS)
 Shows the page on screen as HTML and CSS. Read only: it is derived from the design	Показывает страницу как HTML и CSS. Только чтение: создаётся из дизайна
 Read only: it is derived from the design	Только чтение: создаётся из дизайна
+This slot is interactive but has no action: clicking it does nothing	Слот интерактивен, но у него нет действия: щелчок ничего не делает

@@ -390,6 +390,10 @@ pub fn validate(doc: &Doc) -> Vec<Finding> {
                         }
                     }
                     let ty = get("slot_type").and_then(|v| v.as_str()).unwrap_or("display");
+                    // a click on it would do nothing: the server logs it when the interface loads
+                    if get("interactive").and_then(|v| v.as_bool()).unwrap_or(false) && get("action").and_then(|v| v.as_str()).unwrap_or("").trim().is_empty() {
+                        out.push(el_finding(false, e, "This slot is interactive but has no action: clicking it does nothing", vec![]));
+                    }
                     let wants_place = get("allow_place").and_then(|v| v.as_bool()).unwrap_or(false);
                     if wants_place {
                         match p.interaction("place_items") {
@@ -613,6 +617,21 @@ mod tests {
         assert!(review_problems(&d).iter().any(|p| p.id == id && p.level == Level::Error));
         enable(&mut d, 4);
         assert!(msgs(&d).iter().all(|(e, _)| !e));
+    }
+
+    #[test]
+    fn an_interactive_slot_without_action_is_a_warning() {
+        let mut d = doc(3);
+        let l = layout(&d, &INVENTORY);
+        let mut e = crate::components::new_element(crate::components::find("InventorySlot").unwrap());
+        place_in_slot(&mut e, &l, 4);
+        crate::components::set(&mut e, "interactive", json!(true));
+        d.add(e);
+        let found: Vec<_> = msgs(&d).into_iter().filter(|(_, t)| t.contains("interactive but has no action")).collect();
+        assert_eq!(found.len(), 1);
+        assert!(!found[0].0, "a warning, not an error: the design still exports");
+        crate::components::set(&mut d.elements[0], "action", json!("shop.buy:x"));
+        assert!(msgs(&d).iter().all(|(_, t)| !t.contains("interactive but has no action")));
     }
 
     #[test]

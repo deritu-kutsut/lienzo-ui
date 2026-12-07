@@ -1441,3 +1441,4 @@ MC two columns	MC 두 열
 Code view (HTML and CSS)	코드 보기 (HTML 및 CSS)
 Shows the page on screen as HTML and CSS. Read only: it is derived from the design	현재 페이지를 HTML과 CSS로 표시합니다. 읽기 전용: 디자인에서 생성됩니다
 Read only: it is derived from the design	읽기 전용: 디자인에서 생성됩니다
+This slot is interactive but has no action: clicking it does nothing	이 슬롯은 상호작용이 가능하지만 동작이 없습니다: 클릭해도 아무 일도 일어나지 않습니다

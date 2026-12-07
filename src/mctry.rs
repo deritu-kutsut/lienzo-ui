@@ -191,6 +191,29 @@ mod tests {
         }
     }
 
+    /// The shop example with a second page, for looking at Try it:
+    /// `LIENZO_WRITE_PAGES_DESIGN=<file> cargo test write_the_pages_design -- --ignored`.
+    #[test]
+    #[ignore]
+    fn write_the_pages_design() {
+        let Some(path) = std::env::var_os("LIENZO_WRITE_PAGES_DESIGN") else { return };
+        let mut d = Doc::empty(10.0, 10.0);
+        d.title = "tienda".into();
+        crate::mcprofile::add_shop_example(&mut d);
+        (d.width, d.height) = crate::mcprofile::INVENTORY.chest(3).canvas();
+        let l = crate::mcprofile::layout(&d, &crate::mcprofile::INVENTORY);
+        let crates = crate::mcpages::add(&mut d, "Crates").unwrap();
+        let to_crates = crate::mcpages::open_action(&d, &crates);
+        let to_main = crate::mcpages::open_action(&d, "main");
+        let key = put(&mut d, &l, 22, "Item", &[("material", json!("TRIPWIRE_HOOK")), ("display_name", json!("&6Open crates")), ("lore", json!(["&7Click to see the crates"]))]);
+        put(&mut d, &l, 22, "InventorySlot", &[("interactive", json!(true)), ("action", json!(to_crates)), ("item", json!(key))]);
+        crate::mcpages::switch(&mut d, &crates);
+        let back = put(&mut d, &l, 22, "Item", &[("material", json!("ARROW")), ("display_name", json!("Back to the shop"))]);
+        put(&mut d, &l, 22, "InventorySlot", &[("interactive", json!(true)), ("action", json!(to_main)), ("item", json!(back))]);
+        crate::mcpages::switch(&mut d, "main");
+        std::fs::write(path, serde_json::to_string_pretty(&d).unwrap()).unwrap();
+    }
+
     #[test]
     fn colour_codes_are_removed() {
         assert_eq!(plain("&a&lHello §cworld & co"), "Hello world & co");
