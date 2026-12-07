@@ -364,6 +364,40 @@ fn headless(args: &[String]) -> Option<i32> {
     }
     let export = arg_after(args, "--export");
     let save = arg_after(args, "--save");
+    // --minecraft-pages <op>: list, add:<name>, duplicate:<id>, move:<id>:<step>, remove:<id>, rename:<id>:<name>, switch:<id> or
+    // open-action:<id> on the pages of the design; prints the pages as JSON and, when the design changed, saves it with --save.
+    if let Some(spec) = arg_after(args, "--minecraft-pages") {
+        let mut doc = match doc_from_args(args) {
+            Ok(Some(d)) => d,
+            Ok(None) => {
+                eprintln!("Specify the design with --open <file>");
+                return Some(2);
+            }
+            Err(e) => {
+                eprintln!("Could not load the design: {}", e);
+                return Some(1);
+            }
+        };
+        return Some(match mcpages::run_op(&mut doc, spec) {
+            Ok((answer, changed)) => {
+                println!("{}", answer);
+                match (changed, save) {
+                    (true, Some(file)) => match serde_json::to_string_pretty(&doc).map_err(|e| e.to_string()).and_then(|s| library::write_atomic(std::path::Path::new(file), s.as_bytes()).map_err(|e| e.to_string())) {
+                        Ok(()) => 0,
+                        Err(e) => {
+                            eprintln!("Could not save {}: {}", file, e);
+                            1
+                        }
+                    },
+                    _ => 0,
+                }
+            }
+            Err(e) => {
+                eprintln!("{}", e);
+                1
+            }
+        });
+    }
     if let Some(src) = arg_after(args, "--import-images") {
         let mut lib = library::Library::default();
         return Some(match lib.add_pack(std::path::Path::new(src)) {
@@ -429,6 +463,7 @@ const VALUE_FLAGS: &[(&str, &str)] = &[
     ("--import-psd", "--import-psd <file.psd>"),
     ("--template", "--template <number> (see --templates)"),
     ("--minecraft-textures", "--minecraft-textures <game version, like 1.20.1, or a client .jar>"),
+    ("--minecraft-pages", "--minecraft-pages <list|add:<name>|duplicate:<id>|move:<id>:<step>|remove:<id>|rename:<id>:<name>|switch:<id>|open-action:<id>>"),
 ];
 
 /// The usage message when a flag that needs a value has none (or `--template` is not a number); None when the line is fine.
@@ -464,7 +499,7 @@ fn cli_usage_error(args: &[String]) -> Option<String> {
 /// True when the command line asks for a windowless mode that prints to the console.
 fn wants_console(args: &[String]) -> bool {
     const FLAGS: &[&str] = &[
-        "--help", "-h", "--version", "-V", "--templates", "--validate", "--review", "--export", "--save", "--import-unity", "--import-unity-project", "--import-images", "--import-psd", "--fix", "--community-upload",
+        "--help", "-h", "--version", "-V", "--templates", "--validate", "--review", "--export", "--save", "--import-unity", "--import-unity-project", "--import-images", "--import-psd", "--fix", "--minecraft-pages", "--community-upload",
         "--community-heart", "--community-follow", "--community-me", "--community-review", "--community-retry",
     ];
     args.iter().any(|a| FLAGS.contains(&a.as_str()))

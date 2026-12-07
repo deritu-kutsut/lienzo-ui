@@ -616,6 +616,74 @@ const TOOLS = [
     },
   },
   {
+    name: "minecraft_pages",
+    description: "Pages of a Minecraft design (several inventory interfaces in one file; the tabs above the canvas in the editor). Operations: list (the pages: id, name, whether it is on screen, the interface id it exports as and the action that opens it), add (a new empty page, optional name), duplicate, move (step -1 earlier or 1 later; the first page is the one /dui open <design> opens), remove (the last page cannot be removed), rename, switch (brings a page on screen) and open_action (the action to put in the Action of a slot so that the player opens that page: dui.open:<interface id>). It edits the design file on disk, so close it in the editor first or reopen it afterwards. Always answers with the pages as JSON.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        file: { type: "string" },
+        op: { type: "string", enum: ["list", "add", "duplicate", "move", "remove", "rename", "switch", "open_action"] },
+        id: { type: "string", description: "Page id (lowercase letters, digits, - and _), from list. Not needed for list and add." },
+        name: { type: "string", description: "Name of the page, for add (optional) and rename." },
+        step: { type: "integer", minimum: -31, maximum: 31, description: "For move: -1 earlier, 1 later." },
+      },
+      required: ["file", "op"],
+    },
+    run: async ({ file, op, id, name, step }) => {
+      const OPS = ["list", "add", "duplicate", "move", "remove", "rename", "switch", "open_action"];
+      if (!OPS.includes(op)) throw new Error(`'op' must be one of ${OPS.join(", ")}.`);
+      const { abs } = load(file);
+      name = textArg("name", name, 64);
+      if (["duplicate", "move", "remove", "rename", "switch", "open_action"].includes(op)) {
+        if (typeof id !== "string" || !/^[a-z0-9_-]{1,32}$/.test(id)) throw new Error("'id' must be a page id (lowercase letters, digits, - and _), see op list.");
+      }
+      let spec;
+      if (op === "list") spec = "list";
+      else if (op === "add") spec = `add:${name ?? ""}`;
+      else if (op === "move") {
+        if (!Number.isInteger(step) || step === 0 || Math.abs(step) > 31) throw new Error("'step' must be a whole number between -31 and 31, not 0.");
+        spec = `move:${id}:${step}`;
+      } else if (op === "rename") {
+        if (!name || !name.trim()) throw new Error("rename needs a 'name'.");
+        spec = `rename:${id}:${name}`;
+      } else spec = `${op === "open_action" ? "open-action" : op}:${id}`;
+      const writes = !["list", "open_action"].includes(op);
+      const r = await runApp(["--open", abs, "--minecraft-pages", spec, ...(writes ? ["--save", abs] : [])], 60_000);
+      if (r.timedOut) throw new Error("The app did not answer in time: nothing was changed.");
+      if (r.code !== 0) throw new Error(r.err || "Could not run the page operation.");
+      return r.out;
+    },
+  },
+  {
+    name: "minecraft_screenshot",
+    description: "PNG of a Minecraft design in a chosen view, saved in the designs folder (screenshots/<file>_minecraft.png). 'views' is a list: world (the game world behind the container, the menu Minecraft > World behind the container), code (the window with the page as HTML and CSS), try (Try it: the container over the world; try:<slot> acts as if the pointer were over that slot and shows its tooltip), page:<id> (brings that page on screen first; combine with try), select:<element name> (selects an element, so the inspector shows it) and picker or picker:<text> (the list of the item picker, with that search typed; needs item textures loaded by the person). 'window' sets the size of the window (for example 1500x2600 shows a long inspector).",
+    inputSchema: {
+      type: "object",
+      properties: {
+        file: { type: "string" },
+        views: { type: "array", items: { type: "string" }, description: "world, code, try, try:<slot number>, page:<page id>, select:<element name>, picker, picker:<text>." },
+        window: { type: "string", description: "Optional WIDTHxHEIGHT between 960x600 and 8000x8000, for example 1500x900." },
+      },
+      required: ["file"],
+    },
+    run: async ({ file, views, window }) => {
+      const { abs } = load(file);
+      const list = views === undefined ? [] : views;
+      if (!Array.isArray(list) || list.length > 8) throw new Error("'views' must be a list of at most 8 views.");
+      const OK = /^(world|code|try(:\d{1,3})?|page:[a-z0-9_-]{1,32}|select:[^,;\n]{1,80}|picker(:[^,;\n]{0,40})?)$/;
+      for (const v of list) if (typeof v !== "string" || !OK.test(v)) throw new Error(`Invalid view ${JSON.stringify(v)}: use world, code, try, try:<slot>, page:<id>, select:<element name> or picker[:<text>].`);
+      if (window !== undefined && (typeof window !== "string" || !/^\d{3,4}x\d{3,4}$/.test(window))) throw new Error("'window' must be WIDTHxHEIGHT, for example 1500x900.");
+      // the page is brought on screen before the others (try needs it)
+      const ordered = [...list.filter((v) => v.startsWith("page:")), ...list.filter((v) => !v.startsWith("page:"))];
+      const out = path.join(outputDir("screenshots"), path.basename(abs, EXT) + "_minecraft.png");
+      const args = ["--open", abs, "--no-tutorial", ...(window ? ["--window", window] : []), ...(ordered.length ? ["--minecraft-view", ordered.join(",")] : []), "--screenshot", out];
+      const r = await runApp(args, 90_000);
+      if (r.timedOut) throw new Error("The app did not answer in time: no screenshot was taken.");
+      if (r.code !== 0 || !fs.existsSync(out)) throw new Error("Could not take the screenshot. " + r.err);
+      return `Screenshot saved to ${out}`;
+    },
+  },
+  {
     name: "export_project",
     description: "Exports the design to a game project: Unity (the folder that contains Assets), Unreal Engine (the folder with the .uproject), Godot 4 (the folder with project.godot), Roblox (the folder with default.project.json or a .rbxl/.rbxlx place file) or Fortnite (the UEFN folder with the .uefnproject). The engine is detected from the folder; 'engine' forces it. Unity: writes to Assets/EditorGUI and Unity creates the prefab. Unreal Engine: writes the design to LienzoUI/ and installs or updates the UI Canvas plugin in Plugins/UICanvas, which creates a UMG Widget Blueprint. Godot: writes a .tscn scene of Control nodes and its GDScript to lienzo_ui/. Roblox: writes a .rbxmx ScreenGui and its Luau to LienzoUI/. Fortnite: writes Verse UI code to Content/LienzoUI/ (experimental: not yet compiled in UEFN). RPG Maker MV (the folder with Game.rpgproject): writes data/lienzoui/, img/lienzoui/ and the js/plugins/LienzoUI.js plugin, which the person turns on in the Plugin Manager. Visual Novel Maker (the folder with the .vnproject; closed in its editor): adds game scripts to data/ and data/SUMMARIES.json. RPG in a Box (the folder with game.config): writes a widget to widgets/. IMPORTANT: it writes directly, with no confirmation in the editor (your approval is the MCP client's tool approval). Call it with dry_run: true first: nothing is written and it lists each file that would be created, updated, left the same or removed; show that list to the person, ask for their confirmation, then call it again without dry_run.",
     inputSchema: {
@@ -670,7 +738,7 @@ const TOOLS = [
 ];
 
 /** MCP tool annotations (hints for the client: what reads, what writes, what writes outside the designs folder). */
-const READ_ONLY = new Set(["lienzo_info", "list_templates", "review_design", "list_designs", "read_design", "screenshot"]);
+const READ_ONLY = new Set(["lienzo_info", "list_templates", "review_design", "list_designs", "read_design", "screenshot", "minecraft_screenshot"]);
 const OUTSIDE = new Set(["export_project", "export_unity", "set_roblox_image_ids", "import_images"]);
 const DESTRUCTIVE = new Set(["delete_element", "export_project", "export_unity", "set_roblox_image_ids"]);
 const TITLES = {
@@ -678,7 +746,7 @@ const TITLES = {
   review_design: "Review design", fix_design: "Fix design", list_designs: "List designs", read_design: "Read design",
   modify_element: "Modify element", add_element: "Add element", duplicate_element: "Duplicate element", delete_element: "Delete element",
   export_image: "Export image or PSD", import_images: "Import image pack", set_roblox_image_ids: "Set Roblox image ids",
-  import_psd: "Import PSD", export_psd: "Export PSD", screenshot: "Screenshot", export_project: "Export to game project", export_unity: "Export to Unity",
+  import_psd: "Import PSD", export_psd: "Export PSD", screenshot: "Screenshot", minecraft_pages: "Minecraft pages", minecraft_screenshot: "Minecraft screenshot", export_project: "Export to game project", export_unity: "Export to Unity",
 };
 function annotations(name) {
   return {

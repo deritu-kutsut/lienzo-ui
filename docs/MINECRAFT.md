@@ -32,6 +32,10 @@ Tabs above the canvas hold several pages in one design. Each page has its own el
 - **Code view (HTML and CSS):** the page as boxes in game pixels. Edit it and press *Apply to design*: position, size, colours, border, text, and the `data-*` of slots and items are read back; a box without `data-id` is new, a deleted box deletes its element. `.class { ... }` rules of the `<style>` block apply under each box's own style. What cannot be applied is reported.
 - **Item textures:** Minecraft's pictures belong to Mojang and Lienzo UI does not include or share them. *Minecraft > Item textures…* loads, by hand, the item and block textures of the game version you choose from **your own copy** (a client `.jar`; also `--minecraft-textures <version|jar>`). They stay in a folder of your computer, never go into a design, an export or a resource pack, and can be removed. With them the editor shows item pictures (blocks as cubes; chests, shulker boxes, heads, beds, banners and shields from their model sheets) and the material field gets a searchable list.
 
+## From an AI (MCP)
+
+The MCP server (see [MCP.md](MCP.md)) has two tools for Minecraft designs. `minecraft_pages` lists, adds, duplicates, moves, removes, renames and switches pages and gives the `dui.open:<id>` action that opens each one. `minecraft_screenshot` takes a picture of the design in a chosen view (the world behind the container, the code window, Try it with the tooltip of a slot, a page, a selected element) so an assistant can check the result without driving the mouse. Item textures are never loaded by a tool: that is always done by hand in the editor.
+
 ## Export
 
 *Export to the game project* with the server folder (it has `server.properties`) writes `plugins/DalytriaUI/interfaces/<id>.dui.json` and, when the design needs one, a reproducible resource pack (`resourcepacks/<id>.zip`). Same design, same bytes. `--export <server> --engine minecraft` does it from the command line (`--dry-run` lists the files). The review checks rows, slots, actions and components before writing; an interactive slot without an action is a warning.

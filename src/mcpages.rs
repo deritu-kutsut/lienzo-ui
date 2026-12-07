@@ -255,6 +255,88 @@ pub fn materialize(doc: &Doc) -> Vec<(String, Doc)> {
     out
 }
 
+/// The pages as JSON: id, name, whether it is the one on screen, the interface id it exports as and the action that opens it.
+pub fn describe(doc: &Doc) -> serde_json::Value {
+    let pages: Vec<serde_json::Value> = list(doc)
+        .into_iter()
+        .map(|p| serde_json::json!({ "id": p.id, "name": p.name, "live": p.live, "interface": interface_id(doc, &p.id), "open_action": open_action(doc, &p.id) }))
+        .collect();
+    serde_json::json!({ "pages": pages })
+}
+
+/// Runs one operation on the pages of a design, written as text (the headless `--minecraft-pages` and the MCP tool use it):
+/// `list`, `add[:<name>]`, `duplicate:<id>`, `move:<id>:<-1|1>`, `remove:<id>`, `rename:<id>:<name>`, `switch:<id>`,
+/// `open-action:<id>`. Returns the answer as JSON (it always carries the pages) and whether the design changed.
+pub fn run_op(doc: &mut Doc, spec: &str) -> Result<(serde_json::Value, bool), String> {
+    let mut parts = spec.splitn(3, ':');
+    let op = parts.next().unwrap_or("").trim().to_ascii_lowercase();
+    let a = parts.next().map(|s| s.to_string());
+    let b = parts.next().map(|s| s.to_string());
+    let need_id = |a: &Option<String>| -> Result<String, String> {
+        let id = a.clone().filter(|s| !s.is_empty()).ok_or_else(|| format!("'{op}' needs a page id: {op}:<id>"))?;
+        if doc.pages.iter().any(|p| p.id == id) || (doc.pages.is_empty() && id == "main") {
+            Ok(id)
+        } else {
+            Err(format!("there is no page '{id}' (pages: {})", list(doc).iter().map(|p| p.id.clone()).collect::<Vec<_>>().join(", ")))
+        }
+    };
+    let mut extra = serde_json::Map::new();
+    let changed = match op.as_str() {
+        "list" => false,
+        "add" => {
+            let id = add(doc, a.as_deref().unwrap_or("")).ok_or("a design can have at most 32 pages")?;
+            extra.insert("id".into(), serde_json::json!(id));
+            true
+        }
+        "duplicate" => {
+            let id = need_id(&a)?;
+            let new = duplicate(doc, &id).ok_or("a design can have at most 32 pages")?;
+            extra.insert("id".into(), serde_json::json!(new));
+            true
+        }
+        "move" => {
+            let id = need_id(&a)?;
+            let delta: i32 = b.as_deref().unwrap_or("").trim().parse().map_err(|_| "move needs a step: move:<id>:<-1 or 1>".to_string())?;
+            if delta == 0 || delta.abs() > 31 {
+                return Err("the step of move must be between -31 and 31, not 0".into());
+            }
+            ensure(doc);
+            let moved = move_by(doc, &id, delta);
+            extra.insert("moved".into(), serde_json::json!(moved));
+            moved
+        }
+        "remove" => {
+            let id = need_id(&a)?;
+            if !remove(doc, &id) {
+                return Err("the last page cannot be removed".into());
+            }
+            true
+        }
+        "rename" => {
+            let id = need_id(&a)?;
+            if !rename(doc, &id, b.as_deref().unwrap_or("")) {
+                return Err("rename needs a name: rename:<id>:<name>".into());
+            }
+            true
+        }
+        "switch" => {
+            let id = need_id(&a)?;
+            switch(doc, &id)
+        }
+        "open-action" => {
+            let id = need_id(&a)?;
+            extra.insert("action".into(), serde_json::json!(open_action(doc, &id)));
+            false
+        }
+        other => return Err(format!("unknown operation '{other}': use list, add, duplicate, move, remove, rename, switch or open-action")),
+    };
+    let mut out = describe(doc);
+    if let Some(o) = out.as_object_mut() {
+        o.extend(extra);
+    }
+    Ok((out, changed))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -272,6 +354,48 @@ mod tests {
 
     fn names(d: &Doc) -> Vec<String> {
         d.elements.iter().map(|e| e.name.clone()).collect()
+    }
+
+    #[test]
+    fn the_text_operations_drive_every_page_action() {
+        let _l = crate::i18n::test_lock();
+        crate::i18n::set("en");
+        let mut d = doc();
+        let ids = |d: &Doc| list(d).into_iter().map(|p| p.id).collect::<Vec<_>>();
+        let (v, changed) = run_op(&mut d, "list").unwrap();
+        assert!(!changed && v["pages"][0]["id"] == "main" && v["pages"][0]["live"] == true);
+        let (v, changed) = run_op(&mut d, "add:Crates & more").unwrap();
+        assert!(changed && v["id"] == "crates-more");
+        run_op(&mut d, "add:Third").unwrap();
+        assert_eq!(ids(&d), vec!["main", "crates-more", "third"]);
+        let (v, _) = run_op(&mut d, "duplicate:third").unwrap();
+        assert_eq!(v["id"], "third-copy");
+        // move later, then earlier
+        let (v, changed) = run_op(&mut d, "move:main:1").unwrap();
+        assert!(changed && v["moved"] == true);
+        assert_eq!(ids(&d), vec!["crates-more", "main", "third", "third-copy"]);
+        assert!(!run_op(&mut d, "move:crates-more:-1").unwrap().1, "the first page cannot go earlier");
+        let (v, changed) = run_op(&mut d, "open-action:third").unwrap();
+        assert!(!changed && v["action"] == "dui.open:shop_third");
+        run_op(&mut d, "rename:third:Tercera").unwrap();
+        assert_eq!(list(&d).iter().find(|p| p.id == "third").unwrap().name, "Tercera");
+        run_op(&mut d, "switch:third").unwrap();
+        assert_eq!(d.page, "third");
+        // removing the page on screen brings its neighbour on screen
+        run_op(&mut d, "remove:third").unwrap();
+        assert_eq!(ids(&d), vec!["crates-more", "main", "third-copy"]);
+        assert!(list(&d).iter().filter(|p| p.live).count() == 1);
+        // errors say what is wrong and leave the design alone
+        let before = d.clone();
+        for bad in ["remove:nope", "move:main", "move:main:x", "move:main:0", "rename:main:", "frobnicate", "duplicate", ""] {
+            assert!(run_op(&mut d, bad).is_err(), "{bad}");
+        }
+        assert_eq!(d, before);
+        let e = run_op(&mut d, "remove:nope").unwrap_err();
+        assert!(e.contains("crates-more, main, third-copy"), "{e}");
+        // the last page stays
+        let mut one = doc();
+        assert!(run_op(&mut one, "remove:main").is_err());
     }
 
     #[test]

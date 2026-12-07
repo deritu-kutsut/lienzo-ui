@@ -57,7 +57,7 @@ const init = await request("initialize", { protocolVersion: "2025-06-18", capabi
 ok("initialize", init.result?.serverInfo?.name === "lienzo-ui");
 ok("initialize instructions warn that export_unity writes directly and say to dry-run first", /writes straight/.test(init.result?.instructions ?? "") && /dry_run: true/.test(init.result?.instructions ?? ""));
 const listed = (await request("tools/list", {})).result?.tools ?? [];
-ok("tools/list: 20 tools", listed.length === 20);
+ok("tools/list: 22 tools", listed.length === 22);
 ok("tools/list: every tool has annotations", listed.every((t) => t.annotations && typeof t.annotations.readOnlyHint === "boolean" && t.title));
 ok("tools/list: read-only and destructive hints", listed.find((t) => t.name === "read_design").annotations.readOnlyHint && listed.find((t) => t.name === "export_project").annotations.destructiveHint && !listed.find((t) => t.name === "export_project").annotations.readOnlyHint);
 ok("tools/list: English names only", listed.every((t) => /^[a-z_]+$/.test(t.name)) && ["lienzo_info", "list_templates", "create_design", "adjust_design", "review_design", "list_designs", "read_design", "modify_element", "add_element", "duplicate_element", "delete_element", "screenshot", "export_unity"].every((n) => listed.some((t) => t.name === n)));
@@ -338,6 +338,49 @@ if (process.argv[2]) {
   ok("export_unity to the given project", !isError(r), text(r).slice(0, 200));
   fs.mkdirSync(path.join(ROOT, "designs"), { recursive: true });
   fs.copyFileSync(path.join(DESIGNS, "Shop.editorgui.json"), path.join(ROOT, "designs", "shop.editorgui.json"));
+}
+
+// ---- Minecraft pages and views (the real app) ----
+{
+  const mc = { title: "McTest", width: 176, height: 166, background: [255, 255, 255, 255], elements: [], next_id: 1, targets: { minecraft: { profile: "inventory", version: "1.20.1", server: "paper", rows: 3 } } };
+  fs.writeFileSync(path.join(DESIGNS, "McTest.editorgui.json"), JSON.stringify(mc));
+  const pages = async (args) => { const r = await call("minecraft_pages", { file: "McTest", ...args }); return { r, j: isError(r) ? null : JSON.parse(text(r)) }; };
+  const onDisk = () => JSON.parse(fs.readFileSync(path.join(DESIGNS, "McTest.editorgui.json"), "utf8"));
+  let x = await pages({ op: "list" });
+  ok("minecraft_pages list: a design without pages has one, main", x.j?.pages?.length === 1 && x.j.pages[0].id === "main" && x.j.pages[0].live === true, text(x.r).slice(0, 200));
+  ok("minecraft_pages list does not write the page fields", onDisk().pages === undefined);
+  x = await pages({ op: "add", name: "Crates" });
+  ok("minecraft_pages add: a second page, saved to the file", x.j?.id === "crates" && x.j.pages.length === 2 && onDisk().pages?.length === 2, text(x.r).slice(0, 200));
+  x = await pages({ op: "duplicate", id: "crates" });
+  ok("minecraft_pages duplicate", x.j?.id === "crates-copy" && x.j.pages.length === 3);
+  x = await pages({ op: "move", id: "main", step: 1 });
+  ok("minecraft_pages move: main goes after crates", x.j?.pages.map((p) => p.id).join() === "crates,main,crates-copy", text(x.r).slice(0, 200));
+  ok("minecraft_pages move: the first page is the one the design opens as", x.j.pages[0].interface === "mc_test" && x.j.pages[1].interface === "mc_test_main");
+  x = await pages({ op: "open_action", id: "crates-copy" });
+  ok("minecraft_pages open_action: the action of a slot that opens the page", x.j?.action === "dui.open:mc_test_crates_copy", text(x.r).slice(0, 200));
+  const before = fs.readFileSync(path.join(DESIGNS, "McTest.editorgui.json"), "utf8");
+  x = await pages({ op: "rename", id: "crates-copy", name: "Cofres" });
+  ok("minecraft_pages rename", x.j?.pages.find((p) => p.id === "crates-copy")?.name === "Cofres");
+  x = await pages({ op: "remove", id: "crates-copy" });
+  ok("minecraft_pages remove", x.j?.pages.length === 2 && onDisk().pages.length === 2);
+  const mid = fs.readFileSync(path.join(DESIGNS, "McTest.editorgui.json"), "utf8");
+  for (const [what, args] of [["an unknown page", { op: "remove", id: "nope" }], ["an invalid id", { op: "remove", id: "../x" }], ["move without step", { op: "move", id: "main" }], ["an unknown op", { op: "burn" }], ["rename without name", { op: "rename", id: "main" }]]) {
+    const r = await call("minecraft_pages", { file: "McTest", ...args });
+    ok(`minecraft_pages refuses ${what}`, isError(r), text(r).slice(0, 160));
+  }
+  ok("minecraft_pages: refused operations leave the file alone", fs.readFileSync(path.join(DESIGNS, "McTest.editorgui.json"), "utf8") === mid && mid !== before);
+  x = await pages({ op: "remove", id: "main" });
+  x = await pages({ op: "remove", id: "crates" });
+  ok("minecraft_pages: the last page cannot be removed", isError(x.r) && /last page/.test(text(x.r)), text(x.r).slice(0, 160));
+  // views: the real app takes the pictures
+  const bad = await call("minecraft_screenshot", { file: "McTest", views: ["world;rm"] });
+  ok("minecraft_screenshot refuses an invalid view", isError(bad), text(bad).slice(0, 160));
+  const bad2 = await call("minecraft_screenshot", { file: "McTest", window: "huge" });
+  ok("minecraft_screenshot refuses an invalid window", isError(bad2));
+  const shot = await call("minecraft_screenshot", { file: "McTest", views: ["world", "code"] });
+  const png = text(shot).match(/saved to (.+)$/)?.[1];
+  ok("minecraft_screenshot takes a picture of the views", !isError(shot) && png && fs.existsSync(png) && fs.statSync(png).size > 5000, text(shot).slice(0, 200));
+  ok("minecraft_pages and minecraft_screenshot hints", listed.find((t) => t.name === "minecraft_screenshot").annotations.readOnlyHint === true && listed.find((t) => t.name === "minecraft_pages").annotations.readOnlyHint === false);
 }
 
 // ---- npm package layout: the script sits at the package root (no mcp/ folder), inside node_modules ----
