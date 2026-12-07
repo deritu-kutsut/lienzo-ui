@@ -39,6 +39,7 @@ mod mcpieces;
 mod mcpages;
 mod mctry;
 mod mchtml;
+mod mcdialog;
 mod mcicons;
 mod mcprofile;
 mod schema;
