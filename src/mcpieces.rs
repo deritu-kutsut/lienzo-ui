@@ -324,6 +324,44 @@ mod tests {
         (d, ids)
     }
 
+    /// A design with every piece, for looking at them in the editor:
+    /// `LIENZO_WRITE_PIECES=<file> cargo test write_the_pieces_example -- --ignored`.
+    #[test]
+    #[ignore]
+    fn write_the_pieces_example() {
+        let Some(path) = std::env::var_os("LIENZO_WRITE_PIECES") else { return };
+        let mut d = Doc::empty(176.0, 166.0);
+        d.title = "piezas".into();
+        crate::mcprofile::enable(&mut d, 3);
+        let mut y = 4.0;
+        let mut x = 4.0;
+        for (_, mut e) in palette().into_iter().filter(|(_, e)| !matches!(marker(e), Some("row") | Some("column") | Some("grid") | Some("two_columns"))) {
+            if x + e.w > 172.0 {
+                x = 4.0;
+                y += 24.0;
+            }
+            e.x = x;
+            e.y = y;
+            x += e.w + 4.0;
+            d.add(e);
+        }
+        let mut col = piece("column");
+        col.x = 100.0;
+        col.y = 60.0;
+        col.w = 70.0;
+        col.h = 70.0;
+        let cid = d.add(col);
+        for _ in 0..3 {
+            let mut b = piece("small_button");
+            b.h = 14.0;
+            b.parent = Some(cid);
+            d.add(b);
+        }
+        d.normalize();
+        d.apply_layouts();
+        std::fs::write(path, serde_json::to_string_pretty(&d).unwrap()).unwrap();
+    }
+
     #[test]
     fn a_column_stacks_its_children_inside_its_box_without_overlap() {
         let (d, ids) = placed_in("column", 3);

@@ -1438,3 +1438,6 @@ MC row	Linha MC
 MC column	Coluna MC
 MC grid	Grade MC
 MC two columns	Duas colunas MC
+Code view (HTML and CSS)	Visão de código (HTML e CSS)
+Shows the page on screen as HTML and CSS. Read only: it is derived from the design	Mostra a página em HTML e CSS. Somente leitura: derivada do design
+Read only: it is derived from the design	Somente leitura: derivada do design

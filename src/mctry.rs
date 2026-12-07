@@ -110,13 +110,17 @@ mod tests {
         (d, &crate::mcprofile::INVENTORY)
     }
 
-    fn put(d: &mut Doc, l: &Layout, slot: i64, id: &str, set: &[(&str, serde_json::Value)]) {
+    /// Adds a component on a slot the way the editor does (position and `slot` property); returns its element id.
+    fn put(d: &mut Doc, l: &Layout, slot: i64, id: &str, set: &[(&str, serde_json::Value)]) -> u64 {
         let mut e = comp::new_element(comp::find(id).unwrap());
         crate::mcprofile::place_in_slot(&mut e, l, slot);
+        if id == "InventorySlot" {
+            comp::set(&mut e, "slot", json!(slot));
+        }
         for (k, v) in set {
             comp::set(&mut e, k, v.clone());
         }
-        d.add(e);
+        d.add(e)
     }
 
     #[test]
@@ -159,6 +163,32 @@ mod tests {
         assert_eq!(click(&d, &slot_info(&d, &l, 1)), Click::Page("main".into()));
         assert_eq!(click(&d, &slot_info(&d, &l, 2)), Click::MissingPage("nowhere".into()));
         let _ = Element::new(0, Kind::Panel);
+    }
+
+    /// Writes a two-page design into a server folder to try `dui.open` with a real server:
+    /// `LIENZO_PAGES_ROOT=<server folder> cargo test write_pages_into_a_server -- --ignored`.
+    #[test]
+    #[ignore]
+    fn write_pages_into_a_server() {
+        let Some(root) = std::env::var_os("LIENZO_PAGES_ROOT") else { return };
+        let (mut d, p) = doc();
+        d.title = "paginas".into();
+        let l = crate::mcprofile::layout(&d, p);
+        let crates = crate::mcpages::add(&mut d, "Crates").unwrap();
+        let to_crates = crate::mcpages::open_action(&d, &crates);
+        let to_main = crate::mcpages::open_action(&d, "main");
+        let chest = put(&mut d, &l, 13, "Item", &[("material", json!("CHEST")), ("display_name", json!("&6Crates"))]);
+        put(&mut d, &l, 13, "InventorySlot", &[("interactive", json!(true)), ("action", json!(to_crates)), ("item", json!(chest))]);
+        crate::mcpages::switch(&mut d, &crates);
+        let arrow = put(&mut d, &l, 13, "Item", &[("material", json!("ARROW")), ("display_name", json!("Back"))]);
+        put(&mut d, &l, 13, "InventorySlot", &[("interactive", json!(true)), ("action", json!(to_main)), ("item", json!(arrow))]);
+        let diamond = put(&mut d, &l, 4, "Item", &[("material", json!("DIAMOND")), ("display_name", json!("A diamond"))]);
+        put(&mut d, &l, 4, "InventorySlot", &[("item", json!(diamond))]);
+        crate::mcpages::switch(&mut d, "main");
+        let plan = crate::export::minecraft::write_minecraft_package_plan(&d, std::path::Path::new(&root), false).unwrap();
+        for (f, c) in plan {
+            println!("{f}: {c:?}");
+        }
     }
 
     #[test]

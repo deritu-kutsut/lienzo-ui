@@ -15,6 +15,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versio
 - **Try it (Minecraft):** F5 shows the container over a dimmed world as the player sees it. Hovering a slot shows the tooltip of its item (name and lore), a click on a slot with an action reports what the server would run and `dui.open:<id>` goes to that page of the design.
 - **World behind the container:** menu *Minecraft > World behind the container* shows the game world behind the design in the editor, not only in Try it.
 - **Automatic layout for Minecraft:** MC row, column, grid and two columns containers (game pixels) place their children themselves; the pieces inside are baked as usual.
+- **Code view (Minecraft):** menu *Minecraft > Code view (HTML and CSS)* shows the page on screen as HTML and CSS (boxes in game pixels, `data-slot` / `data-action` on the slots) with a copy button. Read only: it is derived from the design.
 - **Fix:** the Minecraft pieces were drawn four times too large; the canvas of an inventory is in game pixels.
 - Tests: golden files of every exporter (`tests/golden/`) and round-trip tests of old design files.
 

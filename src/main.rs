@@ -38,6 +38,7 @@ mod components_ui;
 mod mcpieces;
 mod mcpages;
 mod mctry;
+mod mchtml;
 mod mcprofile;
 mod schema;
 mod unity_import;

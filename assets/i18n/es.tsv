@@ -1498,3 +1498,6 @@ MC row	Fila MC
 MC column	Columna MC
 MC grid	Cuadrícula MC
 MC two columns	Dos columnas MC
+Code view (HTML and CSS)	Vista de código (HTML y CSS)
+Shows the page on screen as HTML and CSS. Read only: it is derived from the design	Muestra la página en pantalla como HTML y CSS. Solo lectura: se deriva del diseño
+Read only: it is derived from the design	Solo lectura: se deriva del diseño

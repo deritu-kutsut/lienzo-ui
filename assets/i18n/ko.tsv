@@ -1438,3 +1438,6 @@ MC row	MC 행
 MC column	MC 열
 MC grid	MC 격자
 MC two columns	MC 두 열
+Code view (HTML and CSS)	코드 보기 (HTML 및 CSS)
+Shows the page on screen as HTML and CSS. Read only: it is derived from the design	현재 페이지를 HTML과 CSS로 표시합니다. 읽기 전용: 디자인에서 생성됩니다
+Read only: it is derived from the design	읽기 전용: 디자인에서 생성됩니다

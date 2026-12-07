@@ -1438,3 +1438,6 @@ MC row	MC 行
 MC column	MC 列
 MC grid	MC 网格
 MC two columns	MC 两列
+Code view (HTML and CSS)	代码视图 (HTML 和 CSS)
+Shows the page on screen as HTML and CSS. Read only: it is derived from the design	将当前页面显示为 HTML 和 CSS。只读：由设计生成
+Read only: it is derived from the design	只读：由设计生成

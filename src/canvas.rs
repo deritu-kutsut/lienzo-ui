@@ -235,6 +235,7 @@ impl EditorApp {
     pub fn canvas_ui(&mut self, ui: &mut egui::Ui) {
         if crate::mcprofile::of_doc(&self.doc).is_some() && !self.preview {
             self.page_strip(ui);
+            self.code_window(ui.ctx());
         }
         let (rect, response) = ui.allocate_exact_size(ui.available_size(), Sense::click_and_drag());
         self.canvas_rect = rect;
@@ -1357,6 +1358,23 @@ impl EditorApp {
         if let Some(id) = go {
             self.go_to_page(&id);
         }
+    }
+
+    /// Window with the page on screen as HTML and CSS (see `mchtml.rs`). Read only: editing the text changes nothing.
+    fn code_window(&mut self, ctx: &egui::Context) {
+        if !self.mc_code_open {
+            return;
+        }
+        let mut open = true;
+        let mut html = crate::mchtml::to_html(&self.doc);
+        egui::Window::new(crate::i18n::t("Code view (HTML and CSS)")).open(&mut open).default_size([560.0, 460.0]).vscroll(true).show(ctx, |ui| {
+            ui.label(egui::RichText::new(crate::i18n::t("Read only: it is derived from the design")).small().color(theme::MUTED()));
+            if ui.button(crate::i18n::t("Copy to clipboard")).clicked() {
+                ctx.copy_text(html.clone());
+            }
+            ui.add(egui::TextEdit::multiline(&mut html).code_editor().desired_width(f32::INFINITY).desired_rows(24).interactive(true));
+        });
+        self.mc_code_open = open;
     }
 
     /// Brings a page on screen: clears the selection and fits the canvas to the screen of that page.

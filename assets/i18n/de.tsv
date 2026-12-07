@@ -1438,3 +1438,6 @@ MC row	MC-Zeile
 MC column	MC-Spalte
 MC grid	MC-Raster
 MC two columns	MC-Zwei Spalten
+Code view (HTML and CSS)	Codeansicht (HTML und CSS)
+Shows the page on screen as HTML and CSS. Read only: it is derived from the design	Zeigt die Seite als HTML und CSS. Nur lesen: aus dem Entwurf abgeleitet
+Read only: it is derived from the design	Nur lesen: aus dem Entwurf abgeleitet

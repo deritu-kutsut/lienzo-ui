@@ -152,6 +152,8 @@ pub struct EditorApp {
     pub preview: bool,
     /// Minecraft designs: the editor canvas shows the world behind the container (menu Minecraft).
     pub mc_world: bool,
+    /// Minecraft designs: the window with the page as HTML and CSS (read-only) is open.
+    pub mc_code_open: bool,
     pub preview_backup: Option<Doc>,
     /// Screen simulated in test mode (None = the reference resolution).
     pub preview_screen: Option<[f32; 2]>,
@@ -286,6 +288,7 @@ impl EditorApp {
             rulers: true,
             preview: false,
             mc_world: false,
+            mc_code_open: false,
             preview_backup: None,
             preview_screen: None,
             console: Vec::new(),
