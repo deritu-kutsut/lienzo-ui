@@ -1322,3 +1322,103 @@ AI (MCP) tutorial	Tutoriel IA (MCP)
 AI ASSISTANTS	ASSISTANTS IA
 Copy to clipboard	Copier dans le presse-papiers
 Copied	Copié
+Minecraft components	Composants Minecraft
+Minecraft item	Objet Minecraft
+Minecraft glyph	Glyphe Minecraft
+Inventory slot	Emplacement d'inventaire
+An item stack. Other engines export it as a picture.	Une pile d'objets. Les autres moteurs l'exportent comme image.
+An icon drawn with a resource pack font. Other engines export it as a picture.	Une icône dessinée avec une police du resource pack. Les autres moteurs l'exportent comme image.
+A position of an inventory. Other engines export it as a panel.	Une position d'un inventaire. Les autres moteurs l'exportent comme panneau.
+Material	Matériau
+Bukkit material (STONE) or item id (minecraft:stone)	Matériau Bukkit (STONE) ou id d'objet (minecraft:stone)
+Amount	Quantité
+Stack size shown on the item	Taille de la pile affichée sur l'objet
+Display name	Nom affiché
+Name shown in the tooltip. Empty = the item's own name	Nom de l'infobulle. Vide = le nom propre de l'objet
+Lore	Lore
+One tooltip line per row	Une ligne d'infobulle par rangée
+Enchanted glint	Lueur d'enchantement
+Shows the enchantment shine without real enchantments	Affiche la lueur d'enchantement sans vrais enchantements
+Custom model data	Custom model data
+Number of the model in the resource pack. 0 = none	Numéro du modèle dans le resource pack. 0 = aucun
+Namespace	Namespace
+Resource pack namespace (lowercase letters, digits, _ . -)	Namespace du resource pack (minuscules, chiffres, _ . -)
+Identifier	Identifiant
+Name of the glyph inside the namespace	Nom du glyphe dans le namespace
+Texture	Texture
+Path inside the resource pack, for example textures/ui/icon.png	Chemin dans le resource pack, par exemple textures/ui/icon.png
+Font that holds the glyph, namespace:name	Police qui contient le glyphe, namespace:nom
+Character	Caractère
+U+E000 form. Empty = assigned when the resource pack is generated	Forme U+E000. Vide = attribué à la génération du resource pack
+Ascent	Ascent
+Pixels above the text baseline	Pixels au-dessus de la ligne de base du texte
+Height	Hauteur
+Height of the glyph in pixels	Hauteur du glyphe en pixels
+Position in the inventory, from 0 (top left)	Position dans l'inventaire, à partir de 0 (en haut à gauche)
+Slot type	Type d'emplacement
+display, button, product, input or locked	display, button, product, input ou locked
+Item (element id)	Objet (id de l'élément)
+Id of the Item element shown here. 0 = none	Id de l'élément Item affiché ici. 0 = aucun
+Interactive	Interactif
+The player can click it	Le joueur peut cliquer dessus
+Action	Action
+Name of an action registered in the server (letters, digits, _ . : -). Never code	Nom d'une action enregistrée sur le serveur (lettres, chiffres, _ . : -). Jamais du code
+Player may place items	Le joueur peut placer des objets
+Only for input slots	Seulement pour les emplacements d'entrée
+Unknown component “{}”: its data is kept, but nothing uses it	Composant inconnu « {} » : ses données sont conservées, mais rien ne les utilise
+{} is longer than {} characters	{} dépasse {} caractères
+{} must be text	{} doit être du texte
+{} must be a whole number from {} to {}	{} doit être un nombre entier de {} à {}
+{} must be true or false	{} doit être vrai ou faux
+{} must be one of: {}	{} doit être l'un de : {}
+{} must be at most {} lines of up to {} characters	{} accepte au plus {} lignes de {} caractères maximum
+Material must be a name such as STONE or minecraft:stone	Le matériau doit être un nom comme STONE ou minecraft:stone
+Namespace must use lowercase letters, digits, _ . -	Le namespace doit utiliser des minuscules, chiffres, _ . -
+A glyph needs an identifier (lowercase letters, digits, _ . - /)	Un glyphe a besoin d'un identifiant (minuscules, chiffres, _ . - /)
+Texture must be a relative .png path inside the pack (no “..”, no drive or leading /)	La texture doit être un chemin .png relatif dans le pack (sans « .. », sans lecteur ni / initial)
+Font must look like namespace:name	La police doit avoir la forme namespace:nom
+Character must look like U+E000 (a real, printable character)	Le caractère doit avoir la forme U+E000 (un caractère réel et imprimable)
+Ascent cannot be greater than the height	L'ascent ne peut pas dépasser la hauteur
+Action must be a name (lowercase letters, digits, _ . : -), never code	L'action doit être un nom (minuscules, chiffres, _ . : -), jamais du code
+An interactive slot has no action: clicking it will do nothing	Un emplacement interactif n'a pas d'action : cliquer dessus ne fera rien
+Only input slots can let the player place items	Seuls les emplacements d'entrée peuvent laisser le joueur placer des objets
+A locked slot cannot be interactive	Un emplacement verrouillé ne peut pas être interactif
+Slot {} is already used by “{}”	L'emplacement {} est déjà utilisé par « {} »
+Item points to element {}, which is not an Item component	Item pointe vers l'élément {}, qui n'est pas un composant Item
+Minecraft component {}: other engines export it as a plain {}	Composant Minecraft {} : les autres moteurs l'exportent comme {} simple
+Minecraft	Minecraft
+Inventory profile (Paper 1.20.1, vanilla client)	Profil d'inventaire (Paper 1.20.1, client vanilla)
+Off	Désactivé
+{} rows ({} slots)	{} lignes ({} emplacements)
+The profile {} supports only Minecraft {}	Le profil {} ne prend en charge que Minecraft {}
+The profile {} supports only the server {}	Le profil {} ne prend en charge que le serveur {}
+The inventory must have {} to {} rows	L'inventaire doit avoir de {} à {} lignes
+The inventory title must be text of at most {} characters	Le titre de l'inventaire doit être un texte de {} caractères au maximum
+Component {} is not available in the profile {}	Le composant {} n'est pas disponible dans le profil {}
+Slot {} does not exist: this inventory has {} slots	L'emplacement {} n'existe pas : cet inventaire a {} emplacements
+Placing items is not available on {} slots in this profile	Placer des objets n'est pas disponible sur les emplacements {} de ce profil
+{} elements are not Minecraft components: the inventory renderer does not draw them	{} éléments ne sont pas des composants Minecraft : le moteur d'inventaire ne les dessine pas
+This design needs a resource pack (Glyphs or custom models)	Ce design a besoin d'un resource pack (glyphes ou modèles personnalisés)
+Snap to slot cell	Aligner sur la cellule de l'emplacement
+Moves and resizes the element onto the cell of its slot index; if it is over another cell, that cell's index is taken	Déplace et redimensionne l'élément sur la cellule de son indice d'emplacement ; s'il est sur une autre cellule, l'indice de celle-ci est repris
+Insert shop example	Insérer une boutique d'exemple
+Adds a small shop: background, title, products with prices and buy actions, and page buttons	Ajoute une petite boutique : fond, titre, produits avec prix et actions d'achat, et boutons de page
+Turn on the Minecraft inventory profile first (menu Minecraft)	Activez d'abord le profil d'inventaire Minecraft (menu Minecraft)
+Exported to Minecraft ({} files) in {} · the Dalytria UI plugin reads the interface and its resource pack from this folder	Exporté vers Minecraft ({} fichiers) dans {} · le plugin Dalytria UI lit l'interface et son resource pack depuis ce dossier
+Writes plugins/DalytriaUI/interfaces/{}.dui.json (the DUI-IR document) and, if the design has Glyphs, its resource pack. It needs the Minecraft inventory profile (menu Minecraft).	Écrit plugins/DalytriaUI/interfaces/{}.dui.json (le document DUI-IR) et, si le design contient des glyphes, son resource pack. Nécessite le profil d'inventaire Minecraft (menu Minecraft).
+Minecraft pieces	Éléments Minecraft
+MC button	Bouton MC
+MC wide button	Bouton large MC
+MC small button	Petit bouton MC
+MC icon button	Bouton icône MC
+MC title	Titre MC
+MC label	Étiquette MC
+MC shadowed text	Texte ombré MC
+MC hint	Indice MC
+MC panel	Panneau MC
+MC well	Creux MC
+MC progress bar	Barre de progression MC
+MC divider	Séparateur MC
+MC tick box	Case à cocher MC
+MC card	Carte MC
+Bar value	Valeur de la barre

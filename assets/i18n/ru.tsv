@@ -1322,3 +1322,103 @@ AI (MCP) tutorial	Обучение по ИИ (MCP)
 AI ASSISTANTS	ИИ-АССИСТЕНТЫ
 Copy to clipboard	Копировать в буфер обмена
 Copied	Скопировано
+Minecraft components	Компоненты Minecraft
+Minecraft item	Предмет Minecraft
+Minecraft glyph	Глиф Minecraft
+Inventory slot	Слот инвентаря
+An item stack. Other engines export it as a picture.	Стопка предметов. Другие движки экспортируют её как изображение.
+An icon drawn with a resource pack font. Other engines export it as a picture.	Значок, нарисованный шрифтом ресурспака. Другие движки экспортируют его как изображение.
+A position of an inventory. Other engines export it as a panel.	Позиция инвентаря. Другие движки экспортируют её как панель.
+Material	Материал
+Bukkit material (STONE) or item id (minecraft:stone)	Материал Bukkit (STONE) или id предмета (minecraft:stone)
+Amount	Количество
+Stack size shown on the item	Размер стопки, показанный на предмете
+Display name	Отображаемое имя
+Name shown in the tooltip. Empty = the item's own name	Имя во всплывающей подсказке. Пусто = собственное имя предмета
+Lore	Lore
+One tooltip line per row	Одна строка подсказки на строку
+Enchanted glint	Свечение зачарования
+Shows the enchantment shine without real enchantments	Показывает свечение зачарования без настоящих зачарований
+Custom model data	Custom model data
+Number of the model in the resource pack. 0 = none	Номер модели в ресурспаке. 0 = нет
+Namespace	Namespace
+Resource pack namespace (lowercase letters, digits, _ . -)	Namespace ресурспака (строчные буквы, цифры, _ . -)
+Identifier	Идентификатор
+Name of the glyph inside the namespace	Имя глифа внутри namespace
+Texture	Текстура
+Path inside the resource pack, for example textures/ui/icon.png	Путь внутри ресурспака, например textures/ui/icon.png
+Font that holds the glyph, namespace:name	Шрифт, содержащий глиф, namespace:имя
+Character	Символ
+U+E000 form. Empty = assigned when the resource pack is generated	Вид U+E000. Пусто = назначается при создании ресурспака
+Ascent	Ascent
+Pixels above the text baseline	Пиксели над базовой линией текста
+Height	Высота
+Height of the glyph in pixels	Высота глифа в пикселях
+Position in the inventory, from 0 (top left)	Позиция в инвентаре, начиная с 0 (сверху слева)
+Slot type	Тип слота
+display, button, product, input or locked	display, button, product, input или locked
+Item (element id)	Предмет (id элемента)
+Id of the Item element shown here. 0 = none	Id элемента Item, показанного здесь. 0 = нет
+Interactive	Интерактивный
+The player can click it	Игрок может нажать
+Action	Действие
+Name of an action registered in the server (letters, digits, _ . : -). Never code	Имя действия, зарегистрированного на сервере (буквы, цифры, _ . : -). Никогда не код
+Player may place items	Игрок может класть предметы
+Only for input slots	Только для слотов ввода
+Unknown component “{}”: its data is kept, but nothing uses it	Неизвестный компонент «{}»: его данные сохраняются, но ничто их не использует
+{} is longer than {} characters	{} длиннее {} символов
+{} must be text	{} должно быть текстом
+{} must be a whole number from {} to {}	{} должно быть целым числом от {} до {}
+{} must be true or false	{} должно быть true или false
+{} must be one of: {}	{} должно быть одним из: {}
+{} must be at most {} lines of up to {} characters	{} допускает не более {} строк длиной до {} символов
+Material must be a name such as STONE or minecraft:stone	Материал должен быть именем вроде STONE или minecraft:stone
+Namespace must use lowercase letters, digits, _ . -	Namespace должен состоять из строчных букв, цифр, _ . -
+A glyph needs an identifier (lowercase letters, digits, _ . - /)	Глифу нужен идентификатор (строчные буквы, цифры, _ . - /)
+Texture must be a relative .png path inside the pack (no “..”, no drive or leading /)	Текстура должна быть относительным путём .png внутри пака (без «..», без диска и начального /)
+Font must look like namespace:name	Шрифт должен иметь вид namespace:имя
+Character must look like U+E000 (a real, printable character)	Символ должен иметь вид U+E000 (настоящий печатаемый символ)
+Ascent cannot be greater than the height	Ascent не может быть больше высоты
+Action must be a name (lowercase letters, digits, _ . : -), never code	Действие должно быть именем (строчные буквы, цифры, _ . : -), никогда не код
+An interactive slot has no action: clicking it will do nothing	У интерактивного слота нет действия: нажатие ничего не сделает
+Only input slots can let the player place items	Только слоты ввода могут позволять игроку класть предметы
+A locked slot cannot be interactive	Заблокированный слот не может быть интерактивным
+Slot {} is already used by “{}”	Слот {} уже используется «{}»
+Item points to element {}, which is not an Item component	Item указывает на элемент {}, который не является компонентом Item
+Minecraft component {}: other engines export it as a plain {}	Компонент Minecraft {}: другие движки экспортируют его как обычный {}
+Minecraft	Minecraft
+Inventory profile (Paper 1.20.1, vanilla client)	Профиль инвентаря (Paper 1.20.1, ванильный клиент)
+Off	Выключено
+{} rows ({} slots)	{} рядов ({} слотов)
+The profile {} supports only Minecraft {}	Профиль {} поддерживает только Minecraft {}
+The profile {} supports only the server {}	Профиль {} поддерживает только сервер {}
+The inventory must have {} to {} rows	В инвентаре должно быть от {} до {} рядов
+The inventory title must be text of at most {} characters	Название инвентаря должно быть текстом не длиннее {} символов
+Component {} is not available in the profile {}	Компонент {} недоступен в профиле {}
+Slot {} does not exist: this inventory has {} slots	Слота {} не существует: в этом инвентаре {} слотов
+Placing items is not available on {} slots in this profile	Размещение предметов недоступно в слотах {} этого профиля
+{} elements are not Minecraft components: the inventory renderer does not draw them	{} элементов не являются компонентами Minecraft: рендерер инвентарей их не рисует
+This design needs a resource pack (Glyphs or custom models)	Этому дизайну нужен ресурспак (глифы или собственные модели)
+Snap to slot cell	Привязать к ячейке слота
+Moves and resizes the element onto the cell of its slot index; if it is over another cell, that cell's index is taken	Перемещает элемент и меняет его размер по ячейке его индекса слота; если он над другой ячейкой, берётся индекс этой ячейки
+Insert shop example	Вставить пример магазина
+Adds a small shop: background, title, products with prices and buy actions, and page buttons	Добавляет небольшой магазин: фон, заголовок, товары с ценами и действиями покупки, кнопки страниц
+Turn on the Minecraft inventory profile first (menu Minecraft)	Сначала включите профиль инвентаря Minecraft (меню Minecraft)
+Exported to Minecraft ({} files) in {} · the Dalytria UI plugin reads the interface and its resource pack from this folder	Экспортировано в Minecraft ({} файлов) в {} · плагин Dalytria UI читает интерфейс и его ресурспак из этой папки
+Writes plugins/DalytriaUI/interfaces/{}.dui.json (the DUI-IR document) and, if the design has Glyphs, its resource pack. It needs the Minecraft inventory profile (menu Minecraft).	Записывает plugins/DalytriaUI/interfaces/{}.dui.json (документ DUI-IR) и, если в дизайне есть глифы, его ресурспак. Требуется профиль инвентаря Minecraft (меню Minecraft).
+Minecraft pieces	Элементы Minecraft
+MC button	Кнопка MC
+MC wide button	Широкая кнопка MC
+MC small button	Малая кнопка MC
+MC icon button	Кнопка-значок MC
+MC title	Заголовок MC
+MC label	Подпись MC
+MC shadowed text	Текст с тенью MC
+MC hint	Подсказка MC
+MC panel	Панель MC
+MC well	Углубление MC
+MC progress bar	Полоса прогресса MC
+MC divider	Разделитель MC
+MC tick box	Флажок MC
+MC card	Карточка MC
+Bar value	Значение полосы

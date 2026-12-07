@@ -1344,3 +1344,141 @@ AI (MCP) tutorial	Tutorial de IA (MCP)
 AI ASSISTANTS	ASISTENTES DE IA
 Copy to clipboard	Copiar al portapapeles
 Copied	Copiado
+Paste image	Pegar imagen
+Pastes the image you copied (Ctrl+V works too) and saves it in your library	Pega la imagen que copiaste (Ctrl+V también funciona) y la guarda en tu biblioteca
+Could not paste the image: {}	No se pudo pegar la imagen: {}
+the clipboard picture is empty or too large	la imagen del portapapeles está vacía o es demasiado grande
+Image pasted into the selected element and saved in your library	Imagen pegada en el elemento seleccionado y guardada en tu biblioteca
+Image pasted and saved in your library	Imagen pegada y guardada en tu biblioteca
+The clipboard has no image. Copy an image first (for example «Copy image» in your browser)	El portapapeles no tiene ninguna imagen. Copia una imagen primero (por ejemplo «Copiar imagen» en tu navegador)
+The clipboard has the address of an image, not the image. Right-click it in the browser and choose «Copy image»	El portapapeles tiene la dirección de una imagen, no la imagen. Haz clic derecho en el navegador y elige «Copiar imagen»
+Library panel	Panel de biblioteca
+Layers	Capas
+Front layer first. Click to select, Ctrl+click to add, arrows to move forward or backward.	Capa de enfrente primero. Clic para seleccionar, Ctrl+clic para añadir, flechas para subir o bajar.
+No layers yet	Aún no hay capas
+Bring forward	Traer adelante
+Send backward	Enviar atrás
+Minecraft components	Componentes de Minecraft
+Minecraft item	Objeto de Minecraft
+Minecraft glyph	Glifo de Minecraft
+Inventory slot	Slot de inventario
+An item stack. Other engines export it as a picture.	Una pila de objetos. Los otros motores la exportan como imagen.
+An icon drawn with a resource pack font. Other engines export it as a picture.	Un icono dibujado con una fuente del resource pack. Los otros motores lo exportan como imagen.
+A position of an inventory. Other engines export it as a panel.	Una posición de un inventario. Los otros motores la exportan como panel.
+Material	Material
+Bukkit material (STONE) or item id (minecraft:stone)	Material de Bukkit (STONE) o id de objeto (minecraft:stone)
+Amount	Cantidad
+Stack size shown on the item	Tamaño de la pila que muestra el objeto
+Display name	Nombre visible
+Name shown in the tooltip. Empty = the item's own name	Nombre del tooltip. Vacío = el nombre propio del objeto
+Lore	Lore
+One tooltip line per row	Una línea del tooltip por fila
+Enchanted glint	Brillo de encantado
+Shows the enchantment shine without real enchantments	Muestra el brillo de encantamiento sin encantamientos reales
+Custom model data	Custom model data
+Number of the model in the resource pack. 0 = none	Número del modelo en el resource pack. 0 = ninguno
+Namespace	Namespace
+Resource pack namespace (lowercase letters, digits, _ . -)	Namespace del resource pack (minúsculas, dígitos, _ . -)
+Identifier	Identificador
+Name of the glyph inside the namespace	Nombre del glifo dentro del namespace
+Texture	Textura
+Path inside the resource pack, for example textures/ui/icon.png	Ruta dentro del resource pack, por ejemplo textures/ui/icon.png
+Font that holds the glyph, namespace:name	Fuente que contiene el glifo, namespace:nombre
+Character	Carácter
+U+E000 form. Empty = assigned when the resource pack is generated	Forma U+E000. Vacío = se asigna al generar el resource pack
+Ascent	Ascent
+Pixels above the text baseline	Píxeles sobre la línea base del texto
+Height	Altura
+Height of the glyph in pixels	Altura del glifo en píxeles
+Position in the inventory, from 0 (top left)	Posición en el inventario, desde 0 (arriba a la izquierda)
+Slot type	Tipo de slot
+display, button, product, input or locked	display, button, product, input o locked
+Item (element id)	Objeto (id del elemento)
+Id of the Item element shown here. 0 = none	Id del elemento Item que se muestra aquí. 0 = ninguno
+Interactive	Interactivo
+The player can click it	El jugador puede hacer clic
+Action	Acción
+Name of an action registered in the server (letters, digits, _ . : -). Never code	Nombre de una acción registrada en el servidor (letras, dígitos, _ . : -). Nunca código
+Player may place items	El jugador puede colocar objetos
+Only for input slots	Solo para slots de entrada
+Unknown component “{}”: its data is kept, but nothing uses it	Componente desconocido «{}»: sus datos se conservan, pero nada los usa
+{} is longer than {} characters	{} supera los {} caracteres
+{} must be text	{} debe ser texto
+{} must be a whole number from {} to {}	{} debe ser un número entero de {} a {}
+{} must be true or false	{} debe ser verdadero o falso
+{} must be one of: {}	{} debe ser uno de: {}
+{} must be at most {} lines of up to {} characters	{} admite como máximo {} líneas de hasta {} caracteres
+Material must be a name such as STONE or minecraft:stone	El material debe ser un nombre como STONE o minecraft:stone
+Namespace must use lowercase letters, digits, _ . -	El namespace debe usar minúsculas, dígitos, _ . -
+A glyph needs an identifier (lowercase letters, digits, _ . - /)	Un glifo necesita un identificador (minúsculas, dígitos, _ . - /)
+Texture must be a relative .png path inside the pack (no “..”, no drive or leading /)	La textura debe ser una ruta .png relativa dentro del pack (sin «..», sin unidad ni / inicial)
+Font must look like namespace:name	La fuente debe tener la forma namespace:nombre
+Character must look like U+E000 (a real, printable character)	El carácter debe tener la forma U+E000 (un carácter real e imprimible)
+Ascent cannot be greater than the height	El ascent no puede ser mayor que la altura
+Action must be a name (lowercase letters, digits, _ . : -), never code	La acción debe ser un nombre (minúsculas, dígitos, _ . : -), nunca código
+An interactive slot has no action: clicking it will do nothing	Un slot interactivo no tiene acción: al hacer clic no pasará nada
+Only input slots can let the player place items	Solo los slots de entrada pueden dejar que el jugador coloque objetos
+A locked slot cannot be interactive	Un slot bloqueado no puede ser interactivo
+Slot {} is already used by “{}”	El slot {} ya lo usa «{}»
+Item points to element {}, which is not an Item component	Item apunta al elemento {}, que no es un componente Item
+Minecraft component {}: other engines export it as a plain {}	Componente de Minecraft {}: los otros motores lo exportan como {} simple
+Minecraft	Minecraft
+Inventory profile (Paper 1.20.1, vanilla client)	Perfil de inventario (Paper 1.20.1, cliente vanilla)
+Off	Desactivado
+{} rows ({} slots)	{} filas ({} slots)
+The profile {} supports only Minecraft {}	El perfil {} solo admite Minecraft {}
+The profile {} supports only the server {}	El perfil {} solo admite el servidor {}
+The inventory must have {} to {} rows	El inventario debe tener de {} a {} filas
+The inventory title must be text of at most {} characters	El título del inventario debe ser texto de {} caracteres como máximo
+Component {} is not available in the profile {}	El componente {} no está disponible en el perfil {}
+Slot {} does not exist: this inventory has {} slots	El slot {} no existe: este inventario tiene {} slots
+Placing items is not available on {} slots in this profile	Colocar objetos no está disponible en los slots {} de este perfil
+{} elements are not Minecraft components: the inventory renderer does not draw them	{} elementos no son componentes de Minecraft: el renderizador de inventarios no los dibuja
+This design needs a resource pack (Glyphs or custom models)	Este diseño necesita un resource pack (glifos o modelos personalizados)
+Snap to slot cell	Ajustar a la celda del slot
+Moves and resizes the element onto the cell of its slot index; if it is over another cell, that cell's index is taken	Mueve y redimensiona el elemento a la celda de su índice de slot; si está sobre otra celda, se toma el índice de esa celda
+Insert shop example	Insertar tienda de ejemplo
+Adds a small shop: background, title, products with prices and buy actions, and page buttons	Añade una tienda pequeña: fondo, título, productos con precios y acciones de compra, y botones de página
+Turn on the Minecraft inventory profile first (menu Minecraft)	Activa primero el perfil de inventario de Minecraft (menú Minecraft)
+Exported to Minecraft ({} files) in {} · the Dalytria UI plugin reads the interface and its resource pack from this folder	Exportado a Minecraft ({} archivos) en {} · el plugin Dalytria UI lee la interfaz y su resource pack desde esta carpeta
+Writes plugins/DalytriaUI/interfaces/{}.dui.json (the DUI-IR document) and, if the design has Glyphs, its resource pack. It needs the Minecraft inventory profile (menu Minecraft).	Escribe plugins/DalytriaUI/interfaces/{}.dui.json (el documento DUI-IR) y, si el diseño tiene glifos, su resource pack. Necesita el perfil de inventario de Minecraft (menú Minecraft).
+{} elements become one background picture in the resource pack (the title of the inventory draws it)	{} elementos se convierten en una sola imagen de fondo en el resource pack (el título del inventario la dibuja)
+Other screens	Otras pantallas
+{} ({} slots)	{} ({} casillas)
+Chest	Cofre
+Barrel	Barril
+Shulker box	Caja de shulker
+Ender chest	Cofre de ender
+Dispenser	Dispensador
+Dropper	Soltador
+Hopper	Tolva
+Crafting table	Mesa de crafteo
+Anvil	Yunque
+Grindstone	Afilador
+Loom	Telar
+Cartography table	Mesa de cartografía
+Stonecutter	Cantero
+Smithing table	Mesa de herrería
+Furnace	Horno
+Blast furnace	Alto horno
+Smoker	Ahumador
+Brewing stand	Soporte para pociones
+Enchanting table	Mesa de encantamientos
+The screen {} does not exist in this profile	La pantalla {} no existe en este perfil
+Minecraft centres the title of this screen, so the background cannot be placed under it: the vanilla title is left out and the texts of the design are used	Minecraft centra el título de esta pantalla, así que el fondo no se puede colocar debajo: se omite el título de Minecraft y se usan los textos del diseño
+Minecraft pieces	Piezas de Minecraft
+MC button	Botón MC
+MC wide button	Botón ancho MC
+MC small button	Botón pequeño MC
+MC icon button	Botón icono MC
+MC title	Título MC
+MC label	Etiqueta MC
+MC shadowed text	Texto con sombra MC
+MC hint	Pista MC
+MC panel	Panel MC
+MC well	Hueco MC
+MC progress bar	Barra de progreso MC
+MC divider	Divisor MC
+MC tick box	Casilla MC
+MC card	Tarjeta MC
+Bar value	Valor de la barra

@@ -1322,3 +1322,103 @@ AI (MCP) tutorial	AI (MCP) チュートリアル
 AI ASSISTANTS	AI アシスタント
 Copy to clipboard	クリップボードにコピー
 Copied	コピーしました
+Minecraft components	Minecraft コンポーネント
+Minecraft item	Minecraft アイテム
+Minecraft glyph	Minecraft グリフ
+Inventory slot	インベントリスロット
+An item stack. Other engines export it as a picture.	アイテムのスタック。他のエンジンでは画像として書き出されます。
+An icon drawn with a resource pack font. Other engines export it as a picture.	リソースパックのフォントで描くアイコン。他のエンジンでは画像として書き出されます。
+A position of an inventory. Other engines export it as a panel.	インベントリの位置。他のエンジンではパネルとして書き出されます。
+Material	マテリアル
+Bukkit material (STONE) or item id (minecraft:stone)	Bukkit のマテリアル (STONE) またはアイテム id (minecraft:stone)
+Amount	数量
+Stack size shown on the item	アイテムに表示されるスタック数
+Display name	表示名
+Name shown in the tooltip. Empty = the item's own name	ツールチップの名前。空 = アイテム本来の名前
+Lore	Lore
+One tooltip line per row	ツールチップ 1 行につき 1 行
+Enchanted glint	エンチャントの輝き
+Shows the enchantment shine without real enchantments	本物のエンチャントなしでエンチャントの輝きを表示します
+Custom model data	Custom model data
+Number of the model in the resource pack. 0 = none	リソースパック内のモデル番号。0 = なし
+Namespace	Namespace
+Resource pack namespace (lowercase letters, digits, _ . -)	リソースパックの namespace（小文字、数字、_ . -）
+Identifier	識別子
+Name of the glyph inside the namespace	namespace 内のグリフの名前
+Texture	テクスチャ
+Path inside the resource pack, for example textures/ui/icon.png	リソースパック内のパス。例: textures/ui/icon.png
+Font that holds the glyph, namespace:name	グリフを含むフォント、namespace:名前
+Character	文字
+U+E000 form. Empty = assigned when the resource pack is generated	U+E000 の形式。空 = リソースパック生成時に割り当て
+Ascent	Ascent
+Pixels above the text baseline	テキストのベースラインより上のピクセル数
+Height	高さ
+Height of the glyph in pixels	グリフの高さ（ピクセル）
+Position in the inventory, from 0 (top left)	インベントリ内の位置。0（左上）から
+Slot type	スロットの種類
+display, button, product, input or locked	display、button、product、input、locked のいずれか
+Item (element id)	アイテム（要素 id）
+Id of the Item element shown here. 0 = none	ここに表示する Item 要素の id。0 = なし
+Interactive	操作可能
+The player can click it	プレイヤーがクリックできます
+Action	アクション
+Name of an action registered in the server (letters, digits, _ . : -). Never code	サーバーに登録されたアクションの名前（英字、数字、_ . : -）。コードは不可
+Player may place items	プレイヤーがアイテムを置ける
+Only for input slots	入力スロットのみ
+Unknown component “{}”: its data is kept, but nothing uses it	不明なコンポーネント「{}」: データは保持されますが、何も使用しません
+{} is longer than {} characters	{} が {} 文字を超えています
+{} must be text	{} はテキストである必要があります
+{} must be a whole number from {} to {}	{} は {} から {} の整数である必要があります
+{} must be true or false	{} は true か false である必要があります
+{} must be one of: {}	{} は次のいずれかである必要があります: {}
+{} must be at most {} lines of up to {} characters	{} は最大 {} 行、1 行あたり最大 {} 文字です
+Material must be a name such as STONE or minecraft:stone	マテリアルは STONE や minecraft:stone のような名前である必要があります
+Namespace must use lowercase letters, digits, _ . -	Namespace には小文字、数字、_ . - を使用してください
+A glyph needs an identifier (lowercase letters, digits, _ . - /)	グリフには識別子が必要です（小文字、数字、_ . - /）
+Texture must be a relative .png path inside the pack (no “..”, no drive or leading /)	テクスチャはパック内の相対 .png パスである必要があります（「..」、ドライブ、先頭の / は不可）
+Font must look like namespace:name	フォントは namespace:名前 の形式である必要があります
+Character must look like U+E000 (a real, printable character)	文字は U+E000 の形式（実在する印字可能な文字）である必要があります
+Ascent cannot be greater than the height	Ascent は高さより大きくできません
+Action must be a name (lowercase letters, digits, _ . : -), never code	アクションは名前（小文字、数字、_ . : -）である必要があり、コードは不可です
+An interactive slot has no action: clicking it will do nothing	操作可能なスロットにアクションがありません。クリックしても何も起きません
+Only input slots can let the player place items	入力スロットのみ、プレイヤーがアイテムを置けるようにできます
+A locked slot cannot be interactive	ロックされたスロットは操作可能にできません
+Slot {} is already used by “{}”	スロット {} はすでに「{}」が使用しています
+Item points to element {}, which is not an Item component	Item は要素 {} を指していますが、それは Item コンポーネントではありません
+Minecraft component {}: other engines export it as a plain {}	Minecraft コンポーネント {}: 他のエンジンでは単なる {} として書き出されます
+Minecraft	Minecraft
+Inventory profile (Paper 1.20.1, vanilla client)	インベントリプロファイル (Paper 1.20.1、バニラクライアント)
+Off	オフ
+{} rows ({} slots)	{} 行 ({} スロット)
+The profile {} supports only Minecraft {}	プロファイル {} は Minecraft {} のみ対応しています
+The profile {} supports only the server {}	プロファイル {} はサーバー {} のみ対応しています
+The inventory must have {} to {} rows	インベントリは {} 〜 {} 行である必要があります
+The inventory title must be text of at most {} characters	インベントリのタイトルは {} 文字以内のテキストである必要があります
+Component {} is not available in the profile {}	コンポーネント {} はプロファイル {} では使用できません
+Slot {} does not exist: this inventory has {} slots	スロット {} は存在しません: このインベントリには {} スロットあります
+Placing items is not available on {} slots in this profile	このプロファイルの {} スロットではアイテムを置けません
+{} elements are not Minecraft components: the inventory renderer does not draw them	{} 個の要素は Minecraft コンポーネントではありません: インベントリレンダラーは描画しません
+This design needs a resource pack (Glyphs or custom models)	このデザインにはリソースパック (グリフまたはカスタムモデル) が必要です
+Snap to slot cell	スロットのセルに合わせる
+Moves and resizes the element onto the cell of its slot index; if it is over another cell, that cell's index is taken	要素をスロット番号のセルに移動してサイズを合わせます。別のセルの上にある場合は、そのセルの番号を使います
+Insert shop example	サンプルショップを挿入
+Adds a small shop: background, title, products with prices and buy actions, and page buttons	小さなショップを追加します: 背景、タイトル、価格と購入アクション付きの商品、ページボタン
+Turn on the Minecraft inventory profile first (menu Minecraft)	先に Minecraft のインベントリプロファイルをオンにしてください (Minecraft メニュー)
+Exported to Minecraft ({} files) in {} · the Dalytria UI plugin reads the interface and its resource pack from this folder	Minecraft に書き出しました ({} ファイル) · {} · Dalytria UI プラグインがこのフォルダーからインターフェースとリソースパックを読み込みます
+Writes plugins/DalytriaUI/interfaces/{}.dui.json (the DUI-IR document) and, if the design has Glyphs, its resource pack. It needs the Minecraft inventory profile (menu Minecraft).	plugins/DalytriaUI/interfaces/{}.dui.json (DUI-IR ドキュメント) を書き込み、デザインにグリフがある場合はそのリソースパックも書き込みます。Minecraft のインベントリプロファイルが必要です (Minecraft メニュー)。
+Minecraft pieces	Minecraft パーツ
+MC button	MC ボタン
+MC wide button	MC ワイドボタン
+MC small button	MC 小ボタン
+MC icon button	MC アイコンボタン
+MC title	MC タイトル
+MC label	MC ラベル
+MC shadowed text	MC 影付きテキスト
+MC hint	MC ヒント
+MC panel	MC パネル
+MC well	MC くぼみ
+MC progress bar	MC 進行バー
+MC divider	MC 区切り線
+MC tick box	MC チェックボックス
+MC card	MC カード
+Bar value	バーの値

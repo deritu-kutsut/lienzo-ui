@@ -1322,3 +1322,103 @@ AI (MCP) tutorial	AI（MCP）教程
 AI ASSISTANTS	AI 助手
 Copy to clipboard	复制到剪贴板
 Copied	已复制
+Minecraft components	Minecraft 组件
+Minecraft item	Minecraft 物品
+Minecraft glyph	Minecraft 字形
+Inventory slot	物品栏槽位
+An item stack. Other engines export it as a picture.	一组物品。其他引擎将其导出为图片。
+An icon drawn with a resource pack font. Other engines export it as a picture.	用资源包字体绘制的图标。其他引擎将其导出为图片。
+A position of an inventory. Other engines export it as a panel.	物品栏中的一个位置。其他引擎将其导出为面板。
+Material	材质
+Bukkit material (STONE) or item id (minecraft:stone)	Bukkit 材质 (STONE) 或物品 id (minecraft:stone)
+Amount	数量
+Stack size shown on the item	物品上显示的堆叠数量
+Display name	显示名称
+Name shown in the tooltip. Empty = the item's own name	提示框中的名称。为空 = 物品自身的名称
+Lore	Lore
+One tooltip line per row	每行一条提示文字
+Enchanted glint	附魔光效
+Shows the enchantment shine without real enchantments	不需要真实附魔即可显示附魔光效
+Custom model data	Custom model data
+Number of the model in the resource pack. 0 = none	资源包中模型的编号。0 = 无
+Namespace	Namespace
+Resource pack namespace (lowercase letters, digits, _ . -)	资源包的 namespace（小写字母、数字、_ . -）
+Identifier	标识符
+Name of the glyph inside the namespace	namespace 内字形的名称
+Texture	纹理
+Path inside the resource pack, for example textures/ui/icon.png	资源包内的路径，例如 textures/ui/icon.png
+Font that holds the glyph, namespace:name	包含该字形的字体，namespace:名称
+Character	字符
+U+E000 form. Empty = assigned when the resource pack is generated	形式为 U+E000。为空 = 生成资源包时分配
+Ascent	Ascent
+Pixels above the text baseline	文字基线以上的像素数
+Height	高度
+Height of the glyph in pixels	字形的像素高度
+Position in the inventory, from 0 (top left)	物品栏中的位置，从 0 开始（左上角）
+Slot type	槽位类型
+display, button, product, input or locked	display、button、product、input 或 locked
+Item (element id)	物品（元素 id）
+Id of the Item element shown here. 0 = none	此处显示的 Item 元素的 id。0 = 无
+Interactive	可交互
+The player can click it	玩家可以点击
+Action	动作
+Name of an action registered in the server (letters, digits, _ . : -). Never code	服务器中注册的动作名称（字母、数字、_ . : -）。绝不是代码
+Player may place items	玩家可以放入物品
+Only for input slots	仅适用于输入槽位
+Unknown component “{}”: its data is kept, but nothing uses it	未知组件“{}”：其数据会保留，但没有任何东西使用它
+{} is longer than {} characters	{} 超过 {} 个字符
+{} must be text	{} 必须是文本
+{} must be a whole number from {} to {}	{} 必须是 {} 到 {} 之间的整数
+{} must be true or false	{} 必须是 true 或 false
+{} must be one of: {}	{} 必须是以下之一：{}
+{} must be at most {} lines of up to {} characters	{} 最多允许 {} 行，每行最多 {} 个字符
+Material must be a name such as STONE or minecraft:stone	材质必须是 STONE 或 minecraft:stone 这样的名称
+Namespace must use lowercase letters, digits, _ . -	Namespace 只能使用小写字母、数字、_ . -
+A glyph needs an identifier (lowercase letters, digits, _ . - /)	字形需要一个标识符（小写字母、数字、_ . - /）
+Texture must be a relative .png path inside the pack (no “..”, no drive or leading /)	纹理必须是包内的相对 .png 路径（不含“..”，不含盘符或开头的 /）
+Font must look like namespace:name	字体的形式必须是 namespace:名称
+Character must look like U+E000 (a real, printable character)	字符的形式必须是 U+E000（真实且可打印的字符）
+Ascent cannot be greater than the height	Ascent 不能大于高度
+Action must be a name (lowercase letters, digits, _ . : -), never code	动作必须是名称（小写字母、数字、_ . : -），绝不是代码
+An interactive slot has no action: clicking it will do nothing	可交互槽位没有动作：点击它不会发生任何事
+Only input slots can let the player place items	只有输入槽位才能让玩家放入物品
+A locked slot cannot be interactive	锁定的槽位不能是可交互的
+Slot {} is already used by “{}”	槽位 {} 已被“{}”使用
+Item points to element {}, which is not an Item component	Item 指向元素 {}，它不是 Item 组件
+Minecraft component {}: other engines export it as a plain {}	Minecraft 组件 {}：其他引擎将其导出为普通的 {}
+Minecraft	Minecraft
+Inventory profile (Paper 1.20.1, vanilla client)	物品栏配置文件（Paper 1.20.1，原版客户端）
+Off	关闭
+{} rows ({} slots)	{} 行（{} 个槽位）
+The profile {} supports only Minecraft {}	配置文件 {} 仅支持 Minecraft {}
+The profile {} supports only the server {}	配置文件 {} 仅支持服务器 {}
+The inventory must have {} to {} rows	物品栏必须有 {} 到 {} 行
+The inventory title must be text of at most {} characters	物品栏标题必须是不超过 {} 个字符的文本
+Component {} is not available in the profile {}	组件 {} 在配置文件 {} 中不可用
+Slot {} does not exist: this inventory has {} slots	槽位 {} 不存在：此物品栏有 {} 个槽位
+Placing items is not available on {} slots in this profile	此配置文件中 {} 槽位不能放入物品
+{} elements are not Minecraft components: the inventory renderer does not draw them	{} 个元素不是 Minecraft 组件：物品栏渲染器不会绘制它们
+This design needs a resource pack (Glyphs or custom models)	此设计需要资源包（字形或自定义模型）
+Snap to slot cell	对齐到槽位单元格
+Moves and resizes the element onto the cell of its slot index; if it is over another cell, that cell's index is taken	将元素移动并调整到其槽位索引所在的单元格；如果位于其他单元格上，则采用该单元格的索引
+Insert shop example	插入示例商店
+Adds a small shop: background, title, products with prices and buy actions, and page buttons	添加一个小商店：背景、标题、带价格和购买动作的商品，以及翻页按钮
+Turn on the Minecraft inventory profile first (menu Minecraft)	请先启用 Minecraft 物品栏配置文件（Minecraft 菜单）
+Exported to Minecraft ({} files) in {} · the Dalytria UI plugin reads the interface and its resource pack from this folder	已导出到 Minecraft（{} 个文件），位于 {} · Dalytria UI 插件会从此文件夹读取界面及其资源包
+Writes plugins/DalytriaUI/interfaces/{}.dui.json (the DUI-IR document) and, if the design has Glyphs, its resource pack. It needs the Minecraft inventory profile (menu Minecraft).	写入 plugins/DalytriaUI/interfaces/{}.dui.json（DUI-IR 文档），如果设计包含字形，还会写入其资源包。需要 Minecraft 物品栏配置文件（Minecraft 菜单）。
+Minecraft pieces	Minecraft 组件库
+MC button	MC 按钮
+MC wide button	MC 宽按钮
+MC small button	MC 小按钮
+MC icon button	MC 图标按钮
+MC title	MC 标题
+MC label	MC 标签
+MC shadowed text	MC 阴影文字
+MC hint	MC 提示
+MC panel	MC 面板
+MC well	MC 凹槽
+MC progress bar	MC 进度条
+MC divider	MC 分隔线
+MC tick box	MC 复选框
+MC card	MC 卡片
+Bar value	进度条数值

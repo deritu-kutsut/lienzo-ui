@@ -1322,3 +1322,103 @@ AI (MCP) tutorial	AI (MCP) 튜토리얼
 AI ASSISTANTS	AI 어시스턴트
 Copy to clipboard	클립보드에 복사
 Copied	복사됨
+Minecraft components	Minecraft 컴포넌트
+Minecraft item	Minecraft 아이템
+Minecraft glyph	Minecraft 글리프
+Inventory slot	인벤토리 슬롯
+An item stack. Other engines export it as a picture.	아이템 스택입니다. 다른 엔진은 이미지로 내보냅니다.
+An icon drawn with a resource pack font. Other engines export it as a picture.	리소스 팩 글꼴로 그린 아이콘입니다. 다른 엔진은 이미지로 내보냅니다.
+A position of an inventory. Other engines export it as a panel.	인벤토리의 한 위치입니다. 다른 엔진은 패널로 내보냅니다.
+Material	머티리얼
+Bukkit material (STONE) or item id (minecraft:stone)	Bukkit 머티리얼 (STONE) 또는 아이템 id (minecraft:stone)
+Amount	수량
+Stack size shown on the item	아이템에 표시되는 스택 크기
+Display name	표시 이름
+Name shown in the tooltip. Empty = the item's own name	툴팁에 표시되는 이름. 비어 있음 = 아이템 고유의 이름
+Lore	Lore
+One tooltip line per row	툴팁 한 줄당 한 행
+Enchanted glint	마법 부여 광택
+Shows the enchantment shine without real enchantments	실제 마법 부여 없이 마법 부여 광택을 표시합니다
+Custom model data	Custom model data
+Number of the model in the resource pack. 0 = none	리소스 팩의 모델 번호. 0 = 없음
+Namespace	Namespace
+Resource pack namespace (lowercase letters, digits, _ . -)	리소스 팩 namespace (소문자, 숫자, _ . -)
+Identifier	식별자
+Name of the glyph inside the namespace	namespace 안의 글리프 이름
+Texture	텍스처
+Path inside the resource pack, for example textures/ui/icon.png	리소스 팩 안의 경로, 예: textures/ui/icon.png
+Font that holds the glyph, namespace:name	글리프가 들어 있는 글꼴, namespace:이름
+Character	문자
+U+E000 form. Empty = assigned when the resource pack is generated	U+E000 형식. 비어 있음 = 리소스 팩 생성 시 지정
+Ascent	Ascent
+Pixels above the text baseline	텍스트 기준선 위의 픽셀 수
+Height	높이
+Height of the glyph in pixels	글리프의 높이(픽셀)
+Position in the inventory, from 0 (top left)	인벤토리 안의 위치, 0(왼쪽 위)부터
+Slot type	슬롯 유형
+display, button, product, input or locked	display, button, product, input 또는 locked
+Item (element id)	아이템(요소 id)
+Id of the Item element shown here. 0 = none	여기에 표시되는 Item 요소의 id. 0 = 없음
+Interactive	상호작용 가능
+The player can click it	플레이어가 클릭할 수 있습니다
+Action	동작
+Name of an action registered in the server (letters, digits, _ . : -). Never code	서버에 등록된 동작의 이름(문자, 숫자, _ . : -). 코드는 안 됨
+Player may place items	플레이어가 아이템을 놓을 수 있음
+Only for input slots	입력 슬롯 전용
+Unknown component “{}”: its data is kept, but nothing uses it	알 수 없는 컴포넌트 “{}”: 데이터는 유지되지만 아무것도 사용하지 않습니다
+{} is longer than {} characters	{}이(가) {}자를 초과합니다
+{} must be text	{}은(는) 텍스트여야 합니다
+{} must be a whole number from {} to {}	{}은(는) {}에서 {} 사이의 정수여야 합니다
+{} must be true or false	{}은(는) true 또는 false여야 합니다
+{} must be one of: {}	{}은(는) 다음 중 하나여야 합니다: {}
+{} must be at most {} lines of up to {} characters	{}은(는) 최대 {}줄, 한 줄당 최대 {}자까지 허용됩니다
+Material must be a name such as STONE or minecraft:stone	머티리얼은 STONE 또는 minecraft:stone 같은 이름이어야 합니다
+Namespace must use lowercase letters, digits, _ . -	Namespace는 소문자, 숫자, _ . -만 사용해야 합니다
+A glyph needs an identifier (lowercase letters, digits, _ . - /)	글리프에는 식별자가 필요합니다(소문자, 숫자, _ . - /)
+Texture must be a relative .png path inside the pack (no “..”, no drive or leading /)	텍스처는 팩 안의 상대 .png 경로여야 합니다(“..”, 드라이브, 맨 앞 / 불가)
+Font must look like namespace:name	글꼴은 namespace:이름 형식이어야 합니다
+Character must look like U+E000 (a real, printable character)	문자는 U+E000 형식(실제로 인쇄 가능한 문자)이어야 합니다
+Ascent cannot be greater than the height	Ascent는 높이보다 클 수 없습니다
+Action must be a name (lowercase letters, digits, _ . : -), never code	동작은 이름(소문자, 숫자, _ . : -)이어야 하며 코드는 안 됩니다
+An interactive slot has no action: clicking it will do nothing	상호작용 가능한 슬롯에 동작이 없습니다. 클릭해도 아무 일도 일어나지 않습니다
+Only input slots can let the player place items	입력 슬롯만 플레이어가 아이템을 놓게 할 수 있습니다
+A locked slot cannot be interactive	잠긴 슬롯은 상호작용할 수 없습니다
+Slot {} is already used by “{}”	슬롯 {}은(는) 이미 “{}”이(가) 사용 중입니다
+Item points to element {}, which is not an Item component	Item이 요소 {}을(를) 가리키지만 Item 컴포넌트가 아닙니다
+Minecraft component {}: other engines export it as a plain {}	Minecraft 컴포넌트 {}: 다른 엔진은 단순한 {}(으)로 내보냅니다
+Minecraft	Minecraft
+Inventory profile (Paper 1.20.1, vanilla client)	인벤토리 프로필 (Paper 1.20.1, 바닐라 클라이언트)
+Off	끔
+{} rows ({} slots)	{}줄 ({}개 슬롯)
+The profile {} supports only Minecraft {}	프로필 {}은(는) Minecraft {}만 지원합니다
+The profile {} supports only the server {}	프로필 {}은(는) 서버 {}만 지원합니다
+The inventory must have {} to {} rows	인벤토리는 {}줄에서 {}줄이어야 합니다
+The inventory title must be text of at most {} characters	인벤토리 제목은 최대 {}자의 텍스트여야 합니다
+Component {} is not available in the profile {}	컴포넌트 {}은(는) 프로필 {}에서 사용할 수 없습니다
+Slot {} does not exist: this inventory has {} slots	슬롯 {}이(가) 없습니다: 이 인벤토리에는 슬롯이 {}개 있습니다
+Placing items is not available on {} slots in this profile	이 프로필의 {} 슬롯에는 아이템을 놓을 수 없습니다
+{} elements are not Minecraft components: the inventory renderer does not draw them	{}개의 요소가 Minecraft 컴포넌트가 아닙니다: 인벤토리 렌더러가 그리지 않습니다
+This design needs a resource pack (Glyphs or custom models)	이 디자인에는 리소스 팩(글리프 또는 사용자 지정 모델)이 필요합니다
+Snap to slot cell	슬롯 칸에 맞추기
+Moves and resizes the element onto the cell of its slot index; if it is over another cell, that cell's index is taken	요소를 슬롯 번호의 칸으로 이동하고 크기를 맞춥니다. 다른 칸 위에 있으면 그 칸의 번호를 사용합니다
+Insert shop example	예제 상점 삽입
+Adds a small shop: background, title, products with prices and buy actions, and page buttons	작은 상점을 추가합니다: 배경, 제목, 가격과 구매 동작이 있는 상품, 페이지 버튼
+Turn on the Minecraft inventory profile first (menu Minecraft)	먼저 Minecraft 인벤토리 프로필을 켜세요 (Minecraft 메뉴)
+Exported to Minecraft ({} files) in {} · the Dalytria UI plugin reads the interface and its resource pack from this folder	Minecraft로 내보냈습니다({}개 파일) · {} · Dalytria UI 플러그인이 이 폴더에서 인터페이스와 리소스 팩을 읽습니다
+Writes plugins/DalytriaUI/interfaces/{}.dui.json (the DUI-IR document) and, if the design has Glyphs, its resource pack. It needs the Minecraft inventory profile (menu Minecraft).	plugins/DalytriaUI/interfaces/{}.dui.json(DUI-IR 문서)을 쓰고, 디자인에 글리프가 있으면 리소스 팩도 씁니다. Minecraft 인벤토리 프로필이 필요합니다(Minecraft 메뉴).
+Minecraft pieces	Minecraft 부품
+MC button	MC 버튼
+MC wide button	MC 와이드 버튼
+MC small button	MC 작은 버튼
+MC icon button	MC 아이콘 버튼
+MC title	MC 제목
+MC label	MC 라벨
+MC shadowed text	MC 그림자 텍스트
+MC hint	MC 힌트
+MC panel	MC 패널
+MC well	MC 오목 영역
+MC progress bar	MC 진행 막대
+MC divider	MC 구분선
+MC tick box	MC 체크박스
+MC card	MC 카드
+Bar value	막대 값

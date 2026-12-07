@@ -2,6 +2,17 @@
 
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [SemVer](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- **Format: `schema_version` and `targets`.** A design and each element can carry data of other game targets (`"targets": { "<name>": { ... } }`) and an optional format version. The program keeps this data as it came when it saves, so a version that does not know a target no longer deletes it. Every exporter ignores it; existing designs save exactly as before. See [docs/FORMAT.md](docs/FORMAT.md).
+- **Minecraft components (Item, Glyph, InventorySlot).** A registry of components stored in `targets.minecraft` (no new element kinds): palette entry, inspector block with validation, and review warnings. Other engines export them as the plain image or panel. See [docs/FORMAT.md](docs/FORMAT.md).
+- **Minecraft profile `minecraft.inventory`** (Paper 1.20.1, vanilla client): menu *Minecraft* to enable it, canvas and slot grid of the chest screen, and review checks of rows, slots and components. See [docs/FORMAT.md](docs/FORMAT.md).
+- **Inventory editor for Minecraft:** slot grid on the canvas, snapping of slots and items to cells, Item picker and *Snap to slot cell* in the inspector, and *Minecraft > Insert shop example*.
+- **Minecraft export (`--engine minecraft`):** writes the DUI-IR document (`plugins/DalytriaUI/interfaces/<id>.dui.json`) and, for Glyphs, a reproducible resource pack and zip. It validates against the `minecraft.inventory` profile and refuses designs that exceed it.
+- **Minecraft pieces:** 14 ready-made pieces with the look of the game (buttons, title, label, panel, well, progress bar, divider, tick box, card) with raised or sunken relief and a bar with its own value. They are plain panels and texts, so the exporter bakes them into the background picture.
+- Tests: golden files of every exporter (`tests/golden/`) and round-trip tests of old design files.
+
 ## [1.12.0] - 2026-12-04
 
 Export to RPG Maker MV, Visual Novel Maker and RPG in a Box, PSD in and out, ForgeGUI packs, new editing tools, a longer tutorial and security fixes.
