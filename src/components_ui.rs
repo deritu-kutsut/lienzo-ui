@@ -97,7 +97,9 @@ pub fn inspector(ui: &mut egui::Ui, e: &mut Element, ctx: &Ctx) {
                                     }
                                     let mut changed = ui.add(egui::TextEdit::singleline(&mut s).char_limit(max).desired_width((ui.available_width() - 30.0).max(40.0))).on_hover_text(t(pd.help)).changed();
                                     if let Some(version) = crate::mcicons::active() {
-                                        ui.menu_button("▾", |ui| {
+                                        // the popup has a text box: a click inside it must not close it (only a click outside, or a pick)
+                                        let config = egui::containers::menu::MenuConfig::new().close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside);
+                                        egui::containers::menu::MenuButton::new("▾").config(config).ui(ui, |ui| {
                                             let key = egui::Id::new(("mc_item_names", version));
                                             let names: std::sync::Arc<Vec<String>> = ui.data_mut(|d| d.get_temp(key)).unwrap_or_else(|| std::sync::Arc::new(crate::mcicons::names()));
                                             ui.data_mut(|d| d.insert_temp(key, names.clone()));

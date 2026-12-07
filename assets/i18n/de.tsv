@@ -1471,3 +1471,19 @@ slot {}: the server runs action '{}'	Platz {}: Der Server führt die Aktion '{}'
 TRY IT · page '{}' · click the slots with an action · Esc or F5 to go back to editing	AUSPROBIEREN · Seite '{}' · Klicke Plätze mit Aktion · Esc oder F5 zurück zum Bearbeiten
 TRY IT · click the slots with an action · Esc or F5 to go back to editing	AUSPROBIEREN · Klicke Plätze mit Aktion · Esc oder F5 zurück zum Bearbeiten
 ▶ Try it: hover the slots to see their tooltips, click the ones with an action.	▶ Ausprobieren: Fahre über die Plätze für Tooltips und klicke die mit Aktion.
+CSS: '{}' is not supported and was ignored	CSS: '{}' wird nicht unterstützt und wurde ignoriert
+CSS: the selector '{}' is not supported (only .class selectors are applied); its rules were ignored	CSS: Der Selektor '{}' wird nicht unterstützt (nur .Klassen-Selektoren werden angewendet); seine Regeln wurden ignoriert
+the text is too large	der Text ist zu groß
+a comment is not closed	ein Kommentar ist nicht geschlossen
+a <div> tag is not closed	ein <div>-Tag ist nicht geschlossen
+a <div> has no </div>	ein <div> hat kein </div>
+a box has tags inside it: only text is supported	eine Box enthält Tags: nur Text wird unterstützt
+more than {} boxes	mehr als {} Boxen
+the value of {} is not closed	der Wert von {} ist nicht geschlossen
+{}: {}: {} is not supported (use a number of px)	{}: {}: {} wird nicht unterstützt (verwende eine Zahl in px)
+{}: the property '{}' is not supported and was ignored	{}: Die Eigenschaft '{}' wird nicht unterstützt und wurde ignoriert
+{}: the background '{}' is not a colour and was ignored	{}: Der Hintergrund '{}' ist keine Farbe und wurde ignoriert
+{}: the border '{}' was not understood (use '1px solid #000000')	{}: Der Rand '{}' wurde nicht verstanden (verwende '1px solid #000000')
+{}: the colour '{}' was not understood and was ignored	{}: Die Farbe '{}' wurde nicht verstanden und ignoriert
+{}: slot {} does not exist in this screen	{}: Platz {} existiert in diesem Bildschirm nicht
+too many elements	zu viele Elemente

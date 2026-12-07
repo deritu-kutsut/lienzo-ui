@@ -1471,3 +1471,19 @@ slot {}: the server runs action '{}'	слот {}: сервер выполняе�
 TRY IT · page '{}' · click the slots with an action · Esc or F5 to go back to editing	ПРОБА · страница '{}' · нажимайте слоты с действием · Esc или F5 — вернуться к редактированию
 TRY IT · click the slots with an action · Esc or F5 to go back to editing	ПРОБА · нажимайте слоты с действием · Esc или F5 — вернуться к редактированию
 ▶ Try it: hover the slots to see their tooltips, click the ones with an action.	▶ Проба: наведите курсор на слоты, чтобы увидеть подсказки, и нажимайте слоты с действием.
+CSS: '{}' is not supported and was ignored	CSS: '{}' не поддерживается и был пропущен
+CSS: the selector '{}' is not supported (only .class selectors are applied); its rules were ignored	CSS: селектор '{}' не поддерживается (применяются только селекторы .класс); его правила пропущены
+the text is too large	текст слишком большой
+a comment is not closed	комментарий не закрыт
+a <div> tag is not closed	тег <div> не закрыт
+a <div> has no </div>	у <div> нет </div>
+a box has tags inside it: only text is supported	внутри блока есть теги: поддерживается только текст
+more than {} boxes	больше {} блоков
+the value of {} is not closed	значение {} не закрыто
+{}: {}: {} is not supported (use a number of px)	{}: {}: {} не поддерживается (используйте число в px)
+{}: the property '{}' is not supported and was ignored	{}: свойство '{}' не поддерживается и было пропущено
+{}: the background '{}' is not a colour and was ignored	{}: фон '{}' не является цветом и был пропущен
+{}: the border '{}' was not understood (use '1px solid #000000')	{}: рамка '{}' не распознана (используйте '1px solid #000000')
+{}: the colour '{}' was not understood and was ignored	{}: цвет '{}' не распознан и был пропущен
+{}: slot {} does not exist in this screen	{}: слота {} нет на этом экране
+too many elements	слишком много элементов

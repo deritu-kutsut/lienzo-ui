@@ -1471,3 +1471,19 @@ slot {}: the server runs action '{}'	槽位 {}：服务器执行动作 '{}'
 TRY IT · page '{}' · click the slots with an action · Esc or F5 to go back to editing	试用 · 页面 '{}' · 点击带动作的槽位 · 按 Esc 或 F5 返回编辑
 TRY IT · click the slots with an action · Esc or F5 to go back to editing	试用 · 点击带动作的槽位 · 按 Esc 或 F5 返回编辑
 ▶ Try it: hover the slots to see their tooltips, click the ones with an action.	▶ 试用：将鼠标悬停在槽位上查看提示，点击带动作的槽位。
+CSS: '{}' is not supported and was ignored	CSS：不支持 '{}'，已忽略
+CSS: the selector '{}' is not supported (only .class selectors are applied); its rules were ignored	CSS：不支持选择器 '{}'（只应用 .class 选择器），其规则已忽略
+the text is too large	文本过大
+a comment is not closed	注释未关闭
+a <div> tag is not closed	<div> 标签未关闭
+a <div> has no </div>	<div> 缺少 </div>
+a box has tags inside it: only text is supported	方框内含有标签：仅支持文本
+more than {} boxes	方框超过 {} 个
+the value of {} is not closed	{} 的值未关闭
+{}: {}: {} is not supported (use a number of px)	{}：{}：不支持 {}（请使用 px 数值）
+{}: the property '{}' is not supported and was ignored	{}：不支持属性 '{}'，已忽略
+{}: the background '{}' is not a colour and was ignored	{}：背景 '{}' 不是颜色，已忽略
+{}: the border '{}' was not understood (use '1px solid #000000')	{}：无法理解边框 '{}'（请使用 '1px solid #000000'）
+{}: the colour '{}' was not understood and was ignored	{}：无法理解颜色 '{}'，已忽略
+{}: slot {} does not exist in this screen	{}：此界面没有槽位 {}
+too many elements	元素过多

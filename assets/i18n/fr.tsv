@@ -1471,3 +1471,19 @@ slot {}: the server runs action '{}'	emplacement {} : le serveur exécute l'acti
 TRY IT · page '{}' · click the slots with an action · Esc or F5 to go back to editing	ESSAI · page '{}' · cliquez les emplacements avec action · Échap ou F5 pour revenir à l'édition
 TRY IT · click the slots with an action · Esc or F5 to go back to editing	ESSAI · cliquez les emplacements avec action · Échap ou F5 pour revenir à l'édition
 ▶ Try it: hover the slots to see their tooltips, click the ones with an action.	▶ Essai : survolez les emplacements pour voir leurs infobulles, cliquez ceux qui ont une action.
+CSS: '{}' is not supported and was ignored	CSS : '{}' n'est pas pris en charge et a été ignoré
+CSS: the selector '{}' is not supported (only .class selectors are applied); its rules were ignored	CSS : le sélecteur '{}' n'est pas pris en charge (seuls les sélecteurs .classe sont appliqués) ; ses règles ont été ignorées
+the text is too large	le texte est trop grand
+a comment is not closed	un commentaire n'est pas fermé
+a <div> tag is not closed	une balise <div> n'est pas fermée
+a <div> has no </div>	un <div> n'a pas de </div>
+a box has tags inside it: only text is supported	une boîte contient des balises : seul le texte est pris en charge
+more than {} boxes	plus de {} boîtes
+the value of {} is not closed	la valeur de {} n'est pas fermée
+{}: {}: {} is not supported (use a number of px)	{} : {} : {} n'est pas pris en charge (utilisez un nombre de px)
+{}: the property '{}' is not supported and was ignored	{} : la propriété '{}' n'est pas prise en charge et a été ignorée
+{}: the background '{}' is not a colour and was ignored	{} : l'arrière-plan '{}' n'est pas une couleur et a été ignoré
+{}: the border '{}' was not understood (use '1px solid #000000')	{} : la bordure '{}' n'a pas été comprise (utilisez '1px solid #000000')
+{}: the colour '{}' was not understood and was ignored	{} : la couleur '{}' n'a pas été comprise et a été ignorée
+{}: slot {} does not exist in this screen	{} : l'emplacement {} n'existe pas dans cet écran
+too many elements	trop d'éléments

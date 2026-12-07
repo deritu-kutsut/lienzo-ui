@@ -30,7 +30,7 @@ Tabs above the canvas hold several pages in one design. Each page has its own el
 - **Try it (F5):** the container over a dimmed world. Hover a slot for the tooltip of its item; click a slot with an action to see what the server would run, and `dui.open` goes to that page.
 - **World behind the container:** shows the world behind the design in the normal editor too.
 - **Code view (HTML and CSS):** the page as boxes in game pixels. Edit it and press *Apply to design*: position, size, colours, border, text, and the `data-*` of slots and items are read back; a box without `data-id` is new, a deleted box deletes its element. `.class { ... }` rules of the `<style>` block apply under each box's own style. What cannot be applied is reported.
-- **Item textures:** Minecraft's pictures belong to Mojang and Lienzo UI does not include or share them. *Minecraft > Item textures…* loads, by hand, the item and block textures of the game version you choose from **your own copy** (a client `.jar`; also `--minecraft-textures <version|jar>`). They stay in a folder of your computer, never go into a design, an export or a resource pack, and can be removed. With them the editor shows item pictures (blocks as cubes, chests, shulker boxes and heads from their models) and the material field gets a searchable list.
+- **Item textures:** Minecraft's pictures belong to Mojang and Lienzo UI does not include or share them. *Minecraft > Item textures…* loads, by hand, the item and block textures of the game version you choose from **your own copy** (a client `.jar`; also `--minecraft-textures <version|jar>`). They stay in a folder of your computer, never go into a design, an export or a resource pack, and can be removed. With them the editor shows item pictures (blocks as cubes; chests, shulker boxes, heads, beds, banners and shields from their model sheets) and the material field gets a searchable list.
 
 ## Export
 
@@ -44,6 +44,6 @@ The background is a font glyph written at the start of the inventory title (the 
 
 - Only the `minecraft.inventory` profile (chest and the other container screens), Paper 1.20.1, left click.
 - Paper 1.20.1 does not show items in the grindstone, loom, stonecutter, cartography table and enchanting table; the background, title and actions still work.
-- Pictures of beds, banners, shields, signs and dragon heads are not drawn in the editor (they are models); they show their name.
+- Items the game draws only from a model and whose sheet is not loaded (dragon heads, conduits, decorated pots...) show their name. Chests, shulker boxes, heads, beds (seen from above), banners (tinted with the dye) and shields are drawn from their entity sheets.
 - The code view reads only the styles it writes plus the usual CSS for colours, borders and text; other selectors, `@media` and units other than `px` are reported and ignored.
 - Hover, pressed states, sounds and keys are not part of DUI-IR v1.

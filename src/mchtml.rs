@@ -256,7 +256,7 @@ fn read_css(html: &str, warnings: &mut Vec<String>) -> HashMap<String, HashMap<S
             let body = &rest[brace + 1..k.saturating_sub(1).max(brace + 1)];
             rest = &rest[k.min(rest.len())..];
             if selectors.starts_with('@') {
-                warnings.push(format!("CSS: '{}' is not supported and was ignored", selectors.split_whitespace().next().unwrap_or("@")));
+                warnings.push(crate::i18n::tf("CSS: '{}' is not supported and was ignored", &[selectors.split_whitespace().next().unwrap_or("@")]));
                 continue;
             }
             let decls = parse_style(body);
@@ -266,7 +266,7 @@ fn read_css(html: &str, warnings: &mut Vec<String>) -> HashMap<String, HashMap<S
                     Some(name) => rules.entry(name.to_string()).or_default().extend(decls.iter().map(|(k, v)| (k.clone(), v.clone()))),
                     None => {
                         if decls.keys().any(|k| is_applied(k)) {
-                            warnings.push(format!("CSS: the selector '{sel}' is not supported (only .class selectors are applied); its rules were ignored"));
+                            warnings.push(crate::i18n::tf("CSS: the selector '{}' is not supported (only .class selectors are applied); its rules were ignored", &[sel]));
                         }
                     }
                 }
@@ -282,7 +282,7 @@ fn read_css(html: &str, warnings: &mut Vec<String>) -> HashMap<String, HashMap<S
 /// Tolerant with whitespace, comments and quote styles; strict about size and about unclosed tags.
 pub fn read(html: &str) -> Result<(Vec<Boxed>, Vec<String>), String> {
     if html.len() > MAX_HTML_BYTES {
-        return Err("the text is too large".into());
+        return Err(crate::i18n::t("the text is too large"));
     }
     let mut warnings = Vec::new();
     let rules = read_css(html, &mut warnings);
@@ -292,7 +292,7 @@ pub fn read(html: &str) -> Result<(Vec<Boxed>, Vec<String>), String> {
     while let Some(rel) = html[i..].find('<') {
         let start = i + rel;
         if html[start..].starts_with("<!--") {
-            i = html[start..].find("-->").map(|e| start + e + 3).ok_or("a comment is not closed")?;
+            i = html[start..].find("-->").map(|e| start + e + 3).ok_or_else(|| crate::i18n::t("a comment is not closed"))?;
             continue;
         }
         // the <style> and <script> blocks are not boxes (the style was read above)
@@ -320,7 +320,7 @@ pub fn read(html: &str) -> Result<(Vec<Boxed>, Vec<String>), String> {
             j += 1;
         }
         if j >= b.len() {
-            return Err("a <div> tag is not closed".into());
+            return Err(crate::i18n::t("a <div> tag is not closed"));
         }
         let attrs = parse_attrs(&html[start + 4..j])?;
         let class = attrs.get("class").cloned().unwrap_or_default();
@@ -328,10 +328,10 @@ pub fn read(html: &str) -> Result<(Vec<Boxed>, Vec<String>), String> {
             i = j + 1;
             continue;
         }
-        let close = html[j + 1..].find("</div>").map(|e| j + 1 + e).ok_or("a <div> has no </div>")?;
+        let close = html[j + 1..].find("</div>").map(|e| j + 1 + e).ok_or_else(|| crate::i18n::t("a <div> has no </div>"))?;
         let inner = &html[j + 1..close];
         if inner.contains('<') {
-            return Err("a box has tags inside it: only text is supported".into());
+            return Err(crate::i18n::t("a box has tags inside it: only text is supported"));
         }
         // the cascade: class rules first, the inline style over them
         let mut style: HashMap<String, String> = HashMap::new();
@@ -345,7 +345,7 @@ pub fn read(html: &str) -> Result<(Vec<Boxed>, Vec<String>), String> {
         }
         out.push(Boxed { class, style, attrs, text: unesc(inner) });
         if out.len() > MAX_BOXES {
-            return Err(format!("more than {MAX_BOXES} boxes"));
+            return Err(crate::i18n::tf("more than {} boxes", &[&MAX_BOXES.to_string()]));
         }
         i = close + 6;
     }
@@ -391,7 +391,7 @@ fn parse_attrs(s: &str) -> Result<HashMap<String, String>, String> {
                     i += 1;
                 }
                 if i >= c.len() {
-                    return Err(format!("the value of {name} is not closed"));
+                    return Err(crate::i18n::tf("the value of {} is not closed", &[&name]));
                 }
                 val = c[vs..i].iter().collect();
                 i += 1;
@@ -424,7 +424,7 @@ fn length(prop: &str, v: &str, name: &str, report: &mut Report) -> Option<f32> {
     if let Some(n) = num(t) {
         return Some(n);
     }
-    warn(report, format!("{name}: {prop}: {t} is not supported (use a number of px)"));
+    warn(report, crate::i18n::tf("{}: {}: {} is not supported (use a number of px)", &[name, prop, t]));
     None
 }
 
@@ -517,7 +517,7 @@ fn apply_box(e: &mut Element, bx: &Boxed, report: &mut Report) -> bool {
     // properties that are neither read nor known to be harmless
     for k in st.keys() {
         if !is_applied(k) && !NEUTRAL.contains(&k.as_str()) && !k.starts_with("--") {
-            warn(report, format!("{name}: the property '{k}' is not supported and was ignored"));
+            warn(report, crate::i18n::tf("{}: the property '{}' is not supported and was ignored", &[&name, k]));
         }
     }
     let len = |k: &str, report: &mut Report| st.get(k).and_then(|v| length(k, v, &name, report));
@@ -542,7 +542,7 @@ fn apply_box(e: &mut Element, bx: &Boxed, report: &mut Report) -> bool {
                     changed = true;
                 }
             }
-            Some((v, None)) => warn(report, format!("{name}: the background '{v}' is not a colour and was ignored")),
+            Some((v, None)) => warn(report, crate::i18n::tf("{}: the background '{}' is not a colour and was ignored", &[&name, v])),
             None => {
                 if e.fill[3] > 0 {
                     e.fill[3] = 0;
@@ -565,7 +565,7 @@ fn apply_box(e: &mut Element, bx: &Boxed, report: &mut Report) -> bool {
                 let non_len: Vec<&str> = toks.iter().copied().filter(|p| !(p.ends_with("px") || p.parse::<f32>().is_ok()) && !["solid", "dashed", "dotted", "double", "groove", "ridge", "inset", "outset", "none", "hidden"].contains(p)).collect();
                 colour = color(&non_len.join(" "));
                 if width.is_none() || (colour.is_none() && !non_len.is_empty()) {
-                    warn(report, format!("{name}: the border '{b}' was not understood (use '1px solid #000000')"));
+                    warn(report, crate::i18n::tf("{}: the border '{}' was not understood (use '1px solid #000000')", &[&name, b]));
                     width = None;
                     colour = None;
                 }
@@ -619,7 +619,7 @@ fn apply_box(e: &mut Element, bx: &Boxed, report: &mut Report) -> bool {
                     changed = true;
                 }
                 Some(_) => {}
-                None => warn(report, format!("{name}: the colour '{v}' was not understood and was ignored")),
+                None => warn(report, crate::i18n::tf("{}: the colour '{}' was not understood and was ignored", &[&name, v])),
             }
         }
         if let Some(v) = len("font-size", report) {
@@ -670,7 +670,7 @@ fn apply_data(e: &mut Element, bx: &Boxed, layout: Option<&Layout>, old_slot: i6
                 if n != old_slot {
                     match layout {
                         Some(l) if (0..l.slot_count()).contains(&n) => crate::mcprofile::place_in_slot(e, l, n),
-                        _ => report.warnings.push(format!("{}: slot {n} does not exist in this screen", e.name)),
+                        _ => report.warnings.push(crate::i18n::tf("{}: slot {} does not exist in this screen", &[&e.name, &n.to_string()])),
                     }
                 }
                 comp::set(e, "slot", json!(layout.and_then(|l| crate::mcprofile::slot_under(e, l)).unwrap_or(n)));
@@ -717,7 +717,7 @@ pub fn apply(doc: &mut Doc, html: &str) -> Result<Report, String> {
         }
     }
     if doc.elements.len() + new_boxes.len() > crate::model::MAX_ELEMENTS {
-        return Err("too many elements".into());
+        return Err(crate::i18n::t("too many elements"));
     }
     for (id, bx) in &work {
         let Some(e) = doc.get_mut(*id) else { continue };
@@ -771,6 +771,13 @@ pub fn apply(doc: &mut Doc, html: &str) -> Result<Report, String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// The warnings are translated: the tests that read them take the language lock and use English.
+    fn english() -> std::sync::MutexGuard<'static, ()> {
+        let g = crate::i18n::test_lock();
+        crate::i18n::set("en");
+        g
+    }
 
     fn design() -> Doc {
         let mut d = Doc::empty(176.0, 166.0);
@@ -864,6 +871,7 @@ mod tests {
 
     #[test]
     fn changing_the_slot_number_moves_the_element_to_that_cell() {
+        let _l = english();
         let mut d = design();
         let html = to_html(&d).replace("data-slot=\"13\"", "data-slot=\"4\"");
         apply(&mut d, &html).unwrap();
@@ -951,6 +959,7 @@ mod tests {
 
     #[test]
     fn unsupported_css_is_reported_not_silently_dropped() {
+        let _l = english();
         let mut d = design();
         let html = to_html(&d).replace("</style>", "  .mc-button > span { color: red }\n  @media (max-width: 1px) { .a { color: red } }\n  .mc-button { transform: rotate(3deg); border-radius: 50% }\n</style>");
         let r = first_style(&mut d, &html);

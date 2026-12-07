@@ -1471,3 +1471,19 @@ slot {}: the server runs action '{}'	スロット {}: サーバーがアクシ�
 TRY IT · page '{}' · click the slots with an action · Esc or F5 to go back to editing	試用 · ページ '{}' · アクションのあるスロットをクリック · Esc か F5 で編集に戻る
 TRY IT · click the slots with an action · Esc or F5 to go back to editing	試用 · アクションのあるスロットをクリック · Esc か F5 で編集に戻る
 ▶ Try it: hover the slots to see their tooltips, click the ones with an action.	▶ 試用: スロットにカーソルを合わせてツールチップを表示し、アクションのあるスロットをクリックします。
+CSS: '{}' is not supported and was ignored	CSS: '{}' は未対応のため無視しました
+CSS: the selector '{}' is not supported (only .class selectors are applied); its rules were ignored	CSS: セレクター '{}' は未対応です (.class セレクターのみ適用されます)。ルールは無視しました
+the text is too large	テキストが大きすぎます
+a comment is not closed	コメントが閉じられていません
+a <div> tag is not closed	<div> タグが閉じられていません
+a <div> has no </div>	<div> に </div> がありません
+a box has tags inside it: only text is supported	ボックスの中にタグがあります: テキストのみ対応です
+more than {} boxes	{} 個を超えるボックスがあります
+the value of {} is not closed	{} の値が閉じられていません
+{}: {}: {} is not supported (use a number of px)	{}: {}: {} は未対応です (px の数値を使ってください)
+{}: the property '{}' is not supported and was ignored	{}: プロパティ '{}' は未対応のため無視しました
+{}: the background '{}' is not a colour and was ignored	{}: 背景 '{}' は色ではないため無視しました
+{}: the border '{}' was not understood (use '1px solid #000000')	{}: 枠 '{}' を解釈できませんでした ('1px solid #000000' の形式を使ってください)
+{}: the colour '{}' was not understood and was ignored	{}: 色 '{}' を解釈できず無視しました
+{}: slot {} does not exist in this screen	{}: この画面にスロット {} はありません
+too many elements	要素が多すぎます

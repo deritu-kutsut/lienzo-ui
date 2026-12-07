@@ -1531,3 +1531,19 @@ slot {}: the server runs action '{}'	casilla {}: el servidor ejecuta la acción 
 TRY IT · page '{}' · click the slots with an action · Esc or F5 to go back to editing	PRUEBA · página '{}' · pulsa las casillas con acción · Esc o F5 para volver a editar
 TRY IT · click the slots with an action · Esc or F5 to go back to editing	PRUEBA · pulsa las casillas con acción · Esc o F5 para volver a editar
 ▶ Try it: hover the slots to see their tooltips, click the ones with an action.	▶ Prueba: pasa el cursor por las casillas para ver sus tooltips y pulsa las que tienen acción.
+CSS: '{}' is not supported and was ignored	CSS: '{}' no se admite y se ignoró
+CSS: the selector '{}' is not supported (only .class selectors are applied); its rules were ignored	CSS: el selector '{}' no se admite (solo se aplican selectores .clase); sus reglas se ignoraron
+the text is too large	el texto es demasiado grande
+a comment is not closed	un comentario no está cerrado
+a <div> tag is not closed	una etiqueta <div> no está cerrada
+a <div> has no </div>	un <div> no tiene </div>
+a box has tags inside it: only text is supported	una caja tiene etiquetas dentro: solo se admite texto
+more than {} boxes	más de {} cajas
+the value of {} is not closed	el valor de {} no está cerrado
+{}: {}: {} is not supported (use a number of px)	{}: {}: {} no se admite (usa un número de px)
+{}: the property '{}' is not supported and was ignored	{}: la propiedad '{}' no se admite y se ignoró
+{}: the background '{}' is not a colour and was ignored	{}: el fondo '{}' no es un color y se ignoró
+{}: the border '{}' was not understood (use '1px solid #000000')	{}: no se entendió el borde '{}' (usa '1px solid #000000')
+{}: the colour '{}' was not understood and was ignored	{}: no se entendió el color '{}' y se ignoró
+{}: slot {} does not exist in this screen	{}: la casilla {} no existe en esta pantalla
+too many elements	demasiados elementos

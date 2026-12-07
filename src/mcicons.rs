@@ -167,7 +167,8 @@ pub fn load_from_jar(jar: &Path, version: &str) -> Result<usize, String> {
 /// The entity textures that are kept: those of the items that have no flat picture because the game draws them from a model.
 fn entity_wanted(file: &str) -> bool {
     matches!(file, "chest/normal.png" | "chest/trapped.png" | "chest/ender.png" | "steve.png" | "player/wide/steve.png" | "skeleton/skeleton.png" | "skeleton/wither_skeleton.png" | "zombie/zombie.png" | "creeper/creeper.png")
-        || (file.starts_with("shulker/shulker") && file.ends_with(".png") && file.matches('/').count() == 1 && file.len() <= 40)
+        || matches!(file, "banner_base.png" | "shield_base_nopattern.png")
+        || ((file.starts_with("shulker/shulker") || file.starts_with("bed/")) && file.ends_with(".png") && file.matches('/').count() == 1 && file.len() <= 40)
 }
 
 /// Deletes every texture that was loaded.
@@ -179,6 +180,26 @@ pub fn clear() -> Result<(), String> {
     GENERATION.fetch_add(1, Ordering::Relaxed);
     Ok(())
 }
+
+/// The 16 dye colours, with the name the items use (`RED_BANNER`).
+const DYES: [(&str, [u8; 3]); 16] = [
+    ("white", [249, 255, 254]),
+    ("orange", [249, 128, 29]),
+    ("magenta", [199, 78, 189]),
+    ("light_blue", [58, 179, 218]),
+    ("yellow", [254, 216, 61]),
+    ("lime", [128, 199, 31]),
+    ("pink", [243, 139, 170]),
+    ("gray", [71, 79, 82]),
+    ("light_gray", [157, 157, 151]),
+    ("cyan", [22, 156, 156]),
+    ("purple", [137, 50, 184]),
+    ("blue", [60, 68, 170]),
+    ("brown", [131, 84, 50]),
+    ("green", [94, 124, 22]),
+    ("red", [176, 46, 38]),
+    ("black", [29, 29, 33]),
+];
 
 /// Suffixes of block textures that are faces or states of a block, not an item of their own.
 const NOT_ITEMS: [&str; 14] = ["_top", "_side", "_front", "_bottom", "_back", "_overlay", "_inner", "_end", "_on", "_off", "_open", "_lit", "_powered", "_particle"];
@@ -222,6 +243,20 @@ pub fn names() -> Vec<String> {
         };
         set.extend(name);
     }
+    // banners are one sheet tinted with the dye; shields and beds have their own sheets
+    let entity = cache_dir().join(&v).join("entity");
+    if entity.join("banner_base.png").is_file() {
+        set.extend(DYES.iter().map(|(c, _)| format!("{}_BANNER", c.to_uppercase())));
+    }
+    if entity.join("shield_base_nopattern.png").is_file() {
+        set.insert("SHIELD".to_string());
+    }
+    for e in std::fs::read_dir(&entity).into_iter().flatten().flatten() {
+        let file = e.file_name().to_string_lossy().to_string();
+        if let Some(c) = file.strip_prefix("bed__").and_then(|f| f.strip_suffix(".png")) {
+            set.insert(format!("{}_BED", c.to_uppercase()));
+        }
+    }
     set.into_iter().collect()
 }
 
@@ -234,6 +269,13 @@ fn stack(top: &image::RgbaImage, bottom: &image::RgbaImage) -> image::RgbaImage 
     let mut out = image::RgbaImage::new(top.width().max(bottom.width()), top.height() + bottom.height());
     image::imageops::replace(&mut out, top, 0, 0);
     image::imageops::replace(&mut out, bottom, 0, top.height() as i64);
+    out
+}
+
+/// A picture centred on a transparent square (items are drawn in a square cell).
+fn centered(img: &image::RgbaImage, side: u32) -> image::RgbaImage {
+    let mut out = image::RgbaImage::new(side, side);
+    image::imageops::replace(&mut out, img, ((side.saturating_sub(img.width())) / 2) as i64, ((side.saturating_sub(img.height())) / 2) as i64);
     out
 }
 
@@ -287,6 +329,39 @@ fn entity_cube(dir: &Path, key: &str) -> Option<image::RgbaImage> {
             }
             // head 8 x 8 x 8 at (0, 0): top (8, 0), front (8, 8), side (16, 8)
             Some(cube(&sub(&sheet, 8, 0, 8, 8), &sub(&sheet, 8, 8, 8, 8), &sub(&sheet, 16, 8, 8, 8)))
+        }
+        "shield" => {
+            let sheet = load("shield_base_nopattern.png")?;
+            if sheet.width() < 14 || sheet.height() < 24 {
+                return None;
+            }
+            // the plate, 12 x 22 at (1, 1) of the sheet
+            Some(centered(&sub(&sheet, 1, 1, 12, 22), 22))
+        }
+        k if k.ends_with("_banner") => {
+            let color = k.strip_suffix("_banner")?;
+            let (_, rgb) = DYES.iter().find(|(c, _)| *c == color)?;
+            let sheet = load("banner_base.png")?;
+            if sheet.width() < 22 || sheet.height() < 42 {
+                return None;
+            }
+            // the cloth, 20 x 40 at (1, 1), tinted with the dye
+            let mut cloth = sub(&sheet, 1, 1, 20, 40);
+            for p in cloth.pixels_mut() {
+                for i in 0..3 {
+                    p.0[i] = (p.0[i] as u16 * rgb[i] as u16 / 255) as u8;
+                }
+            }
+            Some(centered(&cloth, 40))
+        }
+        k if k.ends_with("_bed") => {
+            let color = k.strip_suffix("_bed")?;
+            let sheet = load(&format!("bed__{color}.png"))?;
+            if sheet.width() < 22 || sheet.height() < 44 {
+                return None;
+            }
+            // seen from above: the head (pillow) over the foot, each 16 x 16 (at (6, 6) and (6, 28))
+            Some(centered(&stack(&sub(&sheet, 6, 6, 16, 16), &sub(&sheet, 6, 28, 16, 16)), 32))
         }
         _ => None,
     }
@@ -403,6 +478,10 @@ mod tests {
             ("assets/minecraft/textures/entity/shulker/shulker.png", sheet(64, 64, [150, 100, 150, 255])),
             ("assets/minecraft/textures/entity/zombie/zombie.png", sheet(64, 64, [60, 120, 60, 255])),
             ("assets/minecraft/textures/entity/zombie/other.png", sheet(64, 64, [0, 0, 0, 255])),
+            ("assets/minecraft/textures/entity/banner_base.png", sheet(64, 64, [255, 255, 255, 255])),
+            ("assets/minecraft/textures/entity/shield_base_nopattern.png", sheet(64, 64, [120, 90, 50, 255])),
+            ("assets/minecraft/textures/entity/bed/red.png", sheet(64, 64, [190, 30, 30, 255])),
+            ("assets/minecraft/textures/entity/bed/nested/x.png", sheet(64, 64, [0, 0, 0, 255])),
             ("assets/minecraft/textures/entity/player/wide/steve.png", sheet(64, 64, [180, 130, 100, 255])),
             ("assets/minecraft/textures/entity/player/slim/alex.png", sheet(64, 64, [0, 0, 0, 255])),
             ("assets/minecraft/textures/entity/pig/pig.png", sheet(64, 32, [0, 0, 0, 255])),
@@ -423,8 +502,18 @@ mod tests {
         let _g = ENV_LOCK.lock().unwrap();
         unsafe { std::env::set_var("LIENZO_MC_CACHE", dir.join("cache")) };
         let jar = fake_entity_jar(&dir);
-        assert_eq!(load_from_jar(&jar, "1.98").unwrap(), 6, "item + only the wanted entity textures");
-        assert_eq!(names(), vec!["CHEST", "DIAMOND", "PLAYER_HEAD", "RED_SHULKER_BOX", "SHULKER_BOX", "ZOMBIE_HEAD"]);
+        assert_eq!(load_from_jar(&jar, "1.98").unwrap(), 9, "item + only the wanted entity textures");
+        let all = names();
+        for n in ["CHEST", "DIAMOND", "PLAYER_HEAD", "RED_SHULKER_BOX", "SHULKER_BOX", "ZOMBIE_HEAD", "SHIELD", "RED_BANNER", "BLACK_BANNER", "RED_BED"] {
+            assert!(all.contains(&n.to_string()), "{n} in {all:?}");
+        }
+        assert!(!all.iter().any(|n| n.contains("NESTED") || n.starts_with("BLUE_BED")));
+        let banner = rgba("RED_BANNER").unwrap();
+        assert_eq!((banner.0, banner.1), (40, 40));
+        let mid = &banner.2[(20 * 40 + 20) * 4..(20 * 40 + 20) * 4 + 4];
+        assert!(mid[0] > 150 && mid[1] < 60, "a white banner tinted red: {mid:?}");
+        assert_eq!((rgba("SHIELD").unwrap().0, rgba("red_bed").unwrap().0), (22, 32));
+        assert!(rgba("PURPLE_BANNER").is_some() && rgba("NOT_A_COLOUR_BANNER").is_none() && rgba("GREEN_BED").is_none());
         let chest = rgba("CHEST").unwrap();
         assert_eq!((chest.0, chest.1), (32, 32));
         assert_eq!(chest.2[(16 * 32 + 16) * 4 + 3], 255, "solid in the middle");

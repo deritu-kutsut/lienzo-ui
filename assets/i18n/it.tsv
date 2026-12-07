@@ -1471,3 +1471,19 @@ slot {}: the server runs action '{}'	slot {}: il server esegue l'azione '{}'
 TRY IT · page '{}' · click the slots with an action · Esc or F5 to go back to editing	PROVA · pagina '{}' · clicca gli slot con azione · Esc o F5 per tornare alla modifica
 TRY IT · click the slots with an action · Esc or F5 to go back to editing	PROVA · clicca gli slot con azione · Esc o F5 per tornare alla modifica
 ▶ Try it: hover the slots to see their tooltips, click the ones with an action.	▶ Prova: passa sopra gli slot per vedere i tooltip e clicca quelli con azione.
+CSS: '{}' is not supported and was ignored	CSS: '{}' non è supportato ed è stato ignorato
+CSS: the selector '{}' is not supported (only .class selectors are applied); its rules were ignored	CSS: il selettore '{}' non è supportato (si applicano solo i selettori .classe); le sue regole sono state ignorate
+the text is too large	il testo è troppo grande
+a comment is not closed	un commento non è chiuso
+a <div> tag is not closed	un tag <div> non è chiuso
+a <div> has no </div>	un <div> non ha </div>
+a box has tags inside it: only text is supported	un riquadro contiene dei tag: è supportato solo il testo
+more than {} boxes	più di {} riquadri
+the value of {} is not closed	il valore di {} non è chiuso
+{}: {}: {} is not supported (use a number of px)	{}: {}: {} non è supportato (usa un numero di px)
+{}: the property '{}' is not supported and was ignored	{}: la proprietà '{}' non è supportata ed è stata ignorata
+{}: the background '{}' is not a colour and was ignored	{}: lo sfondo '{}' non è un colore ed è stato ignorato
+{}: the border '{}' was not understood (use '1px solid #000000')	{}: il bordo '{}' non è stato capito (usa '1px solid #000000')
+{}: the colour '{}' was not understood and was ignored	{}: il colore '{}' non è stato capito ed è stato ignorato
+{}: slot {} does not exist in this screen	{}: lo slot {} non esiste in questa schermata
+too many elements	troppi elementi

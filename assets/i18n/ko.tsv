@@ -1471,3 +1471,19 @@ slot {}: the server runs action '{}'	슬롯 {}: 서버가 동작 '{}' 을 실행
 TRY IT · page '{}' · click the slots with an action · Esc or F5 to go back to editing	체험 · 페이지 '{}' · 동작이 있는 슬롯을 클릭 · Esc 또는 F5로 편집으로 돌아가기
 TRY IT · click the slots with an action · Esc or F5 to go back to editing	체험 · 동작이 있는 슬롯을 클릭 · Esc 또는 F5로 편집으로 돌아가기
 ▶ Try it: hover the slots to see their tooltips, click the ones with an action.	▶ 체험: 슬롯에 마우스를 올려 툴팁을 보고 동작이 있는 슬롯을 클릭하세요.
+CSS: '{}' is not supported and was ignored	CSS: '{}' 은(는) 지원되지 않아 무시했습니다
+CSS: the selector '{}' is not supported (only .class selectors are applied); its rules were ignored	CSS: 선택자 '{}' 은(는) 지원되지 않습니다 (.class 선택자만 적용됩니다). 규칙을 무시했습니다
+the text is too large	텍스트가 너무 큽니다
+a comment is not closed	주석이 닫히지 않았습니다
+a <div> tag is not closed	<div> 태그가 닫히지 않았습니다
+a <div> has no </div>	<div> 에 </div> 가 없습니다
+a box has tags inside it: only text is supported	박스 안에 태그가 있습니다: 텍스트만 지원됩니다
+more than {} boxes	박스가 {}개를 초과합니다
+the value of {} is not closed	{} 의 값이 닫히지 않았습니다
+{}: {}: {} is not supported (use a number of px)	{}: {}: {} 은(는) 지원되지 않습니다 (px 숫자를 사용하세요)
+{}: the property '{}' is not supported and was ignored	{}: 속성 '{}' 은(는) 지원되지 않아 무시했습니다
+{}: the background '{}' is not a colour and was ignored	{}: 배경 '{}' 은(는) 색이 아니어서 무시했습니다
+{}: the border '{}' was not understood (use '1px solid #000000')	{}: 테두리 '{}' 을(를) 이해하지 못했습니다 ('1px solid #000000' 형식을 사용하세요)
+{}: the colour '{}' was not understood and was ignored	{}: 색 '{}' 을(를) 이해하지 못해 무시했습니다
+{}: slot {} does not exist in this screen	{}: 이 화면에 슬롯 {} 이(가) 없습니다
+too many elements	요소가 너무 많습니다
