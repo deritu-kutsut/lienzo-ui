@@ -1,0 +1,168 @@
+//! What the player sees and does in "Try it" for a Minecraft design: the tooltip of the item under the cursor and what
+//! a click on a slot does. Pure: the canvas only draws what this module decides.
+//!
+//! The rules are the runtime's (`Dalytria UI`): a slot reacts only if it is interactive and has an action; only the left
+//! click acts; `dui.open:<id>` opens another interface (a page of the same design here).
+
+use crate::components as comp;
+use crate::mcprofile::Layout;
+use crate::model::Doc;
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct Tip {
+    pub title: String,
+    pub lines: Vec<String>,
+    pub amount: i64,
+}
+
+#[derive(Clone, Debug, PartialEq, Default)]
+pub struct SlotInfo {
+    pub tip: Option<Tip>,
+    /// Action of the slot when it reacts to a click.
+    pub action: Option<String>,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum Click {
+    Nothing,
+    /// Opens the page with this id.
+    Page(String),
+    /// Runs an action registered in the server (shown as a message here: nothing runs in the editor).
+    Action(String),
+    /// `dui.open` to an interface that is not a page of this design.
+    MissingPage(String),
+}
+
+/// Removes the colour codes (`&a`, `§a`) a name or lore line may carry.
+pub fn plain(s: &str) -> String {
+    let mut out = String::new();
+    let mut it = s.chars().peekable();
+    while let Some(c) = it.next() {
+        if (c == '&' || c == '§') && it.peek().is_some_and(|n| n.is_ascii_alphanumeric()) {
+            it.next();
+        } else {
+            out.push(c);
+        }
+    }
+    out
+}
+
+fn pretty_material(m: &str) -> String {
+    let m = m.trim().trim_start_matches("minecraft:").to_lowercase().replace('_', " ");
+    let mut chars = m.chars();
+    match chars.next() {
+        Some(f) => f.to_uppercase().collect::<String>() + chars.as_str(),
+        None => String::new(),
+    }
+}
+
+/// The item and the action that sit on `slot`.
+pub fn slot_info(doc: &Doc, l: &Layout, slot: i64) -> SlotInfo {
+    let mut info = SlotInfo::default();
+    for e in doc.elements.iter().filter(|e| doc.shown(e.id)) {
+        if crate::mcprofile::slot_under(e, l) != Some(slot) {
+            continue;
+        }
+        match comp::marker(e) {
+            Some("Item") => {
+                let text = |k: &str| comp::get(e, k).and_then(|v| v.as_str()).unwrap_or("").to_string();
+                let name = plain(&text("display_name"));
+                let title = if name.trim().is_empty() { pretty_material(&text("material")) } else { name };
+                let lines = comp::get(e, "lore").and_then(|v| v.as_array()).map(|a| a.iter().filter_map(|x| x.as_str()).map(plain).collect()).unwrap_or_default();
+                let amount = comp::get(e, "amount").and_then(|v| v.as_i64()).unwrap_or(1).clamp(1, 64);
+                info.tip = Some(Tip { title, lines, amount });
+            }
+            Some("InventorySlot") => {
+                let interactive = comp::get(e, "interactive").and_then(|v| v.as_bool()).unwrap_or(false);
+                let action = comp::get(e, "action").and_then(|v| v.as_str()).unwrap_or("").trim().to_string();
+                if interactive && !action.is_empty() {
+                    info.action = Some(action);
+                }
+            }
+            _ => {}
+        }
+    }
+    info
+}
+
+/// What a left click on a slot with this info does.
+pub fn click(doc: &Doc, info: &SlotInfo) -> Click {
+    let Some(a) = &info.action else { return Click::Nothing };
+    match a.strip_prefix("dui.open:") {
+        Some(id) => match crate::mcpages::page_for_interface(doc, id) {
+            Some(page) => Click::Page(page),
+            None => Click::MissingPage(id.to_string()),
+        },
+        None => Click::Action(a.clone()),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::model::{Element, Kind};
+    use serde_json::json;
+
+    fn doc() -> (Doc, &'static crate::mcprofile::Profile) {
+        let mut d = Doc::empty(176.0, 166.0);
+        d.title = "Shop".into();
+        crate::mcprofile::enable(&mut d, 3);
+        (d, &crate::mcprofile::INVENTORY)
+    }
+
+    fn put(d: &mut Doc, l: &Layout, slot: i64, id: &str, set: &[(&str, serde_json::Value)]) {
+        let mut e = comp::new_element(comp::find(id).unwrap());
+        crate::mcprofile::place_in_slot(&mut e, l, slot);
+        for (k, v) in set {
+            comp::set(&mut e, k, v.clone());
+        }
+        d.add(e);
+    }
+
+    #[test]
+    fn the_tip_shows_the_name_the_lore_and_the_amount_of_the_item() {
+        let (mut d, p) = doc();
+        let l = crate::mcprofile::layout(&d, p);
+        put(&mut d, &l, 4, "Item", &[("material", json!("DIAMOND_SWORD")), ("amount", json!(3)), ("lore", json!(["&7Sharp", "Price: 5"]))]);
+        let t = slot_info(&d, &l, 4).tip.unwrap();
+        assert_eq!((t.title.as_str(), t.amount), ("Diamond sword", 3));
+        assert_eq!(t.lines, vec!["Sharp", "Price: 5"]);
+        put(&mut d, &l, 5, "Item", &[("material", json!("STONE")), ("display_name", json!("&6Rock"))]);
+        assert_eq!(slot_info(&d, &l, 5).tip.unwrap().title, "Rock");
+        assert!(slot_info(&d, &l, 6).tip.is_none());
+    }
+
+    #[test]
+    fn only_an_interactive_slot_with_an_action_reacts() {
+        let (mut d, p) = doc();
+        let l = crate::mcprofile::layout(&d, p);
+        put(&mut d, &l, 1, "InventorySlot", &[("interactive", json!(true)), ("action", json!("shop.buy:sword"))]);
+        put(&mut d, &l, 2, "InventorySlot", &[("interactive", json!(false)), ("action", json!("shop.buy:sword"))]);
+        put(&mut d, &l, 3, "InventorySlot", &[("interactive", json!(true)), ("action", json!(""))]);
+        assert_eq!(click(&d, &slot_info(&d, &l, 1)), Click::Action("shop.buy:sword".into()));
+        assert_eq!(click(&d, &slot_info(&d, &l, 2)), Click::Nothing);
+        assert_eq!(click(&d, &slot_info(&d, &l, 3)), Click::Nothing);
+        assert_eq!(click(&d, &slot_info(&d, &l, 9)), Click::Nothing);
+    }
+
+    #[test]
+    fn dui_open_goes_to_the_page_that_exports_with_that_id() {
+        let (mut d, p) = doc();
+        let crates = crate::mcpages::add(&mut d, "Crates").unwrap();
+        let l = crate::mcprofile::layout(&d, p);
+        let to_crates = crate::mcpages::open_action(&d, &crates);
+        let to_main = crate::mcpages::open_action(&d, "main");
+        put(&mut d, &l, 0, "InventorySlot", &[("interactive", json!(true)), ("action", json!(to_crates))]);
+        put(&mut d, &l, 1, "InventorySlot", &[("interactive", json!(true)), ("action", json!(to_main))]);
+        put(&mut d, &l, 2, "InventorySlot", &[("interactive", json!(true)), ("action", json!("dui.open:nowhere"))]);
+        assert_eq!(click(&d, &slot_info(&d, &l, 0)), Click::Page(crates));
+        assert_eq!(click(&d, &slot_info(&d, &l, 1)), Click::Page("main".into()));
+        assert_eq!(click(&d, &slot_info(&d, &l, 2)), Click::MissingPage("nowhere".into()));
+        let _ = Element::new(0, Kind::Panel);
+    }
+
+    #[test]
+    fn colour_codes_are_removed() {
+        assert_eq!(plain("&a&lHello §cworld & co"), "Hello world & co");
+    }
+}

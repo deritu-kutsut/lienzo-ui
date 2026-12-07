@@ -227,6 +227,11 @@ pub fn interface_id(doc: &Doc, page: &str) -> String {
     }
 }
 
+/// The page that exports as the interface `id` (`None` in a design without pages or when no page has that id).
+pub fn page_for_interface(doc: &Doc, id: &str) -> Option<String> {
+    doc.pages.iter().find(|p| interface_id(doc, &p.id) == id).map(|p| p.id.clone())
+}
+
 /// The action of a slot that opens another page.
 pub fn open_action(doc: &Doc, page: &str) -> String {
     format!("dui.open:{}", interface_id(doc, page))

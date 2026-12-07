@@ -150,7 +150,7 @@ fn paint_cells(gp: &egui::Painter, doc: &Doc, v: &View, p: &crate::mcprofile::Pr
 }
 
 /// Reference texts over everything: slot numbers, the material of each Item, the vanilla title and the "Inventory" label.
-fn paint_cell_labels(gp: &egui::Painter, doc: &Doc, v: &View, p: &crate::mcprofile::Profile) {
+fn paint_cell_labels(gp: &egui::Painter, doc: &Doc, v: &View, p: &crate::mcprofile::Profile, numbers: bool) {
     let l = crate::mcprofile::layout(doc, p);
     let col = Color32::from_rgba_unmultiplied(0, 90, 140, 150);
     // the title is the vanilla one (menu Minecraft): drawn here only as a reference of where it goes
@@ -174,7 +174,7 @@ fn paint_cell_labels(gp: &egui::Painter, doc: &Doc, v: &View, p: &crate::mcprofi
         if let Some(m) = item {
             // no picture of the item is bundled: its material is written on the cell
             gp.text(sr.center(), Align2::CENTER_CENTER, m.to_lowercase().replace('_', " "), FontId::proportional((sr.width() * 0.16).clamp(6.0, 14.0)), Color32::WHITE);
-        } else if sr.width() >= 14.0 {
+        } else if numbers && sr.width() >= 14.0 {
             gp.text(sr.left_top() + Vec2::new(2.0, 1.0), Align2::LEFT_TOP, n.to_string(), FontId::proportional((sr.width() * 0.3).clamp(7.0, 12.0)), col);
         }
     }
@@ -334,7 +334,7 @@ impl EditorApp {
 
         // inventory profile: numbers, item names and the vanilla texts, as references on top
         if let Some(p) = crate::mcprofile::of_doc(&self.doc) {
-            paint_cell_labels(&painter.with_clip_rect(page.intersect(rect)), &self.doc, &v, p);
+            paint_cell_labels(&painter.with_clip_rect(page.intersect(rect)), &self.doc, &v, p, true);
         }
 
         // badges for elements that run code on click
@@ -785,6 +785,9 @@ impl EditorApp {
     /// Test mode: the design as a player would see it on the chosen screen. Clicking
     /// runs the element's code (toggles switch, sliders and dropdowns respond).
     fn preview_ui(&mut self, ui: &mut egui::Ui, rect: Rect, response: &egui::Response, painter: &egui::Painter) {
+        if let Some(p) = crate::mcprofile::of_doc(&self.doc) {
+            return self.mc_try_it(ui, rect, response, painter, p);
+        }
         let (sim, scale) = match self.preview_screen {
             Some(s) => self.doc.simulate_screen(s),
             None => (self.doc.clone(), 1.0),
@@ -1349,17 +1352,136 @@ impl EditorApp {
             }
         }
         if let Some(id) = go {
-            if crate::mcpages::switch(&mut self.doc, &id) {
-                self.sel.clear();
-                if let Some(p) = crate::mcprofile::of_doc(&self.doc) {
-                    let (w, h) = crate::mcprofile::layout(&self.doc, p).canvas();
-                    if (self.doc.width, self.doc.height) != (w, h) {
-                        self.resize_page(w, h);
-                    }
-                }
-                self.fit_pending = true;
+            self.go_to_page(&id);
+        }
+    }
+
+    /// Brings a page on screen: clears the selection and fits the canvas to the screen of that page.
+    pub fn go_to_page(&mut self, id: &str) -> bool {
+        if !crate::mcpages::switch(&mut self.doc, id) {
+            return false;
+        }
+        self.sel.clear();
+        if let Some(p) = crate::mcprofile::of_doc(&self.doc) {
+            let (w, h) = crate::mcprofile::layout(&self.doc, p).canvas();
+            if (self.doc.width, self.doc.height) != (w, h) {
+                self.resize_page(w, h);
             }
         }
+        self.fit_pending = true;
+        true
+    }
+
+    /// "Try it" of a Minecraft design: the container over the world, as the player sees it. Hovering a slot shows the
+    /// tooltip of its item; a click runs what the runtime would (a page opens, another action is reported).
+    fn mc_try_it(&mut self, ui: &mut egui::Ui, rect: Rect, response: &egui::Response, painter: &egui::Painter, p: &crate::mcprofile::Profile) {
+        let l = crate::mcprofile::layout(&self.doc, p);
+        let (cw, ch) = l.canvas();
+        let fit = ((rect.width() - 80.0) / cw).min((rect.height() - 110.0) / ch);
+        // whole pixels, like the game, when there is room
+        let zoom = if fit >= 1.0 { fit.floor() } else { fit.max(0.2) };
+        let size = Vec2::new(cw, ch) * zoom;
+        let origin = rect.center() - size / 2.0 + Vec2::new(0.0, 14.0);
+        let v = View { origin, zoom };
+        let page = Rect::from_min_size(origin, size);
+        // the world behind the screen: sky, grass and earth, dimmed like a menu in game
+        let bands = 40;
+        let stops: [(f32, [f32; 3]); 4] = [(0.0, [120.0, 167.0, 255.0]), (0.45, [168.0, 205.0, 255.0]), (0.55, [110.0, 168.0, 85.0]), (1.0, [92.0, 70.0, 50.0])];
+        let colour_at = |t: f32| {
+            let i = (1..stops.len()).find(|i| t <= stops[*i].0).unwrap_or(stops.len() - 1);
+            let (a, b) = (stops[i - 1], stops[i]);
+            let k = ((t - a.0) / (b.0 - a.0).max(1e-4)).clamp(0.0, 1.0);
+            Color32::from_rgb((a.1[0] + (b.1[0] - a.1[0]) * k) as u8, (a.1[1] + (b.1[1] - a.1[1]) * k) as u8, (a.1[2] + (b.1[2] - a.1[2]) * k) as u8)
+        };
+        for i in 0..bands {
+            let (t0, t1) = (i as f32 / bands as f32, (i + 1) as f32 / bands as f32);
+            let band = Rect::from_min_max(Pos2::new(rect.left(), rect.top() + rect.height() * t0), Pos2::new(rect.right(), rect.top() + rect.height() * t1 + 1.0));
+            painter.rect_filled(band, 0.0, colour_at((t0 + t1) / 2.0));
+        }
+        painter.rect_filled(rect, 0.0, Color32::from_rgba_unmultiplied(0, 0, 0, 100));
+        // the container: the design in its stacking order, the cells where the first slot component is
+        let level = crate::mcprofile::cells_level(&self.doc);
+        paint_doc_range(painter, &self.doc, &v, rect, None, 0..level);
+        paint_cells(&painter.with_clip_rect(rect), &self.doc, &v, p);
+        paint_doc_range(painter, &self.doc, &v, rect, None, level..self.doc.elements.len());
+        paint_cell_labels(&painter.with_clip_rect(rect), &self.doc, &v, p, false);
+
+        let pointer = ui.input(|i| i.pointer.hover_pos()).filter(|_| response.contains_pointer());
+        let hovered = pointer.and_then(|m| {
+            let q = v.to_page(m);
+            l.slot_at(q[0], q[1]).map(|n| (n, m))
+        });
+        let mut go: Option<String> = None;
+        if let Some((n, m)) = hovered {
+            let r = l.slot_rect(n);
+            let sr = Rect::from_min_max(v.to_screen(r[0], r[1]), v.to_screen(r[0] + r[2], r[1] + r[3]));
+            painter.rect_filled(sr, 0.0, Color32::from_rgba_unmultiplied(255, 255, 255, 110));
+            let info = crate::mctry::slot_info(&self.doc, &l, n);
+            if info.action.is_some() {
+                ui.ctx().set_cursor_icon(CursorIcon::PointingHand);
+            }
+            if let Some(tip) = &info.tip {
+                paint_mc_tooltip(painter, rect, m, tip, zoom);
+            }
+            if response.clicked() {
+                match crate::mctry::click(&self.doc, &info) {
+                    crate::mctry::Click::Nothing => {}
+                    crate::mctry::Click::Page(id) => {
+                        self.console.push(format!("→ opens page '{id}' (slot {n})"));
+                        go = Some(id);
+                    }
+                    crate::mctry::Click::Action(a) => self.console.push(format!("slot {n}: the server runs action '{a}'")),
+                    crate::mctry::Click::MissingPage(id) => self.console.push(format!("⚠ slot {n}: no page exports as '{id}'")),
+                }
+            }
+        }
+        if let Some(id) = go {
+            self.go_to_page(&id);
+        }
+        // banner
+        let pages = crate::mcpages::list(&self.doc);
+        let here = pages.iter().find(|x| x.live).map(|x| x.name.clone()).unwrap_or_default();
+        let banner = if pages.len() > 1 { format!("TRY IT · page '{here}' · click the slots with an action · Esc or F5 to go back to editing") } else { "TRY IT · click the slots with an action · Esc or F5 to go back to editing".to_string() };
+        let galley = painter.layout_no_wrap(banner, FontId::proportional(13.0), Color32::WHITE);
+        let r = Rect::from_center_size(Pos2::new(rect.center().x, rect.top() + 20.0), galley.size() + Vec2::new(24.0, 10.0));
+        painter.rect_filled(r, 14.0, theme::OK().gamma_multiply(0.9));
+        painter.galley(r.min + Vec2::new(12.0, 5.0), galley, Color32::WHITE);
+        let _ = page;
+        let lines: Vec<&String> = self.console.iter().rev().take(6).collect();
+        if !lines.is_empty() {
+            let w = (rect.width() - 40.0).min(640.0);
+            let h = 22.0 + lines.len() as f32 * 17.0;
+            let r = Rect::from_min_size(Pos2::new(rect.left() + 20.0, rect.bottom() - h - 16.0), Vec2::new(w, h));
+            painter.rect_filled(r, 8.0, Color32::from_rgba_unmultiplied(14, 15, 20, 235));
+            painter.text(r.min + Vec2::new(10.0, 6.0), Align2::LEFT_TOP, "Consola", FontId::proportional(11.0), theme::MUTED());
+            for (i, l) in lines.iter().rev().enumerate() {
+                let c = if l.starts_with('⚠') { Color32::from_rgb(255, 140, 120) } else { Color32::from_rgb(220, 240, 220) };
+                painter.text(r.min + Vec2::new(10.0, 22.0 + i as f32 * 17.0), Align2::LEFT_TOP, l.as_str(), FontId::monospace(12.0), c);
+            }
+        }
+    }
+}
+
+/// The tooltip of the game: dark violet box with a violet rim, the name in white and the lore in violet.
+fn paint_mc_tooltip(painter: &egui::Painter, bounds: Rect, at: Pos2, tip: &crate::mctry::Tip, zoom: f32) {
+    let size = (8.0 * zoom).clamp(11.0, 26.0);
+    let font = FontId::proportional(size);
+    let pad = (size * 0.45).max(4.0);
+    let mut rows: Vec<(String, Color32)> = vec![(tip.title.clone(), Color32::WHITE)];
+    rows.extend(tip.lines.iter().map(|s| (s.clone(), Color32::from_rgb(170, 0, 170))));
+    let galleys: Vec<_> = rows.iter().map(|(s, c)| painter.layout_no_wrap(s.clone(), font.clone(), *c)).collect();
+    let w = galleys.iter().map(|g| g.size().x).fold(0.0, f32::max) + pad * 2.0;
+    let line_h = size * 1.25;
+    let h = galleys.len() as f32 * line_h + pad * 2.0 + if galleys.len() > 1 { size * 0.2 } else { 0.0 };
+    let mut min = at + Vec2::new(14.0, -14.0 - h);
+    min.x = min.x.min(bounds.right() - w - 4.0).max(bounds.left() + 4.0);
+    min.y = min.y.max(bounds.top() + 4.0).min(bounds.bottom() - h - 4.0);
+    let r = Rect::from_min_size(min, Vec2::new(w, h));
+    painter.rect_filled(r, 2.0, Color32::from_rgba_unmultiplied(16, 0, 16, 240));
+    painter.rect_stroke(r.shrink(1.0), 2.0, Stroke::new(2.0, Color32::from_rgb(60, 14, 120)), StrokeKind::Inside);
+    for (i, g) in galleys.into_iter().enumerate() {
+        let y = r.top() + pad + i as f32 * line_h + if i > 0 { size * 0.2 } else { 0.0 };
+        painter.galley(Pos2::new(r.left() + pad, y), g, Color32::WHITE);
     }
 }
 

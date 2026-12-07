@@ -12,6 +12,8 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versio
 - **Minecraft export (`--engine minecraft`):** writes the DUI-IR document (`plugins/DalytriaUI/interfaces/<id>.dui.json`) and, for Glyphs, a reproducible resource pack and zip. It validates against the `minecraft.inventory` profile and refuses designs that exceed it.
 - **Minecraft pieces:** 14 ready-made pieces with the look of the game (buttons, title, label, panel, well, progress bar, divider, tick box, card) with raised or sunken relief and a bar with its own value. They are plain panels and texts, so the exporter bakes them into the background picture.
 - **Pages (Minecraft):** a design can hold up to 32 pages, shown as tabs above the canvas (add, rename, duplicate, reorder, delete, copy the action that opens a page). Each page keeps its own elements and screen; the export writes one interface per page and a slot opens another with `dui.open:<id>`. Single-page files are unchanged.
+- **Try it (Minecraft):** F5 shows the container over a dimmed world as the player sees it. Hovering a slot shows the tooltip of its item (name and lore), a click on a slot with an action reports what the server would run and `dui.open:<id>` goes to that page of the design.
+- **Fix:** the Minecraft pieces were drawn four times too large; the canvas of an inventory is in game pixels.
 - Tests: golden files of every exporter (`tests/golden/`) and round-trip tests of old design files.
 
 ## [1.12.0] - 2026-12-04
