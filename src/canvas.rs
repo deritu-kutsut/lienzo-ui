@@ -149,7 +149,7 @@ fn paint_cells(gp: &egui::Painter, doc: &Doc, v: &View, p: &crate::mcprofile::Pr
     }
 }
 
-/// Reference texts over everything: slot numbers, the material of each Item, the vanilla title and the "Inventory" label.
+/// Reference texts over everything: slot numbers, the picture (or the material name) of each Item, the vanilla title and the "Inventory" label.
 fn paint_cell_labels(gp: &egui::Painter, doc: &Doc, v: &View, p: &crate::mcprofile::Profile, numbers: bool) {
     let l = crate::mcprofile::layout(doc, p);
     let col = Color32::from_rgba_unmultiplied(0, 90, 140, 150);
@@ -172,8 +172,21 @@ fn paint_cell_labels(gp: &egui::Painter, doc: &Doc, v: &View, p: &crate::mcprofi
         let (_, item) = slot_state(doc, r);
         let sr = Rect::from_min_max(v.to_screen(r[0], r[1]), v.to_screen(r[0] + r[2], r[1] + r[3]));
         if let Some(m) = item {
-            // no picture of the item is bundled: its material is written on the cell
-            gp.text(sr.center(), Align2::CENTER_CENTER, m.to_lowercase().replace('_', " "), FontId::proportional((sr.width() * 0.16).clamp(6.0, 14.0)), Color32::WHITE);
+            // the picture comes from the game the user has installed (never bundled); without it, the material is written on the cell
+            if let Some(tex) = crate::mcicons::texture(gp.ctx(), &m) {
+                // the cell stays grey under the picture, as in the game (the Item element's own box is a placeholder)
+                gp.rect_filled(sr, 0.0, Color32::from_rgb(139, 139, 139));
+                gp.image(tex.id(), sr, Rect::from_min_max(Pos2::ZERO, Pos2::new(1.0, 1.0)), Color32::WHITE);
+                let amount = crate::mctry::slot_info(doc, &l, n).tip.map_or(1, |t| t.amount);
+                if amount > 1 {
+                    let font = FontId::proportional((sr.width() * 0.4).clamp(7.0, 22.0));
+                    let at = sr.right_bottom() - Vec2::new(sr.width() * 0.04, sr.height() * 0.02);
+                    gp.text(at + Vec2::splat(sr.width() * 0.04), Align2::RIGHT_BOTTOM, amount.to_string(), font.clone(), Color32::from_rgb(62, 62, 62));
+                    gp.text(at, Align2::RIGHT_BOTTOM, amount.to_string(), font, Color32::WHITE);
+                }
+            } else {
+                gp.text(sr.center(), Align2::CENTER_CENTER, m.to_lowercase().replace('_', " "), FontId::proportional((sr.width() * 0.16).clamp(6.0, 14.0)), Color32::WHITE);
+            }
         } else if numbers && sr.width() >= 14.0 {
             gp.text(sr.left_top() + Vec2::new(2.0, 1.0), Align2::LEFT_TOP, n.to_string(), FontId::proportional((sr.width() * 0.3).clamp(7.0, 12.0)), col);
         }
@@ -233,6 +246,7 @@ impl EditorApp {
     }
 
     pub fn canvas_ui(&mut self, ui: &mut egui::Ui) {
+        self.textures_window(ui.ctx());
         if crate::mcprofile::of_doc(&self.doc).is_some() && !self.preview {
             self.page_strip(ui);
             self.code_window(ui.ctx());
@@ -1358,6 +1372,67 @@ impl EditorApp {
         if let Some(id) = go {
             self.go_to_page(&id);
         }
+    }
+
+    /// Window where a person loads, by hand, the item textures of their own Minecraft (see `mcicons.rs`).
+    fn textures_window(&mut self, ctx: &egui::Context) {
+        use crate::i18n::{t, tf};
+        if !self.mc_tex_open {
+            return;
+        }
+        let mut open = true;
+        egui::Window::new(t("Item textures from your Minecraft")).open(&mut open).default_pos([540.0, 160.0]).default_width(460.0).show(ctx, |ui| {
+            ui.label(egui::RichText::new(t("The textures belong to Mojang: Lienzo UI does not include or share them. Pick the game version and they are read from your own copy, kept only on this computer, and never saved in a design or an export.")).small().color(theme::MUTED()));
+            ui.add_space(6.0);
+            let loaded = crate::mcicons::active();
+            match &loaded {
+                Some(v) => ui.label(tf("Loaded: {} ({} items)", &[v, &crate::mcicons::names().len().to_string()])),
+                None => ui.label(egui::RichText::new(t("No textures loaded: the items show their name")).color(theme::MUTED())),
+            };
+            ui.add_space(6.0);
+            let detected = crate::mcicons::detected_versions();
+            ui.horizontal(|ui| {
+                ui.label(t("Game version"));
+                let shown = self.mc_tex_sel.as_ref().map(|(v, _)| v.clone()).unwrap_or_else(|| t("Choose a version"));
+                egui::ComboBox::from_id_salt("mc_tex_version").selected_text(shown).show_ui(ui, |ui| {
+                    for (v, jar) in &detected {
+                        if ui.selectable_label(self.mc_tex_sel.as_ref().is_some_and(|(s, _)| s == v), v).clicked() {
+                            self.mc_tex_sel = Some((v.clone(), jar.clone()));
+                        }
+                    }
+                });
+                if ui.button(t("Choose a game .jar…")).clicked() {
+                    if let Some(p) = rfd::FileDialog::new().set_title(t("Choose the client .jar of your Minecraft")).add_filter("jar", &["jar"]).pick_file() {
+                        let v = p.file_stem().map(|s| s.to_string_lossy().to_string()).unwrap_or_default();
+                        self.mc_tex_sel = Some((v, p));
+                    }
+                }
+            });
+            if detected.is_empty() {
+                ui.label(egui::RichText::new(t("No installed game was found: choose its .jar")).small().color(theme::MUTED()));
+            }
+            ui.horizontal(|ui| {
+                let can = self.mc_tex_sel.is_some();
+                if ui.add_enabled(can, egui::Button::new(t("Load textures"))).clicked() {
+                    if let Some((v, jar)) = self.mc_tex_sel.clone() {
+                        self.mc_tex_msg = match crate::mcicons::load_from_jar(&jar, &v) {
+                            Ok(n) => tf("Loaded {} textures from {}", &[&n.to_string(), &v]),
+                            Err(e) => tf("Could not load the textures: {}", &[&e]),
+                        };
+                    }
+                }
+                if ui.add_enabled(loaded.is_some(), egui::Button::new(t("Remove textures"))).clicked() {
+                    self.mc_tex_msg = match crate::mcicons::clear() {
+                        Ok(()) => t("The textures were removed"),
+                        Err(e) => tf("Could not load the textures: {}", &[&e]),
+                    };
+                }
+            });
+            if !self.mc_tex_msg.is_empty() {
+                ui.label(&self.mc_tex_msg);
+            }
+        });
+        self.mc_tex_open = open;
     }
 
     /// Window with the page on screen as HTML and CSS (see `mchtml.rs`). Read only: editing the text changes nothing.

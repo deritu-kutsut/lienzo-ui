@@ -156,6 +156,10 @@ pub struct EditorApp {
     pub mc_code_open: bool,
     /// Screenshots only (`--minecraft-view try:<slot>`): Try it behaves as if the pointer were over this slot.
     pub mc_hover_slot: Option<i64>,
+    /// Window to load the item textures from the user's own Minecraft (see `mcicons.rs`), the version chosen in it and its last message.
+    pub mc_tex_open: bool,
+    pub mc_tex_sel: Option<(String, std::path::PathBuf)>,
+    pub mc_tex_msg: String,
     pub preview_backup: Option<Doc>,
     /// Screen simulated in test mode (None = the reference resolution).
     pub preview_screen: Option<[f32; 2]>,
@@ -292,6 +296,9 @@ impl EditorApp {
             mc_world: false,
             mc_code_open: false,
             mc_hover_slot: None,
+            mc_tex_open: false,
+            mc_tex_sel: None,
+            mc_tex_msg: String::new(),
             preview_backup: None,
             preview_screen: None,
             console: Vec::new(),

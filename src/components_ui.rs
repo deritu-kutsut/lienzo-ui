@@ -62,6 +62,46 @@ pub fn inspector(ui: &mut egui::Ui, e: &mut Element, ctx: &Ctx) {
                             });
                             (sel != cur).then(|| json!(sel))
                         }
+                        PropType::Text { max } if def.id == "Item" && pd.key == "material" => {
+                            let mut s = current.as_str().unwrap_or("").to_string();
+                            let changed = ui
+                                .horizontal(|ui| {
+                                    // the picture of the item, when the person loaded the textures of their game
+                                    if let Some(tex) = crate::mcicons::texture(ui.ctx(), &s) {
+                                        ui.add(egui::Image::new((tex.id(), egui::Vec2::splat(24.0))));
+                                    }
+                                    let mut changed = ui.add(egui::TextEdit::singleline(&mut s).char_limit(max).desired_width((ui.available_width() - 30.0).max(40.0))).on_hover_text(t(pd.help)).changed();
+                                    if let Some(version) = crate::mcicons::active() {
+                                        ui.menu_button("▾", |ui| {
+                                            let key = egui::Id::new(("mc_item_names", version));
+                                            let names: std::sync::Arc<Vec<String>> = ui.data_mut(|d| d.get_temp(key)).unwrap_or_else(|| std::sync::Arc::new(crate::mcicons::names()));
+                                            ui.data_mut(|d| d.insert_temp(key, names.clone()));
+                                            let fkey = egui::Id::new("mc_item_filter");
+                                            let mut filter: String = ui.data_mut(|d| d.get_temp(fkey)).unwrap_or_default();
+                                            ui.add(egui::TextEdit::singleline(&mut filter).hint_text(t("Search an item…")).desired_width(220.0));
+                                            ui.data_mut(|d| d.insert_temp(fkey, filter.clone()));
+                                            let f = filter.trim().to_uppercase().replace(' ', "_");
+                                            egui::ScrollArea::vertical().max_height(260.0).show(ui, |ui| {
+                                                for n in names.iter().filter(|n| f.is_empty() || n.contains(&f)).take(300) {
+                                                    ui.horizontal(|ui| {
+                                                        if let Some(tex) = crate::mcicons::texture(ui.ctx(), n) {
+                                                            ui.add(egui::Image::new((tex.id(), egui::Vec2::splat(18.0))));
+                                                        }
+                                                        if ui.selectable_label(false, n).clicked() {
+                                                            s = n.clone();
+                                                            changed = true;
+                                                            ui.close();
+                                                        }
+                                                    });
+                                                }
+                                            });
+                                        });
+                                    }
+                                    changed
+                                })
+                                .inner;
+                            changed.then(|| json!(s))
+                        }
                         PropType::Text { max } => {
                             let mut s = current.as_str().unwrap_or("").to_string();
                             let r = ui.add(egui::TextEdit::singleline(&mut s).char_limit(max).desired_width(ui.available_width()));

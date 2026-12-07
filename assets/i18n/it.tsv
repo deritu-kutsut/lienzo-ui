@@ -1442,3 +1442,20 @@ Code view (HTML and CSS)	Vista del codice (HTML e CSS)
 Shows the page on screen as HTML and CSS. Read only: it is derived from the design	Mostra la pagina come HTML e CSS. Sola lettura: derivata dal design
 Read only: it is derived from the design	Sola lettura: derivata dal design
 This slot is interactive but has no action: clicking it does nothing	Questo slot è interattivo ma non ha azione: cliccarlo non fa nulla
+Item textures…	Texture degli oggetti…
+Load the pictures and names of the items from your own copy of Minecraft	Carica le immagini e i nomi degli oggetti dalla tua copia di Minecraft
+Item textures from your Minecraft	Texture degli oggetti del tuo Minecraft
+The textures belong to Mojang: Lienzo UI does not include or share them. Pick the game version and they are read from your own copy, kept only on this computer, and never saved in a design or an export.	Le texture appartengono a Mojang: Lienzo UI non le include né le condivide. Scegli la versione del gioco: vengono lette dalla tua copia, conservate solo su questo computer e mai salvate in un design o in un'esportazione.
+Loaded: {} ({} items)	Caricato: {} ({} oggetti)
+No textures loaded: the items show their name	Nessuna texture caricata: gli oggetti mostrano il nome
+Game version	Versione del gioco
+Choose a version	Scegli una versione
+Choose a game .jar…	Scegli un .jar del gioco…
+Choose the client .jar of your Minecraft	Scegli il .jar client del tuo Minecraft
+No installed game was found: choose its .jar	Nessun gioco installato trovato: scegli il suo .jar
+Load textures	Carica le texture
+Remove textures	Rimuovi le texture
+Loaded {} textures from {}	{} texture caricate da {}
+Could not load the textures: {}	Impossibile caricare le texture: {}
+The textures were removed	Le texture sono state rimosse
+Search an item…	Cerca un oggetto…

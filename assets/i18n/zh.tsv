@@ -1442,3 +1442,20 @@ Code view (HTML and CSS)	代码视图 (HTML 和 CSS)
 Shows the page on screen as HTML and CSS. Read only: it is derived from the design	将当前页面显示为 HTML 和 CSS。只读：由设计生成
 Read only: it is derived from the design	只读：由设计生成
 This slot is interactive but has no action: clicking it does nothing	此槽位可交互但没有动作：点击不会有任何效果
+Item textures…	物品纹理…
+Load the pictures and names of the items from your own copy of Minecraft	从你自己的 Minecraft 副本加载物品图片和名称
+Item textures from your Minecraft	你的 Minecraft 的物品纹理
+The textures belong to Mojang: Lienzo UI does not include or share them. Pick the game version and they are read from your own copy, kept only on this computer, and never saved in a design or an export.	这些纹理属于 Mojang：Lienzo UI 不包含也不分享它们。选择游戏版本后，会从你自己的副本读取，仅保存在这台电脑上，绝不写入设计或导出文件。
+Loaded: {} ({} items)	已加载：{}（{} 个物品）
+No textures loaded: the items show their name	未加载纹理：物品显示名称
+Game version	游戏版本
+Choose a version	选择版本
+Choose a game .jar…	选择游戏 .jar…
+Choose the client .jar of your Minecraft	选择你的 Minecraft 客户端 .jar
+No installed game was found: choose its .jar	未找到已安装的游戏：请选择其 .jar
+Load textures	加载纹理
+Remove textures	移除纹理
+Loaded {} textures from {}	已加载 {} 个纹理，来自 {}
+Could not load the textures: {}	无法加载纹理：{}
+The textures were removed	纹理已移除
+Search an item…	搜索物品…

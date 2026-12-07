@@ -1442,3 +1442,20 @@ Code view (HTML and CSS)	コード表示 (HTML と CSS)
 Shows the page on screen as HTML and CSS. Read only: it is derived from the design	表示中のページを HTML と CSS で表示します。読み取り専用: デザインから生成されます
 Read only: it is derived from the design	読み取り専用: デザインから生成されます
 This slot is interactive but has no action: clicking it does nothing	このスロットはインタラクティブですがアクションがありません: クリックしても何も起きません
+Item textures…	アイテムのテクスチャ…
+Load the pictures and names of the items from your own copy of Minecraft	ご自身の Minecraft からアイテムの画像と名前を読み込みます
+Item textures from your Minecraft	お使いの Minecraft のアイテムテクスチャ
+The textures belong to Mojang: Lienzo UI does not include or share them. Pick the game version and they are read from your own copy, kept only on this computer, and never saved in a design or an export.	テクスチャは Mojang のものです。Lienzo UI は同梱も共有もしません。ゲームのバージョンを選ぶと、お手元のコピーから読み込まれ、このコンピューターにのみ保存され、デザインやエクスポートには含まれません。
+Loaded: {} ({} items)	読み込み済み: {} ({} アイテム)
+No textures loaded: the items show their name	テクスチャ未読み込み: アイテムは名前で表示されます
+Game version	ゲームのバージョン
+Choose a version	バージョンを選択
+Choose a game .jar…	ゲームの .jar を選択…
+Choose the client .jar of your Minecraft	お使いの Minecraft のクライアント .jar を選択
+No installed game was found: choose its .jar	インストール済みのゲームが見つかりません: .jar を選択してください
+Load textures	テクスチャを読み込む
+Remove textures	テクスチャを削除
+Loaded {} textures from {}	{} 個のテクスチャを {} から読み込みました
+Could not load the textures: {}	テクスチャを読み込めませんでした: {}
+The textures were removed	テクスチャを削除しました
+Search an item…	アイテムを検索…

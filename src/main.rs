@@ -39,6 +39,7 @@ mod mcpieces;
 mod mcpages;
 mod mctry;
 mod mchtml;
+mod mcicons;
 mod mcprofile;
 mod schema;
 mod unity_import;
@@ -246,6 +247,37 @@ fn headless(args: &[String]) -> Option<i32> {
         eprintln!("{}", msg);
         return Some(2);
     }
+    // --minecraft-textures <version|jar> / --minecraft-textures-clear: loads (or removes) the item textures of the user's own game
+    if args.iter().any(|a| a == "--minecraft-textures-clear") {
+        return Some(match mcicons::clear() {
+            Ok(()) => {
+                println!("Item textures removed.");
+                0
+            }
+            Err(e) => {
+                eprintln!("{e}");
+                1
+            }
+        });
+    }
+    if let Some(spec) = arg_after(args, "--minecraft-textures") {
+        let path = std::path::PathBuf::from(spec);
+        let found = if path.is_file() { Some((path.file_stem().map(|s| s.to_string_lossy().to_string()).unwrap_or_default(), path)) } else { mcicons::detected_versions().into_iter().find(|(v, _)| v == spec) };
+        return Some(match found.map(|(v, jar)| mcicons::load_from_jar(&jar, &v).map(|n| (n, v))) {
+            Some(Ok((n, v))) => {
+                println!("Loaded {n} item textures from {v}.");
+                0
+            }
+            Some(Err(e)) => {
+                eprintln!("Could not load the textures: {e}");
+                1
+            }
+            None => {
+                eprintln!("No installed game version '{spec}' was found: pass the path of its client .jar.");
+                1
+            }
+        });
+    }
     if args.iter().any(|a| a == "--version" || a == "-V") {
         println!("Lienzo UI {}", updater::CURRENT_VERSION);
         return Some(0);
@@ -396,6 +428,7 @@ const VALUE_FLAGS: &[(&str, &str)] = &[
     ("--import-images", "--import-images <ZIP file or folder of pictures>"),
     ("--import-psd", "--import-psd <file.psd>"),
     ("--template", "--template <number> (see --templates)"),
+    ("--minecraft-textures", "--minecraft-textures <game version, like 1.20.1, or a client .jar>"),
 ];
 
 /// The usage message when a flag that needs a value has none (or `--template` is not a number); None when the line is fine.

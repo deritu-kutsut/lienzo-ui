@@ -1442,3 +1442,20 @@ Code view (HTML and CSS)	코드 보기 (HTML 및 CSS)
 Shows the page on screen as HTML and CSS. Read only: it is derived from the design	현재 페이지를 HTML과 CSS로 표시합니다. 읽기 전용: 디자인에서 생성됩니다
 Read only: it is derived from the design	읽기 전용: 디자인에서 생성됩니다
 This slot is interactive but has no action: clicking it does nothing	이 슬롯은 상호작용이 가능하지만 동작이 없습니다: 클릭해도 아무 일도 일어나지 않습니다
+Item textures…	아이템 텍스처…
+Load the pictures and names of the items from your own copy of Minecraft	내 Minecraft에서 아이템 이미지와 이름을 불러옵니다
+Item textures from your Minecraft	내 Minecraft의 아이템 텍스처
+The textures belong to Mojang: Lienzo UI does not include or share them. Pick the game version and they are read from your own copy, kept only on this computer, and never saved in a design or an export.	텍스처는 Mojang의 것입니다. Lienzo UI는 포함하거나 공유하지 않습니다. 게임 버전을 선택하면 내 사본에서 읽어 이 컴퓨터에만 저장되며 디자인이나 내보내기에는 들어가지 않습니다.
+Loaded: {} ({} items)	불러옴: {} (아이템 {}개)
+No textures loaded: the items show their name	불러온 텍스처 없음: 아이템은 이름으로 표시됩니다
+Game version	게임 버전
+Choose a version	버전 선택
+Choose a game .jar…	게임 .jar 선택…
+Choose the client .jar of your Minecraft	내 Minecraft의 클라이언트 .jar 선택
+No installed game was found: choose its .jar	설치된 게임을 찾지 못했습니다: .jar를 선택하세요
+Load textures	텍스처 불러오기
+Remove textures	텍스처 삭제
+Loaded {} textures from {}	텍스처 {}개를 {} 에서 불러왔습니다
+Could not load the textures: {}	텍스처를 불러오지 못했습니다: {}
+The textures were removed	텍스처를 삭제했습니다
+Search an item…	아이템 검색…

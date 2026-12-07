@@ -177,6 +177,11 @@ pub fn data_dir_is_fallback() -> bool {
 pub fn images_dir() -> PathBuf {
     root_dir().join("imagenes")
 }
+/// Where the item textures that the user loads from their own Minecraft are kept (see `mcicons.rs`). Local only: never
+/// inside a design, an export or anything shared.
+pub fn minecraft_textures_dir() -> PathBuf {
+    root_dir().join("minecraft-textures")
+}
 pub fn fonts_dir() -> PathBuf {
     root_dir().join("fuentes")
 }
