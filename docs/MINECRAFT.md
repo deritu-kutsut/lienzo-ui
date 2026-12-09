@@ -39,7 +39,8 @@ Tabs above the canvas hold several pages in one design. Each page has its own el
 - **Try it (F5):** change the inputs and press a button to read what the server would run, with `{key}` and `{key.label}` filled in. Nothing is executed.
 - **Export:** to the server folder, `plugins/DialogEngine/dialogs/<namespace>/<id>.yml`. A file that Lienzo UI did not write is never replaced.
 - **From an AI:** `minecraft_dialog` creates a design from a JSON model or reads it back with its problems and YAML (also `--minecraft-dialog <show|model.json>`). A model with fields the editor cannot keep (`if`, `lists`, `defaults`...) is refused.
-- **Limits:** the preview is approximate (it is not the vanilla font or spacing; item pictures need the textures loaded by hand); one design is one dialog (no pages).
+- **Options:** conditions (`if`) on any piece, checks of text inputs (`required`, `min-length`, `pattern`, `error`), text areas (`lines`), player heads, custom item models, `escape` and `pause`. Try it applies `required` and `min-length`; it does not evaluate `if` or `pattern`. Lists (`for-each`), `args`, `defaults` and drawn (picture) dialogs are not supported.
+- **Limits:** the preview follows the layout of the client but not its font; MiniMessage colours are shown and other tags are hidden; item pictures need the textures loaded by hand; one design is one dialog (no pages).
 
 ## From an AI (MCP)
 

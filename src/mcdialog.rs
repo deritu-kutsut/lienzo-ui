@@ -471,7 +471,7 @@ fn is_risky(cmd: &str) -> bool {
 // YAML
 // ------------------------------------------------------------------------------------------------------------------
 
-const ORDER: [&str; 19] = ["command", "aliases", "permission", "title", "type", "columns", "escape", "after", "args", "defaults", "if_missing", "body", "inputs", "buttons", "confirm", "cancel", "exit", "quick_action", "lists"];
+const ORDER: [&str; 20] = ["command", "aliases", "permission", "title", "type", "columns", "escape", "pause", "after", "args", "defaults", "if_missing", "body", "inputs", "buttons", "confirm", "cancel", "exit", "quick_action", "lists"];
 /// Keys of the entries of body, inputs and buttons in the order the guide shows them; the others follow in alphabetical order.
 const ENTRY_ORDER: [&str; 36] = [
     "key", "id", "type", "label", "text", "if", "item", "head", "name", "description", "width", "height", "tooltip", "min", "max", "step", "initial", "options", "on_true", "on_false", "max_length", "min_length", "lines", "pattern", "required", "error", "validate", "permission", "command", "close", "back", "actions", "columns", "size", "scale", "show_decorations",

@@ -88,8 +88,10 @@ pub(crate) fn paint_doc(painter: &egui::Painter, doc: &Doc, v: &View, page: Rect
 /// The same for a stretch of the hierarchy (the inventory cells are painted between two stretches).
 pub(crate) fn paint_doc_range(painter: &egui::Painter, doc: &Doc, v: &View, page: Rect, hide_text_of: Option<u64>, range: std::ops::Range<usize>) {
     let shown = doc.shown_all();
+    // the pieces of a dialog are drawn like the game draws them (`paint_dialog`), not as plain elements
+    let dialog = crate::mcdialogdoc::is_dialog(doc);
     for e in doc.elements[range.start.min(doc.elements.len())..range.end.min(doc.elements.len())].iter() {
-        if !shown.contains(&e.id) {
+        if !shown.contains(&e.id) || (dialog && crate::mcdialogdoc::piece_of(e).is_some()) {
             continue;
         }
         let clip = clip_rect(doc, e, v, page);
@@ -361,10 +363,8 @@ impl EditorApp {
         }
 
         if crate::mcdialogdoc::is_dialog(&self.doc) {
-            self.paint_dialog_widgets(&painter.with_clip_rect(page.intersect(rect)), &v, &dlg_values(&self.doc));
-            // the title is part of the screen, not an element
-            let title = crate::mcdialogdoc::setting(&self.doc, "title");
-            painter.with_clip_rect(page.intersect(rect)).text(v.to_screen(self.doc.width / 2.0, 14.0), egui::Align2::CENTER_CENTER, title, egui::FontId::proportional(9.0 * v.zoom), Color32::WHITE);
+            let values = crate::mcdialogdoc::initial_values(&self.doc);
+            paint_dialog(&painter.with_clip_rect(page.intersect(rect)), &self.doc, &v, &values, false);
         }
 
         // inventory profile: numbers, item names and the vanilla texts, as references on top
@@ -1562,50 +1562,6 @@ impl EditorApp {
 
     /// "Try it" of a Minecraft design: the container over the world, as the player sees it. Hovering a slot shows the
     /// tooltip of its item; a click runs what the runtime would (a page opens, another action is reported).
-    /// What tells the inputs of a dialog apart: the handle of a slider, the box of a toggle, the arrows of the options
-    /// and the picture of an item (only with the textures the user loaded from their own game).
-    fn paint_dialog_widgets(&self, painter: &egui::Painter, v: &View, values: &crate::mcdialogdoc::Values) {
-        use crate::mcdialogdoc as dlg;
-        for e in self.doc.elements.iter().filter(|e| e.visible) {
-            let r = Rect::from_min_max(v.to_screen(e.x, e.y), v.to_screen(e.x + e.w, e.y + e.h));
-            let px = v.zoom;
-            match dlg::piece_of(e) {
-                Some("slider") => {
-                    let x = r.left() + (r.width() - 8.0 * px) * dlg::fraction(e, values);
-                    let handle = Rect::from_min_size(Pos2::new(x, r.top()), Vec2::new(8.0 * px, r.height()));
-                    painter.rect_filled(handle, 0.0, Color32::from_rgba_unmultiplied(200, 200, 200, 150));
-                    painter.rect_stroke(handle, 0.0, Stroke::new(px, Color32::BLACK), StrokeKind::Inside);
-                }
-                Some("toggle") => {
-                    let on = crate::components::get(e, "key").and_then(|k| k.as_str()).and_then(|k| values.get(k)).is_some_and(|x| x == "true");
-                    let b = Rect::from_center_size(Pos2::new(r.left() + 11.0 * px, r.center().y), Vec2::splat(12.0 * px));
-                    painter.rect_stroke(b, 0.0, Stroke::new(px, Color32::WHITE), StrokeKind::Inside);
-                    if on {
-                        painter.rect_filled(b.shrink(3.0 * px), 0.0, Color32::from_rgb(85, 255, 85));
-                    }
-                }
-                Some("options") => {
-                    let font = FontId::proportional(8.0 * px);
-                    painter.text(Pos2::new(r.left() + 8.0 * px, r.center().y), Align2::CENTER_CENTER, "<", font.clone(), Color32::WHITE);
-                    painter.text(Pos2::new(r.right() - 8.0 * px, r.center().y), Align2::CENTER_CENTER, ">", font, Color32::WHITE);
-                }
-                Some("item") => {
-                    let cell = Rect::from_center_size(Pos2::new(r.left() + 11.0 * px, r.center().y), Vec2::splat(16.0 * px));
-                    let material = crate::components::get(e, "item").and_then(|m| m.as_str()).unwrap_or("");
-                    match crate::mcicons::texture(painter.ctx(), material) {
-                        Some(tex) => {
-                            painter.image(tex.id(), cell, Rect::from_min_max(Pos2::ZERO, Pos2::new(1.0, 1.0)), Color32::WHITE);
-                        }
-                        None => {
-                            painter.rect_stroke(cell, 0.0, Stroke::new(px, Color32::from_gray(140)), StrokeKind::Inside);
-                        }
-                    }
-                }
-                _ => {}
-            }
-        }
-    }
-
     fn mc_try_it_console(&self, painter: &egui::Painter, rect: Rect) {
         let lines: Vec<&String> = self.console.iter().rev().take(6).collect();
         if lines.is_empty() {
@@ -1629,15 +1585,7 @@ impl EditorApp {
         let zoom = ((rect.width() - 80.0) / cw).min((rect.height() - 180.0) / ch).clamp(0.2, 4.0);
         let v = View { origin: rect.center() - Vec2::new(cw, ch) * zoom / 2.0 - Vec2::new(0.0, 30.0), zoom };
         paint_world(painter, rect, 100);
-        let mut shown = self.doc.clone();
-        for e in &mut shown.elements {
-            if dlg::piece_of(e).is_some() {
-                e.text = if dlg::piece_of(e) == Some("input_text") { String::new() } else { dlg::shown_text(e, &self.mc_dialog_values) };
-            }
-        }
-        paint_doc_range(painter, &shown, &v, rect, None, 0..shown.elements.len());
-        self.paint_dialog_widgets(painter, &v, &self.mc_dialog_values);
-        painter.text(v.to_screen(cw / 2.0, 14.0), Align2::CENTER_CENTER, dlg::setting(&self.doc, "title"), FontId::proportional(9.0 * zoom), Color32::WHITE);
+        paint_dialog(painter, &self.doc, &v, &self.mc_dialog_values, true);
 
         let pointer = ui.input(|i| i.pointer.hover_pos());
         let mut pressed = None;
@@ -1647,7 +1595,10 @@ impl EditorApp {
             if piece == "input_text" {
                 let key = crate::components::get(e, "key").and_then(|k| k.as_str()).unwrap_or("").to_string();
                 let value = self.mc_dialog_values.entry(key).or_default();
-                ui.put(r, egui::TextEdit::singleline(value).hint_text(e.text.as_str()));
+                let high = dlg::input_box_height(e);
+                let b = Rect::from_min_max(Pos2::new(r.left(), r.bottom() - high * zoom), r.max);
+                let field = if high > 20.0 { egui::TextEdit::multiline(value) } else { egui::TextEdit::singleline(value).vertical_align(egui::Align::Center) };
+                ui.put(b, field.font(FontId::proportional(9.0 * zoom)));
             } else if !matches!(piece, "text" | "item") && pointer.is_some_and(|p| r.contains(p)) {
                 ui.ctx().set_cursor_icon(CursorIcon::PointingHand);
                 painter.rect_stroke(r, 0.0, Stroke::new(1.0, Color32::WHITE), StrokeKind::Inside);
@@ -1658,8 +1609,11 @@ impl EditorApp {
         }
         if let Some((e, at)) = pressed {
             if dlg::piece_of(&e) == Some("button") {
-                self.console.push(crate::i18n::tf("button '{}':", &[&e.text]));
-                self.console.extend(dlg::button_actions(&self.doc, &e, &self.mc_dialog_values).into_iter().map(|l| format!("  {l}")));
+                self.console.push(crate::i18n::tf("button '{}':", &[&dlg::plain(&e.text)]));
+                match dlg::failed_check(&self.doc, &e, &self.mc_dialog_values) {
+                    Some(error) => self.console.push(format!("  ⚠ {error}")),
+                    None => self.console.extend(dlg::button_actions(&self.doc, &e, &self.mc_dialog_values).into_iter().map(|l| format!("  {l}"))),
+                }
             } else {
                 dlg::interact(&e, &mut self.mc_dialog_values, at);
             }
@@ -1809,7 +1763,98 @@ enum PageAction {
     Delete,
 }
 
-/// The values a dialog opens with (the editor draws its inputs that way).
-fn dlg_values(doc: &Doc) -> crate::mcdialogdoc::Values {
-    crate::mcdialogdoc::initial_values(doc)
+/// A MiniMessage line with its colours and the shadow of the game, anchored at `at`.
+fn mc_text(p: &egui::Painter, at: Pos2, align: Align2, text: &str, zoom: f32) {
+    let font = FontId::proportional(9.0 * zoom);
+    let job = |shadow: bool| {
+        let mut job = egui::text::LayoutJob::default();
+        for (piece, colour) in crate::mcdialogdoc::spans(text) {
+            let [r, g, b] = colour.unwrap_or([255, 255, 255]);
+            let c = if shadow { Color32::from_rgb(r / 4, g / 4, b / 4) } else { Color32::from_rgb(r, g, b) };
+            job.append(&piece, 0.0, egui::TextFormat::simple(font.clone(), c));
+        }
+        job
+    };
+    let galley = p.layout_job(job(false));
+    let min = align.anchor_size(at, galley.size()).min;
+    p.galley(min + Vec2::splat(zoom), p.layout_job(job(true)), Color32::BLACK);
+    p.galley(min, galley, Color32::WHITE);
+}
+
+/// The grey vanilla button.
+fn mc_button(p: &egui::Painter, r: Rect, px: f32) {
+    p.rect_filled(r, 0.0, Color32::from_gray(112));
+    p.rect_filled(Rect::from_min_size(r.min, Vec2::new(r.width(), 2.0 * px)), 0.0, Color32::from_gray(170));
+    p.rect_filled(Rect::from_min_max(Pos2::new(r.left(), r.bottom() - 3.0 * px), r.max), 0.0, Color32::from_gray(80));
+    p.rect_stroke(r, 0.0, Stroke::new(px, Color32::BLACK), StrokeKind::Inside);
+}
+
+/// A dialog as the game draws it. `typing` leaves the text boxes empty because a real field is placed on them. Item
+/// pictures only appear with the textures the user loaded from their own game.
+fn paint_dialog(p: &egui::Painter, doc: &Doc, v: &View, values: &crate::mcdialogdoc::Values, typing: bool) {
+    use crate::mcdialogdoc as dlg;
+    let px = v.zoom;
+    mc_text(p, v.to_screen(doc.width / 2.0, 17.0), Align2::CENTER_CENTER, &dlg::setting(doc, "title"), px);
+    for e in doc.elements.iter().filter(|e| e.visible) {
+        let Some(piece) = dlg::piece_of(e) else { continue };
+        let r = Rect::from_min_max(v.to_screen(e.x, e.y), v.to_screen(e.x + e.w, e.y + e.h));
+        let value = crate::components::get(e, "key").and_then(|k| k.as_str()).and_then(|k| values.get(k)).cloned().unwrap_or_default();
+        match piece {
+            "text" => {
+                for (i, line) in e.text.lines().enumerate() {
+                    mc_text(p, Pos2::new(r.center().x, r.top() + (4.5 + 9.0 * i as f32) * px), Align2::CENTER_CENTER, line, px);
+                }
+            }
+            "item" => {
+                let cell = Rect::from_center_size(r.center(), Vec2::splat(16.0 * px));
+                let head = crate::components::get(e, "head").and_then(|m| m.as_str()).filter(|h| !h.is_empty());
+                let material = if head.is_some() { "player_head" } else { crate::components::get(e, "item").and_then(|m| m.as_str()).unwrap_or("") };
+                match crate::mcicons::texture(p.ctx(), material) {
+                    Some(tex) => {
+                        p.image(tex.id(), cell, Rect::from_min_max(Pos2::ZERO, Pos2::new(1.0, 1.0)), Color32::WHITE);
+                    }
+                    None => {
+                        p.rect_stroke(cell, 0.0, Stroke::new(px, Color32::from_gray(140)), StrokeKind::Inside);
+                        mc_text(p, cell.center(), Align2::CENTER_CENTER, &material.chars().take(2).collect::<String>(), px);
+                    }
+                }
+                if let Some(d) = crate::components::get(e, "description").and_then(|d| d.as_str()) {
+                    mc_text(p, Pos2::new(cell.right() + 4.0 * px, cell.center().y), Align2::LEFT_CENTER, d, px);
+                }
+            }
+            "input_text" => {
+                mc_text(p, r.left_top(), Align2::LEFT_TOP, &e.text, px);
+                let b = Rect::from_min_max(Pos2::new(r.left(), r.bottom() - dlg::input_box_height(e) * px), r.max);
+                p.rect_filled(b, 0.0, Color32::BLACK);
+                p.rect_stroke(b, 0.0, Stroke::new(px, Color32::from_gray(160)), StrokeKind::Inside);
+                if !typing {
+                    mc_text(p, b.left_center() + Vec2::new(4.0 * px, 0.0), Align2::LEFT_CENTER, &value, px);
+                }
+            }
+            "toggle" => {
+                // the box and its label are centred together
+                let width = p.layout_no_wrap(dlg::plain(&e.text), FontId::proportional(9.0 * px), Color32::WHITE).size().x;
+                let left = r.center().x - (21.0 * px + width) / 2.0;
+                let b = Rect::from_min_size(Pos2::new(left, r.top()), Vec2::splat(17.0 * px));
+                p.rect_filled(b, 0.0, Color32::from_gray(40));
+                p.rect_stroke(b, 0.0, Stroke::new(px, Color32::BLACK), StrokeKind::Inside);
+                if value == "true" {
+                    mc_text(p, b.center(), Align2::CENTER_CENTER, "<green>✔", px);
+                }
+                mc_text(p, Pos2::new(b.right() + 4.0 * px, b.center().y), Align2::LEFT_CENTER, &e.text, px);
+            }
+            "slider" => {
+                p.rect_filled(r, 0.0, Color32::from_gray(40));
+                p.rect_stroke(r, 0.0, Stroke::new(px, Color32::BLACK), StrokeKind::Inside);
+                let x = r.left() + (r.width() - 8.0 * px) * dlg::fraction(e, values);
+                mc_button(p, Rect::from_min_size(Pos2::new(x, r.top()), Vec2::new(8.0 * px, r.height())), px);
+                mc_text(p, r.center(), Align2::CENTER_CENTER, &dlg::shown_text(e, values), px);
+            }
+            _ => {
+                mc_button(p, r, px);
+                let label = if piece == "options" { dlg::shown_text(e, values) } else { e.text.clone() };
+                mc_text(p, r.center(), Align2::CENTER_CENTER, &label, px);
+            }
+        }
+    }
 }

@@ -1534,3 +1534,16 @@ Command	Befehl
 ▶ Try it: change the inputs and press the buttons. Nothing is run.	▶ Ausprobieren: Eingaben ändern und Schaltflächen drücken. Nichts wird ausgeführt.
 button '{}':	Schaltfläche '{}':
 TRY IT · change the inputs and press the buttons · Esc or F5 to go back to editing	AUSPROBIEREN · Eingaben ändern und Schaltflächen drücken · Esc oder F5 zurück zum Bearbeiten
+Player head (instead of the item)	Spielerkopf (statt Gegenstand)
+Item model	Gegenstandsmodell
+Glow	Leuchten
+Required	Pflichtfeld
+Minimum length	Mindestlänge
+Pattern (regex)	Muster (Regex)
+Error message	Fehlermeldung
+Text when on	Text bei Ein
+Text when off	Text bei Aus
+Check the inputs first	Eingaben zuerst prüfen
+Show only if	Nur anzeigen, wenn
+Escape closes it	Escape schließt
+Pause a single-player game	Einzelspieler pausieren

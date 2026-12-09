@@ -1534,3 +1534,16 @@ Command	명령어
 ▶ Try it: change the inputs and press the buttons. Nothing is run.	▶ 시험: 입력을 바꾸고 버튼을 누르세요. 아무것도 실행되지 않습니다.
 button '{}':	버튼 '{}':
 TRY IT · change the inputs and press the buttons · Esc or F5 to go back to editing	시험 · 입력을 바꾸고 버튼 누르기 · Esc 또는 F5로 편집으로 돌아가기
+Player head (instead of the item)	플레이어 머리 (아이템 대신)
+Item model	아이템 모델
+Glow	반짝임
+Required	필수
+Minimum length	최소 길이
+Pattern (regex)	패턴 (정규식)
+Error message	오류 메시지
+Text when on	켜짐 텍스트
+Text when off	꺼짐 텍스트
+Check the inputs first	입력 먼저 확인
+Show only if	표시 조건
+Escape closes it	Esc로 닫기
+Pause a single-player game	싱글 플레이 일시정지

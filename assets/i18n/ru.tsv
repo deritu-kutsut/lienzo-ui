@@ -1534,3 +1534,16 @@ Command	Команда
 ▶ Try it: change the inputs and press the buttons. Nothing is run.	▶ Проверка: меняйте поля и нажимайте кнопки. Ничего не выполняется.
 button '{}':	кнопка '{}':
 TRY IT · change the inputs and press the buttons · Esc or F5 to go back to editing	ПРОВЕРКА · меняйте поля и нажимайте кнопки · Esc или F5 — вернуться к редактированию
+Player head (instead of the item)	Голова игрока (вместо предмета)
+Item model	Модель предмета
+Glow	Свечение
+Required	Обязательно
+Minimum length	Минимальная длина
+Pattern (regex)	Шаблон (regex)
+Error message	Сообщение об ошибке
+Text when on	Текст, когда включено
+Text when off	Текст, когда выключено
+Check the inputs first	Сначала проверить поля
+Show only if	Показывать только если
+Escape closes it	Escape закрывает
+Pause a single-player game	Пауза в одиночной игре

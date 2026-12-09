@@ -1534,3 +1534,16 @@ Command	コマンド
 ▶ Try it: change the inputs and press the buttons. Nothing is run.	▶ お試し: 入力を変えてボタンを押してください。何も実行されません。
 button '{}':	ボタン '{}':
 TRY IT · change the inputs and press the buttons · Esc or F5 to go back to editing	お試し · 入力を変えてボタンを押す · Esc または F5 で編集に戻る
+Player head (instead of the item)	プレイヤーの頭（アイテムの代わり）
+Item model	アイテムモデル
+Glow	発光
+Required	必須
+Minimum length	最小の長さ
+Pattern (regex)	パターン（正規表現）
+Error message	エラーメッセージ
+Text when on	オン時の文字
+Text when off	オフ時の文字
+Check the inputs first	先に入力を確認
+Show only if	表示する条件
+Escape closes it	Esc で閉じる
+Pause a single-player game	シングルプレイを一時停止

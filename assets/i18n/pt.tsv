@@ -1534,3 +1534,16 @@ Command	Comando
 ▶ Try it: change the inputs and press the buttons. Nothing is run.	▶ Testar: altere as entradas e pressione os botões. Nada é executado.
 button '{}':	botão '{}':
 TRY IT · change the inputs and press the buttons · Esc or F5 to go back to editing	TESTAR · altere as entradas e pressione os botões · Esc ou F5 para voltar a editar
+Player head (instead of the item)	Cabeça de jogador (em vez do item)
+Item model	Modelo do item
+Glow	Brilho
+Required	Obrigatório
+Minimum length	Tamanho mínimo
+Pattern (regex)	Padrão (regex)
+Error message	Mensagem de erro
+Text when on	Texto ligado
+Text when off	Texto desligado
+Check the inputs first	Validar os campos antes
+Show only if	Mostrar só se
+Escape closes it	Escape fecha
+Pause a single-player game	Pausar o jogo solo

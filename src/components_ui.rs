@@ -40,16 +40,16 @@ pub fn piece_inspector(ui: &mut egui::Ui, e: &mut Element) {
 fn dialog_inspector(ui: &mut egui::Ui, e: &mut Element) {
     let Some(piece) = crate::mcdialogdoc::piece_of(e).map(str::to_string) else { return };
     let fields: &[(&str, &str)] = match piece.as_str() {
-        "item" => &[("item", "Item id"), ("description", "Description")],
-        "input_text" => &[("key", "Key"), ("initial", "Initial value"), ("max_length", "Maximum length")],
+        "item" => &[("item", "Item id"), ("head", "Player head (instead of the item)"), ("description", "Description"), ("amount", "Amount"), ("model", "Item model"), ("custom_model_data", "Custom model data"), ("glow", "Glow")],
+        "input_text" => &[("key", "Key"), ("initial", "Initial value"), ("max_length", "Maximum length"), ("lines", "Lines"), ("required", "Required"), ("min_length", "Minimum length"), ("pattern", "Pattern (regex)"), ("error", "Error message")],
         "options" => &[("key", "Key"), ("options", "Options (id=Text, one per line)"), ("initial", "Initial value")],
-        "toggle" => &[("key", "Key"), ("initial", "Initial value")],
+        "toggle" => &[("key", "Key"), ("initial", "Initial value"), ("on_true", "Text when on"), ("on_false", "Text when off")],
         "slider" => &[("key", "Key"), ("min", "Minimum"), ("max", "Maximum"), ("step", "Step"), ("initial", "Initial value")],
-        "button" => &[("role", "Role"), ("tooltip", "Tooltip"), ("permission", "Permission"), ("actions", "Actions (one per line)")],
+        "button" => &[("role", "Role"), ("tooltip", "Tooltip"), ("permission", "Permission"), ("actions", "Actions (one per line)"), ("validate", "Check the inputs first")],
         _ => &[],
     };
     ui.add_space(4.0);
-    for &(key, label) in fields.iter().chain(&[("width", "Width")]) {
+    for &(key, label) in fields.iter().chain(&[("width", "Width"), ("if", "Show only if")]) {
         ui.label(RichText::new(t(label)).size(11.5).color(MUTED()));
         let old = comp::get(e, key).cloned();
         let new = match (key, piece.as_str()) {
@@ -71,10 +71,16 @@ fn dialog_inspector(ui: &mut egui::Ui, e: &mut Element) {
                 let mut b = old.as_ref().and_then(Value::as_bool).unwrap_or(false);
                 ui.checkbox(&mut b, "").changed().then(|| json!(b))
             }
-            ("min" | "max" | "step" | "max_length" | "width", _) | ("initial", "slider") => {
-                // 0 in the width or the maximum length means "not set"
+            ("required" | "glow" | "validate", _) => {
+                // only what differs from the default is stored
+                let default = key == "validate";
+                let mut b = old.as_ref().and_then(Value::as_bool).unwrap_or(default);
+                ui.checkbox(&mut b, "").changed().then(|| if b == default { Value::Null } else { json!(b) })
+            }
+            ("min" | "max" | "step" | "max_length" | "min_length" | "lines" | "amount" | "custom_model_data" | "width", _) | ("initial", "slider") => {
+                // 0 in an optional number means "not set"
                 let mut n = old.as_ref().and_then(Value::as_i64).unwrap_or(0);
-                let unset = matches!(key, "width" | "max_length");
+                let unset = !matches!(key, "min" | "max" | "step" | "initial");
                 ui.add(egui::DragValue::new(&mut n)).changed().then(|| if unset && n <= 0 { Value::Null } else { json!(n) })
             }
             _ => {
@@ -107,6 +113,12 @@ pub fn dialog_window(ctx: &egui::Context, doc: &mut Doc) {
         let mut confirmation = dlg::setting(doc, "type") == "confirmation";
         if ui.checkbox(&mut confirmation, t("Confirmation (confirm and cancel)")).changed() {
             dlg::set_setting(doc, "type", json!(if confirmation { "confirmation" } else { "" }));
+        }
+        for (key, label, default) in [("escape", "Escape closes it", true), ("pause", "Pause a single-player game", false)] {
+            let mut b = dlg::flag(doc, key).unwrap_or(default);
+            if ui.checkbox(&mut b, t(label)).changed() {
+                dlg::set_setting(doc, key, if b == default { Value::Null } else { json!(b) });
+            }
         }
         ui.label(RichText::new(t("The order of the layers is the order of the dialog")).small().color(MUTED()));
         let issues = crate::mcdialog::validate(&dlg::model(doc));

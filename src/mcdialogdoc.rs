@@ -95,11 +95,27 @@ pub fn new_element(id: &str) -> Option<Element> {
     Some(e)
 }
 
+/// Settings of the whole dialog that the editor keeps.
+const SETTINGS: [&str; 10] = ["namespace", "id", "title", "type", "columns", "after", "command", "permission", "escape", "pause"];
+
+/// The properties of a piece that go to the model as they are.
+fn keys_of(piece: &str) -> &'static [&'static str] {
+    match piece {
+        "text" => &["width", "if"],
+        "item" => &["item", "head", "description", "width", "height", "amount", "model", "custom_model_data", "glow", "if"],
+        "input_text" => &["key", "width", "initial", "max_length", "min_length", "required", "pattern", "error", "lines", "height", "if"],
+        "toggle" => &["key", "width", "initial", "on_true", "on_false", "if"],
+        "slider" => &["key", "width", "min", "max", "step", "initial", "if"],
+        "button" => &["tooltip", "width", "permission", "validate", "actions", "if"],
+        _ => &["key", "width", "if"],
+    }
+}
+
 /// Copies the properties that are present from the element to the model entry.
 fn copy(e: &Element, to: &mut Map<String, Value>, keys: &[&str]) {
     for k in keys {
         if let Some(v) = prop(e, k) {
-            let empty = v.as_str() == Some("") || v.as_array().is_some_and(Vec::is_empty);
+            let empty = v.is_null() || v.as_str() == Some("") || v.as_array().is_some_and(Vec::is_empty);
             if !empty {
                 to.insert((*k).into(), v.clone());
             }
@@ -134,8 +150,8 @@ fn options_of(e: &Element) -> Vec<Value> {
 pub fn model(doc: &Doc) -> Value {
     let mut out = Map::new();
     if let Some(s) = settings(doc) {
-        for k in ["namespace", "id", "title", "type", "columns", "after", "command", "permission"] {
-            if let Some(v) = s.get(k).filter(|v| v.as_str() != Some("")) {
+        for k in SETTINGS {
+            if let Some(v) = s.get(k).filter(|v| !v.is_null() && v.as_str() != Some("")) {
                 out.insert(k.into(), v.clone());
             }
         }
@@ -146,7 +162,7 @@ pub fn model(doc: &Doc) -> Value {
         let mut m = Map::new();
         match piece {
             "text" => {
-                copy(e, &mut m, &["width"]);
+                copy(e, &mut m, keys_of(piece));
                 if m.is_empty() {
                     body.push(json!(e.text));
                 } else {
@@ -155,7 +171,11 @@ pub fn model(doc: &Doc) -> Value {
                 }
             }
             "item" => {
-                copy(e, &mut m, &["item", "description", "width", "height"]);
+                copy(e, &mut m, keys_of(piece));
+                // a player head is drawn instead of the item
+                if m.contains_key("head") {
+                    m.remove("item");
+                }
                 if !e.text.is_empty() {
                     m.insert("name".into(), json!(e.text));
                 }
@@ -165,20 +185,15 @@ pub fn model(doc: &Doc) -> Value {
                 let ty = if piece == "input_text" { "text" } else { piece };
                 m.insert("type".into(), json!(ty));
                 m.insert("label".into(), json!(e.text));
-                copy(e, &mut m, &["key", "width"]);
-                match piece {
-                    "input_text" => copy(e, &mut m, &["initial", "max_length", "required", "pattern"]),
-                    "options" => {
-                        m.insert("options".into(), Value::Array(options_of(e)));
-                    }
-                    "toggle" => copy(e, &mut m, &["initial"]),
-                    _ => copy(e, &mut m, &["min", "max", "step", "initial"]),
+                copy(e, &mut m, keys_of(piece));
+                if piece == "options" {
+                    m.insert("options".into(), Value::Array(options_of(e)));
                 }
                 inputs.push(Value::Object(m));
             }
             "button" => {
                 m.insert("label".into(), json!(e.text));
-                copy(e, &mut m, &["tooltip", "width", "permission", "actions"]);
+                copy(e, &mut m, keys_of(piece));
                 match prop(e, "role").and_then(Value::as_str) {
                     Some(role @ ("confirm" | "cancel" | "exit")) => {
                         out.insert(role.into(), Value::Object(m));
@@ -285,6 +300,23 @@ pub fn interact(e: &Element, values: &mut Values, at: f32) {
     values.insert(key, next);
 }
 
+/// The text input that stops a press, as Dialog Engine would: `required` and `min_length` (`pattern` is a Java regex
+/// and is only checked by the server). The exit button and a button with `validate: false` skip the checks.
+pub fn failed_check(doc: &Doc, button: &Element, values: &Values) -> Option<String> {
+    if prop(button, "validate") == Some(&json!(false)) || text_prop(button, "role") == "exit" {
+        return None;
+    }
+    doc.elements.iter().filter(|e| e.visible && piece_of(e) == Some("input_text")).find_map(|e| {
+        let value = values.get(&text_prop(e, "key")).map(String::as_str).unwrap_or("");
+        let required = prop(e, "required") == Some(&json!(true)) && value.trim().is_empty();
+        let short = prop(e, "min_length").and_then(Value::as_u64).is_some_and(|n| (value.chars().count() as u64) < n);
+        (required || short).then(|| {
+            let error = text_prop(e, "error");
+            plain(if error.is_empty() { &e.text } else { &error })
+        })
+    })
+}
+
 /// What a button would run, with `{key}` and `{key.label}` replaced by what the player chose. Nothing is executed.
 pub fn button_actions(doc: &Doc, button: &Element, values: &Values) -> Vec<String> {
     let mut lines: Vec<String> = prop(button, "actions").and_then(Value::as_array).into_iter().flatten().filter_map(Value::as_str).filter(|l| !l.trim().is_empty()).map(str::to_string).collect();
@@ -311,11 +343,13 @@ pub fn from_model(model: &Value) -> Result<Doc, Vec<String>> {
     let mut check = |o: &Map<String, Value>, at: &str, known: &[&str]| {
         lost.extend(o.keys().filter(|k| !known.contains(&k.as_str())).map(|k| format!("{at}{k}: the editor does not support it")));
     };
-    check(m, "", &["namespace", "id", "title", "type", "columns", "after", "command", "permission", "body", "inputs", "buttons", "confirm", "cancel", "exit"]);
+    let mut top = SETTINGS.to_vec();
+    top.extend(["body", "inputs", "buttons", "confirm", "cancel", "exit"]);
+    check(m, "", &top);
 
-    let mut doc = Doc::empty(WIDTH, 180.0);
+    let mut doc = Doc::empty(WIDTH, HEIGHT);
     enable(&mut doc);
-    for k in ["namespace", "id", "title", "type", "columns", "after", "command", "permission"] {
+    for k in SETTINGS {
         if let Some(v) = m.get(k) {
             set_setting(&mut doc, k, v.clone());
         }
@@ -339,17 +373,21 @@ pub fn from_model(model: &Value) -> Result<Doc, Vec<String>> {
             Value::String(s) => {
                 doc.add(make("text", s, &Map::new(), &[]));
             }
-            Value::Object(o) if o.contains_key("item") => {
-                check(o, &at, &["item", "name", "description", "width", "height"]);
-                doc.add(make("item", &str_of(o, "name"), o, &["item", "description", "width", "height"]));
+            Value::Object(o) if o.contains_key("item") || o.contains_key("head") => {
+                let mut known = vec!["name"];
+                known.extend_from_slice(keys_of("item"));
+                check(o, &at, &known);
+                doc.add(make("item", &str_of(o, "name"), o, keys_of("item")));
             }
             Value::Object(o) => {
-                check(o, &at, &["text", "width"]);
+                let mut known = vec!["text"];
+                known.extend_from_slice(keys_of("text"));
+                check(o, &at, &known);
                 let text = match o.get("text") {
                     Some(Value::Array(a)) => a.iter().filter_map(Value::as_str).collect::<Vec<_>>().join("\n"),
                     _ => str_of(o, "text"),
                 };
-                doc.add(make("text", &text, o, &["width"]));
+                doc.add(make("text", &text, o, keys_of("text")));
             }
             _ => {}
         }
@@ -358,12 +396,13 @@ pub fn from_model(model: &Value) -> Result<Doc, Vec<String>> {
         let Some(o) = v.as_object() else { continue };
         let at = format!("inputs[{i}].");
         let ty = str_of(o, "type");
-        let (piece, keys): (&str, &[&str]) = match ty.as_str() {
-            "text" => ("input_text", &["key", "width", "initial", "max_length", "required", "pattern"]),
-            "toggle" => ("toggle", &["key", "width", "initial"]),
-            "slider" => ("slider", &["key", "width", "min", "max", "step", "initial"]),
-            _ => ("options", &["key", "width"]),
+        let piece = match ty.as_str() {
+            "text" => "input_text",
+            "toggle" => "toggle",
+            "slider" => "slider",
+            _ => "options",
         };
+        let keys = keys_of(piece);
         let mut known = vec!["type", "label"];
         known.extend_from_slice(keys);
         if piece == "options" {
@@ -392,8 +431,10 @@ pub fn from_model(model: &Value) -> Result<Doc, Vec<String>> {
     }
     for (at, role, v) in buttons {
         let Some(o) = v.as_object() else { continue };
-        check(o, &at, &["label", "tooltip", "width", "permission", "actions"]);
-        let mut e = make("button", &str_of(o, "label"), o, &["tooltip", "width", "permission", "actions"]);
+        let mut known = vec!["label"];
+        known.extend_from_slice(keys_of("button"));
+        check(o, &at, &known);
+        let mut e = make("button", &str_of(o, "label"), o, keys_of("button"));
         crate::components::set(&mut e, "role", json!(role));
         doc.add(e);
     }
@@ -412,48 +453,134 @@ pub fn report(doc: &Doc) -> Value {
     json!({ "model": model, "issues": issues, "path": compiled.as_ref().map(|c| &c.path), "open_id": compiled.as_ref().map(|c| &c.open_id), "yaml": compiled.as_ref().map(|c| &c.yaml) })
 }
 
-/// Width of the preview and sizes of its rows, in GUI pixels.
-pub const WIDTH: f32 = 320.0;
+/// Size of the preview in GUI pixels (a 16:9 screen), measured against the vanilla client 1.21.11.
+pub const WIDTH: f32 = 427.0;
+pub const HEIGHT: f32 = 240.0;
+/// Header with the title and footer with the exit button.
+const BAND: f32 = 33.0;
 const ROW: f32 = 20.0;
+/// Between two entries, and between two buttons.
+const SPACE: f32 = 10.0;
 const GAP: f32 = 4.0;
 
-/// Places the dialog elements as the preview shows them: body, then inputs, then the buttons in columns, the exit
-/// button last. Returns the height used. It is an approximation of the vanilla screen, not a copy of it.
+/// Height of the box of a text input: one line, or a text area with `height` or `lines`.
+pub fn input_box_height(e: &Element) -> f32 {
+    let num = |k: &str| prop(e, k).and_then(Value::as_f64).map(|n| n as f32).filter(|n| *n > 0.0);
+    let area = num("height").or_else(|| num("lines").filter(|n| *n > 1.0).map(|n| n * 9.0 + 8.0));
+    area.map_or(ROW, |h| h.clamp(ROW, 512.0))
+}
+
+fn row_height(e: &Element) -> f32 {
+    match piece_of(e) {
+        // a text keeps its own height (it grows with its lines)
+        Some("text") => e.h.max(9.0),
+        Some("item") => 16.0,
+        // the label above the box
+        Some("input_text") => input_box_height(e) + 13.0,
+        Some("toggle") => 17.0,
+        _ => ROW,
+    }
+}
+
+/// Places the dialog elements as the game does: body, inputs and buttons in columns under the title, the exit button
+/// in the footer. Returns the height of the screen. The font differs, so it is close to the game, not identical.
 pub fn arrange(doc: &mut Doc) -> f32 {
-    let columns = settings(doc).and_then(|s| s.get("columns")).and_then(Value::as_i64).unwrap_or(2).clamp(1, 4) as usize;
-    // 0 = body, 1 = inputs, 2 = buttons, 3 = exit
+    let columns = columns(doc) as usize;
+    // 0 = body, 1 = inputs, 2 = buttons
     let group = |e: &Element| match piece_of(e)? {
         "text" | "item" => Some(0),
         "button" if prop(e, "role").and_then(Value::as_str) == Some("exit") => Some(3),
         "button" => Some(2),
         _ => Some(1),
     };
-    let mut y = 28.0; // under the title
-    for g in 0..4 {
-        let ids: Vec<usize> = (0..doc.elements.len()).filter(|&i| doc.elements[i].visible && group(&doc.elements[i]) == Some(g)).collect();
+    let width_of = |e: &Element, in_row: usize| {
+        let default = if piece_of(e) == Some("button") { 150.0 } else { 200.0 };
+        let w = prop(e, "width").and_then(Value::as_f64).map_or(default, |w| w as f32);
+        w.clamp(1.0, (WIDTH - GAP * (in_row as f32 + 1.0)) / in_row as f32)
+    };
+    let in_group = |doc: &Doc, g: i32| -> Vec<usize> { (0..doc.elements.len()).filter(|&i| doc.elements[i].visible && group(&doc.elements[i]) == Some(g)).collect() };
+
+    // rows from the top of the content, then moved down together
+    let mut rows: Vec<(Vec<usize>, f32, f32)> = Vec::new();
+    let mut y = 0.0;
+    for g in 0..3 {
+        let ids = in_group(doc, g);
         let per_row = if g == 2 { columns } else { 1 };
         for row in ids.chunks(per_row) {
-            // a text keeps its own height (it grows with its lines)
-            let height = row.iter().map(|&i| if piece_of(&doc.elements[i]) == Some("text") { doc.elements[i].h.max(8.0) } else { ROW }).fold(8.0, f32::max);
-            let widths: Vec<f32> = row
-                .iter()
-                .map(|&i| {
-                    let default = if g >= 2 { 150.0 } else { 200.0 };
-                    let w = prop(&doc.elements[i], "width").and_then(Value::as_f64).map_or(default, |w| w as f32);
-                    w.clamp(1.0, (WIDTH - GAP * (row.len() as f32 + 1.0)) / row.len() as f32)
-                })
-                .collect();
-            let mut x = (WIDTH - widths.iter().sum::<f32>() - GAP * (row.len() as f32 - 1.0)) / 2.0;
-            for (&i, w) in row.iter().zip(widths) {
-                let e = &mut doc.elements[i];
-                (e.x, e.y, e.w, e.h) = (x, y, w, height);
-                e.parent = None;
-                x += w + GAP;
-            }
-            y += height + GAP;
+            let height = row.iter().map(|&i| row_height(&doc.elements[i])).fold(0.0, f32::max);
+            rows.push((row.to_vec(), y, height));
+            y += height + if g == 2 { GAP } else { SPACE };
+        }
+        if g == 2 && !ids.is_empty() {
+            y += SPACE - GAP;
         }
     }
-    y
+    let content = (y - SPACE).max(0.0);
+    let screen = (content + 2.0 * BAND + SPACE).max(HEIGHT);
+    // the game puts the content a quarter of the way down the free space
+    let top = BAND + (screen - 2.0 * BAND - content) * 0.25;
+    for &i in &in_group(doc, 3) {
+        rows.push((vec![i], screen - top - 27.0, ROW));
+    }
+    for (row, y, height) in rows {
+        let widths: Vec<f32> = row.iter().map(|&i| width_of(&doc.elements[i], row.len())).collect();
+        let mut x = (WIDTH - widths.iter().sum::<f32>() - GAP * (row.len() as f32 - 1.0)) / 2.0;
+        for (&i, w) in row.iter().zip(widths) {
+            let e = &mut doc.elements[i];
+            (e.x, e.y, e.w, e.h) = (x, top + y, w, height);
+            e.parent = None;
+            x += w + GAP;
+        }
+    }
+    screen
+}
+
+/// A MiniMessage text as pieces with their colour (`None` = the default). Other tags are removed.
+pub fn spans(text: &str) -> Vec<(String, Option<[u8; 3]>)> {
+    const NAMES: [(&str, u32); 16] = [
+        ("black", 0x000000), ("dark_blue", 0x0000AA), ("dark_green", 0x00AA00), ("dark_aqua", 0x00AAAA), ("dark_red", 0xAA0000), ("dark_purple", 0xAA00AA), ("gold", 0xFFAA00), ("gray", 0xAAAAAA),
+        ("dark_gray", 0x555555), ("blue", 0x5555FF), ("green", 0x55FF55), ("aqua", 0x55FFFF), ("red", 0xFF5555), ("light_purple", 0xFF55FF), ("yellow", 0xFFFF55), ("white", 0xFFFFFF),
+    ];
+    let colour = |name: &str| {
+        let hex = name.strip_prefix('#').filter(|h| h.len() == 6).and_then(|h| u32::from_str_radix(h, 16).ok());
+        let n = hex.or_else(|| NAMES.iter().find(|c| c.0 == name).map(|c| c.1))?;
+        Some([(n >> 16) as u8, (n >> 8) as u8, n as u8])
+    };
+    let mut out: Vec<(String, Option<[u8; 3]>)> = Vec::new();
+    let mut stack: Vec<[u8; 3]> = Vec::new();
+    let mut plain = String::new();
+    let mut rest = text;
+    while let Some(ch) = rest.chars().next() {
+        let tag = rest.strip_prefix('<').and_then(|r| r.find('>').map(|end| &r[..end])).filter(|t| t.starts_with(|c: char| c.is_ascii_alphabetic() || matches!(c, '#' | '/' | '!')) && !t.contains('<'));
+        let Some(tag) = tag else {
+            plain.push(ch);
+            rest = &rest[ch.len_utf8()..];
+            continue;
+        };
+        rest = &rest[tag.len() + 2..];
+        let before = stack.last().copied();
+        if let Some(closed) = tag.strip_prefix('/') {
+            if colour(closed).is_some() {
+                stack.pop();
+            }
+        } else if tag == "reset" {
+            stack.clear();
+        } else if let Some(c) = colour(tag) {
+            stack.push(c);
+        }
+        if stack.last().copied() != before && !plain.is_empty() {
+            out.push((std::mem::take(&mut plain), before));
+        }
+    }
+    if !plain.is_empty() {
+        out.push((plain, stack.last().copied()));
+    }
+    out
+}
+
+/// The text without its tags.
+pub fn plain(text: &str) -> String {
+    spans(text).into_iter().map(|s| s.0).collect()
 }
 
 /// Keeps a dialog design laid out: called at the end of every frame. Does nothing for other designs.
@@ -462,7 +589,7 @@ pub fn sync(doc: &mut Doc) {
         return;
     }
     let used = arrange(doc);
-    (doc.width, doc.height) = (WIDTH, (used + 8.0).max(180.0));
+    (doc.width, doc.height) = (WIDTH, used);
 }
 
 /// The pieces as palette tiles: label and a new element.
@@ -477,6 +604,10 @@ pub fn setting(doc: &Doc, key: &str) -> String {
 
 pub fn columns(doc: &Doc) -> i64 {
     settings(doc).and_then(|s| s.get("columns")).and_then(Value::as_i64).unwrap_or(2).clamp(1, 4)
+}
+
+pub fn flag(doc: &Doc, key: &str) -> Option<bool> {
+    settings(doc)?.get(key)?.as_bool()
 }
 
 pub fn set_setting(doc: &mut Doc, key: &str, v: Value) {
@@ -554,9 +685,9 @@ mod tests {
         assert_eq!(model(&d), m);
         let mut bad = m.clone();
         bad["lists"] = json!({});
-        bad["body"][1]["if"] = json!("x");
+        bad["body"][1]["for_each"] = json!("x");
         let lost = from_model(&bad).unwrap_err().join(" ");
-        assert!(lost.contains("lists") && lost.contains("body[1].if"), "{lost}");
+        assert!(lost.contains("lists") && lost.contains("body[1].for_each"), "{lost}");
     }
 
     #[test]
@@ -575,6 +706,38 @@ mod tests {
         assert_eq!(fraction(&d.elements[0], &v), 1.0);
         v.insert("amount".into(), "not a number".into());
         assert_eq!(fraction(&d.elements[0], &v), 0.0);
+    }
+
+    #[test]
+    fn mini_message_colours_are_read_and_other_tags_removed() {
+        assert_eq!(spans("<gold><bold>Shop</gold> now"), vec![("Shop".into(), Some([255, 170, 0])), (" now".into(), None)]);
+        assert_eq!(plain("a < b <#00ff00>c<reset> d <3"), "a < b c d <3");
+        assert_eq!(spans("<#00ff00>x"), vec![("x".into(), Some([0, 255, 0]))]);
+    }
+
+    #[test]
+    fn the_optional_keys_of_the_format_survive_the_round_trip() {
+        let m = json!({
+            "namespace": "a", "id": "b", "title": "T", "columns": 2, "escape": false, "pause": true,
+            "body": [{ "text": "x", "if": "perm:a.b" }, { "head": "{player}", "description": "d" }, { "item": "paper", "model": "nexo:ruby", "glow": true, "amount": 3, "custom_model_data": 7 }],
+            "inputs": [
+                { "type": "text", "label": "Why", "key": "why", "lines": 3, "required": true, "min_length": 4, "error": "<red>Tell us more", "if": "!{muted}" },
+                { "type": "toggle", "label": "Ok", "key": "ok", "on_true": "yes", "on_false": "no" }
+            ],
+            "buttons": [{ "label": "Send", "actions": ["[close]"] }, { "label": "Skip", "validate": false, "actions": ["[close]"] }]
+        });
+        let d = from_model(&m).unwrap_or_else(|e| panic!("{e:?}"));
+        assert_eq!(model(&d), m);
+        let yaml = compile(&d).unwrap().yaml;
+        for line in ["escape: false", "pause: true", "min-length: 4", "on-true: \"yes\"", "custom-model-data: 7", "validate: false", "head: \"{player}\""] {
+            assert!(yaml.contains(line), "{line} in\n{yaml}");
+        }
+        let button = |text: &str| d.elements.iter().find(|e| e.text == text).unwrap();
+        let mut values = initial_values(&d);
+        assert_eq!(failed_check(&d, button("Send"), &values).as_deref(), Some("Tell us more"));
+        assert_eq!(failed_check(&d, button("Skip"), &values), None);
+        values.insert("why".into(), "because".into());
+        assert_eq!(failed_check(&d, button("Send"), &values), None);
     }
 
     #[test]

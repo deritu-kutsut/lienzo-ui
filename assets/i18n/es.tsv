@@ -1594,3 +1594,16 @@ Command	Comando
 ▶ Try it: change the inputs and press the buttons. Nothing is run.	▶ Probar: cambia las entradas y pulsa los botones. No se ejecuta nada.
 button '{}':	botón '{}':
 TRY IT · change the inputs and press the buttons · Esc or F5 to go back to editing	PROBAR · cambia las entradas y pulsa los botones · Esc o F5 para volver a editar
+Player head (instead of the item)	Cabeza de jugador (en vez del ítem)
+Item model	Modelo del ítem
+Glow	Brillo
+Required	Obligatorio
+Minimum length	Longitud mínima
+Pattern (regex)	Patrón (regex)
+Error message	Mensaje de error
+Text when on	Texto activado
+Text when off	Texto desactivado
+Check the inputs first	Validar los campos antes
+Show only if	Mostrar solo si
+Escape closes it	Escape lo cierra
+Pause a single-player game	Pausar el juego en un jugador

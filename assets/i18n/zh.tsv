@@ -1534,3 +1534,16 @@ Command	命令
 ▶ Try it: change the inputs and press the buttons. Nothing is run.	▶ 试用：修改输入并按下按钮。不会执行任何操作。
 button '{}':	按钮 '{}'：
 TRY IT · change the inputs and press the buttons · Esc or F5 to go back to editing	试用 · 修改输入并按下按钮 · 按 Esc 或 F5 返回编辑
+Player head (instead of the item)	玩家头颅（代替物品）
+Item model	物品模型
+Glow	发光
+Required	必填
+Minimum length	最小长度
+Pattern (regex)	格式（正则）
+Error message	错误消息
+Text when on	开启时的文字
+Text when off	关闭时的文字
+Check the inputs first	先检查输入
+Show only if	仅在满足时显示
+Escape closes it	按 Esc 关闭
+Pause a single-player game	暂停单人游戏
