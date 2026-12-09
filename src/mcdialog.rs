@@ -277,7 +277,7 @@ pub fn validate(model: &Value) -> Vec<Issue> {
             c.err("body", &p, "invalid body entry");
             continue;
         };
-        if !o.contains_key("text") && !o.contains_key("item") && !o.contains_key("head") {
+        if !o.contains_key("text") && !o.contains_key("item") && !o.contains_key("head") && !o.contains_key("image") {
             c.err("body", &p, "needs text, item or head");
         }
         match o.get("text") {

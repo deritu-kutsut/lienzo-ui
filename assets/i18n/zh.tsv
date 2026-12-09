@@ -1547,3 +1547,7 @@ Check the inputs first	先检查输入
 Show only if	仅在满足时显示
 Escape closes it	按 Esc 关闭
 Pause a single-player game	暂停单人游戏
+Dialog picture	对话框图片
+Style (drawn dialog)	样式（绘制对话框）
+Drawn dialog: own pictures (experimental)	绘制对话框：使用自己的图片（实验性）
+Dialog Engine sends this file to its web editor (resourcepack.ai) to draw it.	Dialog Engine 会将此文件发送到其网页编辑器（resourcepack.ai）进行绘制。

@@ -91,7 +91,7 @@ pub(crate) fn paint_doc_range(painter: &egui::Painter, doc: &Doc, v: &View, page
     // the pieces of a dialog are drawn like the game draws them (`paint_dialog`), not as plain elements
     let dialog = crate::mcdialogdoc::is_dialog(doc);
     for e in doc.elements[range.start.min(doc.elements.len())..range.end.min(doc.elements.len())].iter() {
-        if !shown.contains(&e.id) || (dialog && crate::mcdialogdoc::piece_of(e).is_some()) {
+        if !shown.contains(&e.id) || (dialog && crate::mcdialogdoc::piece_of(e).is_some_and(|p| p != "image")) {
             continue;
         }
         let clip = clip_rect(doc, e, v, page);
@@ -158,17 +158,13 @@ fn paint_cell_labels(gp: &egui::Painter, doc: &Doc, v: &View, p: &crate::mcprofi
     // the title is the vanilla one (menu Minecraft): drawn here only as a reference of where it goes
     let shown = crate::mcprofile::title(doc);
     if !shown.is_empty() {
-        let size = FontId::proportional((8.0 * v.zoom).clamp(7.0, 40.0));
+        let spans = [(shown.to_string(), Color32::from_rgb(64, 64, 64))];
         match l.title_origin() {
-            (Some(x), y) => {
-                gp.text(v.to_screen(x, y), Align2::LEFT_TOP, shown, size, Color32::from_rgb(64, 64, 64));
-            }
-            (None, y) => {
-                gp.text(v.to_screen(l.width / 2.0, y), Align2::CENTER_TOP, shown, size, Color32::from_rgb(64, 64, 64));
-            }
+            (Some(x), y) => mc_line(gp, v.to_screen(x, y), Align2::LEFT_TOP, &spans, v.zoom, false),
+            (None, y) => mc_line(gp, v.to_screen(l.width / 2.0, y), Align2::CENTER_TOP, &spans, v.zoom, false),
         }
     }
-    gp.text(v.to_screen(8.0, l.player_y - 11.0), Align2::LEFT_TOP, "Inventory", FontId::proportional((8.0 * v.zoom).clamp(7.0, 40.0)), Color32::from_rgb(64, 64, 64));
+    mc_line(gp, v.to_screen(8.0, l.player_y - 11.0), Align2::LEFT_TOP, &[("Inventory".to_string(), Color32::from_rgb(64, 64, 64))], v.zoom, false);
     for n in 0..l.slot_count() {
         let r = l.slot_rect(n);
         let (_, item) = slot_state(doc, r);
@@ -1599,7 +1595,7 @@ impl EditorApp {
                 let b = Rect::from_min_max(Pos2::new(r.left(), r.bottom() - high * zoom), r.max);
                 let field = if high > 20.0 { egui::TextEdit::multiline(value) } else { egui::TextEdit::singleline(value).vertical_align(egui::Align::Center) };
                 ui.put(b, field.font(FontId::proportional(9.0 * zoom)));
-            } else if !matches!(piece, "text" | "item") && pointer.is_some_and(|p| r.contains(p)) {
+            } else if !matches!(piece, "text" | "item" | "image") && pointer.is_some_and(|p| r.contains(p)) {
                 ui.ctx().set_cursor_icon(CursorIcon::PointingHand);
                 painter.rect_stroke(r, 0.0, Stroke::new(1.0, Color32::WHITE), StrokeKind::Inside);
                 if response.clicked() {
@@ -1740,7 +1736,8 @@ fn paint_mc_tooltip(painter: &egui::Painter, bounds: Rect, at: Pos2, tip: &crate
     let mut rows: Vec<(String, Color32)> = vec![(tip.title.clone(), Color32::WHITE)];
     rows.extend(tip.lines.iter().map(|s| (s.clone(), Color32::from_rgb(170, 0, 170))));
     let galleys: Vec<_> = rows.iter().map(|(s, c)| painter.layout_no_wrap(s.clone(), font.clone(), *c)).collect();
-    let w = galleys.iter().map(|g| g.size().x).fold(0.0, f32::max) + pad * 2.0;
+    let px = size / 8.0;
+    let w = rows.iter().zip(&galleys).map(|((s, _), g)| crate::mcfont::width(painter.ctx(), s, px).unwrap_or(g.size().x)).fold(0.0, f32::max) + pad * 2.0;
     let line_h = size * 1.25;
     let h = galleys.len() as f32 * line_h + pad * 2.0 + if galleys.len() > 1 { size * 0.2 } else { 0.0 };
     let mut min = at + Vec2::new(14.0, -14.0 - h);
@@ -1751,7 +1748,10 @@ fn paint_mc_tooltip(painter: &egui::Painter, bounds: Rect, at: Pos2, tip: &crate
     painter.rect_stroke(r.shrink(1.0), 2.0, Stroke::new(2.0, Color32::from_rgb(60, 14, 120)), StrokeKind::Inside);
     for (i, g) in galleys.into_iter().enumerate() {
         let y = r.top() + pad + i as f32 * line_h + if i > 0 { size * 0.2 } else { 0.0 };
-        painter.galley(Pos2::new(r.left() + pad, y), g, Color32::WHITE);
+        let at = Pos2::new(r.left() + pad, y);
+        if !crate::mcfont::paint(painter, at, std::slice::from_ref(&rows[i]), px, true) {
+            painter.galley(at, g, Color32::WHITE);
+        }
     }
 }
 
@@ -1763,22 +1763,43 @@ enum PageAction {
     Delete,
 }
 
-/// A MiniMessage line with its colours and the shadow of the game, anchored at `at`.
-fn mc_text(p: &egui::Painter, at: Pos2, align: Align2, text: &str, zoom: f32) {
-    let font = FontId::proportional(9.0 * zoom);
-    let job = |shadow: bool| {
+/// A line in the font of the game when it is loaded, else in the font of the app. `px` = screen points per GUI pixel.
+fn mc_line(p: &egui::Painter, at: Pos2, align: Align2, spans: &[(String, Color32)], px: f32, shadow: bool) {
+    let whole: String = spans.iter().map(|s| s.0.as_str()).collect();
+    if let Some(w) = crate::mcfont::width(p.ctx(), &whole, px) {
+        // the line of the game is 8 pixels high
+        let min = align.anchor_size(at, Vec2::new(w, 8.0 * px)).min;
+        if crate::mcfont::paint(p, min, spans, px, shadow) {
+            return;
+        }
+    }
+    let font = FontId::proportional(9.0 * px);
+    let job = |dark: bool| {
         let mut job = egui::text::LayoutJob::default();
-        for (piece, colour) in crate::mcdialogdoc::spans(text) {
-            let [r, g, b] = colour.unwrap_or([255, 255, 255]);
-            let c = if shadow { Color32::from_rgb(r / 4, g / 4, b / 4) } else { Color32::from_rgb(r, g, b) };
-            job.append(&piece, 0.0, egui::TextFormat::simple(font.clone(), c));
+        for (piece, c) in spans {
+            let c = if dark { Color32::from_rgb(c.r() / 4, c.g() / 4, c.b() / 4) } else { *c };
+            job.append(piece, 0.0, egui::TextFormat::simple(font.clone(), c));
         }
         job
     };
     let galley = p.layout_job(job(false));
     let min = align.anchor_size(at, galley.size()).min;
-    p.galley(min + Vec2::splat(zoom), p.layout_job(job(true)), Color32::BLACK);
+    if shadow {
+        p.galley(min + Vec2::splat(px), p.layout_job(job(true)), Color32::BLACK);
+    }
     p.galley(min, galley, Color32::WHITE);
+}
+
+/// A MiniMessage line with its colours and the shadow of the game, anchored at `at`.
+fn mc_text(p: &egui::Painter, at: Pos2, align: Align2, text: &str, zoom: f32) {
+    let spans: Vec<(String, Color32)> = crate::mcdialogdoc::spans(text)
+        .into_iter()
+        .map(|(piece, colour)| {
+            let [r, g, b] = colour.unwrap_or([255, 255, 255]);
+            (piece, Color32::from_rgb(r, g, b))
+        })
+        .collect();
+    mc_line(p, at, align, &spans, zoom, true);
 }
 
 /// The grey vanilla button.
@@ -1794,12 +1815,39 @@ fn mc_button(p: &egui::Painter, r: Rect, px: f32) {
 fn paint_dialog(p: &egui::Painter, doc: &Doc, v: &View, values: &crate::mcdialogdoc::Values, typing: bool) {
     use crate::mcdialogdoc as dlg;
     let px = v.zoom;
+    let drawn = dlg::is_drawn(doc);
+    // the light sheet of a drawn dialog (an approximation: the web editor of the plugin draws the real one)
+    if drawn {
+        let pieces = doc.elements.iter().filter(|e| e.visible && dlg::piece_of(e).is_some() && crate::components::get(e, "role").and_then(|r| r.as_str()) != Some("exit"));
+        let (top, bottom) = pieces.fold((f32::MAX, f32::MIN), |(a, b), e| (a.min(e.y), b.max(e.y + e.h)));
+        if top < bottom {
+            let half = crate::mcdrawn::CONTENT / 2.0;
+            let sheet = Rect::from_min_max(v.to_screen(doc.width / 2.0 - half, top - 6.0), v.to_screen(doc.width / 2.0 + half, bottom + 6.0));
+            p.rect_filled(sheet, 0.0, Color32::from_gray(198));
+            p.rect_stroke(sheet, 0.0, Stroke::new(px, Color32::from_gray(60)), StrokeKind::Inside);
+        }
+    }
     mc_text(p, v.to_screen(doc.width / 2.0, 17.0), Align2::CENTER_CENTER, &dlg::setting(doc, "title"), px);
-    for e in doc.elements.iter().filter(|e| e.visible) {
+    for (index, e) in doc.elements.iter().enumerate().filter(|(_, e)| e.visible) {
         let Some(piece) = dlg::piece_of(e) else { continue };
         let r = Rect::from_min_max(v.to_screen(e.x, e.y), v.to_screen(e.x + e.w, e.y + e.h));
         let value = crate::components::get(e, "key").and_then(|k| k.as_str()).and_then(|k| values.get(k)).cloned().unwrap_or_default();
         match piece {
+            // painted again here, over the sheet
+            "image" => paint_doc_range(p, doc, v, p.clip_rect(), None, index..index + 1),
+            "text" if drawn => {
+                for (i, line) in e.text.lines().enumerate() {
+                    let at = Pos2::new(r.center().x, r.top() + (4.5 + 9.0 * i as f32) * px);
+                    mc_line(p, at, Align2::CENTER_CENTER, &[(dlg::plain(line), Color32::from_gray(35))], px, false);
+                }
+            }
+            "button" if drawn && crate::components::get(e, "role").and_then(|r| r.as_str()) != Some("exit") => {
+                let ribbon = crate::components::get(e, "look").and_then(|l| l.as_str()) == Some("ribbon");
+                let (fill, ink) = if ribbon { (Color32::from_gray(85), Color32::WHITE) } else { (Color32::from_gray(222), Color32::from_gray(35)) };
+                p.rect_filled(r, 0.0, fill);
+                p.rect_stroke(r, 0.0, Stroke::new(px, Color32::from_gray(30)), StrokeKind::Inside);
+                mc_line(p, r.center(), Align2::CENTER_CENTER, &[(dlg::plain(&e.text), ink)], px, ribbon);
+            }
             "text" => {
                 for (i, line) in e.text.lines().enumerate() {
                     mc_text(p, Pos2::new(r.center().x, r.top() + (4.5 + 9.0 * i as f32) * px), Align2::CENTER_CENTER, line, px);
@@ -1833,7 +1881,7 @@ fn paint_dialog(p: &egui::Painter, doc: &Doc, v: &View, values: &crate::mcdialog
             }
             "toggle" => {
                 // the box and its label are centred together
-                let width = p.layout_no_wrap(dlg::plain(&e.text), FontId::proportional(9.0 * px), Color32::WHITE).size().x;
+                let width = crate::mcfont::width(p.ctx(), &dlg::plain(&e.text), px).unwrap_or_else(|| p.layout_no_wrap(dlg::plain(&e.text), FontId::proportional(9.0 * px), Color32::WHITE).size().x);
                 let left = r.center().x - (21.0 * px + width) / 2.0;
                 let b = Rect::from_min_size(Pos2::new(left, r.top()), Vec2::splat(17.0 * px));
                 p.rect_filled(b, 0.0, Color32::from_gray(40));

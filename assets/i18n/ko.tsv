@@ -1547,3 +1547,7 @@ Check the inputs first	입력 먼저 확인
 Show only if	표시 조건
 Escape closes it	Esc로 닫기
 Pause a single-player game	싱글 플레이 일시정지
+Dialog picture	대화상자 그림
+Style (drawn dialog)	스타일 (그린 대화상자)
+Drawn dialog: own pictures (experimental)	그린 대화상자: 직접 만든 그림 (실험적)
+Dialog Engine sends this file to its web editor (resourcepack.ai) to draw it.	Dialog Engine은 이 파일을 그리기 위해 웹 편집기(resourcepack.ai)로 보냅니다.

@@ -19,6 +19,11 @@ static GENERATION: AtomicU64 = AtomicU64::new(0);
 const MAX_FILES: usize = 8_000;
 const MAX_FILE_BYTES: u64 = 256 * 1024;
 
+/// Changes whenever the textures are loaded or removed.
+pub fn generation() -> u64 {
+    GENERATION.load(Ordering::Relaxed)
+}
+
 pub fn cache_dir() -> PathBuf {
     std::env::var_os("LIENZO_MC_CACHE").map(PathBuf::from).unwrap_or_else(crate::library::minecraft_textures_dir)
 }
@@ -147,7 +152,7 @@ pub fn load_from_jar(jar: &Path, version: &str) -> Result<usize, String> {
     let root = cache_dir();
     let tmp = root.join(format!("{version}.loading"));
     let _ = std::fs::remove_dir_all(&tmp);
-    for kind in ["item", "block", "entity"] {
+    for kind in ["item", "block", "entity", "font"] {
         std::fs::create_dir_all(tmp.join(kind)).map_err(|e| format!("{}: {e}", tmp.display()))?;
     }
     for (i, rel) in &wanted {
@@ -155,6 +160,13 @@ pub fn load_from_jar(jar: &Path, version: &str) -> Result<usize, String> {
         let mut bytes = Vec::with_capacity(f.size() as usize);
         f.by_ref().take(MAX_FILE_BYTES).read_to_end(&mut bytes).map_err(|e| e.to_string())?;
         std::fs::write(tmp.join(rel), bytes).map_err(|e| format!("{rel}: {e}"))?;
+    }
+    // the font of the game, for the texts of the previews (a jar without it only loses that)
+    for (inside, kept) in crate::mcfont::JAR_FILES {
+        let Ok(mut f) = zip.by_name(inside) else { continue };
+        let mut bytes = Vec::new();
+        f.by_ref().take(MAX_FILE_BYTES).read_to_end(&mut bytes).map_err(|e| e.to_string())?;
+        std::fs::write(tmp.join(kept), bytes).map_err(|e| format!("{kept}: {e}"))?;
     }
     let dest = root.join(version);
     let _ = std::fs::remove_dir_all(&dest);

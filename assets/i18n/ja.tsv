@@ -1547,3 +1547,7 @@ Check the inputs first	先に入力を確認
 Show only if	表示する条件
 Escape closes it	Esc で閉じる
 Pause a single-player game	シングルプレイを一時停止
+Dialog picture	ダイアログの画像
+Style (drawn dialog)	スタイル（描画ダイアログ）
+Drawn dialog: own pictures (experimental)	描画ダイアログ：独自の画像（実験的）
+Dialog Engine sends this file to its web editor (resourcepack.ai) to draw it.	Dialog Engine はこのファイルを描画のためにウェブエディター（resourcepack.ai）へ送信します。

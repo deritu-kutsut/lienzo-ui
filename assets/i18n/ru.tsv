@@ -1547,3 +1547,7 @@ Check the inputs first	Сначала проверить поля
 Show only if	Показывать только если
 Escape closes it	Escape закрывает
 Pause a single-player game	Пауза в одиночной игре
+Dialog picture	Картинка диалога
+Style (drawn dialog)	Стиль (рисованный диалог)
+Drawn dialog: own pictures (experimental)	Рисованный диалог: свои картинки (эксперимент)
+Dialog Engine sends this file to its web editor (resourcepack.ai) to draw it.	Dialog Engine отправляет этот файл в свой веб-редактор (resourcepack.ai), чтобы нарисовать его.

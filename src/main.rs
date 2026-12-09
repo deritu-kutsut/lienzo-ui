@@ -41,6 +41,8 @@ mod mctry;
 mod mchtml;
 mod mcdialog;
 mod mcdialogdoc;
+mod mcdrawn;
+mod mcfont;
 mod mcicons;
 mod mcprofile;
 mod schema;

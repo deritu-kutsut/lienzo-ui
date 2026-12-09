@@ -40,22 +40,35 @@ pub fn piece_inspector(ui: &mut egui::Ui, e: &mut Element) {
 fn dialog_inspector(ui: &mut egui::Ui, e: &mut Element) {
     let Some(piece) = crate::mcdialogdoc::piece_of(e).map(str::to_string) else { return };
     let fields: &[(&str, &str)] = match piece.as_str() {
+        "text" => &[("style", "Style (drawn dialog)")],
         "item" => &[("item", "Item id"), ("head", "Player head (instead of the item)"), ("description", "Description"), ("amount", "Amount"), ("model", "Item model"), ("custom_model_data", "Custom model data"), ("glow", "Glow")],
         "input_text" => &[("key", "Key"), ("initial", "Initial value"), ("max_length", "Maximum length"), ("lines", "Lines"), ("required", "Required"), ("min_length", "Minimum length"), ("pattern", "Pattern (regex)"), ("error", "Error message")],
         "options" => &[("key", "Key"), ("options", "Options (id=Text, one per line)"), ("initial", "Initial value")],
         "toggle" => &[("key", "Key"), ("initial", "Initial value"), ("on_true", "Text when on"), ("on_false", "Text when off")],
         "slider" => &[("key", "Key"), ("min", "Minimum"), ("max", "Maximum"), ("step", "Step"), ("initial", "Initial value")],
-        "button" => &[("role", "Role"), ("tooltip", "Tooltip"), ("permission", "Permission"), ("actions", "Actions (one per line)"), ("validate", "Check the inputs first")],
+        "button" => &[("role", "Role"), ("tooltip", "Tooltip"), ("permission", "Permission"), ("actions", "Actions (one per line)"), ("validate", "Check the inputs first"), ("look", "Style (drawn dialog)")],
         _ => &[],
     };
     ui.add_space(4.0);
-    for &(key, label) in fields.iter().chain(&[("width", "Width"), ("if", "Show only if")]) {
+    let common: &[(&str, &str)] = if piece == "image" { &[] } else { &[("width", "Width"), ("if", "Show only if")] };
+    for &(key, label) in fields.iter().chain(common) {
         ui.label(RichText::new(t(label)).size(11.5).color(MUTED()));
         let old = comp::get(e, key).cloned();
         let new = match (key, piece.as_str()) {
             ("options" | "actions", _) => {
                 let mut s = old.as_ref().and_then(Value::as_array).map(|a| a.iter().filter_map(Value::as_str).collect::<Vec<_>>().join("\n")).unwrap_or_default();
                 ui.add(egui::TextEdit::multiline(&mut s).desired_rows(3).desired_width(f32::INFINITY)).changed().then(|| json!(s.split('\n').collect::<Vec<_>>()))
+            }
+            ("style" | "look", _) => {
+                let options: &[&str] = if key == "style" { &crate::mcdrawn::TEXT_STYLES } else { &crate::mcdrawn::LOOKS };
+                let mut s = old.as_ref().and_then(Value::as_str).unwrap_or(options[0]).to_string();
+                let before = s.clone();
+                egui::ComboBox::from_id_salt(("dialog", key)).selected_text(s.clone()).show_ui(ui, |ui| {
+                    for o in options {
+                        ui.selectable_value(&mut s, o.to_string(), *o);
+                    }
+                });
+                (s != before).then(|| json!(s))
             }
             ("role", _) => {
                 let mut s = old.as_ref().and_then(Value::as_str).unwrap_or("button").to_string();
@@ -120,8 +133,15 @@ pub fn dialog_window(ctx: &egui::Context, doc: &mut Doc) {
                 dlg::set_setting(doc, key, if b == default { Value::Null } else { json!(b) });
             }
         }
+        let mut drawn = dlg::is_drawn(doc);
+        if ui.checkbox(&mut drawn, t("Drawn dialog: own pictures (experimental)")).changed() {
+            dlg::set_setting(doc, "drawn", if drawn { json!(true) } else { Value::Null });
+        }
+        if drawn {
+            ui.label(RichText::new(t("Dialog Engine sends this file to its web editor (resourcepack.ai) to draw it.")).small().color(crate::theme::WARN()));
+        }
         ui.label(RichText::new(t("The order of the layers is the order of the dialog")).small().color(MUTED()));
-        let issues = crate::mcdialog::validate(&dlg::model(doc));
+        let issues = dlg::issues(doc);
         for i in issues.iter().take(6) {
             let colour = if i.error { Color32::from_rgb(255, 110, 110) } else { crate::theme::WARN() };
             ui.label(RichText::new(format!("{}: {}", i.path, i.message)).small().color(colour));

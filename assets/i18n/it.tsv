@@ -1547,3 +1547,7 @@ Check the inputs first	Controlla prima i campi
 Show only if	Mostra solo se
 Escape closes it	Esc lo chiude
 Pause a single-player game	Metti in pausa il gioco singolo
+Dialog picture	Immagine del dialogo
+Style (drawn dialog)	Stile (dialogo disegnato)
+Drawn dialog: own pictures (experimental)	Dialogo disegnato: immagini proprie (sperimentale)
+Dialog Engine sends this file to its web editor (resourcepack.ai) to draw it.	Dialog Engine invia questo file al suo editor web (resourcepack.ai) per disegnarlo.

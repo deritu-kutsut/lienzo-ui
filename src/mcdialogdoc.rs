@@ -16,9 +16,10 @@ const MARKER: &str = "dialog";
 pub const PROFILE_KEY: &str = "dialog";
 
 /// The pieces of a dialog: id, label in the palette, base kind (what other engines export) and default text.
-pub const PIECES: [(&str, &str, Kind, &str); 7] = [
+pub const PIECES: [(&str, &str, Kind, &str); 8] = [
     ("text", "Dialog text", Kind::Text, "Pick what you need."),
     ("item", "Dialog item", Kind::Button, "Diamond"),
+    ("image", "Dialog picture", Kind::Image, ""),
     ("input_text", "Dialog text input", Kind::Button, "Name"),
     ("options", "Dialog options", Kind::Button, "Product"),
     ("toggle", "Dialog toggle", Kind::Button, "Confirm"),
@@ -96,7 +97,7 @@ pub fn new_element(id: &str) -> Option<Element> {
 }
 
 /// Settings of the whole dialog that the editor keeps.
-const SETTINGS: [&str; 10] = ["namespace", "id", "title", "type", "columns", "after", "command", "permission", "escape", "pause"];
+const SETTINGS: [&str; 11] = ["namespace", "id", "title", "type", "columns", "after", "command", "permission", "escape", "pause", "drawn"];
 
 /// The properties of a piece that go to the model as they are.
 fn keys_of(piece: &str) -> &'static [&'static str] {
@@ -146,6 +147,23 @@ fn options_of(e: &Element) -> Vec<Value> {
         .collect()
 }
 
+/// A drawn dialog has its own look and pictures (see `mcdrawn`).
+pub fn is_drawn(doc: &Doc) -> bool {
+    flag(doc, "drawn") == Some(true)
+}
+
+/// The problems of a design, for the kind of dialog it is.
+pub fn issues(doc: &Doc) -> Vec<mcdialog::Issue> {
+    if is_drawn(doc) {
+        return crate::mcdrawn::validate(doc);
+    }
+    let mut out = mcdialog::validate(&model(doc));
+    if doc.elements.iter().any(|e| e.visible && piece_of(e) == Some("image")) {
+        out.push(mcdialog::Issue { error: true, code: "image", path: "body".into(), message: "pictures need a drawn dialog (turn it on in the dialog settings)".into() });
+    }
+    out
+}
+
 /// The model of `mcdialog` for a design: the visible dialog elements, in the order of the layers.
 pub fn model(doc: &Doc) -> Value {
     let mut out = Map::new();
@@ -163,6 +181,9 @@ pub fn model(doc: &Doc) -> Value {
         match piece {
             "text" => {
                 copy(e, &mut m, keys_of(piece));
+                if is_drawn(doc) {
+                    copy(e, &mut m, &["style"]);
+                }
                 if m.is_empty() {
                     body.push(json!(e.text));
                 } else {
@@ -170,6 +191,7 @@ pub fn model(doc: &Doc) -> Value {
                     body.push(Value::Object(m));
                 }
             }
+            "image" => body.push(json!({ "image": e.image })),
             "item" => {
                 copy(e, &mut m, keys_of(piece));
                 // a player head is drawn instead of the item
@@ -194,6 +216,9 @@ pub fn model(doc: &Doc) -> Value {
             "button" => {
                 m.insert("label".into(), json!(e.text));
                 copy(e, &mut m, keys_of(piece));
+                if is_drawn(doc) {
+                    copy(e, &mut m, &["look"]);
+                }
                 match prop(e, "role").and_then(Value::as_str) {
                     Some(role @ ("confirm" | "cancel" | "exit")) => {
                         out.insert(role.into(), Value::Object(m));
@@ -214,6 +239,12 @@ pub fn model(doc: &Doc) -> Value {
 
 /// Checks and compiles the design with the rules of `mcdialog`.
 pub fn compile(doc: &Doc) -> Result<mcdialog::Compiled, Vec<mcdialog::Issue>> {
+    if is_drawn(doc) {
+        return crate::mcdrawn::compile(doc);
+    }
+    if let Some(i) = issues(doc).into_iter().find(|i| i.code == "image") {
+        return Err(vec![i]);
+    }
     mcdialog::compile(&model(doc))
 }
 
@@ -379,15 +410,21 @@ pub fn from_model(model: &Value) -> Result<Doc, Vec<String>> {
                 check(o, &at, &known);
                 doc.add(make("item", &str_of(o, "name"), o, keys_of("item")));
             }
+            Value::Object(o) if o.contains_key("image") => {
+                check(o, &at, &["image"]);
+                let mut e = make("image", "", o, &[]);
+                e.image = str_of(o, "image");
+                doc.add(e);
+            }
             Value::Object(o) => {
-                let mut known = vec!["text"];
+                let mut known = vec!["text", "style"];
                 known.extend_from_slice(keys_of("text"));
                 check(o, &at, &known);
                 let text = match o.get("text") {
                     Some(Value::Array(a)) => a.iter().filter_map(Value::as_str).collect::<Vec<_>>().join("\n"),
                     _ => str_of(o, "text"),
                 };
-                doc.add(make("text", &text, o, keys_of("text")));
+                doc.add(make("text", &text, o, &["width", "if", "style"]));
             }
             _ => {}
         }
@@ -431,10 +468,12 @@ pub fn from_model(model: &Value) -> Result<Doc, Vec<String>> {
     }
     for (at, role, v) in buttons {
         let Some(o) = v.as_object() else { continue };
+        let mut keys = keys_of("button").to_vec();
+        keys.push("look");
         let mut known = vec!["label"];
-        known.extend_from_slice(keys_of("button"));
+        known.extend_from_slice(&keys);
         check(o, &at, &known);
-        let mut e = make("button", &str_of(o, "label"), o, keys_of("button"));
+        let mut e = make("button", &str_of(o, "label"), o, &keys);
         crate::components::set(&mut e, "role", json!(role));
         doc.add(e);
     }
@@ -448,8 +487,8 @@ pub fn from_model(model: &Value) -> Result<Doc, Vec<String>> {
 /// What the command line and the assistants read about a dialog design.
 pub fn report(doc: &Doc) -> Value {
     let model = model(doc);
-    let issues: Vec<Value> = mcdialog::validate(&model).iter().map(|i| json!({ "error": i.error, "path": i.path, "message": i.message })).collect();
-    let compiled = mcdialog::compile(&model).ok();
+    let issues: Vec<Value> = issues(doc).iter().map(|i| json!({ "error": i.error, "path": i.path, "message": i.message })).collect();
+    let compiled = compile(doc).ok();
     json!({ "model": model, "issues": issues, "path": compiled.as_ref().map(|c| &c.path), "open_id": compiled.as_ref().map(|c| &c.open_id), "yaml": compiled.as_ref().map(|c| &c.yaml) })
 }
 
@@ -470,11 +509,29 @@ pub fn input_box_height(e: &Element) -> f32 {
     area.map_or(ROW, |h| h.clamp(ROW, 512.0))
 }
 
+/// Size of a picture on the screen: its own pixels, narrowed to the sheet. Read once per file.
+fn picture_size(name: &str) -> (f32, f32) {
+    thread_local!(static SIZES: std::cell::RefCell<std::collections::HashMap<String, (f32, f32)>> = Default::default());
+    if name.is_empty() {
+        return (200.0, 48.0);
+    }
+    if let Some(s) = SIZES.with(|c| c.borrow().get(name).copied()) {
+        return s;
+    }
+    let path = crate::library::resolve_image(name);
+    let Some((w, h)) = (path != crate::library::blocked_path()).then(|| crate::library::image_size(&path)).flatten() else { return (200.0, 48.0) };
+    let k = (crate::mcdrawn::CONTENT / w.max(1) as f32).min(1.0);
+    let size = (w as f32 * k, h as f32 * k);
+    SIZES.with(|c| c.borrow_mut().insert(name.to_string(), size));
+    size
+}
+
 fn row_height(e: &Element) -> f32 {
     match piece_of(e) {
         // a text keeps its own height (it grows with its lines)
         Some("text") => e.h.max(9.0),
         Some("item") => 16.0,
+        Some("image") => picture_size(&e.image).1,
         // the label above the box
         Some("input_text") => input_box_height(e) + 13.0,
         Some("toggle") => 17.0,
@@ -486,14 +543,22 @@ fn row_height(e: &Element) -> f32 {
 /// in the footer. Returns the height of the screen. The font differs, so it is close to the game, not identical.
 pub fn arrange(doc: &mut Doc) -> f32 {
     let columns = columns(doc) as usize;
+    let drawn = is_drawn(doc);
     // 0 = body, 1 = inputs, 2 = buttons
     let group = |e: &Element| match piece_of(e)? {
-        "text" | "item" => Some(0),
+        "text" | "item" | "image" => Some(0),
         "button" if prop(e, "role").and_then(Value::as_str) == Some("exit") => Some(3),
         "button" => Some(2),
         _ => Some(1),
     };
     let width_of = |e: &Element, in_row: usize| {
+        if piece_of(e) == Some("image") {
+            return picture_size(&e.image).0;
+        }
+        // the buttons of a drawn dialog share the width of the sheet
+        if drawn && piece_of(e) == Some("button") && prop(e, "role").and_then(Value::as_str) != Some("exit") {
+            return (crate::mcdrawn::CONTENT - 12.0 - GAP * (in_row as f32 - 1.0)) / in_row as f32;
+        }
         let default = if piece_of(e) == Some("button") { 150.0 } else { 200.0 };
         let w = prop(e, "width").and_then(Value::as_f64).map_or(default, |w| w as f32);
         w.clamp(1.0, (WIDTH - GAP * (in_row as f32 + 1.0)) / in_row as f32)
